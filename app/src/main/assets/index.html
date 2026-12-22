@@ -40,7 +40,7 @@ h1{font-size:48px}
 .doll .body{grid-area:2/2/4/3;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
 .drag{position:fixed;width:56px;height:56px;transform:translate(-50%,-80%);pointer-events:none;z-index:30;border:2px solid var(--gold);border-radius:6px}
 .cell img{pointer-events:none;-webkit-user-drag:none}
-#bagBtn{right:auto;left:50%;transform:translateX(-50%);top:calc(8px + env(safe-area-inset-top));border:2px solid var(--gold);white-space:nowrap}
+#bagBtn{left:auto;right:154px;top:auto!important;bottom:calc(158px + env(safe-area-inset-bottom));height:42px;transform:none;border:2px solid var(--gold);white-space:nowrap}#bagBtn.low{right:10px;bottom:calc(14px + env(safe-area-inset-bottom))}
 .stats{margin:6px 0 10px}.gold{display:flex;align-items:center;gap:8px;font-size:18px;color:var(--gold);margin-bottom:6px}.gold img{width:32px;height:32px;border-radius:6px}
 .bar.xp{height:14px;margin:4px 0;border:1px solid #55606a}.bar.xp i{background:#8a63d2}
 #skills button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.05;font-size:10px}#skills svg{width:28px;height:28px;pointer-events:none}
@@ -382,7 +382,7 @@ else{x.fillStyle=col;x.beginPath();x.arc(H*.55,-H*.55,H*(.08+slash*.16),0,7);x.f
 x.restore()}
 function wrap(t,w,y){let line='';for(const word of t.split(' ')){if(x.measureText(line+word).width>w-30){x.fillText(line,w/2,y);y+=26;line=''}line+=word+' '}x.fillText(line,w/2,y)}
 function note(w,h){if(msgT>0){x.fillStyle='#f3e8cc';x.font="24px 'Grenze Gotisch',serif";x.textAlign='center';x.shadowColor='#000';x.shadowBlur=6;wrap(msg,w,h*.22);x.shadowBlur=0}}
-function hud(){for(const id of['skills','pots'])$(id).style.visibility=inTown?'hidden':'visible';const t=$('talk');t.style.display=inTown&&spot&&run?'block':'none';if(spot)t.textContent=spot[2]}
+function hud(){$('bagBtn').classList.toggle('low',!!inTown);for(const id of['skills','pots'])$(id).style.visibility=inTown?'hidden':'visible';const t=$('talk');t.style.display=inTown&&spot&&run?'block':'none';if(spot)t.textContent=spot[2]}
 const MS={};for(const n in MON){MS[n]=IM(MON[n])}
 function mon(type,X,Y,ht,left,o={}){const i=MS[type];if(!i.width)return;const w=ht*i.width/i.height;x.save();x.translate(X+(o.dx||0),Y+(o.dy||0));x.rotate(o.rot||0);x.scale(left?-1:1,o.sy||1);x.globalAlpha=o.al??1;x.drawImage(i,-w/2,-ht,w,ht);x.restore()}
 function foes(){const t=performance.now();for(const e of[...en].sort((a,b)=>a.y-b.y)){const base=e.y+e.s*.8,left=p.x>e.x,o={},ph=t/160+e.seed*3,still=e.frz>0;
