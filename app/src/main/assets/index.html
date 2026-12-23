@@ -136,7 +136,7 @@ const shared=()=>{try{return JSON.parse(localStorage.getItem('gw_shared'))||{gol
 const putShared=v=>{try{localStorage.setItem('gw_shared',JSON.stringify(v));save();return 1}catch(e){return 0}};
 let sel=null,tab=0,view='bag',info='',lastTap={};
 const vaultData=()=>{const v=shared();v.tabs=v.tabs||[v.items||[],[],[]];delete v.items;for(const t of v.tabs)for(const i of t)if(i.cl&&!CL[i.cl])i.cl=cls;return v};
-const smith=()=>openInv('smith','Sharpen your weapon or armor with gold.'),trainer=()=>openInv('trainer','Level up and improve your skills.'),merchant=()=>openInv('merchant','Tap an item to buy or sell it.'),stash=()=>openInv('stash','Tap an item to move it.'),bag=()=>openInv('bag','Tap an item to equip it.');
+const smith=()=>openInv('smith','Sharpen your weapon or armor with gold.'),trainer=()=>openInv('trainer','Spend gold to make your skills stronger.'),merchant=()=>openInv('merchant','Tap an item to buy or sell it.'),stash=()=>openInv('stash','Tap an item to move it.'),bag=()=>openInv('bag','Tap an item to equip it.');
 function openInv(v,t){view=v;sel=null;tab=0;info=t;joy=null;$('menu').scrollTop=0;if(v=='merchant'&&!p.stock){wave=p.best+1;p.stock=[0,1,2].map(()=>item({x:0,y:0,b:3}))}inv()}
 function inv(){run=0;keys={};const m=$('menu'),top=m.scrollTop;m.className='screen';m.style.display='block';m.innerHTML='';p.stash=p.stash||[];const v=vaultData();
 const el=(par,tag,c,h,fn,off)=>{const e=document.createElement(tag);e.className=c||'';e.innerHTML=h||'';if(fn)e.onclick=fn;if(off){e.disabled=true;e.style.opacity=.4}par.append(e);return e};
@@ -166,7 +166,7 @@ const vl=()=>tab?v.tabs[tab-1]:p.stash;
 if(view=='stash'){const t=el(m,'div','row');['Personal','Shared 1','Shared 2','Shared 3'].forEach((n,i)=>el(t,'button',i==tab?'on':'',n,()=>{tab=i;sel=null;inv()}));grid(vl(),'box',30);
 const r=el(m,'div','row');el(r,'button','',`Deposit gold`,()=>{v.gold+=p.gold;p.gold=0;if(putShared(v))done('Gold stored for all characters.')},!p.gold);el(r,'button','',`Take ${v.gold} gold`,()=>{p.gold+=v.gold;v.gold=0;if(putShared(v))done('Gold taken.')},!v.gold)}
 if(view=='merchant'){grid(p.stock,'stock',6);const r=el(m,'div','row');[0,1].forEach(i=>el(r,'button','',`<img class="ic" src="${GEAR[5+i]}">30 gold (${p.pots[i]}/2)`,()=>{p.gold-=30;p.pots[i]++;done('Potion bought.')},p.gold<30||p.pots[i]>=2))}
-if(view=='trainer'){const xc=p.lv*60,gc=p.lv*20;el(m,'button','wide',`Skill tree (${points()} point${points()==1?'':'s'})`,()=>treeScreen(trainer));el(m,'button','wide',`Increase level (${xc} XP, ${gc} gold)`,()=>{p.xp-=xc;p.gold-=gc;p.lv++;sfx('level');done('You reached level '+p.lv+'. You have a new skill point')},p.xp<xc||p.gold<gc);
+if(view=='trainer'){el(m,'button','wide',`Skill tree (${points()} point${points()==1?'':'s'})`,()=>treeScreen(trainer));
 C.sk.forEach((k,i)=>{const r=p.rank[i],c=50*(r+1);el(m,'button','wide',r<5?`${k[0]} to rank ${r+1} (${c} gold)`:`${k[0]} is max rank`,()=>{p.gold-=c;p.rank[i]++;done(k[0]+' upgraded')},r>=5||p.gold<c)});
 const back=p.rank.reduce((a,r)=>a+25*r*(r+1),0);el(m,'button','wide',`Reset skills (refunds ${back} gold)`,()=>{p.gold+=back;p.rank=[0,0,0,0];done('Skills reset.')},!back)}
 const box=el(m,'div','info',info),list=sel&&{eq:p.eq,bag:p.bag,box:vl(),stock:p.stock}[sel.k],it=list&&list[sel.i];
@@ -180,7 +180,7 @@ if(k=='eq')act('Unequip',()=>{p.eq[i]=null;p.bag.push(it);p.hp=Math.min(p.hp,max
 if(k=='box')act('Take',()=>{vl().splice(i,1);if(store()){p.bag.push(it);done('Taken.')}},p.bag.length>=24);
 if(k=='stock')act(`Buy for ${price*8} gold`,()=>{p.gold-=price*8;p.bag.push(it);p.stock.splice(i,1);done('Bought.')},p.gold<price*8||p.bag.length>=24);
 if(view=='smith'&&(k=='eq'||k=='bag')&&it.s<2){const n=it.plus||0,c=60*(n+1);act(n<5?`Sharpen to +${it.v+2} (${c} gold)`:'Fully forged',()=>{p.gold-=c;it.v+=2;it.plus=n+1;sel={k,i};info='Sharpened.';save();inv()},n>=5||p.gold<c)}}
-el(m,'h2','','Equipped');{const need=p.lv*60;el(m,'div','stats',`<div class="gold"><img src="${UI.gold}" alt="Gold">${p.gold} gold${p.ug||p.ux?' in town':''}</div><div>Level ${p.lv}: ${p.xp} of ${need} XP${p.xp>=need?', ready to level up at the Trainer':''}</div><div class="bar xp"><i style="width:${Math.min(100,p.xp/need*100)}%"></i></div>${p.ug||p.ux?`<div style="color:#ffd98a">Carrying on this run: ${p.ug} gold, ${p.ux} XP</div><small>Safe once you are back in town. Dying loses half.</small>`:''}`)}const e=el(m,'div','doll');el(e,'img','body').src=SPR[cls].idle[0].src;
+el(m,'h2','','Equipped');{const need=p.lv*60;el(m,'div','stats',`<div class="gold"><img src="${UI.gold}" alt="Gold">${p.gold} gold${p.ug?' in town':''}</div><div>Level ${p.lv}: ${p.xp} of ${need} XP</div><div class="bar xp"><i style="width:${Math.min(100,p.xp/need*100)}%"></i></div>${p.ug?`<div style="color:#ffd98a">Carrying on this run: ${p.ug} gold</div><small>Safe once you are back in town. Dying loses half.</small>`:''}`)}const e=el(m,'div','doll');el(e,'img','body').src=SPR[cls].idle[0].src;
 ['2/1','2/3','1/2','3/3','1/3'].forEach((a,i)=>{const c=cell(e,p.eq[i],'eq',i);c.style.gridArea=a;if(p.eq[i])c.style.borderColor=colorOf(p.eq[i])});
 el(m,'h2','',`Bag ${p.bag.length}/24`);grid(p.bag,'bag',24);
 el(m,'p','',`Potions: ${p.pots[0]} health, ${p.pots[1]} mana`);
@@ -188,7 +188,7 @@ if(view=='bag')el(m,'button','wide','Character stats',()=>statsScreen(bag));if(v
 const kids=[...m.children],cut=kids.findIndex(e=>e.tagName=='H2'),cols=el(m,'div','cols'),L=el(cols,'div'),Rt=el(cols,'div');kids.forEach((e,i)=>{if(e.className!='x')(i<cut?L:Rt).append(e)});m.scrollTop=top}
 function portal(){const add=shop('Portal','Travel to your deepest banked checkpoint.','portal');add(ic('portal')+(p.best?`Travel to wave ${p.best+1}`:'Bank wave 5 to wake it'),()=>enter(p.best+1),!p.best);add(ic('map')+'View map',()=>map())}
 function map(){const add=shop('Map','Choose a checkpoint.','portal',()=>gate());for(let w=1;w<=p.best+1;w+=5)add(ic('map')+'Start at wave '+w,()=>enter(w))}
-function gate(){const add=shop('Dungeon gate','Enter the dungeon and face the dangers within.','gate');add(ic('gate')+'Enter dungeon at wave 1',()=>enter(1));add(ic('map')+'Explore a floor',()=>enterFloor(1));if(p.best)add(ic('map')+`Explore a floor at wave ${p.best+1} strength`,()=>enterFloor(p.best+1));if(p.best)add(ic('map')+'Choose a checkpoint',()=>map());add(ic('map')+'Test a boss',()=>testMenu());add(ic('info')+'View details',()=>{const a=shop('Details','Each act is 15 waves: mini bosses at 5 and 10, a great boss at 15. The acts are the Stone Crypt, Overgrown Catacombs, Volcanic Ruins, Crystal Cavern and Abyssal Depths. A portal home opens after every 5th wave. Dying loses half of the gold and XP you carry.','gate',()=>gate())})}
+function gate(){const add=shop('Dungeon gate','Enter the dungeon and face the dangers within.','gate');add(ic('gate')+'Enter dungeon at wave 1',()=>enter(1));add(ic('map')+'Explore a floor',()=>enterFloor(1));if(p.best)add(ic('map')+`Explore a floor at wave ${p.best+1} strength`,()=>enterFloor(p.best+1));if(p.best)add(ic('map')+'Choose a checkpoint',()=>map());add(ic('map')+'Test a boss',()=>testMenu());add(ic('info')+'View details',()=>{const a=shop('Details','Each act is 15 waves: mini bosses at 5 and 10, a great boss at 15. The acts are the Stone Crypt, Overgrown Catacombs, Volcanic Ruins, Crystal Cavern and Abyssal Depths. A portal home opens after every 5th wave. Dying loses half of the gold you carry.','gate',()=>gate())})}
 
 let inTown=false,tpos={x:760,y:660},spot=null,cur;
 const SPOTS=[[365,335,'Talk to the Blacksmith',()=>smith()],[752,310,'Talk to the Trainer',()=>trainer()],[1090,385,'Talk to the Merchant',()=>merchant()],[370,665,'Open the Stash',()=>stash()],[1340,690,'Approach the dungeon gate',()=>gate()],[632,690,'Rest at the fire and switch character',()=>{save();heroes()}]];
@@ -201,7 +201,7 @@ function drink(i){if(!run||inTown||p.dying>0||!p.pots[i])return;const free=pract
 function reset0(){p.ghosts=[];p.leap=0;hz=[];p.root=p.slow=0;eb=[];en=[];sh=[];fx=[];mins=[];corpses=[];drops=[];zones=[];cds=[0,0,0,0];p.r=cls=='Barbarian'?40:100;p.spin=p.ham=p.buff=p.atk=0}
 function enter(w,test){practice=!!test;inTown=false;if(!test)p.stock=null;wave=w;p.dying=p.atkT=p.castT=p.hurtT=0;$('menu').style.display='none';reset();run=1}
 const bank=m=>{p.xp+=Math.floor(p.ux*m);p.gold+=Math.floor(p.ug*m);p.ux=p.ug=0;save()};
-function portal(){sfx('portal');const add=screen(`<h1>A portal opens</h1><p>Wave ${wave} cleared. You carry ${p.ug} gold and ${p.ux} XP.</p>`);
+function portal(){sfx('portal');const add=screen(`<h1>A portal opens</h1><p>Wave ${wave} cleared. You carry ${p.ug} gold.</p>`);
 add('Return to town and bank it all, plus 25%',()=>{for(const d of drops.filter(d=>!d.mine)){if(d.pot!=null){if(p.pots[d.pot]<2)p.pots[d.pot]++}else if(p.bag.length<24)p.bag.push(d)}p.best=Math.max(p.best,wave);bank(1.25);town('Safely home.')});
 add('Keep going. Dying loses half of what you carry',()=>{$('menu').style.display='none';run=1;say('The door is open')})}
 function start(n){cls=n;C=CL[n];let s;try{s=JSON.parse(localStorage.getItem(saveKey))}catch(e){}
@@ -209,7 +209,7 @@ p={tree:[-1,-1,-1,-1],passive:[0,0,0],quests:null,bonus:0,lv:1,xp:0,gold:0,ux:0,
 $('mp').style.background=C.c;try{localStorage.setItem('gw_last',n)}catch(e){}
 tpos={x:760,y:660};
 $('skills').innerHTML='';C.sk.forEach((k,i)=>{const b=document.createElement('button');b.innerHTML=icon(i);b.setAttribute('aria-label',k[0]);b.onpointerdown=()=>cast(i);$('skills').append(b)});
-fillQuests();const left=p.ux||p.ug;bank(.5);reset0();town(left?'You left a run early, so half of what you carried was lost.':'')}
+fillQuests();const left=p.ug;bank(.5);reset0();town(left?'You left a run early, so half of the gold you carried was lost.':'')}
 function reset(){Object.assign(p,{x:W/2,y:W/2,hp:maxHp(),r:cls=='Barbarian'?40:100,atk:0,buff:0,spin:0,ham:0});eb=[];en=[];sh=[];fx=[];mins=[];corpses=[];drops=[];zones=[];cds=[0,0,0,0];spawn()}
 let eb=[],hz=[],practice=false;
 /* hp, speed, damage, draw height, floats */
@@ -355,7 +355,7 @@ if(cls=='Necromancer'&&i==0)F(p,'green',110);
 cds[i]=cd*(1-.06*k)*(1-cdr())}
 function update(dt){
 for(const k of['atkT','castT','hurtT','leap'])p[k]=(p[k]||0)-dt;p.ghosts=(p.ghosts||[]).filter(g=>(g.t-=dt)>0);msgT-=dt;
-if(p.dying>0){p.dying-=dt;if(p.dying<=0){if(practice){reset0();town('Practice over. Nothing lost.');return}bank(.5);const where=FL?'floor '+FL.no:'wave '+wave;reset0();town(`You died on ${where}. Gear is safe, half your carried gold and XP is lost.`)}return}
+if(p.dying>0){p.dying-=dt;if(p.dying<=0){if(practice){reset0();town('Practice over. Nothing lost.');return}bank(.5);const where=FL?'floor '+FL.no:'wave '+wave;reset0();town(`You died on ${where}. Gear is safe, half your carried gold is lost.`)}return}
 let dx=(keys.d?1:0)-(keys.a?1:0),dy=(keys.s?1:0)-(keys.w?1:0);if(joy){dx=joy.dx/40;dy=joy.dy/40}
 const l=Math.max(1,Math.hypot(dx,dy));p.moving=!!(dx||dy);if(dx||dy)p.face=Math.atan2(dy,dx);if(dx)p.left=dx<0;
 const ox=p.x,oy=p.y,step=()=>p.stride=(p.stride||0)+Math.hypot(p.x-ox,p.y-oy);
@@ -476,8 +476,8 @@ return`<div class="pair"><div><small>Wearing</small><br>${old?desc(old):'Nothing
 const desc=i=>`<b style="color:${colorOf(i)}">${nameOf(i)} +${i.v}</b><br>${['damage','life and armor','life','crit chance','faster cooldowns'][i.s]}${i.mods?'<br>'+modText(i):''}${i.rar==3?`<br>${i.cl}: ${CL[i.cl].leg[i.leg]}`:''}`;
 [...$('pots').children].forEach((b,i)=>b.innerHTML=`<img src="${GEAR[5+i]}" alt=""><span></span>`);
 $('bagBtn').onclick=bag;$('talk').onclick=()=>inTown?spot&&spot[3]():practice&&leaveTest();[...$('pots').children].forEach((b,i)=>b.onpointerdown=()=>drink(i));
-cv.onpointerdown=e=>{joy={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0};cv.setPointerCapture(e.pointerId)};
-cv.onpointermove=e=>{if(joy?.id!==e.pointerId)return;let dx=e.clientX-joy.x,dy=e.clientY-joy.y,k=Math.min(1,40/(Math.hypot(dx,dy)||1));joy.dx=dx*k;joy.dy=dy*k};
+cv.onpointerdown=e=>{if(e.pointerType=='mouse'&&e.button)return;joy={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0};cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(joy?.id!==e.pointerId)return;if(e.pointerType=='mouse'&&!(e.buttons&1)){joy=null;return}let dx=e.clientX-joy.x,dy=e.clientY-joy.y,k=Math.min(1,40/(Math.hypot(dx,dy)||1));joy.dx=dx*k;joy.dy=dy*k};
 const NPC=[[365,255],[752,235],[1090,310],[345,590],[1335,620],[632,725]];
 function tapTown(e){const w=innerWidth,h=innerHeight,z=Math.max(.6,w/1536,h/1024),cam=(v,view,size)=>view>=size?size/2:Math.max(view/2,Math.min(size-view/2,v));
 const X=cam(p.x,w/z,1536)+(e.clientX-w/2)/z,Y=cam(p.y,h/z,1024)+(e.clientY-h/2)/z;
@@ -486,7 +486,8 @@ if(Math.hypot(a-p.x,b-p.y)<190){joy=null;setTimeout(SPOTS[i][3],30)}else say('Wa
 cv.onpointerup=e=>{if(joy?.id!==e.pointerId)return;const still=Math.hypot(e.clientX-joy.x,e.clientY-joy.y)<12;joy=null;if(still&&inTown&&run)tapTown(e)};
 cv.onpointercancel=e=>{if(joy?.id===e.pointerId)joy=null};
 onkeydown=e=>{if(e.target.tagName=='INPUT')return;const k=e.key.toLowerCase(),m=$('menu');
-if(k=='0'&&p&&!inTown){bank(1);practice=false;p.dying=0;reset0();town('Debug: left the dungeon.');return}if((k=='i'||k=='escape')&&m.style.display=='block'&&m.querySelector('.x')){m.style.display='none';run=1;return}if(k=='i'&&run)bag();keys[e.key]=1;if(e.key==' '){e.preventDefault();roll()}if('1234'.includes(e.key))cast(e.key-1)};onkeyup=e=>keys[e.key]=0;
+if(k=='0'&&p&&!inTown){bank(1);practice=false;p.dying=0;reset0();town('Debug: left the dungeon.');return}if((k=='i'||k=='escape')&&m.style.display=='block'&&m.querySelector('.x')){m.style.display='none';run=1;return}if(k=='i'&&run)bag();const mv=moveKey(e);if(mv){keys[mv]=1;joy=null;if(run)e.preventDefault()}if(e.key==' '){e.preventDefault();roll()}if('1234'.includes(e.key))cast(e.key-1)};onkeyup=e=>{const mv=moveKey(e);if(mv)keys[mv]=0};
+const moveKey=e=>({KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',ArrowUp:'w',ArrowLeft:'a',ArrowDown:'s',ArrowRight:'d'})[e.code]||(k=>'wasd'.includes(k)&&k.length==1?k:'')((e.key||'').toLowerCase());
 function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(run&&!matchMedia('(orientation:portrait) and (max-width:700px)').matches)update(dt);if(titleOn)drawTitle();else if(p)draw();requestAnimationFrame(loop)}
 /* ===== sound ===== */
 let AC,master,muted=false;try{muted=localStorage.getItem('gw_mute')=='1'}catch(e){}
@@ -601,7 +602,7 @@ say(r.boss?NAMES[lead]:r.lair?NAMES[r.lair]+' lurks here':r.chest?'A side room w
 else if(!r.d&&!from)say(ACTS[act].n+', floor '+FL.no+'. Find the boss')}
 function enterFloor(lv,no=1){practice=false;inTown=false;p.stock=null;p.dying=p.atkT=p.castT=p.hurtT=0;$('menu').style.display='none';wave=lv;reset();FL=makeFloor(no);const r=FL.cur;FL.cur=null;loadRoom(r);run=1}
 function floorPortal(){const F=FL,gather=()=>[...F.list.filter(r=>r!==F.cur).flatMap(r=>r.drops||[]),...drops];
-const add=screen(`<h1>Floor ${F.no} cleared</h1><p>You carry ${p.ug} gold and ${p.ux} XP.</p>`);sfx('portal');
+const add=screen(`<h1>Floor ${F.no} cleared</h1><p>You carry ${p.ug} gold.</p>`);sfx('portal');
 add('Return to town and bank it all, plus 25%',()=>{for(const d of gather().filter(d=>!d.mine)){if(d.pot!=null){if(p.pots[d.pot]<2)p.pots[d.pot]++}else if(p.bag.length<24){p.bag.push(d);if(d.rar==3)questEvent('legend')}}p.best=Math.max(p.best,Math.floor(wave/5)*5);bank(1.25);reset0();town('Safely home.')});
 add('Go deeper. Dying loses half of what you carry',()=>enterFloor(wave+3,F.no+1));
 add('Look around this floor first',()=>{$('menu').style.display='none';run=1;say('Stand in the middle of the boss room to leave')})}
@@ -1258,7 +1259,7 @@ const thinkK=think;think=function(e,dt){if(e.kb)return;thinkK(e,dt)};
 function facePic(){if(!HD[cls].width)return;const c=$('face');c.cl=cls;hdFace(c,cls)}
 let lvSeen=0,lvCls='',lvT=0;
 const plus=document.createElement('button');plus.id='plus';plus.innerHTML='<b>+</b><span></span>';plus.onclick=()=>{if(run)treeScreen(()=>{$('menu').style.display='none';run=1})};$('bagBtn').after(plus);
-const hudC=hud;hud=function(){hudC();if($('face').cl!=cls)facePic();$('lv').textContent=p.lv;$('info').textContent=inTown?heroName||'Town':FL?'Floor '+FL.no:'Wave '+wave;const need=p.lv*60,full=p.xp>=need;$('xp').style.width=Math.min(100,p.xp/need*100)+'%';$('xp2').style.width=Math.min(100,(p.xp+p.ux)/need*100)+'%';$('ready').textContent=full&&inTown?'Level up ready at the Trainer':'';
+const hudC=hud;hud=function(){hudC();if($('face').cl!=cls)facePic();$('lv').textContent=p.lv;$('info').textContent=inTown?heroName||'Town':FL?'Floor '+FL.no:'Wave '+wave;const need=p.lv*60,full=p.xp>=need;$('xp').style.width=Math.min(100,p.xp/need*100)+'%';$('xp2').style.width=Math.min(100,(p.xp+p.ux)/need*100)+'%';$('ready').textContent='';
 const n=points(),b=$('bagBtn'),s=plus.style;s.display=n>0&&run?'flex':'none';if(n>0){plus.lastChild.textContent=n;plus.setAttribute('aria-label',n+' skill points to spend');const q=b.getBoundingClientRect();s.right=innerWidth-q.left+8+'px';s.bottom=innerHeight-q.bottom+(q.height-40)/2+'px'}
 if(lvCls!=cls||p.lv<lvSeen){lvCls=cls;lvSeen=p.lv;lvT=0}else if(p.lv>lvSeen&&run){lvSeen=p.lv;lvT=2.2}};
 const updateL=update;update=function(dt){updateL(dt);lvT-=dt};
@@ -1363,6 +1364,12 @@ function ask(t,s,yes,fn){const d=boxy(`<h2>${esc(t)}</h2><p>${esc(s)}</p><div cl
 function nameBox(t,n,val,yes,fn){const d=boxy(`<h2>${esc(t)}</h2><form><canvas width="80" height="80"></canvas><input id="hname" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="Hero name" placeholder="Name your ${n}"><div class="two"><button type="button" class="no">Back</button><button class="yes">${yes}</button></div></form>`),i=d.querySelector('input'),y=d.querySelector('.yes'),ok=()=>{y.disabled=!i.value.trim();y.style.opacity=y.disabled?.45:1};miniFace(d.querySelector('canvas'),n);i.value=val;i.oninput=ok;ok();d.querySelector('.no').onclick=()=>d.remove();d.querySelector('form').onsubmit=e=>{e.preventDefault();const v=i.value.trim().replace(/\s+/g,' ');if(v){i.blur();d.remove();fn(v)}};i.focus()}
 function newHero(n){nameBox('Name your '+n,n,'','Create hero',v=>{const L=roster(),key='gw_h'+Date.now().toString(36)+(R()*1296|0).toString(36);if(!puts(key,{p:{lv:1},wave:1})){say('');return ask('Could not save','This browser is blocking saves, so a hero cannot be made here.','OK',()=>{})}L.push({key,cls:n,name:v});puts('gw_roster',L);selKey=key;heroes()})}
 
+/* ===== XP counts the moment you earn it, and a full bar is a new level on the spot ===== */
+const updateXP=update;update=function(dt){updateXP(dt);if(practice)return;if(p.ux){p.xp+=p.ux;p.ux=0}if(p.xp>=p.lv*60&&!(p.dying>0)){const h=maxHp();while(p.xp>=p.lv*60){p.xp-=p.lv*60;p.lv++}p.hp+=Math.max(0,maxHp()-h);sfx('level');say('Level '+p.lv+'. You have a new skill point');save()}};
+/* ===== keyboard: let go of every key when the page loses it, take it back on any press, and say so if it is lost ===== */
+addEventListener('blur',()=>{keys={};joy=null});addEventListener('pointerdown',()=>window.focus(),true);
+const kb=document.createElement('div');kb.textContent='Click the game to use the keyboard';kb.style.cssText='position:fixed;left:50%;top:64px;transform:translateX(-50%);padding:6px 14px;background:#140e12e6;color:#ffd98a;border:1px solid #8a6a3a;border-radius:6px;font-size:14px;pointer-events:none;display:none;z-index:9';document.body.append(kb);
+setInterval(()=>kb.style.display=run&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!document.hasFocus()?'block':'none',400);
 let lastCls;try{lastCls=localStorage.getItem('gw_last')}catch(e){}
 title();requestAnimationFrame(loop);
 </script></body></html>
