@@ -5,12 +5,12 @@
    the hero's own seed, so it looks the same every time you come back.
    Within one sitting the monsters you killed stay dead.
    ===================================================================== */
-const ZS=new Map(),WPW=[10,20,25,30,38,45,60,69,75],LASTW=76;
+const ZS=new Map(),WPW=[5,10,14,19,24,28,35,42,47],OLDWP=[10,20,25,30,38,45,60,69,75],LASTW=48,bossBefore=w=>BOSSW.filter(b=>b<=w&&b<48).pop()||0;
 const wd=()=>p.world||(p.world={seed:Math.random()*4294967296>>>0,wps:[],deep:0});
 const seeded=n=>{let a=n>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
-const placeName=w=>w>=76?'The Gate of Hell':(w<=WOODS?ACTS[5]:areaOf(w)?ACTS[areaOf(w).act]:ACTS[6]).n;
-const areaTitle=w=>w>=39&&w<=45?'The Buried Forge':w>=70&&w<76?'Hell':placeName(w).replace(/^(?!The )/,'The ');
-const bossWave=w=>w%5==0||w==LASTW;
+const placeName=w=>w>=LASTW?'The Gate of Hell':(w<=WOODS?ACTS[5]:areaOf(w)?ACTS[areaOf(w).act]:ACTS[6]).n;
+const areaTitle=w=>w>=25&&w<=28?'The Buried Forge':w>=43&&w<LASTW?'Hell':placeName(w).replace(/^(?!The )/,'The ');
+const bossWave=w=>bossKind(w)>0;
 let TRAVEL=false,moving=false;
 const veil=document.createElement('div');veil.id='veil';document.body.append(veil);
 /* keep what happened in a place */
@@ -21,7 +21,7 @@ function fade(f){if(moving)return;moving=true;run=0;joy=null;keys={};noWay();MOU
 
 /* ---------- places are made ahead of time, a little every frame ---------- */
 const LIVE=new Map();let PREP=false,GHOST=0;
-const isArena=w=>w%15==0||w>=LASTW,seamless=w=>w>=1&&w<75&&!isArena(w)&&!isArena(w+1)&&areaTitle(w)==areaTitle(w+1);
+const isArena=w=>bossKind(w)==2,seamless=w=>w>=1&&w<LASTW&&!isArena(w)&&!isArena(w+1)&&areaTitle(w)==areaTitle(w+1);
 /* called while a map is being made: open the way through to the map north and south of it */
 function seams(){RM.seamS=seamless(wave-1);RM.seamN=seamless(wave);const d=RM.door,i=Math.floor(d.x/TS),B=RM.nave?.base,set=(j,a)=>{const n=j*GC+i+a;RM.grid[n]=1;RM.soft[n]=1;if(B)B[n]=1};RM.gate={x:d.x,y:d.y};
 if(RM.seamN){for(let j=0;j<=Math.floor((RM.top+30)/TS)&&j<GR;j++)for(let a=-1;a<=1;a++)set(j,a);RM.door={x:(i+.5)*TS,y:26}}
@@ -38,9 +38,9 @@ LIVE.set(w,Z);const n=LIVE.get(w+1),s=LIVE.get(w-1);if(n)link(Z,n);if(s)link(s,Z
 /* where the northern map lies, measured from the southern one */
 function link(A,B){if(!seamless(A.w)||!B.RM.back?.south)return;const ox=A.RM.door.x-B.RM.back.x,oy=-A.RM.h;A.RM.nb.n={Z:B,ox,oy};B.RM.nb.s={Z:A,ox:-ox,oy:A.RM.h}}
 /* paint a place for so many milliseconds */
-function work(Z,ms){if(Z.ready)return;const k=[RM,wave,RNG,AREA],t=performance.now();RM=Z.RM;wave=Z.w;RNG=Z.rng;AREA=RM.area;const b0=RM.bg;try{do{if(Z.RM.job.next().done){Z.ready=true;Z.RM.job=null;break}}while(performance.now()-t<ms)}finally{[RM,wave,RNG,AREA]=k}if(Z.ready&&Z.CHEST)Z.CHEST.bg=Z.RM.bg}
+function work(Z,ms){if(Z.ready)return;const k=[RM,wave,RNG,AREA],t=performance.now();RM=Z.RM;wave=Z.w;RNG=Z.rng;AREA=RM.area;const b0=RM.bg;try{do{if(Z.RM.job.next().done){Z.ready=true;Z.RM.job=null;clearWp(Z);break}}while(performance.now()-t<ms)}finally{[RM,wave,RNG,AREA]=k}if(Z.ready&&Z.CHEST)Z.CHEST.bg=Z.RM.bg}
 const ready=w=>{const Z=LIVE.get(w)||makeZone(w);work(Z,1e9);return Z};
-function dropZone(w){const Z=LIVE.get(w);if(!Z)return;ZS.set(w,{hero:Z.hero,en:Z.en.filter(e=>e.hp>0),drops:Z.drops,corpses:[],finds:Z.RM.finds,seen:Z.RM.seen,total:Z.RM.total,q:Z.RM.qdone,boss:Z.RM.bossDone});if(TPR&&TPR.map===Z.RM&&!HOLD){if(!TPR.free)tpRefund();TPR=null}for(const q of LIVE.values()){if(q.RM.nb.n?.Z===Z)delete q.RM.nb.n;if(q.RM.nb.s?.Z===Z)delete q.RM.nb.s}LIVE.delete(w)}
+function dropZone(w){const Z=LIVE.get(w);if(!Z)return;ZS.set(w,{hero:Z.hero,en:Z.en.filter(e=>e.hp>0),drops:Z.drops,corpses:[],finds:Z.RM.finds,seen:Z.RM.seen,total:Z.RM.total,q:Z.RM.qdone,boss:Z.RM.bossDone});if(TPR&&TPR.map===Z.RM&&!HOLD){if(!TPR.free)tpRefund();TPR=null}for(const q of LIVE.values()){if(q.RM.nb.n?.Z===Z)delete q.RM.nb.n;if(q.RM.nb.s?.Z===Z)delete q.RM.nb.s}LIVE.delete(w);const R0=Z.RM;setTimeout(()=>{if(R0!==RM&&!(HOLD&&HOLD.RM===R0)){for(const c of[R0.bg,R0.mini])if(c&&c.width)c.width=c.height=0}},400)}
 /* every frame: get the neighbours ready, nearest need first */
 let zoneAge=0;function tend(dt){zoneAge+=dt;for(const[w,Z]of LIVE)if(Z.hero!=saveKey)LIVE.delete(w);if(inTown){if(!HOLD&&p.x>1180&&zoneAge>.6)work(LIVE.get(1)||makeZone(1),6);return}if(!WORLD||zoneAge<.8)return;
 for(const w of[...LIVE.keys()])if(Math.abs(w-wave)>1)dropZone(w);
@@ -65,8 +65,11 @@ if(WAY){WAY.map=Z.RM;const w=new Set([...WAY.pts,WAY.to]);w.forEach(o=>{o.x-=ox;
 wear(Z);en.push(...come);VMAP=RM;flow=null;firstLook(Z);for(const o of come){o.pack=-1}wd().deep=Math.max(wd().deep,wave);bank(1);say(bossWave(wave)&&en.some(e=>e.b)?NAMES[en.find(e=>e.b).type]:areaTitle(wave)+', wave '+wave);RM.arm=1}
 function goZone(w,how='fwd'){fade(()=>{keepHere();if(!inTown&&!practice)bank(1);arrive(w,how)})}
 function walkHome(note,at){fade(()=>{keepHere();bank(1);if(at)tpos={x:at[0],y:at[1]};reset0();town(note)})}
-/* a free spot for the waypoint, beside where you come in */
-function wpSpot(){const s=RM.grid?RM.start:{x:p.x,y:p.y};for(const r of[150,120,190,90])for(const a of[Math.PI,0,Math.PI+.5,-.5,Math.PI-.5,.5,-1.57]){const X=s.x+Math.cos(a)*r,Y=s.y+Math.sin(a)*r*.8,o={x:X,y:Y};if(RM.grid?stands(X,Y,40)&&Math.hypot(X-RM.chest.x,Y-RM.chest.y)>90&&Math.hypot(X-RM.back.x,Y-RM.back.y)>110:!blocked({x:X-50,y:Y})&&!blocked({x:X+50,y:Y}))return o}return{x:s.x,y:s.y-40}}
+/* where the waypoint lies: open ground all round it, close to where you come in, nothing in front of it */
+function wpSpot(){if(!RM.grid){const s={x:p.x,y:p.y};for(const r of[150,120,190,90])for(const a of[Math.PI,0,Math.PI+.5,-.5,Math.PI-.5,.5,-1.57]){const o={x:s.x+Math.cos(a)*r,y:s.y+Math.sin(a)*r*.8};if(!blocked({x:o.x-60,y:o.y})&&!blocked({x:o.x+60,y:o.y})&&!blocked({x:o.x,y:o.y+40}))return o}return{x:s.x,y:s.y-60}}
+const R0=RM.rooms[0],c={x:(R0.i+.5)*TS,y:(R0.j+.5)*TS};let best=null,bs=-1e9;for(let j=-6;j<=6;j++)for(let i=-10;i<=10;i++){const X=c.x+i*TS,Y=c.y+j*TS,o={x:X,y:Y};if(!onFloor(X,Y)||Math.hypot(X-RM.chest.x,Y-RM.chest.y)<130||Math.hypot(X-RM.back.x,Y-RM.back.y)<170)continue;let n=0;for(const[a,b]of[[-95,0],[95,0],[0,-60],[-70,-40],[70,-40],[-70,45],[70,45],[0,60],[0,110],[0,160],[-60,110],[60,110]])if(onFloor(X+a,Y+b))n++;const q=n*100-Math.hypot(X-c.x,Y-c.y)*.35;if(q>bs){bs=q;best=o}}return best||c}
+/* whatever still leans over it is moved out of the way */
+function clearWp(Z){const R0=Z.RM,w=R0.wp;if(!w||!R0.props)return;R0.props=R0.props.filter(o=>{const q=sprOf(o.k)[1],W=q[2]*WZ*(o.z||1)/2,H=q[3]*WZ*(o.z||1);const hit=Math.abs(o.x-w.x)<W+78&&o.y>w.y-34&&o.y-H<w.y+44;if(hit){for(let b=-1;b<=0;b++)for(let a=-1;a<=1;a++){const i=Math.floor(o.x/TS)+a,j=Math.floor((o.y-14)/TS)+b,n=j*GC+i;if(Math.hypot((i+.5)*TS-w.x,(j+.5)*TS-w.y)<150&&R0.grid[n]==0){R0.grid[n]=1;R0.soft[n]=1;if(R0.wood?.low)R0.wood.low[n]=0;if(R0.nave)R0.nave.low[n]=0}}}return!hit})}
 /* the map makers: come in from the south, leave to the north */
 const southWay=(g,soft,i,j)=>{for(let y=j;y<GR-2;y++)for(let a=-1;a<=1;a++){g[y*GC+i+a]=1;if(soft)soft[y*GC+i+a]=1}};
 /* every step in the world */
@@ -75,14 +78,14 @@ if(inTown){if(p.x>1496&&p.y>770)goZone(1);return}
 if(!WORLD||p.dying>0||p.hp<=0)return;
 const boss=bossWave(wave)&&en.find(e=>e.b&&!e.lair&&!e.sum),n=leftToKill();pass=!boss||FASTX()>1;open=pass;RM.lock=!pass&&RM.seamN?RM.top:0;
 if(RM.seamN&&pass&&p.y<-24&&RM.nb.n)return cross(RM.nb.n);if(RM.seamS&&p.y>RM.h+24&&RM.nb.s)return cross(RM.nb.s);if(!pass&&RM.seamN&&Math.hypot(p.x-RM.gate.x,p.y-RM.gate.y)<80&&msgT<=0)say('Defeat '+NAMES[boss.type]+' to pass');
-if(bossWave(wave)&&!boss&&!RM.bossDone){RM.bossDone=1;p.best=Math.max(p.best,Math.floor(Math.min(wave,75)/5)*5);p.hp=Math.min(maxHp(),p.hp+maxHp()*.25);if(!RM.qdone){RM.qdone=1;questEvent('clear')}say(wave==LASTW?'It is over. Walk out, the town is safe':'The way on is open');save()}
+if(bossWave(wave)&&!boss&&!RM.bossDone){RM.bossDone=1;p.best=Math.max(p.best,Math.min(wave,47));p.hp=Math.min(maxHp(),p.hp+maxHp()*.25);if(!RM.qdone){RM.qdone=1;questEvent('clear')}say(wave==LASTW?'It is over. Walk out, the town is safe':'The way on is open');save()}
 if(!RM.qdone&&RM.total&&n<=doorAt()){RM.qdone=1;p.hp=Math.min(maxHp(),p.hp+maxHp()*.25);questEvent('clear')}
 const dn=RM.grid?Math.hypot(p.x-RM.door.x,p.y-RM.door.y):p.y<90&&Math.abs(p.x-RM.w/2)<50?0:999,db=Math.hypot(p.x-RM.back.x,p.y-RM.back.y);
-if(db>105&&dn>70)RM.arm=1;
+if(db>43.5)RM.arm=1;
 if(RM.wp){const w=RM.wp,d=Math.hypot(p.x-w.x,p.y-w.y);if(d<64&&!wd().wps.includes(wave)){wd().wps.push(wave);bank(1);sfx('legend');anim('flash2',{x:w.x,y:w.y-10,r:150,c:'#4aa0ff',d:.7});say('Waypoint found. You can come back here from town')}
 if(wpGo&&d<60){wpGo=0;return wpMenu()}if(wpGo&&!WAY)wpGo=0}
 if(dn<46&&!RM.seamN){if(open)return wave>=LASTW?walkHome('The town is safe. For now.'):goZone(wave+1);if(msgT<=0)say('Defeat '+NAMES[boss.type]+' to pass')}
-if(RM.arm&&db<40&&!RM.seamS)return wave==1?walkHome('Home again.',[1440,838]):goZone(wave-1,'back')}}
+const past=RM.back.south&&p.y>RM.back.y-34&&Math.abs(p.x-RM.back.x)<110;if((RM.arm&&db<42||past)&&!RM.seamS)return wave==1?walkHome('Home again.',[1440,838]):goZone(wave-1,'back')}}
 /* dying in the world: the place keeps what is left in it */
 {const e0=enter;enter=function(w,test){WORLD=TRAVEL;if(!TRAVEL)TPR=null;e0(w,test)};const f0=enterFloor;enterFloor=function(...a){WORLD=false;f0(...a)};const t0=town;town=function(n){if(HOLD&&inTown&&!n)return t0(n);WORLD=false;areaCard.className='';t0(n)};
 const l0=tpLeave;tpLeave=function(){const w=WORLD;l0();areaCard.className='';HOLD.world=w;HOLD.CHEST=CHEST;WORLD=false};const r0=tpReturn;tpReturn=function(){const w=HOLD?.world;r0();WORLD=!!w;if(w)RM.arm=0};
@@ -108,7 +111,7 @@ const sayAt=(t,X,Y)=>{x.font="20px 'Grenze Gotisch',serif";x.textAlign='center';
 glowAt(b.x,b.y,70,'#ffd98a',.22+.06*Math.sin(t/400));for(let i=0;i<3;i++){const u=(t/1400+i/3)%1,s=b.south||b.dn?1:-1;x.globalAlpha=Math.sin(u*Math.PI)*.9;x.strokeStyle='#ffe2a0';x.lineWidth=4;x.beginPath();x.moveTo(b.x-12,b.y+s*(-26+u*34));x.lineTo(b.x,b.y+s*(-17+u*34));x.lineTo(b.x+12,b.y+s*(-26+u*34));x.stroke()}x.globalAlpha=1;
 if(near2(b,240)&&!RM.seamS)sayAt(wave==1?'Back to town':areaTitle(wave-1)==areaTitle(wave)?'Back':'Back to '+areaTitle(wave-1).replace('The ','the '),b.x,b.y+(b.south||b.dn?58:-44));
 const d=RM.grid?RM.door:{x:RM.w/2,y:110};if(near2(d,300)&&!RM.seamN)sayAt(wave>=LASTW?'Home':areaTitle(wave+1)==areaTitle(wave)?'Onward':'To '+areaTitle(wave+1).replace('The ','the '),d.x,(RM.grid?RM.top:90)+62);
-if(RM.wp){const w=RM.wp,on=wd().wps.includes(wave);if(on){glowAt(w.x,w.y-10,130,'#4aa0ff',.45+.1*Math.sin(t/300));glowAt(w.x,w.y-30,60,'#8ad0ff',.3)}wsp(on?'z_wp1':'z_wp0',w.x,w.y+30,1);if(on)for(let i=0;i<8;i++){const u=(t/1800+i/8)%1,a=i*2.4;x.globalAlpha=Math.sin(u*Math.PI);x.fillStyle='#c8ecff';x.fillRect(w.x+Math.cos(a)*40,w.y+6+Math.sin(a)*14-u*70,3,5)}x.globalAlpha=1;if(near2(w,170))sayAt(on?'Tap to travel':'Waypoint',w.x,w.y-58)}}}
+if(RM.wp){const w=RM.wp,on=wd().wps.includes(wave);if(on){glowAt(w.x,w.y,150,'#4aa0ff',.34+.08*Math.sin(t/300))}else glowAt(w.x,w.y,110,'#9ab8d8',.13+.05*Math.sin(t/500));wsp('z_w'+(RM.area&&RM.area.from!=11||RM.arena||RM.nave?'d':'p')+(on?1:0),w.x,w.y+54,1);if(on)for(let i=0;i<8;i++){const u=(t/1800+i/8)%1,a=i*2.4;x.globalAlpha=Math.sin(u*Math.PI);x.fillStyle='#c8ecff';x.fillRect(w.x+Math.cos(a)*40,w.y+6+Math.sin(a)*14-u*70,3,5)}x.globalAlpha=1;if(near2(w,170))sayAt(on?'Tap to travel':'Waypoint',w.x,w.y-74)}}}
 {const h0=hud;hud=function(){h0();if(!WORLD||inTown||!RM)return;const n=leftToKill(),b=bossWave(wave)&&en.find(e=>e.b&&!e.lair&&!e.sum);$('left').textContent=b?'Defeat '+NAMES[b.type].split(',')[0]:n?n+' monsters left':'All clear'}}
 
 /* =====================================================================
@@ -143,7 +146,7 @@ function fallen(c){const u=12-c.t,q=Math.min(1,u*3.4),e=1-(1-q)*(1-q),dir=c.left
 mon(c.type,c.x-dir*e*c.ht*.22,c.y+c.s*.8-e*c.ht*.1,c.ht,c.left,{rot:-dir*e*1.42,dy:-hop,al:Math.min(.85,c.t/3)})}
 
 /* the hero remembers which map he stands on; that must never go into the save file */
-{const s0=start;start=function(n){s0(n);const m=p.map;delete p.map;Object.defineProperty(p,'map',{value:m,writable:true,enumerable:false,configurable:true});save()}}
+{const s0=start;start=function(n){s0(n);const m=p.map;delete p.map;Object.defineProperty(p,'map',{value:m,writable:true,enumerable:false,configurable:true});if(p.road!=2){const o=p.best||0;p.best=BOSSW.filter(b=>b<48&&lvOf(b)<=o).pop()||0;if(p.world?.wps)p.world.wps=p.world.wps.map(w=>WPW[OLDWP.indexOf(w)]).filter(Boolean);p.road=2}save()}}
 
 /* the imp's picture carries a sliver of the spider beside it; clean it once */
 {const c0=()=>{const im=MS.cimp;if(!im.width||im.getContext)return;const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);const I=g.getImageData(0,0,c.width,c.height),d=I.data;for(let y=0;y<c.height;y++)for(let X=Math.floor(c.width*.86);X<c.width;X++){const n=(y*c.width+X)*4;if(y>c.height*.5)d[n+3]=0}g.putImageData(I,0,0);MS.cimp=c};if(MS.cimp.width)c0();else MS.cimp.addEventListener('load',c0,{once:true})}

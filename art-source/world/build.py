@@ -12,7 +12,7 @@ js=js.replace('/*SHEETDATA*/',sheets).replace('/*AREADATA*/',areas).replace('/*S
 # map makers learn about areas
 rep("const wood=wave<=WOODS,nave=!wood&&wave<=NAVES,act=wood?5:nave?6:actOf(wave);RM={act,","AREA=areaOf(wave);const wood=wave<=WOODS||AREA?.kind=='out',nave=!wood&&(wave<=NAVES||AREA?.kind=='in'),act=AREA?AREA.act:wood?5:nave?6:actOf(wave);RM={act,area:AREA,")
 rep("const enterRoom0=enterRoom;","let AREA=null;const enterRoom0=enterRoom;")
-rep("if(practice||m==15||ARENAS[LEAD()])return enterRoom0();","if(practice||m==15||ARENAS[LEAD()]&&wave!=70&&!(WORLD&&wave==35))return enterRoom0();")
+rep("if(practice||m==15||ARENAS[LEAD()])return enterRoom0();","if(practice||bossKind(wave)==2)return enterRoom0();")
 rep("if(wood)paintWood();if(nave)paintNave();","if(WORLD)seams();if(PREP)RM.job=AREA?(wood?paintOutG():paintInG()):wood?paintWoodG():paintNaveG();else if(AREA){wood?paintOut():paintIn()}else{if(wood)paintWood();if(nave)paintNave()}")
 rep("if(RM.wood)woodFloor();if(RM.nave)naveFloor();","if(RM.area)areaFloor();else{if(RM.wood)woodFloor();if(RM.nave)naveFloor()}")
 rep("if(RM.wood)woodDoor();else","if(RM.area)areaDoor();else if(RM.wood)woodDoor();else")
@@ -27,12 +27,11 @@ rep("for(let n=0;n<5;n++){const X=(x0+1+R()*(w-2))*TS,Y=(y0+2+R()*(h-3))*TS;deca
 rep("c=RM.wood?['#d8ff7a','#f6ffc8']:","c=RM.area?.motes||(RM.wood?['#d8ff7a','#f6ffc8']:");rep("['#ffd9a0','#fff0d0'];for(const f of W.flies)","['#ffd9a0','#fff0d0']);for(const f of W.flies)")
 rep("{n:'The Fallen Cathedral',tint:'#8c8478',trim:'#6b6450',glow:'#ffb04a'}];","{n:'The Fallen Cathedral',tint:'#8c8478',trim:'#6b6450',glow:'#ffb04a'},{n:'The Cathedral Graveyard',tint:'#8c96b4',trim:'#4a5a48',glow:'#ffb04a'},{n:'The Bone Catacombs',tint:'#8c7a68',trim:'#5a4a38',glow:'#ff9a3a'},{n:'The Gates of Hell',tint:'#8a4a40',trim:'#a82a18',glow:'#ff5a1a'}];")
 rep("Waves 1 to 10 are the Gloomwood and 11 to 20 the Fallen Cathedral. After that come the Overgrown Catacombs, Volcanic Ruins, Crystal Cavern and Abyssal Depths.",open('details.txt').read().strip())
-rep("Array.from({length:15},(_,i)=>i*5+5)]","Array.from({length:15},(_,i)=>i*5+5),"+open('testwaves.txt').read().strip()+"].sort((a,b)=>a-b)")
+rep("for(const w of[1,...Array.from({length:15},(_,i)=>i*5+5)]){","for(const w of Array.from({length:48},(_,i)=>i+1).filter(w=>!CROSS.some(c=>c[0]==w))){")
 rep("box=document.createElement('div');box.style.cssText='display:grid;grid-template-columns:repeat(4,1fr);gap:8px';for(const w of","box=document.createElement('div');crossings($('menu'));box.style.cssText='display:grid;grid-template-columns:repeat(4,1fr);gap:8px';for(const w of")
-rep(".sort((a,b)=>a-b)){const b=document.createElement('button');b.textContent='Wave '+w;",".sort((a,b)=>a-b).filter(w=>!CROSS.some(c=>c[0]==w))){const b=document.createElement('button');b.textContent='Wave '+w;")
 rep("'<b>Test a wave</b>: 1, 5, 10, 15 and on up to 75'","'<b>Test a wave</b>: walk any area, up to wave 75'")
 # denser waves: one dial for the whole game
-rep("n=boss==2?1:boss?(RM.grid?24:9):Math.round(((RM.grid?17:6)+Math.min(wave,18))*(RM.grid?1.9:1.6));","n=boss==2?1:RM.grid?Math.round(CROWD(wave)*(boss?.8:1)):boss?9:Math.round((6+Math.min(wave,18))*1.6);")
+rep("n=boss==2?1:boss?(RM.grid?24:9):Math.round(((RM.grid?17:6)+Math.min(wave,18))*(RM.grid?1.9:1.6));","n=boss==2?1:RM.grid?Math.round(CROWD(lvOf(wave))*(boss?.8:1)):boss?9:Math.round((6+Math.min(wave,18))*1.6);")
 rep("left=4+(R()*4|0);","left=7+(R()*6|0);")
 rep("const a=R()*7,d=30+R()*85,","const a=R()*7,d=30+R()*130,")
 rep("function spawn(){enterRoom();","/* monsters on a walking map, by wave. Raise 115 for more */\nconst CROWD=w=>50+(115-50)*Math.min(1,(w-1)/17);\nfunction spawn(){enterRoom();")
@@ -54,13 +53,45 @@ rep("axeAt(s.x-Math.cos(s.a)*26,s.y-Math.sin(s.a)*26,1.05,r-.7,2)","ancAxe(s.x-M
 rep("axeAt(s.x,s.y,1.15,r,2)","ancAxe(s.x,s.y,1.15,r,2)")
 # one mistake must never freeze the game: note it, wipe the canvas state, carry on
 rep("if(run&&!matchMedia('(orientation:portrait) and (max-width:700px)').matches)update(dt);if(titleOn)drawTitle();else if(p)draw();requestAnimationFrame(loop)}","requestAnimationFrame(loop);try{if(run&&!matchMedia('(orientation:portrait) and (max-width:700px)').matches)update(dt)}catch(e){oops(e)}try{if(titleOn)drawTitle();else if(p)draw()}catch(e){cv.width=cv.width;oops(e)}}\nconst BUGS=new Set();function oops(e){const t=String(e&&e.message||e);if(BUGS.has(t))return;BUGS.add(t);console.error(e);say('Bug caught, game kept going: '+t.slice(0,60))}")
+# ===== the road: 48 places instead of 76. Every place says which boss waits there, and how strong its monsters are =====
+rep("const FINAL='waker',fin=()=>wave==76;","""const FINAL='waker';
+/* great bosses close an area, mini bosses sit about half way between them */
+const GREATS={10:'varkhul',19:'silith',28:'ignar',35:'morveth',42:'maw',48:'waker'},MINIW={5:'captain',14:'warden',24:'herald',32:'brood',39:'bile',45:'captain'},BOSSW=[5,10,14,19,24,28,32,35,39,42,45,48];
+/* strength: place on the road, and the old wave (1 to 76) it is as strong as. Bosses are as hard as they always were */
+const POWER=[[1,1],[5,5],[10,15],[14,22],[19,30],[24,38],[28,45],[35,60],[42,75],[48,76]];
+const lvOf=w=>{if(w>=48)return 76+(w-48)*1.5;for(let i=1;i<POWER.length;i++){const[a,x0]=POWER[i-1],[b,x1]=POWER[i];if(w<=b)return Math.round(x0+(x1-x0)*(w-a)/(b-a))}return w};
+const fin=()=>practice?wave==76:wave==48,bossKind=w=>GREATS[w]?2:MINIW[w]?1:0;
+/* fewer places, so each kill is worth more: the hero is as strong at every boss as before */
+const worth=e=>practice||FL||e.b==2||wave>42?1:e.b?1.6:Math.max(1,lvOf(wave+1)-lvOf(wave));""")
+rep("const actOf=w=>Math.floor((w-1)/15)%5,level=()=>practice?(wave%15&&!fin()?5:15):wave,","const actOf=w=>Math.floor(((practice?w:lvOf(w))-1)/15)%5,level=()=>practice?(wave%15&&!fin()?5:15):lvOf(wave),")
+rep("function enterRoom(){const m=fin()?15:(wave-1)%15+1,","function enterRoom(){const m=fin()||!practice&&bossKind(wave)==2?15:(wave-1)%15+1,")
+rep("const m=fin()?15:(wave-1)%15+1,act=RM.act,boss=m==15?2:m%5==0?1:0,","const m=fin()?15:(wave-1)%15+1,act=RM.act,boss=practice?(m==15?2:m%5==0?1:0):bossKind(wave),")
+rep("Math.max(2,Math.min(5,(wave+3)>>1)));\nconst lead=boss==2?(fin()?FINAL:BIGS[act]):MINIS[(Math.floor((wave-1)/15)*2+(m==10?1:0))%5],","Math.max(2,Math.min(5,(lvOf(wave)+3)>>1)));\nconst lead=LEAD(),")
+rep("const LEAD=()=>{const m=","const LEAD=()=>{if(!practice)return GREATS[wave]||MINIW[wave]||null;const m=")
+rep("v:Math.round((3+wave+R()*4)*(1+rar*.4))","v:Math.round((3+lvOf(wave)+R()*4)*(1+rar*.4))")
+rep("(base+per*Math.min(wave,60))","(base+per*Math.min(lvOf(wave),60))")
+rep("v:Math.round((5+wave)*1.8*","v:Math.round((5+lvOf(wave))*1.8*")
+rep("p.ux+=[5,60,200][e.b];p.ug+=[1,40,150][e.b];","p.ux+=Math.round([5,60,200][e.b]*worth(e));p.ug+=Math.round([1,40,150][e.b]*worth(e));")
+rep("if(e.b||R()<.035)for(","if(e.b||R()<.035*worth(e))for(")
+rep("else if((wave%5==0||fin())&&!RM.grid)portal();","else if(bossKind(wave)&&!RM.grid)portal();")
+rep("if(RM.grid&&wave%5==0&&!RM.offered)","if(RM.grid&&bossKind(wave)&&!RM.offered)")
+rep("portal()}else{wave++;spawn()}}}}","portal()}else if(wave>=LASTW){reset0();town('The town is safe. For now.')}else{wave++;spawn()}}}}")
+rep("for(let w=1;w<=p.best+1;w+=5)add(","for(const w of[1,...BOSSW.map(b=>b+1)].filter(w=>w<=p.best+1&&w<=48))add(")
+rep("p.best=Math.max(p.best,Math.floor(wave/5)*5)","p.best=Math.max(p.best,bossBefore(wave))")
+rep("p.best=Math.max(p.best,wave);bank(1.25)","p.best=Math.max(p.best,Math.min(47,wave));bank(1.25)")
+rep("let lair=wave<3||((wave-1)%15+1)%5==0;","let lair=wave<3||bossKind(wave)>0;")
+rep("p.ug+=10+wave*2;","p.ug+=10+Math.round(lvOf(wave))*2;")
+rep("JSON.stringify({p:{best:p.best},wave:p.best+1})","JSON.stringify({p:{best:p.best,road:2},wave:p.best+1})")
+rep("const WOODS=10,","const WOODS=5,");rep("const NAVES=20,","const NAVES=10,")
+rep("A portal home opens after every 5th wave.","A portal home opens after every boss.")
+rep("up to wave 75'","up to the final boss'")
 # secret: a hero named FAST runs at four times the speed, for looking round the world
 rep("p.x+=dx/l*mv*dt;p.y+=dy/l*mv*dt;step();","p.x+=dx/l*mv*FASTX()*dt;p.y+=dy/l*mv*FASTX()*dt;step();")
 rep("const nx=p.x+dx/l*240*dt,ny=p.y+dy/l*240*dt;","const nx=p.x+dx/l*240*FASTX()*dt,ny=p.y+dy/l*240*FASTX()*dt;")
 rep("function update(dt){\n","const FASTX=()=>/^\\s*fast\\s*$/i.test(heroName)?4:1;\nfunction update(dt){\n")
 # seamless: ground, fog and sight carry on over the edge of a map
-rep("const field=(S,X,Y)=>{const u=X/TS-.5,v=Y/TS-.5,i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,at=(i,j)=>i>=0&&j>=0&&i<GC&&j<GR?S[j*GC+i]:0;","const field=(S,X,Y)=>{const u=X/TS-.5,v=Y/TS-.5,i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,at=(i,j)=>{if(WORLD)j=j<0?0:j>=GR?GR-1:j;return i>=0&&j>=0&&i<GC&&j<GR?S[j*GC+i]:0};")
-rep("const onFloor=(X,Y)=>field(RM.soft,X,Y)>=.5;","const onFloor=(X,Y)=>{const N=RM.nb;if(N){if(RM.lock&&Y<RM.lock)return false;const q=Y<0?N.n:Y>=RM.h?N.s:null;if(q)return field(q.Z.RM.soft,X-q.ox,Y-q.oy)>=.5}return field(RM.soft,X,Y)>=.5};")
+rep("const field=(S,X,Y)=>{const u=X/TS-.5,v=Y/TS-.5,i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,at=(i,j)=>i>=0&&j>=0&&i<GC&&j<GR?S[j*GC+i]:0;","const field=(S,X,Y)=>{const u=X/TS-.5,v=Y/TS-.5,i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,at=(i,j)=>{if(WORLD)j=j==-1?0:j==GR?GR-1:j;return i>=0&&j>=0&&i<GC&&j<GR?S[j*GC+i]:0};")
+rep("const onFloor=(X,Y)=>field(RM.soft,X,Y)>=.5;","const onFloor=(X,Y)=>{const N=RM.nb;if(N){if(RM.lock&&Y<RM.lock)return false;const q=Y<0?N.n:Y>=RM.h?N.s:null;if(!q&&(Y<-30||Y>RM.h+30||Y<0&&!RM.seamN||Y>=RM.h&&!RM.seamS))return false;if(q)return field(q.Z.RM.soft,X-q.ox,Y-q.oy)>=.5}return field(RM.soft,X,Y)>=.5};")
 rep("if(!STORM)L.push([p.y+12,3,p]);","if(!STORM&&!GHOST)L.push([p.y+12,3,p]);")
 rep("if(RM.area)areaDoor();else if(RM.wood)","if(RM.seamN&&open&&RM.nave);else if(RM.area)areaDoor();else if(RM.wood)")
 OUTN="[[RM.exitRoom.x,RM.exitRoom.y],[door.x,door.y],[door.x+6,RM.top-60],[door.x-10,RM.top-150],[door.x+20,RM.top-290]]"
@@ -75,7 +106,7 @@ rep("p.gold<30||p.pots[i]>=2))}\nif(view=='trainer')","p.gold<30||p.pots[i]>=2))
 rep("${p.pots[i]}/2</span>`).join('')+`<span class=\"coin\">","${p.pots[i]}/2</span>`).join('')+tpBag()+`<span class=\"coin\">")
 # test chest: a quick boost
 rep("const row=(k,label,fn)=>{add(`<b style=\"color:#4be37a\">","add('<b style=\"color:#4aa0ff\">Boost this hero for testing</b><br><small>Level 30, 5,000 gold and a full teleport book</small>',()=>{p.lv=Math.max(p.lv,30);p.xp=0;p.gold+=5000;Object.assign(tpOf(),{b:1,c:TPMAX});p.hp=maxHp();save();sfx('legend');testChest('Boosted to level '+p.lv+'.')});\nconst row=(k,label,fn)=>{add(`<b style=\"color:#4be37a\">")
-rep("const BUILD='23 browser test'","const BUILD='26 world test copy'")
+rep("const BUILD='23 browser test'","const BUILD='27 world test copy'")
 rep("<title>Gravewake</title>","<title>Gravewake test copy</title>")
 rep('content="A phone action RPG','content="Test copy with a town portal and new areas. A phone action RPG')
 css='''#veil{position:fixed;inset:0;background:#050406;opacity:0;pointer-events:none;transition:opacity .09s;z-index:6}#veil.on{opacity:1}

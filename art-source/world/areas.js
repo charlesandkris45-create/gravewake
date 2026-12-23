@@ -31,6 +31,7 @@ if(A.lamp&&!(st&&A.front&&wave==A.from))for(let n=0,c=0;n<40&&c<2;n++){const i=M
 let front=null;if(A.front&&wave==A.from){const r=rooms[0],[k,cw]=A.front,jb=r.j-2,h=cw>>1;for(let j=Math.max(0,jb-7);j<jb;j++)for(let i=r.i-h-1;i<=r.i+h+1;i++){g[j*GC+i]=0;soft[j*GC+i]=0}for(let i=r.i-h+1;i<r.i+h;i++)for(let j=jb;j<jb+2;j++){g[j*GC+i]=1;soft[j*GC+i]=1}front={k,x:(r.i+.5)*TS,y:jb*TS+22,w:cw*TS}}
 return{low,out,decals,front}}
 /* paint open ground */
+const SCR=document.createElement('canvas');
 function paintOut(){const A=RM.area,W=RM.wood,P=WZ,c=document.createElement('canvas'),{floor,edge}=shapes();RM.floorPath=floor;RM.edgePath=edge;c.width=RM.w/P;c.height=RM.h/P;RM.bg=c;
 const wait=[...new Set([WIM,NIM,...Object.values(SHEETS)])].find(i=>!i.width);if(wait){wait.addEventListener('load',()=>{if(RM.bg===c)paintOut()},{once:true});return}
 const g=c.getContext('2d'),w=c.width,h=c.height,door=RM.door;g.imageSmoothingEnabled=false;
@@ -48,7 +49,7 @@ const dv=tr[(Math.min(MH-1,y>>1)*MW+Math.min(MW-1,X>>1))*4]/255+(n1-.5)*.5+(n3-.
 if(wt<1){LW.I.data[n]=255;l=wt>.93?(A.hot?1:.5):1}else if(wt<1.13)l=A.hot?.55:.5+(wt-1)*2;
 else if(dv>.5){LA.I.data[n]=255;if(dv>.62)LB.I.data[n]=255;l=dv<.535?.5:dv<.57?.8:1}else if(dv>.46)l=.7;
 if(fl<.5&&wt>1.1)l*=Math.max(.1,.68-de*.17);else if(fl<.62&&wt>1.1)l*=.86;LS.I.data[n]=255*(1-l)}}
-const T=document.createElement('canvas');T.width=w;T.height=h;const t=T.getContext('2d');t.imageSmoothingEnabled=false;
+const T=SCR;T.width=w;T.height=h;const t=T.getContext('2d');t.imageSmoothingEnabled=false;
 const lay=(L,k)=>{L.q.putImageData(L.I,0,0);t.globalCompositeOperation='source-over';t.clearRect(0,0,w,h);t.fillStyle=patOf(t,k);t.fillRect(0,0,w,h);t.globalCompositeOperation='destination-in';t.drawImage(L.L,0,0,w,h);g.drawImage(T,0,0)};
 lay(LA,A.trail);if(A.stones)lay(LB,A.stones);if(LW)lay(LW,A.liquid);LS.q.putImageData(LS.I,0,0);
 g.save();g.scale(1/P,1/P);for(const[k,X,Y]of W.decals||[]){const q=sprOf(k)[1];spr(g,k,Math.round(X-q[2]*P/2),Math.round(Y-q[3]*P/2),P,.95)}
@@ -96,7 +97,7 @@ if(RM.wood&&D0===A.door){/* two posts, with a barrier between them until the way
 const k=open?opened:shut,q=sprOf(k)[1],w=q[2]*WZ*z,h=q[3]*WZ*z;spr(x,k,Math.round(X-w/2),Math.round(Y-h+dy),WZ*z);if(open){glowAt(X,Y-46,130,A.glow,.6+.1*Math.sin(t/400));glowAt(X,Y+24,120,A.glow,.35)}}
 /* a title card when you walk into a new part of the world */
 const areaCard=document.createElement('div');areaCard.id='areaCard';areaCard.innerHTML='<b></b><span></span>';document.body.append(areaCard);
-const STORY={1:['The Gloomwood','Something in the woods has been taking people from the town.'],11:['The Fallen Cathedral','The trail leads to the old cathedral. Its candles are lit again.'],/*STORY*/};
+const STORY={1:['The Gloomwood','Something in the woods has been taking people from the town.'],6:['The Fallen Cathedral','The trail leads to the old cathedral. Its candles are lit again.'],/*STORY*/};
 let cardAt=0;function showCard(){const s=STORY[wave];if(!s||practice||FL)return;areaCard.firstChild.textContent=s[0];areaCard.lastChild.textContent=s[1];areaCard.className='on';msg='';msgT=0;clearTimeout(cardAt);cardAt=setTimeout(()=>areaCard.className='',4600)}
 {const s0=spawn;spawn=function(){s0();if(!PREP)showCard()}}
 
@@ -154,6 +155,6 @@ if(q.b){const miss=TPMAX-q.c,n=Math.min(miss,Math.floor(p.gold/TPCOST));buy(im('
 else{buy(im('scr')+`Portal scroll, ${TPCOST} gold (${q.s}/${TPLOOSE})`,()=>{p.gold-=TPCOST;q.s++;done('Scroll bought.')},p.gold<TPCOST||q.s>=TPLOOSE);buy(im('bok')+`Teleport book, ${TPBOOK} gold (${TPMAX} portals)`,()=>{p.gold-=TPBOOK;q.b=1;q.c=TPMAX;done('The book is yours. 20 portals home.')},p.gold<TPBOOK)}}
 
 /* testing: the last wave of every area, in gold. Clear it and walk out to see the next area */
-const CROSS=[[10,'Cathedral'],[20,'Graveyard'],[25,'Catacombs'],[30,'Volcanic Ruins'],[38,'Buried Forge'],[45,'Crystal Cavern'],[60,'Abyssal Depths'],[69,'Hell'],[75,'Final boss']];
+const CROSS=[[5,'Cathedral'],[10,'Graveyard'],[14,'Catacombs'],[19,'Volcanic Ruins'],[24,'Buried Forge'],[28,'Crystal Cavern'],[35,'Abyssal Depths'],[42,'Hell'],[47,'Final boss']];
 function crossings(m){const h=t=>{const e=document.createElement('p');e.style.cssText='margin:12px 0 6px;color:#ffd98a;font-weight:600';e.textContent=t;m.append(e)};h('Last wave before a new area. Clear it, then walk out to cross over');
 const g=document.createElement('div');g.style.cssText='display:grid;grid-template-columns:repeat(3,1fr);gap:8px';for(const[w,n]of CROSS){const b=document.createElement('button');b.innerHTML='<b style="font-size:16px">Wave '+w+'</b><br><small>to '+n+'</small>';b.style.cssText='margin:0;width:auto;text-align:center;padding:9px 4px;background:#6b4a10;border:2px solid #ffc94a;color:#fff3d0';b.onclick=()=>{save();TRIAL=JSON.stringify({p,wave});enter(w)};g.append(b)}m.append(g);h('Any other wave')}
