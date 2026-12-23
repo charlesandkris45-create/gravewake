@@ -486,7 +486,7 @@ if(Math.hypot(a-p.x,b-p.y)<190){joy=null;setTimeout(SPOTS[i][3],30)}else say('Wa
 cv.onpointerup=e=>{if(joy?.id!==e.pointerId)return;const still=Math.hypot(e.clientX-joy.x,e.clientY-joy.y)<12;joy=null;if(still&&inTown&&run)tapTown(e)};
 cv.onpointercancel=e=>{if(joy?.id===e.pointerId)joy=null};
 onkeydown=e=>{if(e.target.tagName=='INPUT')return;const k=e.key.toLowerCase(),m=$('menu');
-if(k=='0'&&p&&!inTown){bank(1);practice=false;p.dying=0;reset0();town('Debug: left the dungeon.');return}if((k=='i'||k=='escape')&&m.style.display=='block'&&m.querySelector('.x')){m.style.display='none';run=1;return}if(k=='i'&&run)bag();const mv=moveKey(e);if(mv){keys[mv]=1;joy=null;if(run)e.preventDefault()}if(e.key==' '){e.preventDefault();roll()}if('1234'.includes(e.key))cast(e.key-1)};onkeyup=e=>{const mv=moveKey(e);if(mv)keys[mv]=0};
+if(k=='0'&&p&&!inTown){bank(1);practice=false;p.dying=0;reset0();town('Debug: left the dungeon.');return}if((k=='i'||k=='escape')&&m.style.display=='block'&&m.querySelector('.x')){m.style.display='none';run=1;return}if(k=='i'&&run)bag();const mv=moveKey(e);if(mv){keys[mv]=1;joy=null;if(run)e.preventDefault()}if(e.key==' '){e.preventDefault();roll()}if('1234'.includes(e.key)&&!(e.repeat&&p?.vort>0))cast(e.key-1)};onkeyup=e=>{const mv=moveKey(e);if(mv)keys[mv]=0};
 const moveKey=e=>({KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',ArrowUp:'w',ArrowLeft:'a',ArrowDown:'s',ArrowRight:'d'})[e.code]||(k=>'wasd'.includes(k)&&k.length==1?k:'')((e.key||'').toLowerCase());
 function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(run&&!matchMedia('(orientation:portrait) and (max-width:700px)').matches)update(dt);if(titleOn)drawTitle();else if(p)draw();requestAnimationFrame(loop)}
 /* ===== sound ===== */
@@ -542,7 +542,7 @@ Sorcerer:[[burn,pierce,V('Meteor','Falls from the sky in a huge blast','meteor')
 [deep,wide,V('Blizzard','Leaves an ice storm that slows','blizzard'),V('Thrown','Bursts on an enemy, not on you','thrown')],
 [big,swift,V('Bouncing','Keeps bouncing between enemies','bounce'),V('Stormcall','Lightning strikes around you for 3 seconds','storm')],
 [ward,cheap,V('Blazing','Leaves fire where you were','flames'),V('Double','Blink again for free within 3 seconds','twice')]],
-Barbarian:[[leech,wide,V('Flying axes','Throw 3 axes that come back','axes'),V('Vortex','Stand still, pull enemies in, hit far wider','vortex',{wide:1.85})],
+Barbarian:[[leech,wide,V('Flying axes','Throw 3 axes that come back','axes'),V('Vortex','Stand still and pull enemies in. Press again to stop','vortex',{wide:1.85})],
 [burn,big,V('Aftershock','A second quake hits a moment later','after'),V('Double','Leap again for free within 3 seconds','twice')],
 [swift,ward,V('Frenzied','Attack twice as fast while it lasts','frenzy'),V('Terrifying','Enemies run from you for 3 seconds','fear')],
 [big,chill,V('All around','Spikes burst out in every direction','allround'),V('Erupting','The spikes end in a big blast','erupt')]],
@@ -1392,10 +1392,10 @@ const kb=document.createElement('div');kb.textContent='Click the game to use the
 setInterval(()=>kb.style.display=run&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!document.hasFocus()?'block':'none',400);
 /* ===== skill options that change how a skill plays =====
    LT: things that happen a moment later. FLY: thrown axes, spears and hammers. ZN: patches left on the ground. CH: a second use waiting. */
-let LT=[],FLY=[],ZN=[],CH={},VMAP=null;
+let vortAt=0,LT=[],FLY=[],ZN=[],CH={},VMAP=null;
 const vLater=(t,f,fn)=>LT.push({t,f,fn}),vUnder=(f,fn)=>{const o=CUR;CUR=f;try{fn()}finally{CUR=o}},clearV=()=>{LT=[];FLY=[];ZN=[];CH={};if(p)p.vort=p.fren=p.storm=0};
 const vPow=i=>power()*(1+.2*p.rank[i]),optOf=i=>TREE[cls][i][p.tree[i]]?.f,inReach=(o,r)=>en.filter(e=>e.hp>0&&D(o,e)<r&&see(o,e)),vShake=v=>p.shake=Math.max(p.shake||0,v);
-const castV=cast;cast=function(i){if(!run||inTown||p.dying>0||cds[i]>0)return;const f=optOf(i),v=f?.v;if(!v)return castV(i);
+const castV=cast;cast=function(i){/* pressing Vortex again lets go of it; a quick double tap does not */if(run&&!inTown&&cls=='Barbarian'&&i==0&&p.vort>0){if(performance.now()-vortAt>350){p.spin=p.vort=0;p.castT=0}return}if(!run||inTown||p.dying>0||cds[i]>0)return;const f=optOf(i),v=f?.v;if(!v)return castV(i);
 const from={x:p.x,y:p.y},t=near(p,450),aim=t?{x:t.x,y:t.y}:{x:p.x+Math.cos(p.face||0)*150,y:p.y+Math.sin(p.face||0)*150},a=Math.atan2(aim.y-p.y,aim.x-p.x),d=vPow(i),L=leg(i),ns=sh.length,nz=zones.length,bodies=corpses.slice(0,4),r0=p.r,again=v=='twice'&&CH[i];
 if(v=='giant')mins=mins.filter(m=>!m.giant);if(v=='rise')for(const m of mins)m.old=1;const nm=mins.length;
 if(again)p.r=999;if(v=='thrown'&&t){p.x=aim.x;p.y=aim.y}
@@ -1405,7 +1405,7 @@ if(again)p.r=r0;if(!(cds[i]>0))return;const mine=sh.slice(ns);
 if(v=='twice'){if(again)delete CH[i];else{CH[i]={t:3,cd:cds[i]};cds[i]=.3}}
 /* Barbarian */
 if(v=='axes'){p.spin=0;const n=L?5:3;for(let k=0;k<n;k++)FLY.push({kind:'axe',x:p.x,y:p.y,a:a+(k-(n-1)/2)*.42,v:430,far:300,go:0,d:d*1.9,r:34,f,hit:new Map(),T:k*2})}
-if(v=='vortex')p.vort=p.spin;
+if(v=='vortex'){p.vort=p.spin;vortAt=performance.now()}
 if(v=='after'){const o={x:p.x,y:p.y},r=L?240:140;vLater(.75,f,()=>{area(o,r,d*1.6,.8);anim('shock',{x:o.x,y:o.y+12,r:r*1.2,c:'#ffb060',dust:1,d:.5});anim('scorch',{x:o.x,y:o.y+12,r:r*.8,hot:'#ff8a1e',d:1.4});for(let k=0;k<10;k++){const q=k*.628;spike(o.x+Math.cos(q)*r*.6,o.y+12+Math.sin(q)*r*.42,30+R()*16)}vShake(.5);sfx('boom')})}
 if(v=='frenzy')p.fren=p.buff;
 if(v=='fear')for(const e of inReach(p,300))if(!e.b){e.fear=3;e.atk=0}
@@ -1480,7 +1480,8 @@ if(z.kind=='sword'){glowAt(z.x,z.y-50,110,'#ffd35a',al*.5);const w=150*13/ART2.s
 if(p.storm>0){x.globalAlpha=.5;for(let i=0;i<5;i++){const a=i*1.257+T/500;dot({x:p.x+Math.cos(a)*30,y:p.y-120+Math.sin(a)*8},22,i%2?'#26345e':'#3a4a80')}x.globalAlpha=1}
 if(p.fren>0)glowAt(p.x,p.y-24,60,'#ff3a1a',.25+.12*Math.sin(T/60));flyDraw();x.restore()};
 /* a skill that is ready for its second use says so on the button */
-const hudV=hud;hud=function(){hudV();[...$('skills').children].forEach((b,i)=>{const o=CH[i]?'0 0 0 3px #ffd98a,0 0 14px #ffb040':'';if(b.style.boxShadow!=o)b.style.boxShadow=o})};
+const drawV=draw;draw=function(){drawV();if(!inTown&&p?.vort>0){const b=$('skills').firstChild;if(b){b.lastChild.textContent='\u2715';b.style.opacity=1}}};
+const hudV=hud;hud=function(){hudV();[...$('skills').children].forEach((b,i)=>{const stop=i==0&&p.vort>0&&!inTown;const o=CH[i]||stop?'0 0 0 3px #ffd98a,0 0 14px #ffb040':'';if(b.style.boxShadow!=o)b.style.boxShadow=o})};
 let lastCls;try{lastCls=localStorage.getItem('gw_last')}catch(e){}
 title();requestAnimationFrame(loop);
 </script></body></html>
