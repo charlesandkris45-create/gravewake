@@ -12,7 +12,39 @@ def nat(n):
     for y in range(256):
         for x in range(192):
             b=a[int(y*S+1.2):int(y*S+S-.7),int(x*S+1.2):int(x*S+S-.7)].reshape(-1,3); o[y,x]=np.median(b,0)
+    if n=='Sorcerer': man(o)
     return o
+FACE="""......dddddd......
+....ddaaaaaaadd...
+...daaaabbbbaaad..
+...aaabbbbbbbbaad.
+..aaabbbbbbbbbbaa.
+..adkkkkabbkkkkda.
+..aakkkkkbckkkkal.
+..aaakkgkbckgkaal.
+..abaaaabcebaaabl.
+..abcccbbcfcbcccl.
+..abcceccefceceel.
+..abcceccefeceeel.
+..aabcecceffceeel.
+...abcccbkefkceel.
+...abbcbbkkkbbcel.
+...aabcsbbbbsbcel.
+...aabbskkkkkscll.
+...aaabbsmmmsbcl..
+....aabcbbmmbbcl..
+....aaabceeecbbl..
+.....aabbcefcbb...
+......aabbccbb....
+.......aaabba.....
+........aaaa......""".split("\n")
+PALF=dict(d='#120d18',a='#2e1c28',b='#523230',c='#82523e',e='#b87e5a',f='#dcaa80',l='#5878a4',k='#170d12',m='#7a3e3a',g='#62a4c8',s='#4a302e')
+def man(o):
+    # clear the skull, then the hooded man's face in shadow
+    m=np.zeros((256,192),np.uint8); cv2.fillPoly(m,[np.array([(78+x,34+y) for x,y in[(25,13),(19,16),(14,20),(11,26),(8,32),(9,34),(14,37),(20,40),(23,40),(30,35),(32,32),(31,24),(30,16),(27,12)]],np.int32)],1); o[m>0]=(20,14,17)
+    for j,r in enumerate(FACE):
+        for i,c in enumerate(r):
+            if c!='.' and m[50+j,92+i]: h=PALF[c]; o[50+j,92+i]=(int(h[5:7],16),int(h[3:5],16),int(h[1:3],16))
 out=[]
 for n in R:
     a=nat(n); f=a.astype(int); B,G,Rr=f[...,0],f[...,1],f[...,2]; mask=np.zeros((256,192),bool)
