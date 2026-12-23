@@ -126,7 +126,7 @@ rep("p.gold<30||p.pots[i]>=2))}\nif(view=='trainer')","p.gold<30||p.pots[i]>=2))
 rep("${p.pots[i]}/2</span>`).join('')+`<span class=\"coin\">","${p.pots[i]}/2</span>`).join('')+tpBag()+`<span class=\"coin\">")
 # test chest: a quick boost
 rep("const row=(k,label,fn)=>{add(`<b style=\"color:#4be37a\">","add('<b style=\"color:#4aa0ff\">Boost this hero for testing</b><br><small>Level 30, 5,000 gold and a full teleport book</small>',()=>{p.lv=Math.max(p.lv,30);p.xp=0;p.gold+=5000;Object.assign(tpOf(),{b:1,c:TPMAX});p.hp=maxHp();save();sfx('legend');testChest('Boosted to level '+p.lv+'.')});\nconst row=(k,label,fn)=>{add(`<b style=\"color:#4be37a\">")
-rep("const BUILD='23 browser test'","const BUILD='31 world test copy'")
+rep("const BUILD='23 browser test'","const BUILD='32 world test copy'")
 rep("<title>Gravewake</title>","<title>Gravewake test copy</title>")
 rep('content="A phone action RPG','content="Test copy with a town portal and new areas. A phone action RPG')
 css='''#veil{position:fixed;inset:0;background:#050406;opacity:0;pointer-events:none;transition:opacity .09s;z-index:6}#veil.on{opacity:1}
@@ -168,6 +168,9 @@ js=js.replace("save();TRIAL=JSON.stringify({p,wave});enter(w)","save();TRIAL=saf
 rep("var TRIAL;","var TRIAL;\n/* a copy of the hero that can always be written down */\nfunction safeJSON(o){try{return JSON.stringify(o)}catch(e){console.warn('odd save',e);const up=[];return JSON.stringify(o,function(k,v){if(k=='map'||typeof v=='function')return;if(v&&typeof v=='object'){while(up.length&&up[up.length-1]!==this)up.pop();if(up.includes(v))return;up.push(v)}return v})}}")
 rep(",[730,730,850,800]]","]")
 rep("localStorage.setItem(saveKey,JSON.stringify({p,wave}))","localStorage.setItem(saveKey,safeJSON({p,wave}))")
+rep("f=b.left?-1:1,by=Math.sin(t/480)*4,X=p.x-f*H*.1,Y=p.y-H*.42+by,B=angelBody();if(!B)return;const bh=B.height*z*1.12,sx=X-f*H*.36*g,sy=Y-bh*.6;","f=b.left?-1:1,by=Math.sin(t/480)*4,X=p.x-f*H*.1,Y=p.y-H*.42+by,B=angelBody();if(!B)return;const bh=B.height*z*1.12,A3=FGI.ang.width?angelAt(b,H):null,sx=A3?A3.sx:X-f*H*.36*g,sy=A3?A3.sy:Y-bh*.6;")
+rep("R1=H*.55*g,hx=sx+","R1=H*(A3?.62:.55)*g,hx=sx+")
+rep("[['#fff6cf',.25,.4],['#c98a2a',.21,.62],['#ffd98a',.13,.7]]"," (A3?[['#fff6cf',.19,.5],['#8f96a4',.155,.95],['#dfe4ee',.075,.95]]:[['#fff6cf',.25,.4],['#c98a2a',.21,.62],['#ffd98a',.13,.7]])")
 # killers
 rep("const hurt=(d,soft)=>{","let WHO=null;const hurt=(d,soft)=>{")
 rep("h.hit=1;hurt(e.dmg*h.dm);","h.hit=1;WHO={e,dash:1};hurt(e.dmg*h.dm);")

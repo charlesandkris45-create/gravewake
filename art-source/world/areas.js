@@ -110,7 +110,7 @@ let TPR=null,HOLD=null,tpTap=null;const TPT=[600,625];
 /* once you own the book, loose scrolls live inside it: never more than TPMAX in all */
 const tpOf=()=>{const q=p.tp||(p.tp={s:3,b:0,c:0});if(q.b&&q.s){q.c=Math.min(TPMAX,q.c+q.s);q.s=0}return q},tpLeft=()=>{const q=tpOf();return q.s+(q.b?q.c:0)};
 const tpBtn=document.createElement('button');tpBtn.id='tpBtn';tpBtn.setAttribute('aria-label','Town portal');tpBtn.innerHTML=`<img src="${TPI.pic}" alt=""><span></span>`;rollBtn.after(tpBtn);
-function pressTP(){if(!p||!run||p.dying>0)return;if(inTown){if(HOLD)tpReturn();return}
+function pressTP(){if(!p||!run||p.dying>0)return;if(inTown)return;/* the way back is the portal itself */
 /* standing by an open portal: use it. Anywhere else: the old one closes and a new one opens here, for another charge */
 const old=TPR;if(old&&Math.hypot(old.x-p.x,old.y-p.y)<170){say('Tap the portal to go to town');return}
 const q=tpOf();if(!practice){if(q.b&&q.c>0)q.c--;else if(q.s>0)q.s--;else{say(old?'No scrolls left. Your old portal is still open':q.b?'Your book is empty. Refill it at the merchant':'You need a town portal scroll. The merchant sells them');return}}
@@ -147,7 +147,7 @@ x.fillStyle='#0a1838';x.beginPath();x.ellipse(0,0,r+5,h+5,0,0,7);x.fill();const 
 x.lineCap='round';for(let i=0;i<5;i++){const a=t/(420+i*80)+i*1.26;x.strokeStyle=['#e8f8ff','#8ad4ff','#4a9aff'][i%3];x.lineWidth=4-i*.5;x.beginPath();x.ellipse(0,0,r*(.92-i*.16),h*(.92-i*.16),0,a,a+2.1);x.stroke()}
 for(let i=0;i<7;i++){const q=(t/1500+i/7)%1,a=i*2.4+t/900;x.globalAlpha=Math.sin(q*Math.PI);x.fillStyle='#d8f2ff';x.fillRect(Math.cos(a)*(r+10)*(1-q*.5)-1.5,40*s-q*96*s,3,3)}x.restore()}
 {const l0=loot;loot=function(){if(TPR&&TPR.map===RM&&!inTown)drawTP(TPR.x,TPR.y,(performance.now()-TPR.t)/1000);l0()};const f0=townFx;townFx=function(){f0();if(HOLD)drawTP(TPT[0],TPT[1])}}
-{const h0=hud;hud=function(){h0();const n=tpLeft(),on=!inTown||!!HOLD;tpBtn.style.display=on?'flex':'none';tpBtn.lastChild.textContent=inTown?'Back':TPR?'Open':n;tpBtn.style.opacity=inTown||n||TPR||practice?1:.45;tpBtn.classList.toggle('hot',!!(TPR||HOLD))}}
+{const h0=hud;hud=function(){h0();const n=tpLeft(),on=!inTown;if(inTown&&spot===TPSPOT)$('talk').style.display='none';tpBtn.style.display=on?'flex':'none';tpBtn.lastChild.textContent=TPR?'Open':n;tpBtn.style.opacity=inTown||n||TPR||practice?1:.45;tpBtn.classList.toggle('hot',!!(TPR||HOLD))}}
 const tpBag=()=>{const q=tpOf();return q.b?`<span class="pot"><img src="${TPI.bok}" alt="Teleport book">${q.c}/${TPMAX}</span>`:`<span class="pot"><img src="${TPI.scr}" alt="Town portal scrolls">${q.s}/${TPLOOSE}</span>`};
 /* the merchant's shelf */
 function tpShop(m,el,done){const q=tpOf(),r=el(m,'div','row'),buy=(t,f,off)=>el(r,'button','',t,f,off),im=k=>`<img class="ic" src="${TPI[k]}" alt="">`;
