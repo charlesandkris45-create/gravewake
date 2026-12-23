@@ -361,7 +361,7 @@ let f=base,dx=0,dy=0,rot=0,sx=1,sy=1,al=1,breathe=0,slash=0;
 if(a=='idle'){const n=Math.floor(t/520)%2;f=S.idle[n];breathe=Math.sin(t/380)*H*.022;rot=Math.sin(t/900)*.018}
 if(a=='walk'){const n=Math.floor((p.stride||0)/(H*.15))%8;f=S.step[n];rot=.025}
 if(a=='atk'){const q=prog(p.atkT,.4);if(q<.32){const e=ease(q/.32);f=S.wind[0];dx=-e*H*.13;rot=-e*.14;sy=1+e*.04}else if(q<.72){const e=ease((q-.32)/.4);f=S.atk[0];dx=-H*.13+Math.min(1,e*2.2)*H*.4;rot=.16*(1-e*.4);sx=1+.08*(1-e);slash=e}else{const e=ease((q-.72)/.28);f=S.atk[0];dx=H*.27*(1-e);rot=.09*(1-e)}}
-if(a=='cast'){const q=prog(p.castT,.55);if(q<.25){const e=ease(q/.25);f=pose(q,t)||S.wind[0];sy=1-e*.05;sx=1+e*.04;dx=-e*H*.05}else if(q<.85){f=pose(q,t)||S.cast[Math.floor(t/110)%S.cast.length];const e=Math.sin((q-.25)/.6*Math.PI);dy=-e*H*.14;sy=1+e*.06;dx=Math.sin(t/35)*H*.012}else{const e=ease((q-.85)/.15);f=pose(q,t)||S.cast[0];sy=1-.05*Math.sin(e*Math.PI)}}
+if(a=='cast'){const q=prog(p.castT,.55);if(q<.25){const e=ease(q/.25);f=pose(q,t)||S.wind[0];sy=1-e*.05;sx=1+e*.02}else if(q<.85){f=pose(q,t)||S.cast[Math.floor(t/110)%S.cast.length];const e=Math.sin((q-.25)/.6*Math.PI);sy=1+e*.02}else{const e=ease((q-.85)/.15);f=pose(q,t)||S.cast[0];sy=1-.05*Math.sin(e*Math.PI)}}
 if(a=='spin'){const n=Math.floor(t/75)%4;f=n%2?S.wind[0]:S.atk[0];sx=n<2?1:-1;dy=-Math.abs(Math.sin(t/75))*H*.05}
 if(a=='hurt'){const q=prog(p.hurtT,.25);f=S.hurt[0];dx=-H*.14*(1-q);rot=-.16*(1-q);al=Math.floor(t/45)%2?.55:1}
 if(a=='die'){const q=ease(Math.min(1,(1.2-p.dying)/.45));if(q<1){f=S.hurt[0];rot=-q*1.45;dy=q*H*.1}else f=S.die[0]}
