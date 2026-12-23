@@ -125,7 +125,7 @@ h2 .skpic{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);
 .setc{margin-bottom:8px}.setc p{margin-top:4px}.info .off{color:#8d8272}
 @media(max-height:460px){.v-bag .left .info:not(.card){display:none}}
 @media(max-height:380px){.slist{font-size:10.5px;line-height:1.12}.slist div{padding:0}.who3 b{font-size:17px}.who3 small{font-size:10.5px}.screen.win .row button{min-height:30px;font-size:12px}.win .cell .up{font-size:9px}.win .cell em{font-size:8.5px}.win .left .info:not(.card){display:none}}
-#veil{position:fixed;inset:0;background:#050406;opacity:0;pointer-events:none;transition:opacity .24s;z-index:6}#veil.on{opacity:1}
+#veil{position:fixed;inset:0;background:#050406;opacity:0;pointer-events:none;transition:opacity .09s;z-index:6}#veil.on{opacity:1}
 #tpBtn{position:fixed;display:none;right:248px;bottom:calc(14px + env(safe-area-inset-bottom));width:62px;height:62px;border-radius:50%;border:2px solid #4aa0ff;padding:0;align-items:center;justify-content:center;background:#08101f}#tpBtn img{height:48px;image-rendering:pixelated;pointer-events:none}#tpBtn span{position:absolute;right:-6px;bottom:-4px;min-width:22px;padding:0 5px;border-radius:10px;background:#0a1838;border:1.5px solid #4aa0ff;color:#d8f0ff;font:bold 13px/18px system-ui;text-align:center}#tpBtn.hot{box-shadow:0 0 16px #4aa0ff}@media(max-height:500px){#tpBtn{right:220px;width:58px;height:58px}#tpBtn img{height:42px}}body.front #tpBtn{display:none!important}
 #areaCard{position:fixed;left:50%;top:21%;transform:translateX(-50%);width:min(620px,86vw);text-align:center;pointer-events:none;opacity:0;transition:opacity .7s;z-index:3}#areaCard.on{opacity:1}#areaCard b{display:block;font:700 clamp(34px,6vw,58px)/1 'Grenze Gotisch',serif;color:#f0d59a;text-shadow:0 3px 0 #2a1808,0 0 18px #000,0 0 6px #000}#areaCard span{display:block;margin-top:8px;font:16px/1.35 system-ui;color:#efe6d2;text-shadow:0 1px 3px #000,0 0 8px #000}body.front #areaCard{display:none}
 </style></head><body>
@@ -162,7 +162,7 @@ const maxHp=()=>Math.round((C.hp+p.lv*10+(eq(1)?.v||0)*4+(eq(2)?.v||0)*3+(eq(6)?
 const power=()=>(10+p.lv*2+(eq(0)?.v||0)*1.5+(eq(5)?.v||0)*.5)*dmgMul(p.eq);
 const leg=i=>p.eq.some(e=>e&&e.leg===i&&e.cl==cls);
 function screen(h){run=0;joy=null;keys={};const m=$('menu');m.className='screen';m.style.display='block';m.innerHTML=h;m.scrollTop=0;return(t,f,off)=>{const b=document.createElement('button');b.innerHTML=t;b.onclick=f;if(off){b.disabled=true;b.style.opacity=.45}m.append(b)}}
-const BUILD='24 (APK 19)';
+const BUILD='25 (APK 20)';
 let pick=null;
 const SPOT={Sorcerer:{box:[160,330,270,355],x:322,y:592,tip:305},Barbarian:{box:[430,195,260,340],x:570,y:460,tip:178},Necromancer:{box:[870,135,265,400],x:1002,y:460,tip:122},Paladin:{box:[1150,320,190,365],x:1243,y:592,tip:302}};
 function menu(){screen('');const m=$('menu');m.className='screen camp';let last;try{last=localStorage.getItem('gw_last')}catch(e){}
@@ -770,8 +770,8 @@ x.font="bold 13px system-ui";x.textAlign='center';x.lineWidth=3;x.strokeStyle='#
 const reset4=reset0;reset0=function(){CHEST=null;reset4()};
 /* ===== winding wave maps: rooms joined by corridors ===== */
 const TS=48,GC=82,GR=57,BGS=.75;
-const field=(S,X,Y)=>{const u=X/TS-.5,v=Y/TS-.5,i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,at=(i,j)=>i>=0&&j>=0&&i<GC&&j<GR?S[j*GC+i]:0;return(at(i,j)*(1-a)+at(i+1,j)*a)*(1-b)+(at(i,j+1)*(1-a)+at(i+1,j+1)*a)*b};
-const onFloor=(X,Y)=>field(RM.soft,X,Y)>=.5;
+const field=(S,X,Y)=>{const u=X/TS-.5,v=Y/TS-.5,i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,at=(i,j)=>{if(WORLD)j=j<0?0:j>=GR?GR-1:j;return i>=0&&j>=0&&i<GC&&j<GR?S[j*GC+i]:0};return(at(i,j)*(1-a)+at(i+1,j)*a)*(1-b)+(at(i,j+1)*(1-a)+at(i+1,j+1)*a)*b};
+const onFloor=(X,Y)=>{const N=RM.nb;if(N){if(RM.lock&&Y<RM.lock)return false;const q=Y<0?N.n:Y>=RM.h?N.s:null;if(q)return field(q.Z.RM.soft,X-q.ox,Y-q.oy)>=.5}return field(RM.soft,X,Y)>=.5};
 const stands=(X,Y,r)=>onFloor(X-r,Y-r*.5)&&onFloor(X+r,Y-r*.5)&&onFloor(X-r,Y+r*.6)&&onFloor(X+r,Y+r*.6);
 function see(a,b){if(!RM||!RM.grid||inTown)return true;const d=Math.hypot(b.x-a.x,b.y-a.y),n=Math.ceil(d/20);for(let i=1;i<n;i++){const X=a.x+(b.x-a.x)*i/n,Y=a.y+(b.y-a.y)*i/n;if(!onFloor(X,Y)&&!wetAt(X,Y))return false}return true}
 function seeWalk(a,b){const d=Math.hypot(b.x-a.x,b.y-a.y),n=Math.ceil(d/20);for(let i=1;i<n;i++)if(!onFloor(a.x+(b.x-a.x)*i/n,a.y+(b.y-a.y)*i/n))return false;return true}
@@ -824,10 +824,10 @@ const m=RM.mini.getContext('2d');m.clearRect(0,0,GC*4,GR*4);m.save();m.clip(lit)
 const known=o=>{const i=Math.floor(o.x/TS),j=Math.floor(o.y/TS);return!!(RM.seen&&RM.seen[j*GC+i])};
 function drawFog(){reveal();fogEase();x.imageSmoothingEnabled=true;x.globalAlpha=.96;x.drawImage(RM.fog,0,0,RM.w,RM.h);x.globalAlpha=1;x.imageSmoothingEnabled=false}
 
-let AREA=null;const enterRoom0=enterRoom;enterRoom=function(){const m=fin()?15:(wave-1)%15+1;if(practice||m==15||ARENAS[LEAD()]&&wave!=70)return enterRoom0();
+let AREA=null;const enterRoom0=enterRoom;enterRoom=function(){const m=fin()?15:(wave-1)%15+1;if(practice||m==15||ARENAS[LEAD()]&&wave!=70&&!(WORLD&&wave==35))return enterRoom0();
 AREA=areaOf(wave);const wood=wave<=WOODS||AREA?.kind=='out',nave=!wood&&(wave<=NAVES||AREA?.kind=='in'),act=AREA?AREA.act:wood?5:nave?6:actOf(wave);RM={act,area:AREA,kind:wood?'forest':nave?'cathedral':'dungeon',w:GC*TS,h:GR*TS,round:false,pil:[],...(wood?woodMap():nave?naveMap():makeMap())};if(!wood&&!nave)RM.bg=paintMap();
 {const d=RM.door;let y=RM.exitRoom.y;while(y>0&&onFloor(d.x,y-4))y-=4;RM.top=y;d.y=y+26;while(!stands(d.x,d.y,14)&&d.y<RM.exitRoom.y)d.y+=4}
-if(AREA){wood?paintOut():paintIn()}else{if(wood)paintWood();if(nave)paintNave()}open=false;drops=[];corpses=[];zones=[];sh=[];eb=[];hz=[];p.root=p.slow=0;p.x=RM.start.x;p.y=RM.start.y;for(const n of mins){n.x=p.x;n.y=p.y}};
+if(WORLD)seams();if(PREP)RM.job=AREA?(wood?paintOutG():paintInG()):wood?paintWoodG():paintNaveG();else if(AREA){wood?paintOut():paintIn()}else{if(wood)paintWood();if(nave)paintNave()}open=false;drops=[];corpses=[];zones=[];sh=[];eb=[];hz=[];p.root=p.slow=0;p.x=RM.start.x;p.y=RM.start.y;for(const n of mins){n.x=p.x;n.y=p.y}};
 
 /* walls: slide along them, never pass through */
 function settle(o,r){if(o.map!==RM){o.map=RM;o.gx=null}
@@ -852,7 +852,7 @@ const room2=room;room=function(){if(!RM.grid)return room2();const{act,bg,door}=R
 x.fillStyle='#08070a';x.fillRect(-900,-600,RM.w+1800,RM.h+1200);x.drawImage(bg,0,0,RM.w,RM.h);if(RM.area)areaFloor();else{if(RM.wood)woodFloor();if(RM.nave)naveFloor()}
 const glow=(X,Y,r,c)=>{dot({x:X,y:Y},r,c+'18');dot({x:X,y:Y},r*.5,c+'28')};
 for(const q of RM.torches){glow(q.x,q.y+20,64,A.glow);x.fillStyle='#2a2228';x.fillRect(q.x-6,q.y,12,18);flame(x,q.x,q.y,13,act==3)}
-const im=TI.door;if(RM.area)areaDoor();else if(RM.wood)woodDoor();else if(RM.nave)naveDoor();else if(im.width)x.drawImage(im,door.x-58,RM.top-72,116,100);if(open&&!RM.wood&&!RM.nave){x.fillStyle='#000';x.fillRect(door.x-27,RM.top-38,54,62);x.strokeStyle='#d9a441';x.lineWidth=4;x.strokeRect(door.x-27,RM.top-38,54,62);glow(door.x,RM.top,70,'#ffd060')}
+const im=TI.door;if(RM.seamN&&open&&RM.nave);else if(RM.area)areaDoor();else if(RM.wood)woodDoor();else if(RM.nave)naveDoor();else if(im.width)x.drawImage(im,door.x-58,RM.top-72,116,100);if(open&&!RM.wood&&!RM.nave){x.fillStyle='#000';x.fillRect(door.x-27,RM.top-38,54,62);x.strokeStyle='#d9a441';x.lineWidth=4;x.strokeRect(door.x-27,RM.top-38,54,62);glow(door.x,RM.top,70,'#ffd060')}
 if(chestHere()){const{x:X,y:Y}=CHEST;x.fillStyle='#0008';x.beginPath();x.ellipse(X,Y+18,40,11,0,0,7);x.fill();x.globalAlpha=.28+.15*Math.sin(t/250);dot({x:X,y:Y},52,'#5aa9ff');x.globalAlpha=1;
 x.fillStyle='#24456e';x.fillRect(X-30,Y-6,60,24);x.fillStyle='#31598c';x.fillRect(X-30,Y-24,60,19);x.fillStyle='#c8d8f0';x.fillRect(X-30,Y-6,60,4);x.fillRect(X-22,Y-24,5,42);x.fillRect(X+17,Y-24,5,42);x.fillRect(X-6,Y-9,12,12);
 x.font="bold 13px system-ui";x.textAlign='center';x.lineWidth=3;x.strokeStyle='#000';x.strokeText('Send to town',X,Y-32);x.fillStyle='#cfe4ff';x.fillText('Send to town',X,Y-32)}
@@ -2039,7 +2039,7 @@ const texOf=k=>{const[a,b,w,h]=WD[k],c=document.createElement('canvas');c.width=
 function paintWood(){const W=RM.wood,P=3,w=RM.w/P,h=RM.h/P,{floor,edge}=shapes();RM.floorPath=floor;RM.edgePath=edge;const c=document.createElement('canvas');c.width=w;c.height=h;RM.bg=c;if(!WIM.width){WIM.addEventListener('load',()=>{if(RM.bg===c)paintWood()},{once:true});return}
 const g=c.getContext('2d'),door=RM.door;
 /* the way out carries on north between the trees */
-const out=[[RM.exitRoom.x,RM.exitRoom.y],[door.x,door.y],[door.x+6,RM.top-60],[door.x-10,RM.top-150],[door.x+20,RM.top-290]];
+const out=RM.seamN?[[RM.exitRoom.x,RM.exitRoom.y],[door.x,RM.top],[door.x,-200]]:[[RM.exitRoom.x,RM.exitRoom.y],[door.x,door.y],[door.x+6,RM.top-60],[door.x-10,RM.top-150],[door.x+20,RM.top-290]];
 const M=document.createElement('canvas');M.width=w/2;M.height=h/2;const m=M.getContext('2d',{willReadFrequently:true});m.scale(.5/P,.5/P);m.lineCap=m.lineJoin='round';for(let k=0;k<9;k++){m.strokeStyle=`rgb(${(k+1)*28},0,0)`;m.lineWidth=156-k*17;for(const q of[...W.trails,out]){m.beginPath();q.forEach(([X,Y],i)=>i?m.lineTo(X,Y):m.moveTo(X,Y));m.stroke()}for(const r of[RM.rooms[0],RM.exitRoom]){const X=r.x??(r.i+.5)*TS,Y=r.y??(r.j+.5)*TS;m.beginPath();m.ellipse(X,Y,20,12,0,0,7);m.stroke()}}
 const tr=m.getImageData(0,0,M.width,M.height).data,MW=M.width,MH=M.height;
 /* how deep into the trees each cell is */
@@ -2059,7 +2059,7 @@ g.putImageData(im,0,0);
 /* bridges: planks, posts and a rail */
 for(const o of W.bridges){const X=Math.round((o.x-o.w)/P),Y=Math.round((o.y-o.h)/P),bw=Math.round(o.w*2/P),bh=Math.round(o.h*2/P);g.fillStyle='#0008';g.fillRect(X+1,Y+bh,bw-2,5);g.fillStyle='#140d09';g.fillRect(X-1,Y-1,bw+2,bh+2);for(let i=0;i<bw;i+=5){const q=R();g.fillStyle=q<.3?'#4a3524':q<.65?'#5a412b':'#664b32';g.fillRect(X+i,Y+(R()*2|0),4,bh-(R()*2|0));g.fillStyle='#7d5e40';g.fillRect(X+i,Y+1,1,bh-3);g.fillStyle='#2a1c12';for(let z=0;z<3;z++)g.fillRect(X+i+1+(R()*3|0),Y+3+(R()*(bh-6)|0),1,2+(R()*4|0))}for(const e of[0,bh-4]){g.fillStyle='#140d09';g.fillRect(X-2,Y+e-1,bw+4,5);g.fillStyle='#6b4d33';g.fillRect(X-1,Y+e,bw+2,3);g.fillStyle='#8d6c49';g.fillRect(X-1,Y+e,bw+2,1)}}
 /* what grows where */
-const free2=(X,Y,r)=>!W.trees.some(o=>Math.hypot(o.x-X,(o.y-Y)*1.35)<r),add=(k,X,Y,z=1)=>W.trees.push({k,x:X,y:Y,z,f:R()<.5}),onOut=(X,Y)=>Y<RM.top+30&&Y>RM.top-420&&Math.abs(X-door.x)<76+(RM.top-Y)*.06;
+const free2=(X,Y,r)=>!W.trees.some(o=>Math.hypot(o.x-X,(o.y-Y)*1.35)<r),add=(k,X,Y,z=1)=>W.trees.push({k,x:X,y:Y,z,f:R()<.5}),onOut=(X,Y)=>RM.seamN&&Y<RM.top+30&&Math.abs(X-door.x)<118||RM.seamS&&(Y>=RM.h||Y>RM.h-420&&Math.abs(X-RM.back.x)<112)||Y<RM.top+30&&Y>RM.top-420&&Math.abs(X-door.x)<76+(RM.top-Y)*.06;
 for(const o of W.lone)add(o.k,o.x,o.y,o.k[0]=='m'||o.k[0]=='r'?1.05:1.12);
 const pick=a=>a[R()*a.length|0],BIG=['pine','pine','oak','oak','elm','dead0','dead1','pine'],LOW=['bush','bush','bush','thorn','stump','stump1','rock0','rock1','snag','log0','log1','moss0'];
 for(let Y=40;Y<RM.h+130;Y+=40)for(let X=10+(Y/40%2)*30;X<RM.w;X+=58){const a=X+(R()-.5)*34,b=Y+(R()-.5)*22,i=Math.max(0,Math.min(GC-1,Math.floor(a/TS))),j=Math.max(0,Math.min(GR-1,Math.floor(b/TS))),d=b>=RM.h?3:dep[j*GC+i];if(d<.9||W.wet(a,b)<1.35||onOut(a,b)||W.bridges.some(o=>Math.abs(a-o.x)<o.w+75&&b>o.y-o.h-20&&b<o.y+o.h+175))continue;
@@ -2090,7 +2090,7 @@ if(open){glowAt(X,Y-30,190,'#ffd98a',.4+.08*Math.sin(t/500));for(let i=0;i<9;i++
 let sprOf=k=>WD[k]?[WIM,WD[k]]:[NIM,ND[k]];
 function prop(o){const[im,[a,b,w,h]]=sprOf(o.k);if(!im.width)return;const W=w*WZ*o.z,H=h*WZ*o.z,T=o.y-H;let to=1;if(H>85&&!o.wall){const pad=o.al<.95?16:4,hides=(q,ht)=>Math.abs(q.x-o.x)<W/2+pad&&q.y+12<o.y&&q.y>T+ht*.25-pad;if(hides(p,68))to=.38;else for(const e of en)if(D(e,p)<520&&hides(e,e.ht)){to=.55;break}}
 const now=RM.tick||0;if(o.al==null||now-o.seen>400)o.al=to;else o.al+=(to-o.al)*Math.min(1,(now-o.seen)/130);o.seen=now;x.globalAlpha=o.al;const X=Math.round(o.x-W/2),Y=Math.round(T+9);if(o.f){x.save();x.translate(Math.round(o.x),0);x.scale(-1,1);x.drawImage(im,a,b,w,h,-Math.round(W/2),Y,W,H);x.restore()}else x.drawImage(im,a,b,w,h,X,Y,W,H);x.globalAlpha=1}
-function inDepth(){RM.tick=performance.now();const L=[];for(const o of RM.props)if(inView(o,o.big||170))L.push([o.y,0,o]);for(const e of en)L.push([e.y+e.s*.8,1,e]);for(const m of mins)L.push([m.y+12,2,m]);if(!STORM)L.push([p.y+12,3,p]);L.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+function inDepth(){RM.tick=performance.now();const L=[];for(const o of RM.props)if(inView(o,o.big||170))L.push([o.y,0,o]);for(const e of en)L.push([e.y+e.s*.8,1,e]);for(const m of mins)L.push([m.y+12,2,m]);if(!STORM&&!GHOST)L.push([p.y+12,3,p]);L.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
 const E=en,M=mins,HZ=hz,RK=ROCK;let run2=[],kind=-1;const flush=()=>{if(kind==1){en=run2;hz=[];ROCK=[];try{foes()}finally{en=E;hz=HZ;ROCK=RK}}else if(kind==2){mins=run2;try{skeletons()}finally{mins=M}}run2=[];kind=-1};
 for(const[,k,o]of L){if(k!=kind)flush();if(k==0)prop(o);else if(k==3){if(p.spin>0){x.globalAlpha=.5;img('twist',p.x,p.y-6,170,Math.floor(performance.now()/90)%2);x.globalAlpha=1}hero(68)}else{kind=k;run2.push(o)}}flush();
 en=[];mins=[];try{foes()}finally{en=E;mins=M}}
@@ -2234,7 +2234,7 @@ return{low,out,decals,front}}
 function paintOut(){const A=RM.area,W=RM.wood,P=WZ,c=document.createElement('canvas'),{floor,edge}=shapes();RM.floorPath=floor;RM.edgePath=edge;c.width=RM.w/P;c.height=RM.h/P;RM.bg=c;
 const wait=[...new Set([WIM,NIM,...Object.values(SHEETS)])].find(i=>!i.width);if(wait){wait.addEventListener('load',()=>{if(RM.bg===c)paintOut()},{once:true});return}
 const g=c.getContext('2d'),w=c.width,h=c.height,door=RM.door;g.imageSmoothingEnabled=false;
-const out=[[RM.exitRoom.x,RM.exitRoom.y],[door.x,door.y],[door.x+6,RM.top-60],[door.x-10,RM.top-150],[door.x+20,RM.top-290]],trails=A.exitWave==wave?W.trails:[...W.trails,out];
+const out=RM.seamN?[[RM.exitRoom.x,RM.exitRoom.y],[door.x,RM.top],[door.x,-200]]:[[RM.exitRoom.x,RM.exitRoom.y],[door.x,door.y],[door.x+6,RM.top-60],[door.x-10,RM.top-150],[door.x+20,RM.top-290]],trails=A.exitWave==wave?W.trails:[...W.trails,out];
 for(let Y=0;Y<h;Y+=48)for(let X=0;X<w;X+=48)spr(g,pickOf(A.ground),X,Y);
 /* trail strength, wetness and shade, worked out at a third of the size */
 const Q=3,lw=Math.ceil(RM.w/Q),lh=Math.ceil(RM.h/Q),M=document.createElement('canvas');M.width=lw>>1;M.height=lh>>1;const m=M.getContext('2d',{willReadFrequently:true});m.scale(.5/Q,.5/Q);m.lineCap=m.lineJoin='round';for(let k=0;k<9;k++){m.strokeStyle=`rgb(${(k+1)*28},0,0)`;m.lineWidth=168-k*17;for(const q of trails){m.beginPath();q.forEach(([X,Y],i)=>i?m.lineTo(X,Y):m.moveTo(X,Y));m.stroke()}}
@@ -2256,7 +2256,7 @@ g.restore();if(A.tint){g.globalCompositeOperation='multiply';g.fillStyle=A.tint;
 const BC=A.bridge||['#4a3524','#5a412b','#664b32','#7d5e40','#140d09'];
 for(const o of W.bridges){const X=Math.round((o.x-o.w)/P),Y=Math.round((o.y-o.h)/P),bw=Math.round(o.w*2/P),bh=Math.round(o.h*2/P);g.fillStyle='#0009';g.fillRect(X+2,Y+bh,bw-4,9);g.fillStyle=BC[4];g.fillRect(X-2,Y-2,bw+4,bh+4);for(let i=0;i<bw;i+=10){g.fillStyle=BC[R()*3|0];g.fillRect(X+i,Y+(R()*3|0),9,bh-(R()*3|0));g.fillStyle=BC[3];g.fillRect(X+i,Y+2,1,bh-5);g.fillStyle='#0005';for(let z=0;z<4;z++)g.fillRect(X+i+2+(R()*6|0),Y+5+(R()*(bh-12)|0),1,3+(R()*8|0))}for(const e of[0,bh-7]){g.fillStyle=BC[4];g.fillRect(X-4,Y+e-1,bw+8,9);g.fillStyle=BC[1];g.fillRect(X-3,Y+e,bw+6,6);g.fillStyle=BC[3];g.fillRect(X-3,Y+e,bw+6,2)}}
 /* what stands around the edges */
-W.trees=[];const F=W.front,free2=(X,Y,r)=>!W.trees.some(o=>Math.hypot(o.x-X,(o.y-Y)*1.35)<r),add=(q,X,Y)=>{const k=Array.isArray(q)?q[0]:q,z=(Array.isArray(q)?q[1]:1)*(.93+R()*.16);W.trees.push({k,x:X,y:Y,z,f:R()<.5,lit:Array.isArray(q)?q[2]:0,lift:Array.isArray(q)?q[3]:0,big:240})},ow=A.exitWave==wave?150:96,onOut=(X,Y)=>Y<RM.top+50&&Y>RM.top-(A.exitWave==wave?60:420)&&Math.abs(X-door.x)<ow+(RM.top-Y)*.06;
+W.trees=[];const F=W.front,free2=(X,Y,r)=>!W.trees.some(o=>Math.hypot(o.x-X,(o.y-Y)*1.35)<r),add=(q,X,Y)=>{const k=Array.isArray(q)?q[0]:q,z=(Array.isArray(q)?q[1]:1)*(.93+R()*.16);W.trees.push({k,x:X,y:Y,z,f:R()<.5,lit:Array.isArray(q)?q[2]:0,lift:Array.isArray(q)?q[3]:0,big:240})},ow=A.exitWave==wave?150:96,onOut=(X,Y)=>RM.seamN&&Y<RM.top+30&&Math.abs(X-door.x)<118||RM.seamS&&(Y>=RM.h||Y>RM.h-420&&Math.abs(X-RM.back.x)<112)||Y<RM.top+50&&Y>RM.top-(A.exitWave==wave?60:420)&&Math.abs(X-door.x)<ow+(RM.top-Y)*.06;
 for(const o of W.lone)add(pickOf(A.lone||A.tall),o.x,o.y);
 for(let Y=40;Y<RM.h+130;Y+=40)for(let X=10+(Y/40%2)*30;X<RM.w;X+=58){const a=X+(R()-.5)*34,b=Y+(R()-.5)*22,i=Math.max(0,Math.min(GC-1,Math.floor(a/TS))),j=Math.max(0,Math.min(GR-1,Math.floor(b/TS))),d=b>=RM.h?3:dep[j*GC+i];if(d<.9||A.wet&&W.wet(a,b)<1.35||onOut(a,b)||F&&Math.abs(a-F.x)<F.w/2+50&&b<F.y+70&&b>F.y-330||W.bridges.some(o=>Math.abs(a-o.x)<o.w+75&&b>o.y-o.h-20&&b<o.y+o.h+175))continue;
 let up=9;for(let e=0;e<5;e++)if(j-e>=0&&RM.grid[(j-e)*GC+i]){up=e;break}
@@ -2299,7 +2299,7 @@ const areaCard=document.createElement('div');areaCard.id='areaCard';areaCard.inn
 const STORY={1:['The Gloomwood','Something in the woods has been taking people from the town.'],11:['The Fallen Cathedral','The trail leads to the old cathedral. Its candles are lit again.'],21:['The Cathedral Graveyard','You step out behind the cathedral. The graves here have been dug from the inside.'],26:['The Bone Catacombs','Below the mausoleum, the walls are made of the dead.'],31:['The Volcanic Ruins','The catacombs end where the mountain split open. An old city is burning.'],39:['The Buried Forge','Something still works the great fires, making weapons for an army.'],46:['The Crystal Cavern','Past the forge the heat dies. The miners who came this far never left.'],61:['The Abyssal Depths','The crystal stops growing here. The walls have started to watch.'],70:['Hell','This is where they all came from. End it here, and the town is safe.'],
 };
 let cardAt=0;function showCard(){const s=STORY[wave];if(!s||practice||FL)return;areaCard.firstChild.textContent=s[0];areaCard.lastChild.textContent=s[1];areaCard.className='on';msg='';msgT=0;clearTimeout(cardAt);cardAt=setTimeout(()=>areaCard.className='',4600)}
-{const s0=spawn;spawn=function(){s0();showCard()}}
+{const s0=spawn;spawn=function(){s0();if(!PREP)showCard()}}
 
 /* =====================================================================
    TOWN PORTAL: press the button, a portal opens beside you, tap it to go
@@ -2334,7 +2334,7 @@ const e0=enter;enter=function(w,test){tpDrop();e0(w,test)};const f0=enterFloor;e
 const g0=gate;gate=function(){if(HOLD&&TRIAL){tpDrop();town('Test over. Nothing earned or lost.')}g0()};const h0=heroes;heroes=function(...a){if(HOLD&&TRIAL){tpDrop();town('Test over.')}return h0(...a)}}
 /* an unused portal gives its charge back when you move on */
 const tpRefund=()=>{const q=tpOf();if(q.b&&q.c<TPMAX)q.c++;else q.s=Math.min(TPLOOSE,q.s+1)};
-{const u0=update;update=function(dt){if(TPR&&!HOLD&&TPR.map!==RM){if(!TPR.free)tpRefund();TPR=null}
+{const u0=update;update=function(dt){if(TPR&&!HOLD&&!WORLD&&TPR.map!==RM){if(!TPR.free)tpRefund();TPR=null}
 if(!inTown&&p&&!(p.dying>0)){for(const d of drops)if(d.pot>=9&&!d.got&&D(d,p)<34){const q=tpOf();if(d.pot==10){q.b=1;q.c=TPMAX;say('Teleport book. 20 portals home');sfx('legend');d.got=1}else if(q.b&&q.c<TPMAX){q.c++;d.got=1;say('Teleport book '+q.c+' of '+TPMAX);sfx('pick')}else if(q.s<TPLOOSE){q.s++;d.got=1;say('Town portal scroll');sfx('pick')}if(d.got)save()}
 if(tpTap&&tpTap.go&&TPR){if(Math.hypot(TPR.x-p.x,TPR.y-p.y)<70){tpTap=null;return tpLeave()}if(!WAY)tpTap=null}}u0(dt)}}
 {const d0=die;die=function(e){d0(e);if(practice||e.sum)return;const q=tpOf();if(e.b&&!q.b&&R()<.12)drops.push({x:e.x+26,y:e.y,pot:10,s:0,rar:3,v:0});else if(R()<(e.b?.5:.018))drops.push({x:e.x-18,y:e.y+10,pot:9,s:0,rar:0,v:0})}}
@@ -2374,19 +2374,55 @@ const bossWave=w=>w%5==0||w==LASTW;
 let TRAVEL=false,moving=false;
 const veil=document.createElement('div');veil.id='veil';document.body.append(veil);
 /* keep what happened in a place */
-function keepZone(o){ZS.set(o.wave,{hero:saveKey,en:o.en.filter(e=>e.hp>0),drops:o.drops,corpses:o.corpses,CHEST:o.CHEST,finds:o.RM.finds,seen:o.RM.seen,total:o.RM.total,q:o.RM.qdone,boss:o.RM.bossDone})}
+function keepZone(o){const Z=LIVE.get(o.wave);if(Z&&Z.RM===o.RM){Z.en=o.en.filter(e=>e.hp>0);Z.drops=o.drops;Z.corpses=o.corpses;Z.CHEST=o.CHEST}else ZS.set(o.wave,{hero:saveKey,en:o.en.filter(e=>e.hp>0),drops:o.drops,corpses:o.corpses,CHEST:o.CHEST,finds:o.RM.finds,seen:o.RM.seen,total:o.RM.total,q:o.RM.qdone,boss:o.RM.bossDone})}
 const keepHere=()=>{if(WORLD&&RM&&!inTown)keepZone({wave,en,drops,corpses,CHEST,RM})};
-/* fade out, change the place, fade in */
-function fade(f){if(moving)return;moving=true;run=0;joy=null;keys={};noWay();MOUSE.down=false;veil.className='on';setTimeout(()=>{try{f()}finally{requestAnimationFrame(()=>requestAnimationFrame(()=>{veil.className='';moving=false}))}},260)}
-function arrive(w,how){const w0=wd(),fresh=!WORLD;TRAVEL=true;RNG=seeded(w0.seed+w*7919);try{if(fresh)enter(w);else{wave=w;spawn()}}finally{RNG=Math.random;TRAVEL=false}
-const z=ZS.get(w),old=z&&z.hero==saveKey;if(old){en=z.en;drops=z.drops;corpses=z.corpses;CHEST=z.CHEST;if(CHEST)CHEST={...CHEST,bg:RM.bg};if(z.finds)RM.finds=z.finds;RM.total=z.total;RM.qdone=z.q;RM.bossDone=z.boss}
-/* the way back, and the waypoint */
-if(!RM.back){const s={x:p.x,y:p.y};RM.back={x:s.x,y:s.y+46};if(blocked(RM.back))RM.back={...s};RM.back.dn=1;RM.start=RM.start||s}
-if(WPW.includes(w))RM.wp=wpSpot();
-if(how=='back'){const d=RM.grid?RM.door:{x:RM.w/2,y:70};p.x=d.x;p.y=d.y+(RM.grid?74:80)}else if(how=='wp'&&RM.wp){p.x=RM.wp.x;p.y=RM.wp.y+44}else if(RM.back.south){p.x=RM.back.x;p.y=RM.back.y-86}else if(RM.grid){p.x=RM.back.x;p.y=RM.back.y+60}
-p.map=RM;p.gx=null;fix(p,14);for(const m of mins){m.x=p.x;m.y=p.y;m.gx=null}RM.arm=0;
-if(RM.grid){reveal();if(old&&z.seen){RM.seen.set(z.seen);RM.fogAt=null}}
-w0.deep=Math.max(w0.deep,w);inTown=false;run=1;$('menu').style.display='none';if(how!='fwd'&&how!='wp'){areaCard.className=''}save()}
+/* a door between two different places: a blink, not a loading screen, because the next place is ready */
+function fade(f){if(moving)return;moving=true;run=0;joy=null;keys={};noWay();MOUSE.down=false;veil.className='on';setTimeout(()=>{try{f()}finally{requestAnimationFrame(()=>{veil.className='';moving=false})}},110)}
+
+/* ---------- places are made ahead of time, a little every frame ---------- */
+const LIVE=new Map();let PREP=false,GHOST=0;
+const isArena=w=>w%15==0||w>=LASTW,seamless=w=>w>=1&&w<75&&!isArena(w)&&!isArena(w+1)&&areaTitle(w)==areaTitle(w+1);
+/* called while a map is being made: open the way through to the map north and south of it */
+function seams(){RM.seamS=seamless(wave-1);RM.seamN=seamless(wave);const d=RM.door,i=Math.floor(d.x/TS),B=RM.nave?.base,set=(j,a)=>{const n=j*GC+i+a;RM.grid[n]=1;RM.soft[n]=1;if(B)B[n]=1};RM.gate={x:d.x,y:d.y};
+if(RM.seamN){for(let j=0;j<=Math.floor((RM.top+30)/TS)&&j<GR;j++)for(let a=-1;a<=1;a++)set(j,a);RM.door={x:(i+.5)*TS,y:26}}
+if(RM.back?.south){const k=Math.floor(RM.back.x/TS);if(RM.seamS)for(let j=GR-6;j<GR;j++)for(let a=-1;a<=1;a++){const n=j*GC+k+a;RM.grid[n]=1;RM.soft[n]=1;if(B)B[n]=1}}}
+/* run something as if another place were the current one */
+function inZone(Z,f,ox=0,oy=0){const k=[RM,en,drops,corpses,CHEST,zones,wave,open,eb,hz,mins,sh,ROCK,SPK,AN,AREA];RM=Z.RM;en=Z.en;drops=Z.drops;corpses=Z.corpses;CHEST=Z.CHEST;zones=[];wave=Z.w;open=!Z.en.some(e=>e.b&&!e.lair&&!e.sum&&e.hp>0);eb=[];hz=[];mins=[];sh=[];ROCK=[];SPK=[];AN=[];AREA=RM.area;p.x-=ox;p.y-=oy;GHOST++;
+try{return f()}finally{GHOST--;p.x+=ox;p.y+=oy;[RM,en,drops,corpses,CHEST,zones,wave,open,eb,hz,mins,sh,ROCK,SPK,AN,AREA]=k}}
+function makeZone(w){const Z={w,hero:saveKey,rng:seeded(wd().seed+w*7919),en:[],drops:[],corpses:[],CHEST:null},k=[RM,en,drops,corpses,CHEST,zones,wave,open,eb,hz,mins,sh,fx,ROCK,SPK,AN,AREA,glide,msg,msgT,WORLD,practice,FL],P0={...p},G0=[RNG,PREP];
+PREP=true;WORLD=true;practice=false;FL=null;wave=w;mins=[];AREA=null;RNG=Z.rng;try{spawn();Z.RM=RM;Z.en=en;Z.at={x:p.x,y:p.y};
+if(!RM.back){const s=Z.at;RM.back={x:s.x,y:s.y+46};if(blocked(RM.back))RM.back={...s};RM.back.dn=1}if(WPW.includes(w))RM.wp=wpSpot()}finally{[RNG,PREP]=G0;[RM,en,drops,corpses,CHEST,zones,wave,open,eb,hz,mins,sh,fx,ROCK,SPK,AN,AREA,glide,msg,msgT,WORLD,practice,FL]=k;for(const q in p)if(!(q in P0))delete p[q];const m=p.map;Object.assign(p,P0);p.map=m}
+Z.RM.nb={};if(!Z.RM.job)Z.ready=true;
+const o=ZS.get(w);if(o&&o.hero==saveKey){Z.en=o.en;Z.drops=o.drops;Z.corpses=o.corpses;for(const e of Z.en){e.map=Z.RM}if(o.finds)Z.RM.finds=o.finds;Z.RM.total=o.total;Z.RM.qdone=o.q;Z.RM.bossDone=o.boss;Z.oldSeen=o.seen}
+LIVE.set(w,Z);const n=LIVE.get(w+1),s=LIVE.get(w-1);if(n)link(Z,n);if(s)link(s,Z);return Z}
+/* where the northern map lies, measured from the southern one */
+function link(A,B){if(!seamless(A.w)||!B.RM.back?.south)return;const ox=A.RM.door.x-B.RM.back.x,oy=-A.RM.h;A.RM.nb.n={Z:B,ox,oy};B.RM.nb.s={Z:A,ox:-ox,oy:A.RM.h}}
+/* paint a place for so many milliseconds */
+function work(Z,ms){if(Z.ready)return;const k=[RM,wave,RNG,AREA],t=performance.now();RM=Z.RM;wave=Z.w;RNG=Z.rng;AREA=RM.area;const b0=RM.bg;try{do{if(Z.RM.job.next().done){Z.ready=true;Z.RM.job=null;break}}while(performance.now()-t<ms)}finally{[RM,wave,RNG,AREA]=k}if(Z.ready&&Z.CHEST)Z.CHEST.bg=Z.RM.bg}
+const ready=w=>{const Z=LIVE.get(w)||makeZone(w);work(Z,1e9);return Z};
+function dropZone(w){const Z=LIVE.get(w);if(!Z)return;ZS.set(w,{hero:Z.hero,en:Z.en.filter(e=>e.hp>0),drops:Z.drops,corpses:[],finds:Z.RM.finds,seen:Z.RM.seen,total:Z.RM.total,q:Z.RM.qdone,boss:Z.RM.bossDone});if(TPR&&TPR.map===Z.RM&&!HOLD){if(!TPR.free)tpRefund();TPR=null}for(const q of LIVE.values()){if(q.RM.nb.n?.Z===Z)delete q.RM.nb.n;if(q.RM.nb.s?.Z===Z)delete q.RM.nb.s}LIVE.delete(w)}
+/* every frame: get the neighbours ready, nearest need first */
+let zoneAge=0;function tend(dt){zoneAge+=dt;for(const[w,Z]of LIVE)if(Z.hero!=saveKey)LIVE.delete(w);if(inTown){if(!HOLD&&p.x>1180&&zoneAge>.6)work(LIVE.get(1)||makeZone(1),6);return}if(!WORLD||zoneAge<.8)return;
+for(const w of[...LIVE.keys()])if(Math.abs(w-wave)>1)dropZone(w);
+const want=[];if(wave<LASTW)want.push(wave+1);if(wave>1)want.push(wave-1);if(RM.seamS&&p.y>RM.h-1500)want.reverse();
+for(const w of want){const Z=LIVE.get(w);if(!Z){makeZone(w);return}if(!Z.ready){const near2=w>wave?RM.seamN&&p.y<1500:RM.seamS&&p.y>RM.h-1500;work(Z,near2?11:5);return}}}
+const viewH=()=>innerHeight/2/Math.max(.65,Math.min(1,innerHeight/520))+270;
+/* never let him see or step on ground that is not there yet */
+function mustHave(){if(!WORLD||inTown)return;if(RM.seamN&&p.y<viewH()&&!RM.nb.n?.Z.ready)ready(wave+1);if(RM.seamS&&p.y>RM.h-viewH()&&!RM.nb.s?.Z.ready)ready(wave-1)}
+const nbs=()=>{const o=[];if(!WORLD||inTown||GHOST||!RM.nb)return o;const n=RM.nb.n,s=RM.nb.s;if(n?.Z.ready&&p.y<viewH())o.push(n);if(s?.Z.ready&&p.y>RM.h-viewH())o.push(s);return o};
+/* make a place the current one */
+function wear(Z){RM=Z.RM;en=Z.en;drops=Z.drops;corpses=Z.corpses;CHEST=Z.CHEST;wave=Z.w;AREA=RM.area;WORLD=true;inTown=false;practice=false;FL=null;zoneAge=0;p.map=RM;Z.seen=1}
+function firstLook(Z){if(!RM.grid)return;reveal();if(Z.oldSeen){RM.seen.set(Z.oldSeen);Z.oldSeen=null;RM.fogAt=null}}
+function arrive(w,how){const fresh=!WORLD,Z=ready(w),w0=wd();if(fresh){reset0();Object.assign(p,{hp:maxHp(),r:cls=='Barbarian'?40:100,atk:0,buff:0,spin:0,ham:0});p.stock=null;p.dying=p.atkT=p.castT=p.hurtT=0}else clearFx();
+wear(Z);eb=[];hz=[];sh=[];fx=[];zones=[];open=true;p.x=Z.at.x;p.y=Z.at.y;p.root=p.slow=0;
+if(how=='back'){const d=RM.grid?RM.gate:{x:RM.w/2,y:70};p.x=d.x;p.y=d.y+(RM.grid?74:80)}else if(how=='wp'&&RM.wp){p.x=RM.wp.x;p.y=RM.wp.y+44}else if(RM.back.south){p.x=RM.back.x;p.y=RM.back.y-86}else if(RM.grid){p.x=RM.back.x;p.y=RM.back.y+60}
+p.gx=null;fix(p,14);for(const m of mins){m.x=p.x;m.y=p.y;m.gx=null}RM.arm=0;firstLook(Z);w0.deep=Math.max(w0.deep,w);run=1;$('menu').style.display='none';areaCard.className='';if(how=='fwd'||how=='wp'){if(STORY[w])showCard();else say(bossWave(w)&&en.some(e=>e.b)?NAMES[en.find(e=>e.b).type]:areaTitle(w)+', wave '+w)}save()}
+/* walking over the line: nothing on screen moves, only the numbers underneath change */
+function cross(nb){const old=RM,{Z,ox,oy}=nb;const me=LIVE.get(wave),come=en.filter(e=>e.hp>0&&!e.b&&!e.idle&&D(e,p)<1100);me.en=en.filter(e=>!come.includes(e));me.drops=drops;me.corpses=corpses;me.CHEST=CHEST;
+const mv=o=>{if(!o||o.x==null)return;o.x-=ox;o.y-=oy;if(o.x2!=null){o.x2-=ox;o.y2-=oy}if(o.gx!=null){o.gx-=ox;o.gy-=oy}if(o.lx!=null){o.lx-=ox;o.ly-=oy}if(o.map===old)o.map=Z.RM},done=new Set(),each=L=>{for(const o of L||[])if(o&&!done.has(o)){done.add(o);mv(o)}},one=o=>{if(o&&!done.has(o)){done.add(o);if(o.x!=null)mv(o);else if(o.map===old)o.map=Z.RM}};
+each(come);each(mins);for(const L of[eb,hz,sh,fx,zones,AN,ROCK,SPK,ZN,FLY])each(L);each(p.ghosts);one(glide);one(STORM);if(STORM){each(STORM.pits);one(STORM.last)}one(ANGEL);one(HEAVEN);one(ANC);one(DEATH);one(p);
+if(WAY){WAY.map=Z.RM;const w=new Set([...WAY.pts,WAY.to]);w.forEach(o=>{o.x-=ox;o.y-=oy});WAY.x-=ox;WAY.y-=oy}if(tpTap)tpTap=null;wpGo=0;
+wear(Z);en.push(...come);VMAP=RM;flow=null;firstLook(Z);for(const o of come){o.pack=-1}wd().deep=Math.max(wd().deep,wave);bank(1);say(bossWave(wave)&&en.some(e=>e.b)?NAMES[en.find(e=>e.b).type]:areaTitle(wave)+', wave '+wave);RM.arm=1}
 function goZone(w,how='fwd'){fade(()=>{keepHere();if(!inTown&&!practice)bank(1);arrive(w,how)})}
 function walkHome(note,at){fade(()=>{keepHere();bank(1);if(at)tpos={x:at[0],y:at[1]};reset0();town(note)})}
 /* a free spot for the waypoint, beside where you come in */
@@ -2394,18 +2430,19 @@ function wpSpot(){const s=RM.grid?RM.start:{x:p.x,y:p.y};for(const r of[150,120,
 /* the map makers: come in from the south, leave to the north */
 const southWay=(g,soft,i,j)=>{for(let y=j;y<GR-2;y++)for(let a=-1;a<=1;a++){g[y*GC+i+a]=1;if(soft)soft[y*GC+i+a]=1}};
 /* every step in the world */
-{const u0=update;update=function(dt){if(WORLD&&p.dying>0&&!RM.lost){RM.lost=1;keepHere()}u0(dt);if(!run||moving||!p)return;
+{const u0=update;update=function(dt){if(p&&run&&!moving){tend(dt);mustHave()}if(WORLD&&!inTown){RM.lost=p.dying>0;if(RM.lost)keepHere()}u0(dt);if(!run||moving||!p)return;
 if(inTown){if(p.x>1496&&p.y>770)goZone(1);return}
 if(!WORLD||p.dying>0||p.hp<=0)return;
-const boss=bossWave(wave)&&en.find(e=>e.b&&!e.lair&&!e.sum),n=leftToKill();open=!boss;
+const boss=bossWave(wave)&&en.find(e=>e.b&&!e.lair&&!e.sum),n=leftToKill();open=!boss;RM.lock=boss&&RM.seamN?RM.top:0;
+if(RM.seamN&&!boss&&p.y<-24&&RM.nb.n)return cross(RM.nb.n);if(RM.seamS&&p.y>RM.h+24&&RM.nb.s)return cross(RM.nb.s);if(boss&&RM.seamN&&Math.hypot(p.x-RM.gate.x,p.y-RM.gate.y)<80&&msgT<=0)say('Defeat '+NAMES[boss.type]+' to pass');
 if(bossWave(wave)&&!boss&&!RM.bossDone){RM.bossDone=1;p.best=Math.max(p.best,Math.floor(Math.min(wave,75)/5)*5);p.hp=Math.min(maxHp(),p.hp+maxHp()*.25);if(!RM.qdone){RM.qdone=1;questEvent('clear')}say(wave==LASTW?'It is over. Walk out, the town is safe':'The way on is open');save()}
 if(!RM.qdone&&RM.total&&n<=doorAt()){RM.qdone=1;p.hp=Math.min(maxHp(),p.hp+maxHp()*.25);questEvent('clear')}
 const dn=RM.grid?Math.hypot(p.x-RM.door.x,p.y-RM.door.y):p.y<90&&Math.abs(p.x-RM.w/2)<50?0:999,db=Math.hypot(p.x-RM.back.x,p.y-RM.back.y);
 if(db>105&&dn>70)RM.arm=1;
 if(RM.wp){const w=RM.wp,d=Math.hypot(p.x-w.x,p.y-w.y);if(d<64&&!wd().wps.includes(wave)){wd().wps.push(wave);bank(1);sfx('legend');anim('flash2',{x:w.x,y:w.y-10,r:150,c:'#4aa0ff',d:.7});say('Waypoint found. You can come back here from town')}
 if(wpGo&&d<60){wpGo=0;return wpMenu()}if(wpGo&&!WAY)wpGo=0}
-if(dn<46){if(open)return wave>=LASTW?walkHome('The town is safe. For now.'):goZone(wave+1);if(msgT<=0)say('Defeat '+NAMES[boss.type]+' to pass')}
-if(RM.arm&&db<40)return wave==1?walkHome('Home again.',[1440,838]):goZone(wave-1,'back')}}
+if(dn<46&&!RM.seamN){if(open)return wave>=LASTW?walkHome('The town is safe. For now.'):goZone(wave+1);if(msgT<=0)say('Defeat '+NAMES[boss.type]+' to pass')}
+if(RM.arm&&db<40&&!RM.seamS)return wave==1?walkHome('Home again.',[1440,838]):goZone(wave-1,'back')}}
 /* dying in the world: the place keeps what is left in it */
 {const e0=enter;enter=function(w,test){WORLD=TRAVEL;if(!TRAVEL)TPR=null;e0(w,test)};const f0=enterFloor;enterFloor=function(...a){WORLD=false;f0(...a)};const t0=town;town=function(n){if(HOLD&&inTown&&!n)return t0(n);WORLD=false;areaCard.className='';t0(n)};
 const l0=tpLeave;tpLeave=function(){const w=WORLD;l0();areaCard.className='';HOLD.world=w;HOLD.CHEST=CHEST;WORLD=false};const r0=tpReturn;tpReturn=function(){const w=HOLD?.world;r0();WORLD=!!w;if(w)RM.arm=0};
@@ -2427,10 +2464,10 @@ const G=[];for(const k of['g0','cob','dirt']){g.clearRect(0,0,130,80);pat(k);G.p
 x.font="22px 'Grenze Gotisch',serif";x.textAlign='center';x.lineWidth=5;x.strokeStyle='#0c0810';x.fillStyle='#ffe2a0';x.strokeText('To the Gloomwood',1428,752);x.fillText('To the Gloomwood',1428,752)}}
 /* signs, waypoints and the way back, drawn on the ground */
 const sayAt=(t,X,Y)=>{x.font="20px 'Grenze Gotisch',serif";x.textAlign='center';x.lineWidth=5;x.strokeStyle='#0c0810';x.fillStyle='#ffe2a0';x.strokeText(t,X,Y);x.fillText(t,X,Y)};
-{const r0=room;room=function(){r0();if(!WORLD||!RM.back)return;const t=performance.now(),b=RM.back,near2=(o,d)=>Math.hypot(o.x-p.x,o.y-p.y)<d;
+{const r0=room;room=function(){r0();if(!WORLD||!RM.back||inTown)return;const t=performance.now(),b=RM.back,near2=(o,d)=>Math.hypot(o.x-p.x,o.y-p.y)<d;
 glowAt(b.x,b.y,70,'#ffd98a',.22+.06*Math.sin(t/400));for(let i=0;i<3;i++){const u=(t/1400+i/3)%1,s=b.south||b.dn?1:-1;x.globalAlpha=Math.sin(u*Math.PI)*.9;x.strokeStyle='#ffe2a0';x.lineWidth=4;x.beginPath();x.moveTo(b.x-12,b.y+s*(-26+u*34));x.lineTo(b.x,b.y+s*(-17+u*34));x.lineTo(b.x+12,b.y+s*(-26+u*34));x.stroke()}x.globalAlpha=1;
-if(near2(b,240))sayAt(wave==1?'Back to town':areaTitle(wave-1)==areaTitle(wave)?'Back':'Back to '+areaTitle(wave-1).replace('The ','the '),b.x,b.y+(b.south||b.dn?58:-44));
-const d=RM.grid?RM.door:{x:RM.w/2,y:110};if(near2(d,300))sayAt(wave>=LASTW?'Home':areaTitle(wave+1)==areaTitle(wave)?'Onward':'To '+areaTitle(wave+1).replace('The ','the '),d.x,(RM.grid?RM.top:90)+62);
+if(near2(b,240)&&!RM.seamS)sayAt(wave==1?'Back to town':areaTitle(wave-1)==areaTitle(wave)?'Back':'Back to '+areaTitle(wave-1).replace('The ','the '),b.x,b.y+(b.south||b.dn?58:-44));
+const d=RM.grid?RM.door:{x:RM.w/2,y:110};if(near2(d,300)&&!RM.seamN)sayAt(wave>=LASTW?'Home':areaTitle(wave+1)==areaTitle(wave)?'Onward':'To '+areaTitle(wave+1).replace('The ','the '),d.x,(RM.grid?RM.top:90)+62);
 if(RM.wp){const w=RM.wp,on=wd().wps.includes(wave);if(on){glowAt(w.x,w.y-10,130,'#4aa0ff',.45+.1*Math.sin(t/300));glowAt(w.x,w.y-30,60,'#8ad0ff',.3)}wsp(on?'z_wp1':'z_wp0',w.x,w.y+30,1);if(on)for(let i=0;i<8;i++){const u=(t/1800+i/8)%1,a=i*2.4;x.globalAlpha=Math.sin(u*Math.PI);x.fillStyle='#c8ecff';x.fillRect(w.x+Math.cos(a)*40,w.y+6+Math.sin(a)*14-u*70,3,5)}x.globalAlpha=1;if(near2(w,170))sayAt(on?'Tap to travel':'Waypoint',w.x,w.y-58)}}}
 {const h0=hud;hud=function(){h0();if(!WORLD||inTown||!RM)return;const n=leftToKill(),b=bossWave(wave)&&en.find(e=>e.b&&!e.lair&&!e.sum);$('left').textContent=b?'Defeat '+NAMES[b.type].split(',')[0]:n?n+' monsters left':'All clear'}}
 
@@ -2470,4 +2507,140 @@ mon(c.type,c.x-dir*e*c.ht*.22,c.y+c.s*.8-e*c.ht*.1,c.ht,c.left,{rot:-dir*e*1.42,
 
 /* the imp's picture carries a sliver of the spider beside it; clean it once */
 {const c0=()=>{const im=MS.cimp;if(!im.width||im.getContext)return;const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);const I=g.getImageData(0,0,c.width,c.height),d=I.data;for(let y=0;y<c.height;y++)for(let X=Math.floor(c.width*.86);X<c.width;X++){const n=(y*c.width+X)*4;if(y>c.height*.5)d[n+3]=0}g.putImageData(I,0,0);MS.cimp=c};if(MS.cimp.width)c0();else MS.cimp.addEventListener('load',c0,{once:true})}
+
+/* ---------- drawing across the line ---------- */
+{const r0=room;room=function(){r0();for(const q of nbs())inZone(q.Z,()=>{x.save();x.translate(q.ox,q.oy);x.beginPath();x.rect(-2400,0,RM.w+4800,RM.h);x.clip();room();for(const c of corpses)if(KIND[c.type]&&!BIGS.includes(c.type)&&!MINIS.includes(c.type))fallen(c);x.restore()},q.ox,q.oy)};
+const l0=loot;loot=function(){l0();for(const q of nbs())inZone(q.Z,()=>{x.save();x.translate(q.ox,q.oy);loot();x.restore()},q.ox,q.oy)};
+const side=q=>inZone(q.Z,()=>{x.save();x.translate(q.ox,q.oy);inDepth();x.restore()},q.ox,q.oy),i0=inDepth;inDepth=function(){const N=nbs();for(const q of N)if(q.oy<0)side(q);i0();for(const q of N)if(q.oy>0)side(q)}}
+
+/* ---------- fog of war: soft, and one piece across every map edge ---------- */
+const seenAt=(i,j)=>{if(i<0||i>=GC)return 0;if(j>=0&&j<GR)return RM.seen[j*GC+i];const q=j<0?RM.nb?.n:RM.nb?.s;if(!q||!q.Z.RM.seen)return 0;const I=i-Math.round(q.ox/TS),J=j-Math.round(q.oy/TS);return I>=0&&I<GC&&J>=0&&J<GR?q.Z.RM.seen[J*GC+I]:0};
+reveal=function(){if(!RM.seen){RM.seen=new Uint8Array(GC*GR);RM.mini=document.createElement('canvas');RM.mini.width=GC*4;RM.mini.height=GR*4;RM.fogT=new Uint8Array(GC*GR).fill(255);RM.fogA=new Float32Array(GC*GR).fill(255);RM.fogAt=null}
+const pi=Math.floor(p.x/TS),pj=Math.floor(p.y/TS),key=pi+','+pj;if(RM.fogAt===key)return;const first=RM.fogAt==null&&!GHOST;RM.fogAt=key;
+for(let j=Math.max(0,pj-12);j<=Math.min(GR-1,pj+12);j++)for(let i=Math.max(0,pi-12);i<=Math.min(GC-1,pi+12);i++){const n=j*GC+i,d=Math.hypot(i-pi,j-pj);if(RM.seen[n]||d>12||!RM.grid[n])continue;const o={x:(i+.5)*TS,y:(j+.5)*TS};if(d<4.5||see(p,o)||RM.wood&&seeOver(p,o))RM.seen[n]=1}
+const rim=RM.wood?3:RM.nave?4:2,F=RM.fogT,lit=new Path2D();for(let j=0;j<GR;j++)for(let i=0;i<GC;i++){let v=0;const n=j*GC+i;if(F[n]==0&&!(j<rim||j>=GR-rim))v=1;else for(let b=-rim;b<=rim&&!v;b++)for(let a=-rim;a<=rim;a++)if(a*a+b*b<=rim*rim+2&&seenAt(i+a,j+b)){v=1;break}F[n]=v?0:255;if(v)lit.rect(i*4,j*4,4,4)}
+if(first)RM.fogA.set(F);if(!RM.floorPath)return;const m=RM.mini.getContext('2d');m.clearRect(0,0,GC*4,GR*4);m.save();m.clip(lit);m.scale(4/TS,4/TS);m.fillStyle='#b4a6c855';m.fill(RM.floorPath);m.strokeStyle='#f0c468cc';m.lineWidth=14;m.lineCap='round';m.stroke(RM.edgePath);m.restore()};
+const FOGC=document.createElement('canvas');let fogBuf=null;
+function fogStep(R0){const T=R0.fogT,A=R0.fogA;if(!T||!A)return;const now=performance.now(),k=Math.min(1,(now-(R0.fogN||now))/260);R0.fogN=now;for(let n=0;n<T.length;n++)if(A[n]!=T[n]){const q=T[n]-A[n];A[n]=Math.abs(q)<2?T[n]:A[n]+q*k}}
+drawFog=function(){reveal();fogStep(RM);for(const q of nbs()){inZone(q.Z,()=>reveal(),q.ox,q.oy);fogStep(q.Z.RM)}
+const k=Math.max(.65,Math.min(1,innerHeight/520)),W=Math.ceil(innerWidth/k/TS)+8,H=Math.ceil(innerHeight/k/TS)+8,i0=Math.floor(p.x/TS)-(W>>1),j0=Math.floor(p.y/TS)-(H>>1),g=FOGC.getContext('2d');if(FOGC.width!=W||FOGC.height!=H||!fogBuf){FOGC.width=W;FOGC.height=H;fogBuf={a:new Float32Array(W*H),b:new Float32Array(W*H),I:g.createImageData(W,H)}}
+let{a,b,I}=fogBuf;const n0=RM.nb?.n,s0=RM.nb?.s,get=(i,j)=>{if(i<0||i>=GC)return 255;if(j>=0&&j<GR)return RM.fogA[j*GC+i];const q=j<0?n0:s0;if(!q||!q.Z.RM.fogA)return 255;const I2=i-Math.round(q.ox/TS),J=j-Math.round(q.oy/TS);return I2>=0&&I2<GC&&J>=0&&J<GR?q.Z.RM.fogA[J*GC+I2]:255};
+for(let y=0;y<H;y++)for(let X=0;X<W;X++)a[y*W+X]=get(i0+X,j0+y);
+for(let r=0;r<2;r++){for(let y=0;y<H;y++)for(let X=0;X<W;X++){let s=0;for(let q=-1;q<2;q++){const Y=Math.max(0,Math.min(H-1,y+q));for(let e=-1;e<2;e++)s+=a[Y*W+Math.max(0,Math.min(W-1,X+e))]}b[y*W+X]=s/9}[a,b]=[b,a]}
+const c=RM.wood?[5,10,9]:[8,7,10],d=I.data;for(let n=0;n<W*H;n++){d[n*4]=c[0];d[n*4+1]=c[1];d[n*4+2]=c[2];d[n*4+3]=a[n]}g.putImageData(I,0,0);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.globalAlpha=.97;x.drawImage(FOGC,i0*TS,j0*TS,W*TS,H*TS);x.globalAlpha=1;x.imageSmoothingEnabled=false};
+
+/* ---------- the outline of a map, worked out much faster than before ---------- */
+shapes=()=>{const g=shapesG();let q;while(!(q=g.next()).done);return q.value};
+function* shapesG(){const S=12,floor=new Path2D(),edge=new Path2D(),nx=GC*TS/S,ny=GR*TS/S,v=new Float32Array((nx+1)*(ny+1)),F=RM.soft;for(let j=0;j<=ny;j++){if(j%60==59)yield;const w=j*S/TS-.5,J=Math.floor(w),b=w-J,c=WORLD?q=>Math.max(0,Math.min(GR-1,q)):q=>q,j0=c(J),j1=c(J+1),o0=j0>=0&&j0<GR,o1=j1>=0&&j1<GR;for(let i=0;i<=nx;i++){const u=i*S/TS-.5,I=Math.floor(u),a=u-I,A=I>=0&&I<GC,B=I+1<GC&&I+1>=0;v[j*(nx+1)+i]=((o0&&A?F[j0*GC+I]:0)*(1-a)+(o0&&B?F[j0*GC+I+1]:0)*a)*(1-b)+((o1&&A?F[j1*GC+I]:0)*(1-a)+(o1&&B?F[j1*GC+I+1]:0)*a)*b-.5}}
+for(let j=0;j<ny;j++){if(j%16==0)yield;let run0=-1;const cut=i=>{if(run0>=0)floor.rect(run0*S,j*S,(i-run0)*S,S);run0=-1};for(let i=0;i<nx;i++){const k=j*(nx+1)+i,V=[v[k],v[k+1],v[k+nx+2],v[k+nx+1]],n=(V[0]>=0)+(V[1]>=0)+(V[2]>=0)+(V[3]>=0);if(n==4){if(run0<0)run0=i;continue}cut(i);if(!n)continue;const c=[[i,j,V[0]],[i+1,j,V[1]],[i+1,j+1,V[2]],[i,j+1,V[3]]],pts=[];for(let q=0;q<4;q++){const A=c[q],B=c[(q+1)%4];if(A[2]>=0)pts.push([A[0]*S,A[1]*S,0]);if((A[2]>=0)!=(B[2]>=0)){const t=A[2]/(A[2]-B[2]);pts.push([(A[0]+(B[0]-A[0])*t)*S,(A[1]+(B[1]-A[1])*t)*S,A[2]>=0?1:2])}}
+pts.forEach(([X,Y],q)=>q?floor.lineTo(X,Y):floor.moveTo(X,Y));floor.closePath();pts.forEach((a,q)=>{const b=pts[(q+1)%pts.length];if(a[2]==1&&b[2]==2){edge.moveTo(a[0],a[1]);edge.lineTo(b[0],b[1])}})}cut(nx)}return{floor,edge}};
+function* paintWoodG(){yield;const W=RM.wood,P=3,w=RM.w/P,h=RM.h/P,{floor,edge}=yield* shapesG();RM.floorPath=floor;RM.edgePath=edge;yield;const c=document.createElement('canvas');c.width=w;c.height=h;RM.bg=c;if(!WIM.width){WIM.addEventListener('load',()=>{if(RM.bg===c)0},{once:true});return}
+const g=c.getContext('2d'),door=RM.door;
+/* the way out carries on north between the trees */
+const out=RM.seamN?[[RM.exitRoom.x,RM.exitRoom.y],[door.x,RM.top],[door.x,-200]]:[[RM.exitRoom.x,RM.exitRoom.y],[door.x,door.y],[door.x+6,RM.top-60],[door.x-10,RM.top-150],[door.x+20,RM.top-290]];
+const M=document.createElement('canvas');M.width=w/2;M.height=h/2;const m=M.getContext('2d',{willReadFrequently:true});m.scale(.5/P,.5/P);m.lineCap=m.lineJoin='round';for(let k=0;k<9;k++){m.strokeStyle=`rgb(${(k+1)*28},0,0)`;m.lineWidth=156-k*17;for(const q of[...W.trails,out]){m.beginPath();q.forEach(([X,Y],i)=>i?m.lineTo(X,Y):m.moveTo(X,Y));m.stroke()}for(const r of[RM.rooms[0],RM.exitRoom]){const X=r.x??(r.i+.5)*TS,Y=r.y??(r.j+.5)*TS;m.beginPath();m.ellipse(X,Y,20,12,0,0,7);m.stroke()}}
+yield;const tr=m.getImageData(0,0,M.width,M.height).data,MW=M.width,MH=M.height;
+yield;
+const dep=new Float32Array(GC*GR).fill(99);{const q=[];for(let n=0;n<GC*GR;n++)if(RM.grid[n]||W.wet((n%GC+.5)*TS,((n/GC|0)+.5)*TS)<1.2){dep[n]=0;q.push(n)}for(let e=0;e<q.length;e++){const i=q[e]%GC,j=q[e]/GC|0;for(let b=-1;b<2;b++)for(let a=-1;a<2;a++){const I=i+a,J=j+b,n=J*GC+I;if(I<0||J<0||I>=GC||J>=GR)continue;const d=dep[q[e]]+(a&&b?1.4:1);if(d<dep[n]-.01){dep[n]=d;q.push(n)}}}}W.dep=dep;
+yield;const T={};for(const k of['g0','g1','cl','cl1','dirt','cob','wat'])T[k]=texOf(k);
+const im=g.createImageData(w,h),D8=im.data,sd=R()*100,look=(S,J,X)=>{const dx=X/TS*P-.5,i=Math.max(0,Math.min(GC-2,Math.floor(dx))),a=Math.max(0,Math.min(1,dx-i));return S[J+i]*(1-a)+S[J+i+1]*a};
+for(let y=0;y<h;y++){if(y%8==0)yield;const Y=(y+.5)*P,vy=Y/TS-.5,j=Math.max(0,Math.min(GR-2,Math.floor(vy))),b=Math.max(0,Math.min(1,vy-j)),J0=j*GC,J1=J0+GC;
+for(let X=0;X<w;X++){const px=(X+.5)*P,n=(y*w+X)*4,ci=j*GC+Math.min(GC-1,X*P/TS|0);if(dep[ci]>4.5&&tr[((Math.min(MH-1,y>>1))*MW+Math.min(MW-1,X>>1))*4]<9){D8[n]=7;D8[n+1]=12;D8[n+2]=10;D8[n+3]=255;continue}const n1=vn(X/19+sd,y/15),n2=vn(X/47+9,y/39+sd),n3=vn(X/5.3,y/4.7+sd);
+const fl=look(RM.soft,J0,X)*(1-b)+look(RM.soft,J1,X)*b,de=look(dep,J0,X)*(1-b)+look(dep,J1,X)*b,wt=W.wet(px,Y)+(n3-.5)*.09;
+let k='g0',l=1;const tv=tr[((Math.min(MH-1,y>>1))*MW+Math.min(MW-1,X>>1))*4]/255,dv=tv+(n1-.5)*.5+(n3-.5)*.22;
+if(wt<1){k='wat';l=wt>.93?.5:wt>.86?1.35:.82-.22*(1-wt)}else if(wt<1.13){k='dirt';l=wt<1.03?.45:.8}
+else if(dv>.5){k=n2>.62&&dv>.62?'cob':'dirt';l=dv<.535?.52:dv<.57?.8:1.04}
+else if(dv>.46)l=.72;else{const u=n2*.65+n1*.35;if(u>.6){k='g1';l=u<.615?.84:.8}else if(u<.37&&u>.27)k=n1>.5?'cl':'cl1',l=.82;else l=.98+n1*.22}
+const S=T[k],mx=X%(S.w*2),my=(y+((X/S.w/2|0)*7)%S.h)%(S.h*2),s=((my<S.h?my:S.h*2-1-my)*S.w+(mx<S.w?mx:S.w*2-1-mx))*4;if(k=='dirt'&&wt>=1.13)l*=.8+n1*.35+(n3>.72?.16:0);l*=1.12;if(fl<.5&&wt>1.1)l*=Math.max(dv>.46?.5:.16,.72-de*.17);else if(fl<.62&&wt>1.1)l*=.86;
+const q=k=='dirt'?1:k=='cob'?.5:0;D8[n]=S.d[s]*l*(.86+q*.26);D8[n+1]=S.d[s+1]*l*(.92+q*.02);D8[n+2]=S.d[s+2]*l*(1.02-q*.3)+4;D8[n+3]=255}}
+g.putImageData(im,0,0);yield;
+/* bridges: planks, posts and a rail */
+for(const o of W.bridges){const X=Math.round((o.x-o.w)/P),Y=Math.round((o.y-o.h)/P),bw=Math.round(o.w*2/P),bh=Math.round(o.h*2/P);g.fillStyle='#0008';g.fillRect(X+1,Y+bh,bw-2,5);g.fillStyle='#140d09';g.fillRect(X-1,Y-1,bw+2,bh+2);for(let i=0;i<bw;i+=5){const q=R();g.fillStyle=q<.3?'#4a3524':q<.65?'#5a412b':'#664b32';g.fillRect(X+i,Y+(R()*2|0),4,bh-(R()*2|0));g.fillStyle='#7d5e40';g.fillRect(X+i,Y+1,1,bh-3);g.fillStyle='#2a1c12';for(let z=0;z<3;z++)g.fillRect(X+i+1+(R()*3|0),Y+3+(R()*(bh-6)|0),1,2+(R()*4|0))}for(const e of[0,bh-4]){g.fillStyle='#140d09';g.fillRect(X-2,Y+e-1,bw+4,5);g.fillStyle='#6b4d33';g.fillRect(X-1,Y+e,bw+2,3);g.fillStyle='#8d6c49';g.fillRect(X-1,Y+e,bw+2,1)}}
+/* what grows where */
+const free2=(X,Y,r)=>!W.trees.some(o=>Math.hypot(o.x-X,(o.y-Y)*1.35)<r),add=(k,X,Y,z=1)=>W.trees.push({k,x:X,y:Y,z,f:R()<.5}),onOut=(X,Y)=>RM.seamN&&Y<RM.top+30&&Math.abs(X-door.x)<118||RM.seamS&&(Y>=RM.h||Y>RM.h-420&&Math.abs(X-RM.back.x)<112)||Y<RM.top+30&&Y>RM.top-420&&Math.abs(X-door.x)<76+(RM.top-Y)*.06;
+for(const o of W.lone)add(o.k,o.x,o.y,o.k[0]=='m'||o.k[0]=='r'?1.05:1.12);
+const pick=a=>a[R()*a.length|0],BIG=['pine','pine','oak','oak','elm','dead0','dead1','pine'],LOW=['bush','bush','bush','thorn','stump','stump1','rock0','rock1','snag','log0','log1','moss0'];
+for(let Y=40;Y<RM.h+130;Y+=40)for(let X=10+(Y/40%2)*30;X<RM.w;X+=58){if(X<41)yield;const a=X+(R()-.5)*34,b=Y+(R()-.5)*22,i=Math.max(0,Math.min(GC-1,Math.floor(a/TS))),j=Math.max(0,Math.min(GR-1,Math.floor(b/TS))),d=b>=RM.h?3:dep[j*GC+i];if(d<.9||W.wet(a,b)<1.35||onOut(a,b)||W.bridges.some(o=>Math.abs(a-o.x)<o.w+75&&b>o.y-o.h-20&&b<o.y+o.h+175))continue;
+/* nothing tall right below open ground, or it would hide the fight */
+let up=9;for(let e=0;e<5;e++)if(j-e>=0&&RM.grid[(j-e)*GC+i]){up=e;break}
+if(field(RM.soft,a,b)>.3||field(RM.soft,a-26,b)>.46||field(RM.soft,a+26,b)>.46)continue;
+if(up<=1){if(R()<.62&&free2(a,b,46))add(pick(LOW),a,b,.92)}else if(d<1.5&&R()<.3){if(free2(a,b,44))add(pick(LOW),a,b)}else if(free2(a,b,up<=2?66:54))add(up<=2&&R()<.4?pick(['dead0','dead2','dead3','snag']):pick(BIG),a,b,.95+R()*.3)}
+RM.props=W.trees;yield;
+/* small things on the ground you can walk over */
+for(let k=0;k<230;k++){const X=R()*RM.w,Y=R()*RM.h;if(!stands(X,Y,18)||W.wet(X,Y)<1.3||W.bridges.some(o=>Math.abs(o.x-X)<o.w+30&&Math.abs(o.y-Y)<o.h+20))continue;const q=R();W.small.push({x:X,y:Y,t:q<.72?0:q<.86?1:q<.95?2:3,s:R()*7})}W.small.sort((a,b)=>a.y-b.y);
+W.flies=Array.from({length:70},()=>({x:R()*RM.w,y:R()*RM.h,s:R()*9}));W.lamps=[];for(const o of W.bridges)for(const s of[-1,1])W.lamps.push({x:o.x+s*(o.w+20),y:o.y-o.h-2});for(const s of[-1,1])W.lamps.push({x:door.x+s*78,y:RM.top+4});
+W.pads=[];for(const o of W.ponds)for(let k=0;k<5;k++){const a=R()*7,q=.25+R()*.45;W.pads.push({x:o.x+Math.cos(a)*o.a*q,y:o.y+Math.sin(a)*o.b*q,s:R()*7})}if(W.river)for(let Y=60;Y<RM.h;Y+=120+R()*150){const s=R()<.5?-1:1;if(!W.bridges.some(o=>Math.abs(o.y-Y)<130))W.pads.push({x:W.rx(Y)+s*W.rw(Y)*.68,y:Y,s:R()*7})}}
+function* paintOutG(){yield;const A=RM.area,W=RM.wood,P=WZ,c=document.createElement('canvas'),{floor,edge}=yield* shapesG();RM.floorPath=floor;RM.edgePath=edge;yield;c.width=RM.w/P;c.height=RM.h/P;RM.bg=c;
+const wait=[...new Set([WIM,NIM,...Object.values(SHEETS)])].find(i=>!i.width);if(wait){wait.addEventListener('load',()=>{if(RM.bg===c)0},{once:true});return}
+const g=c.getContext('2d'),w=c.width,h=c.height,door=RM.door;g.imageSmoothingEnabled=false;
+const out=RM.seamN?[[RM.exitRoom.x,RM.exitRoom.y],[door.x,RM.top],[door.x,-200]]:[[RM.exitRoom.x,RM.exitRoom.y],[door.x,door.y],[door.x+6,RM.top-60],[door.x-10,RM.top-150],[door.x+20,RM.top-290]],trails=A.exitWave==wave?W.trails:[...W.trails,out];
+for(let Y=0;Y<h;Y+=48)for(let X=0;X<w;X+=48)spr(g,pickOf(A.ground),X,Y);
+/* trail strength, wetness and shade, worked out at a third of the size */
+const Q=3,lw=Math.ceil(RM.w/Q),lh=Math.ceil(RM.h/Q),M=document.createElement('canvas');M.width=lw>>1;M.height=lh>>1;const m=M.getContext('2d',{willReadFrequently:true});m.scale(.5/Q,.5/Q);m.lineCap=m.lineJoin='round';for(let k=0;k<9;k++){m.strokeStyle=`rgb(${(k+1)*28},0,0)`;m.lineWidth=168-k*17;for(const q of trails){m.beginPath();q.forEach(([X,Y],i)=>i?m.lineTo(X,Y):m.moveTo(X,Y));m.stroke()}}
+yield;const tr=m.getImageData(0,0,M.width,M.height).data,MW=M.width,MH=M.height;
+yield;const dep=new Float32Array(GC*GR).fill(99);{const q=[];for(let n=0;n<GC*GR;n++)if(RM.grid[n]||W.low?.[n]||W.wet((n%GC+.5)*TS,((n/GC|0)+.5)*TS)<1.2){dep[n]=0;q.push(n)}for(let e=0;e<q.length;e++){const i=q[e]%GC,j=q[e]/GC|0;for(let b=-1;b<2;b++)for(let a=-1;a<2;a++){const I=i+a,J=j+b,n=J*GC+I;if(I<0||J<0||I>=GC||J>=GR)continue;const d=dep[q[e]]+(a&&b?1.4:1);if(d<dep[n]-.01){dep[n]=d;q.push(n)}}}}
+/* small blocked cells inside a clearing should not darken the ground */
+const lit=Float32Array.from(RM.soft);for(let n=0;n<lit.length;n++)if(W.low?.[n])lit[n]=1;for(const o of W.lone){const i=Math.round(o.x/TS)-1,j=Math.round((o.y-20)/TS)-1;for(let b=-1;b<3;b++)for(let a=-1;a<3;a++){const n=(j+b)*GC+i+a;lit[n]=Math.max(lit[n],a>=0&&a<2&&b>=0&&b<2?.8:.7);dep[n]=0}}
+const layer=()=>{const L=document.createElement('canvas');L.width=lw;L.height=lh;const q=L.getContext('2d');return{L,q,I:q.createImageData(lw,lh)}},LS=layer(),LA=layer(),LB=layer(),LW=A.wet?layer():null,sd=R()*100;
+for(let y=0;y<lh;y++){if(y%5==0)yield;const Y=(y+.5)*Q;for(let X=0;X<lw;X++){const px=(X+.5)*Q,n=(y*lw+X)*4+3,n1=vn(X/19+sd,y/15),n3=vn(X/5.3,y/4.7+sd),fl=field(lit,px,Y),de=field(dep,px,Y);
+const dv=tr[(Math.min(MH-1,y>>1)*MW+Math.min(MW-1,X>>1))*4]/255+(n1-.5)*.5+(n3-.5)*.22,wt=A.wet?W.wet(px,Y)+(n3-.5)*.09:9;let l=1;
+if(wt<1){LW.I.data[n]=255;l=wt>.93?(A.hot?1:.5):1}else if(wt<1.13)l=A.hot?.55:.5+(wt-1)*2;
+else if(dv>.5){LA.I.data[n]=255;if(dv>.62)LB.I.data[n]=255;l=dv<.535?.5:dv<.57?.8:1}else if(dv>.46)l=.7;
+if(fl<.5&&wt>1.1)l*=Math.max(.1,.68-de*.17);else if(fl<.62&&wt>1.1)l*=.86;LS.I.data[n]=255*(1-l)}}
+const T=document.createElement('canvas');T.width=w;T.height=h;const t=T.getContext('2d');t.imageSmoothingEnabled=false;
+const lay=(L,k)=>{L.q.putImageData(L.I,0,0);t.globalCompositeOperation='source-over';t.clearRect(0,0,w,h);t.fillStyle=patOf(t,k);t.fillRect(0,0,w,h);t.globalCompositeOperation='destination-in';t.drawImage(L.L,0,0,w,h);g.drawImage(T,0,0)};
+yield;lay(LA,A.trail);yield;if(A.stones)lay(LB,A.stones);yield;if(LW)lay(LW,A.liquid);yield;LS.q.putImageData(LS.I,0,0);
+yield;g.save();g.scale(1/P,1/P);for(const[k,X,Y]of W.decals||[]){const q=sprOf(k)[1];spr(g,k,Math.round(X-q[2]*P/2),Math.round(Y-q[3]*P/2),P,.95)}
+g.restore();if(A.tint){g.globalCompositeOperation='multiply';g.fillStyle=A.tint;g.fillRect(0,0,w,h);g.globalCompositeOperation='source-over'}g.drawImage(LS.L,0,0,w,h);
+const BC=A.bridge||['#4a3524','#5a412b','#664b32','#7d5e40','#140d09'];
+for(const o of W.bridges){const X=Math.round((o.x-o.w)/P),Y=Math.round((o.y-o.h)/P),bw=Math.round(o.w*2/P),bh=Math.round(o.h*2/P);g.fillStyle='#0009';g.fillRect(X+2,Y+bh,bw-4,9);g.fillStyle=BC[4];g.fillRect(X-2,Y-2,bw+4,bh+4);for(let i=0;i<bw;i+=10){g.fillStyle=BC[R()*3|0];g.fillRect(X+i,Y+(R()*3|0),9,bh-(R()*3|0));g.fillStyle=BC[3];g.fillRect(X+i,Y+2,1,bh-5);g.fillStyle='#0005';for(let z=0;z<4;z++)g.fillRect(X+i+2+(R()*6|0),Y+5+(R()*(bh-12)|0),1,3+(R()*8|0))}for(const e of[0,bh-7]){g.fillStyle=BC[4];g.fillRect(X-4,Y+e-1,bw+8,9);g.fillStyle=BC[1];g.fillRect(X-3,Y+e,bw+6,6);g.fillStyle=BC[3];g.fillRect(X-3,Y+e,bw+6,2)}}
+/* what stands around the edges */
+W.trees=[];const F=W.front,free2=(X,Y,r)=>!W.trees.some(o=>Math.hypot(o.x-X,(o.y-Y)*1.35)<r),add=(q,X,Y)=>{const k=Array.isArray(q)?q[0]:q,z=(Array.isArray(q)?q[1]:1)*(.93+R()*.16);W.trees.push({k,x:X,y:Y,z,f:R()<.5,lit:Array.isArray(q)?q[2]:0,lift:Array.isArray(q)?q[3]:0,big:240})},ow=A.exitWave==wave?150:96,onOut=(X,Y)=>RM.seamN&&Y<RM.top+30&&Math.abs(X-door.x)<118||RM.seamS&&(Y>=RM.h||Y>RM.h-420&&Math.abs(X-RM.back.x)<112)||Y<RM.top+50&&Y>RM.top-(A.exitWave==wave?60:420)&&Math.abs(X-door.x)<ow+(RM.top-Y)*.06;
+for(const o of W.lone)add(pickOf(A.lone||A.tall),o.x,o.y);
+for(let Y=40;Y<RM.h+130;Y+=40)for(let X=10+(Y/40%2)*30;X<RM.w;X+=58){if(X<41)yield;const a=X+(R()-.5)*34,b=Y+(R()-.5)*22,i=Math.max(0,Math.min(GC-1,Math.floor(a/TS))),j=Math.max(0,Math.min(GR-1,Math.floor(b/TS))),d=b>=RM.h?3:dep[j*GC+i];if(d<.9||A.wet&&W.wet(a,b)<1.35||onOut(a,b)||F&&Math.abs(a-F.x)<F.w/2+50&&b<F.y+70&&b>F.y-330||W.bridges.some(o=>Math.abs(a-o.x)<o.w+75&&b>o.y-o.h-20&&b<o.y+o.h+175))continue;
+let up=9;for(let e=0;e<5;e++)if(j-e>=0&&RM.grid[(j-e)*GC+i]){up=e;break}
+if(field(RM.soft,a,b)>.3||field(RM.soft,a-26,b)>.46||field(RM.soft,a+26,b)>.46)continue;
+if(up<=1){if(R()<.62&&free2(a,b,46))add(pickOf(A.short),a,b)}else if(d<1.5&&R()<.4){if(free2(a,b,44))add(pickOf(A.short),a,b)}else if(free2(a,b,up<=2?70:A.gap||58))add(up<=2&&R()<.5?pickOf(A.short):pickOf(A.tall),a,b)}
+W.trees.push(...(W.extra||[]));if(F)W.trees.push({k:F.k,x:F.x,y:F.y,z:1,wall:1,big:420});RM.props=W.trees;
+W.small=[];if(A.blade)for(let k=0;k<230;k++){const X=R()*RM.w,Y=R()*RM.h;if(stands(X,Y,18)&&!(A.wet&&W.wet(X,Y)<1.3))W.small.push({x:X,y:Y,s:R()*7})}
+W.flies=Array.from({length:A.motes?90:0},()=>({x:R()*RM.w,y:R()*RM.h,s:R()*9}));W.lamps=[];W.pads=[]}
+function* paintInG(){yield;const A=RM.area,N=RM.nave,P=WZ,c=document.createElement('canvas'),{floor,edge}=yield* shapesG(),B=N.base;c.width=RM.w/P;c.height=RM.h/P;RM.bg=c;RM.floorPath=floor;RM.edgePath=edge;yield;
+const wait=[NIM,...Object.values(SHEETS)].find(i=>!i.width);if(wait){wait.addEventListener('load',()=>{if(RM.bg===c)0},{once:true});return}
+const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.scale(1/P,1/P);const put=(k,X,Y,z=1)=>spr(g,k,X,Y,P*z),is=(i,j)=>i>=0&&j>=0&&i<GC&&j<GR&&B[j*GC+i],cells=f=>{for(let j=0;j<GR;j++)for(let i=0;i<GC;i++)if(is(i,j))f(i,j)};
+g.fillStyle=A.void||'#08070a';g.fillRect(0,0,RM.w,RM.h);const rim=A.rim;
+cells((i,j)=>{g.fillStyle=rim[0];g.fillRect(i*TS-21,j*TS-6,TS+42,TS+30)});cells((i,j)=>{g.fillStyle=rim[1];g.fillRect(i*TS-9,j*TS,TS+18,TS+12)});cells((i,j)=>{g.fillStyle=rim[2];g.fillRect(i*TS-3,j*TS,TS+6,TS+4)});
+g.save();const F=new Path2D();cells((i,j)=>F.rect(i*TS,j*TS,TS,TS));g.clip(F);for(let Y=0;Y<RM.h;Y+=72)for(let X=0;X<RM.w;X+=72)put(R()<.045?pickOf(A.floorRare):pickOf(A.floor),X,Y);
+if(A.carpet)for(const[X,a,b]of N.carpets){const q=AK[A.carpet][1];for(let Y=a;Y<b;Y+=q[3]*P){const hh=Math.min(q[3]*P,b-Y);g.drawImage(AK[A.carpet][0],q[0],q[1],q[2],hh/P,Math.round(X-q[2]*P/2),Y,q[2]*P,hh)}}
+for(const[k,X,Y]of N.decals){const q=sprOf(k)[1];put(k,Math.round(X-q[2]*P/2),Math.round(Y-q[3]*P/2))}g.restore();
+yield;const WH=150;for(let j=4;j<GR;j++)for(let i=0;i<GC;i++){if(!is(i,j)||is(i,j-1)||(is(i-1,j)&&!is(i-1,j-1)))continue;let e=i;while(is(e,j)&&!is(e,j-1))e++;let n=0;while(n<4){let q=true;for(let a=i;a<e;a++)if(is(a,j-1-n))q=false;if(!q)break;n++}
+const X0=i*TS,X1=e*TS,YB=j*TS,H=Math.min(WH,n*TS-4),L=X1-X0;g.save();g.beginPath();g.rect(X0,YB-H,L,H);g.clip();let last='';for(let X=X0;X<X1;X+=72){let k;do k=X+72>X1||R()<.3?pickOf(A.wall):pickOf(A.wallRich);while(k==last&&A.wallRich.length>1&&k!=A.wall[0]);last=k;put(k,X,YB-WH)}
+const sh=g.createLinearGradient(0,YB-H,0,YB);sh.addColorStop(0,'#0006');sh.addColorStop(.35,'#0000');sh.addColorStop(1,'#0005');g.fillStyle=sh;g.fillRect(X0,YB-H,L,H);g.restore();
+if(H>120){const cnt=Math.max(1,Math.round(L/300));for(let q=0;q<cnt;q++){const X=X0+L*(q+.5)/cnt+(cnt>1?0:L*.2);if(!N.used.some(u=>u[2]==j&&X+20>u[0]*TS&&X-20<u[1]*TS)&&Math.abs(X-RM.door.x)>110||Math.abs(YB-RM.top)>TS)RM.torches.push({x:X,y:YB-84})}}
+g.fillStyle=rim[3];g.fillRect(X0-9,YB-H-9,L+18,9);g.fillStyle=rim[1];g.fillRect(X0-9,YB-H-3,L+18,6);g.fillStyle='#0b0a0c';g.fillRect(X0-9,YB-H-12,L+18,3);
+const q=g.createLinearGradient(0,YB,0,YB+54);q.addColorStop(0,'#000a');q.addColorStop(1,'#0000');g.fillStyle=q;g.fillRect(X0,YB,L,54)}
+yield;g.save();g.clip(F);if(A.tint){g.globalCompositeOperation='multiply';g.fillStyle=A.tint;g.fillRect(0,0,RM.w,RM.h)}g.globalCompositeOperation='lighter';g.fillStyle=A.lift||'#070605';g.fillRect(0,0,RM.w,RM.h);for(const o of RM.torches){const q=g.createRadialGradient(o.x,o.y+90,0,o.x,o.y+90,230);q.addColorStop(0,A.pool||'#ff9a3a26');q.addColorStop(1,'#0000');g.fillStyle=q;g.fillRect(o.x-230,o.y-140,460,460)}
+g.globalCompositeOperation='source-over';g.lineJoin='round';for(const[lw,a]of[[60,'#0002'],[30,'#0003'],[12,'#0004']]){g.strokeStyle=a;g.lineWidth=lw;g.stroke(edge)}g.restore()}
+function* paintNaveG(){yield;const N=RM.nave,P=WZ,c=document.createElement('canvas'),{floor,edge}=yield* shapesG(),B=N.base;c.width=RM.w/P;c.height=RM.h/P;RM.bg=c;RM.floorPath=floor;RM.edgePath=edge;yield;if(!NIM.width){NIM.addEventListener('load',()=>{if(RM.bg===c)0},{once:true});return}
+const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.scale(1/P,1/P);const put=(k,X,Y,z=1)=>{const[a,b,w,h]=ND[k];g.drawImage(NIM,a,b,w,h,X,Y,w*P*z,h*P*z)},is=(i,j)=>i>=0&&j>=0&&i<GC&&j<GR&&B[j*GC+i],any=a=>a[R()*a.length|0];
+g.fillStyle='#08070a';g.fillRect(0,0,RM.w,RM.h);
+/* the thickness of the walls, seen from above */
+for(let j=0;j<GR;j++)for(let i=0;i<GC;i++)if(is(i,j)){g.fillStyle='#24221f';g.fillRect(i*TS-21,j*TS-6,TS+42,TS+30)}
+for(let j=0;j<GR;j++)for(let i=0;i<GC;i++)if(is(i,j)){g.fillStyle='#6b6452';g.fillRect(i*TS-9,j*TS,TS+18,TS+12)}for(let j=0;j<GR;j++)for(let i=0;i<GC;i++)if(is(i,j)){g.fillStyle='#15130f';g.fillRect(i*TS-3,j*TS,TS+6,TS+4)}
+/* paving */
+g.save();const F=new Path2D();for(let j=0;j<GR;j++)for(let i=0;i<GC;i++)if(is(i,j))F.rect(i*TS,j*TS,TS,TS);g.clip(F);for(let Y=0;Y<RM.h;Y+=87)for(let X=0;X<RM.w;X+=87)put(R()<.05?'x'+(R()*5|0):'f'+(R()*11|0),X,Y);
+g.globalCompositeOperation='lighter';g.fillStyle='#211d1a';g.fillRect(0,0,RM.w,RM.h);g.globalCompositeOperation='source-over';
+for(const[X,a,b]of N.carpets){const[u,v,w,h]=ND.carp;for(let Y=a;Y<b;Y+=h*P){const q=Math.min(h*P,b-Y);g.drawImage(NIM,u,v,w,q/P,Math.round(X-w*P/2),Y,w*P,q)}g.fillStyle='#0006';g.fillRect(X-w*P/2,b-4,w*P,4)}
+for(const[k,X,Y]of N.decals)put(k,Math.round(X-ND[k][2]*P/2),Math.round(Y-ND[k][3]*P/2));g.restore();
+yield;
+const glass=Object.keys(WINC).filter(k=>k!='rose');for(let j=4;j<GR;j++)for(let i=0;i<GC;i++){if(!is(i,j)||is(i,j-1)||(is(i-1,j)&&!is(i-1,j-1)))continue;let e=i;while(is(e,j)&&!is(e,j-1))e++;let n=0;while(n<4){let q=true;for(let a=i;a<e;a++)if(is(a,j-1-n))q=false;if(!q)break;n++}
+const X0=i*TS,X1=e*TS,YB=j*TS,H=Math.min(186,n*TS-4);g.save();g.beginPath();g.rect(X0,YB-H,X1-X0,H);g.clip();for(let X=X0;X<X1;X+=87)put('wall'+(R()*4|0),X,YB-186);g.globalCompositeOperation='lighter';g.fillStyle='#12100c';g.fillRect(X0,YB-H,X1-X0,H);g.globalCompositeOperation='source-over';const sh=g.createLinearGradient(0,YB-H,0,YB);sh.addColorStop(0,'#0008');sh.addColorStop(.4,'#0000');sh.addColorStop(1,'#0005');g.fillStyle=sh;g.fillRect(X0,YB-H,X1-X0,H);
+const free=(a,b)=>!N.used.some(u=>u[2]==j&&b>u[0]*TS&&a<u[1]*TS)&&!(Math.abs(YB-RM.top)<TS&&b>RM.door.x-120&&a<RM.door.x+120),L=X1-X0,cnt=Math.floor(L/196);
+if(H>180&&cnt)for(let q=0;q<cnt;q++){const X=X0+L*(q+.5)/cnt;if(!free(X-46,X+46))continue;const k=any(glass);put(k,Math.round(X-ND[k][2]*.6*1.05),YB-172,.84);N.wins.push({x:X,y:YB,c:WINC[k]})}
+if(H>180)for(let q=0;q<=cnt;q++){const X=Math.max(X0,Math.min(X1-63,X0+L*q/Math.max(1,cnt)-31));if(free(X,X+63)){put('pil',Math.round(X),YB-186);if(cnt&&q%2==(cnt>2?1:0))RM.torches.push({x:X+31,y:YB-104})}}
+g.restore();g.fillStyle='#8a8068';g.fillRect(X0-9,YB-H-9,X1-X0+18,9);g.fillStyle='#4a4538';g.fillRect(X0-9,YB-H-3,X1-X0+18,6);g.fillStyle='#0b0a0c';g.fillRect(X0-9,YB-H-12,X1-X0+18,3);
+const q=g.createLinearGradient(0,YB,0,YB+54);q.addColorStop(0,'#000a');q.addColorStop(1,'#0000');g.fillStyle=q;g.fillRect(X0,YB,X1-X0,54)}
+yield;
+g.save();g.clip(F);g.globalCompositeOperation='lighter';for(const w of N.wins){const q=g.createLinearGradient(0,w.y,0,w.y+250);q.addColorStop(0,w.c+'00');q.addColorStop(.18,w.c+'66');q.addColorStop(1,w.c+'00');g.fillStyle=q;g.beginPath();g.moveTo(w.x-32,w.y);g.lineTo(w.x+32,w.y);g.lineTo(w.x+112,w.y+250);g.lineTo(w.x+8,w.y+250);g.fill()}
+g.globalCompositeOperation='source-over';g.lineJoin='round';for(const[lw,a]of[[60,'#0002'],[30,'#0003'],[12,'#0004']]){g.strokeStyle=a;g.lineWidth=lw;g.stroke(edge)}g.restore()}
+
 </script></body></html>

@@ -14,19 +14,55 @@ const bossWave=w=>w%5==0||w==LASTW;
 let TRAVEL=false,moving=false;
 const veil=document.createElement('div');veil.id='veil';document.body.append(veil);
 /* keep what happened in a place */
-function keepZone(o){ZS.set(o.wave,{hero:saveKey,en:o.en.filter(e=>e.hp>0),drops:o.drops,corpses:o.corpses,CHEST:o.CHEST,finds:o.RM.finds,seen:o.RM.seen,total:o.RM.total,q:o.RM.qdone,boss:o.RM.bossDone})}
+function keepZone(o){const Z=LIVE.get(o.wave);if(Z&&Z.RM===o.RM){Z.en=o.en.filter(e=>e.hp>0);Z.drops=o.drops;Z.corpses=o.corpses;Z.CHEST=o.CHEST}else ZS.set(o.wave,{hero:saveKey,en:o.en.filter(e=>e.hp>0),drops:o.drops,corpses:o.corpses,CHEST:o.CHEST,finds:o.RM.finds,seen:o.RM.seen,total:o.RM.total,q:o.RM.qdone,boss:o.RM.bossDone})}
 const keepHere=()=>{if(WORLD&&RM&&!inTown)keepZone({wave,en,drops,corpses,CHEST,RM})};
-/* fade out, change the place, fade in */
-function fade(f){if(moving)return;moving=true;run=0;joy=null;keys={};noWay();MOUSE.down=false;veil.className='on';setTimeout(()=>{try{f()}finally{requestAnimationFrame(()=>requestAnimationFrame(()=>{veil.className='';moving=false}))}},260)}
-function arrive(w,how){const w0=wd(),fresh=!WORLD;TRAVEL=true;RNG=seeded(w0.seed+w*7919);try{if(fresh)enter(w);else{wave=w;spawn()}}finally{RNG=Math.random;TRAVEL=false}
-const z=ZS.get(w),old=z&&z.hero==saveKey;if(old){en=z.en;drops=z.drops;corpses=z.corpses;CHEST=z.CHEST;if(CHEST)CHEST={...CHEST,bg:RM.bg};if(z.finds)RM.finds=z.finds;RM.total=z.total;RM.qdone=z.q;RM.bossDone=z.boss}
-/* the way back, and the waypoint */
-if(!RM.back){const s={x:p.x,y:p.y};RM.back={x:s.x,y:s.y+46};if(blocked(RM.back))RM.back={...s};RM.back.dn=1;RM.start=RM.start||s}
-if(WPW.includes(w))RM.wp=wpSpot();
-if(how=='back'){const d=RM.grid?RM.door:{x:RM.w/2,y:70};p.x=d.x;p.y=d.y+(RM.grid?74:80)}else if(how=='wp'&&RM.wp){p.x=RM.wp.x;p.y=RM.wp.y+44}else if(RM.back.south){p.x=RM.back.x;p.y=RM.back.y-86}else if(RM.grid){p.x=RM.back.x;p.y=RM.back.y+60}
-p.map=RM;p.gx=null;fix(p,14);for(const m of mins){m.x=p.x;m.y=p.y;m.gx=null}RM.arm=0;
-if(RM.grid){reveal();if(old&&z.seen){RM.seen.set(z.seen);RM.fogAt=null}}
-w0.deep=Math.max(w0.deep,w);inTown=false;run=1;$('menu').style.display='none';if(how!='fwd'&&how!='wp'){areaCard.className=''}save()}
+/* a door between two different places: a blink, not a loading screen, because the next place is ready */
+function fade(f){if(moving)return;moving=true;run=0;joy=null;keys={};noWay();MOUSE.down=false;veil.className='on';setTimeout(()=>{try{f()}finally{requestAnimationFrame(()=>{veil.className='';moving=false})}},110)}
+
+/* ---------- places are made ahead of time, a little every frame ---------- */
+const LIVE=new Map();let PREP=false,GHOST=0;
+const isArena=w=>w%15==0||w>=LASTW,seamless=w=>w>=1&&w<75&&!isArena(w)&&!isArena(w+1)&&areaTitle(w)==areaTitle(w+1);
+/* called while a map is being made: open the way through to the map north and south of it */
+function seams(){RM.seamS=seamless(wave-1);RM.seamN=seamless(wave);const d=RM.door,i=Math.floor(d.x/TS),B=RM.nave?.base,set=(j,a)=>{const n=j*GC+i+a;RM.grid[n]=1;RM.soft[n]=1;if(B)B[n]=1};RM.gate={x:d.x,y:d.y};
+if(RM.seamN){for(let j=0;j<=Math.floor((RM.top+30)/TS)&&j<GR;j++)for(let a=-1;a<=1;a++)set(j,a);RM.door={x:(i+.5)*TS,y:26}}
+if(RM.back?.south){const k=Math.floor(RM.back.x/TS);if(RM.seamS)for(let j=GR-6;j<GR;j++)for(let a=-1;a<=1;a++){const n=j*GC+k+a;RM.grid[n]=1;RM.soft[n]=1;if(B)B[n]=1}}}
+/* run something as if another place were the current one */
+function inZone(Z,f,ox=0,oy=0){const k=[RM,en,drops,corpses,CHEST,zones,wave,open,eb,hz,mins,sh,ROCK,SPK,AN,AREA];RM=Z.RM;en=Z.en;drops=Z.drops;corpses=Z.corpses;CHEST=Z.CHEST;zones=[];wave=Z.w;open=!Z.en.some(e=>e.b&&!e.lair&&!e.sum&&e.hp>0);eb=[];hz=[];mins=[];sh=[];ROCK=[];SPK=[];AN=[];AREA=RM.area;p.x-=ox;p.y-=oy;GHOST++;
+try{return f()}finally{GHOST--;p.x+=ox;p.y+=oy;[RM,en,drops,corpses,CHEST,zones,wave,open,eb,hz,mins,sh,ROCK,SPK,AN,AREA]=k}}
+function makeZone(w){const Z={w,hero:saveKey,rng:seeded(wd().seed+w*7919),en:[],drops:[],corpses:[],CHEST:null},k=[RM,en,drops,corpses,CHEST,zones,wave,open,eb,hz,mins,sh,fx,ROCK,SPK,AN,AREA,glide,msg,msgT,WORLD,practice,FL],P0={...p},G0=[RNG,PREP];
+PREP=true;WORLD=true;practice=false;FL=null;wave=w;mins=[];AREA=null;RNG=Z.rng;try{spawn();Z.RM=RM;Z.en=en;Z.at={x:p.x,y:p.y};
+if(!RM.back){const s=Z.at;RM.back={x:s.x,y:s.y+46};if(blocked(RM.back))RM.back={...s};RM.back.dn=1}if(WPW.includes(w))RM.wp=wpSpot()}finally{[RNG,PREP]=G0;[RM,en,drops,corpses,CHEST,zones,wave,open,eb,hz,mins,sh,fx,ROCK,SPK,AN,AREA,glide,msg,msgT,WORLD,practice,FL]=k;for(const q in p)if(!(q in P0))delete p[q];const m=p.map;Object.assign(p,P0);p.map=m}
+Z.RM.nb={};if(!Z.RM.job)Z.ready=true;
+const o=ZS.get(w);if(o&&o.hero==saveKey){Z.en=o.en;Z.drops=o.drops;Z.corpses=o.corpses;for(const e of Z.en){e.map=Z.RM}if(o.finds)Z.RM.finds=o.finds;Z.RM.total=o.total;Z.RM.qdone=o.q;Z.RM.bossDone=o.boss;Z.oldSeen=o.seen}
+LIVE.set(w,Z);const n=LIVE.get(w+1),s=LIVE.get(w-1);if(n)link(Z,n);if(s)link(s,Z);return Z}
+/* where the northern map lies, measured from the southern one */
+function link(A,B){if(!seamless(A.w)||!B.RM.back?.south)return;const ox=A.RM.door.x-B.RM.back.x,oy=-A.RM.h;A.RM.nb.n={Z:B,ox,oy};B.RM.nb.s={Z:A,ox:-ox,oy:A.RM.h}}
+/* paint a place for so many milliseconds */
+function work(Z,ms){if(Z.ready)return;const k=[RM,wave,RNG,AREA],t=performance.now();RM=Z.RM;wave=Z.w;RNG=Z.rng;AREA=RM.area;const b0=RM.bg;try{do{if(Z.RM.job.next().done){Z.ready=true;Z.RM.job=null;break}}while(performance.now()-t<ms)}finally{[RM,wave,RNG,AREA]=k}if(Z.ready&&Z.CHEST)Z.CHEST.bg=Z.RM.bg}
+const ready=w=>{const Z=LIVE.get(w)||makeZone(w);work(Z,1e9);return Z};
+function dropZone(w){const Z=LIVE.get(w);if(!Z)return;ZS.set(w,{hero:Z.hero,en:Z.en.filter(e=>e.hp>0),drops:Z.drops,corpses:[],finds:Z.RM.finds,seen:Z.RM.seen,total:Z.RM.total,q:Z.RM.qdone,boss:Z.RM.bossDone});if(TPR&&TPR.map===Z.RM&&!HOLD){if(!TPR.free)tpRefund();TPR=null}for(const q of LIVE.values()){if(q.RM.nb.n?.Z===Z)delete q.RM.nb.n;if(q.RM.nb.s?.Z===Z)delete q.RM.nb.s}LIVE.delete(w)}
+/* every frame: get the neighbours ready, nearest need first */
+let zoneAge=0;function tend(dt){zoneAge+=dt;for(const[w,Z]of LIVE)if(Z.hero!=saveKey)LIVE.delete(w);if(inTown){if(!HOLD&&p.x>1180&&zoneAge>.6)work(LIVE.get(1)||makeZone(1),6);return}if(!WORLD||zoneAge<.8)return;
+for(const w of[...LIVE.keys()])if(Math.abs(w-wave)>1)dropZone(w);
+const want=[];if(wave<LASTW)want.push(wave+1);if(wave>1)want.push(wave-1);if(RM.seamS&&p.y>RM.h-1500)want.reverse();
+for(const w of want){const Z=LIVE.get(w);if(!Z){makeZone(w);return}if(!Z.ready){const near2=w>wave?RM.seamN&&p.y<1500:RM.seamS&&p.y>RM.h-1500;work(Z,near2?11:5);return}}}
+const viewH=()=>innerHeight/2/Math.max(.65,Math.min(1,innerHeight/520))+270;
+/* never let him see or step on ground that is not there yet */
+function mustHave(){if(!WORLD||inTown)return;if(RM.seamN&&p.y<viewH()&&!RM.nb.n?.Z.ready)ready(wave+1);if(RM.seamS&&p.y>RM.h-viewH()&&!RM.nb.s?.Z.ready)ready(wave-1)}
+const nbs=()=>{const o=[];if(!WORLD||inTown||GHOST||!RM.nb)return o;const n=RM.nb.n,s=RM.nb.s;if(n?.Z.ready&&p.y<viewH())o.push(n);if(s?.Z.ready&&p.y>RM.h-viewH())o.push(s);return o};
+/* make a place the current one */
+function wear(Z){RM=Z.RM;en=Z.en;drops=Z.drops;corpses=Z.corpses;CHEST=Z.CHEST;wave=Z.w;AREA=RM.area;WORLD=true;inTown=false;practice=false;FL=null;zoneAge=0;p.map=RM;Z.seen=1}
+function firstLook(Z){if(!RM.grid)return;reveal();if(Z.oldSeen){RM.seen.set(Z.oldSeen);Z.oldSeen=null;RM.fogAt=null}}
+function arrive(w,how){const fresh=!WORLD,Z=ready(w),w0=wd();if(fresh){reset0();Object.assign(p,{hp:maxHp(),r:cls=='Barbarian'?40:100,atk:0,buff:0,spin:0,ham:0});p.stock=null;p.dying=p.atkT=p.castT=p.hurtT=0}else clearFx();
+wear(Z);eb=[];hz=[];sh=[];fx=[];zones=[];open=true;p.x=Z.at.x;p.y=Z.at.y;p.root=p.slow=0;
+if(how=='back'){const d=RM.grid?RM.gate:{x:RM.w/2,y:70};p.x=d.x;p.y=d.y+(RM.grid?74:80)}else if(how=='wp'&&RM.wp){p.x=RM.wp.x;p.y=RM.wp.y+44}else if(RM.back.south){p.x=RM.back.x;p.y=RM.back.y-86}else if(RM.grid){p.x=RM.back.x;p.y=RM.back.y+60}
+p.gx=null;fix(p,14);for(const m of mins){m.x=p.x;m.y=p.y;m.gx=null}RM.arm=0;firstLook(Z);w0.deep=Math.max(w0.deep,w);run=1;$('menu').style.display='none';areaCard.className='';if(how=='fwd'||how=='wp'){if(STORY[w])showCard();else say(bossWave(w)&&en.some(e=>e.b)?NAMES[en.find(e=>e.b).type]:areaTitle(w)+', wave '+w)}save()}
+/* walking over the line: nothing on screen moves, only the numbers underneath change */
+function cross(nb){const old=RM,{Z,ox,oy}=nb;const me=LIVE.get(wave),come=en.filter(e=>e.hp>0&&!e.b&&!e.idle&&D(e,p)<1100);me.en=en.filter(e=>!come.includes(e));me.drops=drops;me.corpses=corpses;me.CHEST=CHEST;
+const mv=o=>{if(!o||o.x==null)return;o.x-=ox;o.y-=oy;if(o.x2!=null){o.x2-=ox;o.y2-=oy}if(o.gx!=null){o.gx-=ox;o.gy-=oy}if(o.lx!=null){o.lx-=ox;o.ly-=oy}if(o.map===old)o.map=Z.RM},done=new Set(),each=L=>{for(const o of L||[])if(o&&!done.has(o)){done.add(o);mv(o)}},one=o=>{if(o&&!done.has(o)){done.add(o);if(o.x!=null)mv(o);else if(o.map===old)o.map=Z.RM}};
+each(come);each(mins);for(const L of[eb,hz,sh,fx,zones,AN,ROCK,SPK,ZN,FLY])each(L);each(p.ghosts);one(glide);one(STORM);if(STORM){each(STORM.pits);one(STORM.last)}one(ANGEL);one(HEAVEN);one(ANC);one(DEATH);one(p);
+if(WAY){WAY.map=Z.RM;const w=new Set([...WAY.pts,WAY.to]);w.forEach(o=>{o.x-=ox;o.y-=oy});WAY.x-=ox;WAY.y-=oy}if(tpTap)tpTap=null;wpGo=0;
+wear(Z);en.push(...come);VMAP=RM;flow=null;firstLook(Z);for(const o of come){o.pack=-1}wd().deep=Math.max(wd().deep,wave);bank(1);say(bossWave(wave)&&en.some(e=>e.b)?NAMES[en.find(e=>e.b).type]:areaTitle(wave)+', wave '+wave);RM.arm=1}
 function goZone(w,how='fwd'){fade(()=>{keepHere();if(!inTown&&!practice)bank(1);arrive(w,how)})}
 function walkHome(note,at){fade(()=>{keepHere();bank(1);if(at)tpos={x:at[0],y:at[1]};reset0();town(note)})}
 /* a free spot for the waypoint, beside where you come in */
@@ -34,18 +70,19 @@ function wpSpot(){const s=RM.grid?RM.start:{x:p.x,y:p.y};for(const r of[150,120,
 /* the map makers: come in from the south, leave to the north */
 const southWay=(g,soft,i,j)=>{for(let y=j;y<GR-2;y++)for(let a=-1;a<=1;a++){g[y*GC+i+a]=1;if(soft)soft[y*GC+i+a]=1}};
 /* every step in the world */
-{const u0=update;update=function(dt){if(WORLD&&p.dying>0&&!RM.lost){RM.lost=1;keepHere()}u0(dt);if(!run||moving||!p)return;
+{const u0=update;update=function(dt){if(p&&run&&!moving){tend(dt);mustHave()}if(WORLD&&!inTown){RM.lost=p.dying>0;if(RM.lost)keepHere()}u0(dt);if(!run||moving||!p)return;
 if(inTown){if(p.x>1496&&p.y>770)goZone(1);return}
 if(!WORLD||p.dying>0||p.hp<=0)return;
-const boss=bossWave(wave)&&en.find(e=>e.b&&!e.lair&&!e.sum),n=leftToKill();open=!boss;
+const boss=bossWave(wave)&&en.find(e=>e.b&&!e.lair&&!e.sum),n=leftToKill();open=!boss;RM.lock=boss&&RM.seamN?RM.top:0;
+if(RM.seamN&&!boss&&p.y<-24&&RM.nb.n)return cross(RM.nb.n);if(RM.seamS&&p.y>RM.h+24&&RM.nb.s)return cross(RM.nb.s);if(boss&&RM.seamN&&Math.hypot(p.x-RM.gate.x,p.y-RM.gate.y)<80&&msgT<=0)say('Defeat '+NAMES[boss.type]+' to pass');
 if(bossWave(wave)&&!boss&&!RM.bossDone){RM.bossDone=1;p.best=Math.max(p.best,Math.floor(Math.min(wave,75)/5)*5);p.hp=Math.min(maxHp(),p.hp+maxHp()*.25);if(!RM.qdone){RM.qdone=1;questEvent('clear')}say(wave==LASTW?'It is over. Walk out, the town is safe':'The way on is open');save()}
 if(!RM.qdone&&RM.total&&n<=doorAt()){RM.qdone=1;p.hp=Math.min(maxHp(),p.hp+maxHp()*.25);questEvent('clear')}
 const dn=RM.grid?Math.hypot(p.x-RM.door.x,p.y-RM.door.y):p.y<90&&Math.abs(p.x-RM.w/2)<50?0:999,db=Math.hypot(p.x-RM.back.x,p.y-RM.back.y);
 if(db>105&&dn>70)RM.arm=1;
 if(RM.wp){const w=RM.wp,d=Math.hypot(p.x-w.x,p.y-w.y);if(d<64&&!wd().wps.includes(wave)){wd().wps.push(wave);bank(1);sfx('legend');anim('flash2',{x:w.x,y:w.y-10,r:150,c:'#4aa0ff',d:.7});say('Waypoint found. You can come back here from town')}
 if(wpGo&&d<60){wpGo=0;return wpMenu()}if(wpGo&&!WAY)wpGo=0}
-if(dn<46){if(open)return wave>=LASTW?walkHome('The town is safe. For now.'):goZone(wave+1);if(msgT<=0)say('Defeat '+NAMES[boss.type]+' to pass')}
-if(RM.arm&&db<40)return wave==1?walkHome('Home again.',[1440,838]):goZone(wave-1,'back')}}
+if(dn<46&&!RM.seamN){if(open)return wave>=LASTW?walkHome('The town is safe. For now.'):goZone(wave+1);if(msgT<=0)say('Defeat '+NAMES[boss.type]+' to pass')}
+if(RM.arm&&db<40&&!RM.seamS)return wave==1?walkHome('Home again.',[1440,838]):goZone(wave-1,'back')}}
 /* dying in the world: the place keeps what is left in it */
 {const e0=enter;enter=function(w,test){WORLD=TRAVEL;if(!TRAVEL)TPR=null;e0(w,test)};const f0=enterFloor;enterFloor=function(...a){WORLD=false;f0(...a)};const t0=town;town=function(n){if(HOLD&&inTown&&!n)return t0(n);WORLD=false;areaCard.className='';t0(n)};
 const l0=tpLeave;tpLeave=function(){const w=WORLD;l0();areaCard.className='';HOLD.world=w;HOLD.CHEST=CHEST;WORLD=false};const r0=tpReturn;tpReturn=function(){const w=HOLD?.world;r0();WORLD=!!w;if(w)RM.arm=0};
@@ -67,10 +104,10 @@ const G=[];for(const k of['g0','cob','dirt']){g.clearRect(0,0,130,80);pat(k);G.p
 x.font="22px 'Grenze Gotisch',serif";x.textAlign='center';x.lineWidth=5;x.strokeStyle='#0c0810';x.fillStyle='#ffe2a0';x.strokeText('To the Gloomwood',1428,752);x.fillText('To the Gloomwood',1428,752)}}
 /* signs, waypoints and the way back, drawn on the ground */
 const sayAt=(t,X,Y)=>{x.font="20px 'Grenze Gotisch',serif";x.textAlign='center';x.lineWidth=5;x.strokeStyle='#0c0810';x.fillStyle='#ffe2a0';x.strokeText(t,X,Y);x.fillText(t,X,Y)};
-{const r0=room;room=function(){r0();if(!WORLD||!RM.back)return;const t=performance.now(),b=RM.back,near2=(o,d)=>Math.hypot(o.x-p.x,o.y-p.y)<d;
+{const r0=room;room=function(){r0();if(!WORLD||!RM.back||inTown)return;const t=performance.now(),b=RM.back,near2=(o,d)=>Math.hypot(o.x-p.x,o.y-p.y)<d;
 glowAt(b.x,b.y,70,'#ffd98a',.22+.06*Math.sin(t/400));for(let i=0;i<3;i++){const u=(t/1400+i/3)%1,s=b.south||b.dn?1:-1;x.globalAlpha=Math.sin(u*Math.PI)*.9;x.strokeStyle='#ffe2a0';x.lineWidth=4;x.beginPath();x.moveTo(b.x-12,b.y+s*(-26+u*34));x.lineTo(b.x,b.y+s*(-17+u*34));x.lineTo(b.x+12,b.y+s*(-26+u*34));x.stroke()}x.globalAlpha=1;
-if(near2(b,240))sayAt(wave==1?'Back to town':areaTitle(wave-1)==areaTitle(wave)?'Back':'Back to '+areaTitle(wave-1).replace('The ','the '),b.x,b.y+(b.south||b.dn?58:-44));
-const d=RM.grid?RM.door:{x:RM.w/2,y:110};if(near2(d,300))sayAt(wave>=LASTW?'Home':areaTitle(wave+1)==areaTitle(wave)?'Onward':'To '+areaTitle(wave+1).replace('The ','the '),d.x,(RM.grid?RM.top:90)+62);
+if(near2(b,240)&&!RM.seamS)sayAt(wave==1?'Back to town':areaTitle(wave-1)==areaTitle(wave)?'Back':'Back to '+areaTitle(wave-1).replace('The ','the '),b.x,b.y+(b.south||b.dn?58:-44));
+const d=RM.grid?RM.door:{x:RM.w/2,y:110};if(near2(d,300)&&!RM.seamN)sayAt(wave>=LASTW?'Home':areaTitle(wave+1)==areaTitle(wave)?'Onward':'To '+areaTitle(wave+1).replace('The ','the '),d.x,(RM.grid?RM.top:90)+62);
 if(RM.wp){const w=RM.wp,on=wd().wps.includes(wave);if(on){glowAt(w.x,w.y-10,130,'#4aa0ff',.45+.1*Math.sin(t/300));glowAt(w.x,w.y-30,60,'#8ad0ff',.3)}wsp(on?'z_wp1':'z_wp0',w.x,w.y+30,1);if(on)for(let i=0;i<8;i++){const u=(t/1800+i/8)%1,a=i*2.4;x.globalAlpha=Math.sin(u*Math.PI);x.fillStyle='#c8ecff';x.fillRect(w.x+Math.cos(a)*40,w.y+6+Math.sin(a)*14-u*70,3,5)}x.globalAlpha=1;if(near2(w,170))sayAt(on?'Tap to travel':'Waypoint',w.x,w.y-58)}}}
 {const h0=hud;hud=function(){h0();if(!WORLD||inTown||!RM)return;const n=leftToKill(),b=bossWave(wave)&&en.find(e=>e.b&&!e.lair&&!e.sum);$('left').textContent=b?'Defeat '+NAMES[b.type].split(',')[0]:n?n+' monsters left':'All clear'}}
 
@@ -110,3 +147,31 @@ mon(c.type,c.x-dir*e*c.ht*.22,c.y+c.s*.8-e*c.ht*.1,c.ht,c.left,{rot:-dir*e*1.42,
 
 /* the imp's picture carries a sliver of the spider beside it; clean it once */
 {const c0=()=>{const im=MS.cimp;if(!im.width||im.getContext)return;const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);const I=g.getImageData(0,0,c.width,c.height),d=I.data;for(let y=0;y<c.height;y++)for(let X=Math.floor(c.width*.86);X<c.width;X++){const n=(y*c.width+X)*4;if(y>c.height*.5)d[n+3]=0}g.putImageData(I,0,0);MS.cimp=c};if(MS.cimp.width)c0();else MS.cimp.addEventListener('load',c0,{once:true})}
+
+/* ---------- drawing across the line ---------- */
+{const r0=room;room=function(){r0();for(const q of nbs())inZone(q.Z,()=>{x.save();x.translate(q.ox,q.oy);x.beginPath();x.rect(-2400,0,RM.w+4800,RM.h);x.clip();room();for(const c of corpses)if(KIND[c.type]&&!BIGS.includes(c.type)&&!MINIS.includes(c.type))fallen(c);x.restore()},q.ox,q.oy)};
+const l0=loot;loot=function(){l0();for(const q of nbs())inZone(q.Z,()=>{x.save();x.translate(q.ox,q.oy);loot();x.restore()},q.ox,q.oy)};
+const side=q=>inZone(q.Z,()=>{x.save();x.translate(q.ox,q.oy);inDepth();x.restore()},q.ox,q.oy),i0=inDepth;inDepth=function(){const N=nbs();for(const q of N)if(q.oy<0)side(q);i0();for(const q of N)if(q.oy>0)side(q)}}
+
+/* ---------- fog of war: soft, and one piece across every map edge ---------- */
+const seenAt=(i,j)=>{if(i<0||i>=GC)return 0;if(j>=0&&j<GR)return RM.seen[j*GC+i];const q=j<0?RM.nb?.n:RM.nb?.s;if(!q||!q.Z.RM.seen)return 0;const I=i-Math.round(q.ox/TS),J=j-Math.round(q.oy/TS);return I>=0&&I<GC&&J>=0&&J<GR?q.Z.RM.seen[J*GC+I]:0};
+reveal=function(){if(!RM.seen){RM.seen=new Uint8Array(GC*GR);RM.mini=document.createElement('canvas');RM.mini.width=GC*4;RM.mini.height=GR*4;RM.fogT=new Uint8Array(GC*GR).fill(255);RM.fogA=new Float32Array(GC*GR).fill(255);RM.fogAt=null}
+const pi=Math.floor(p.x/TS),pj=Math.floor(p.y/TS),key=pi+','+pj;if(RM.fogAt===key)return;const first=RM.fogAt==null&&!GHOST;RM.fogAt=key;
+for(let j=Math.max(0,pj-12);j<=Math.min(GR-1,pj+12);j++)for(let i=Math.max(0,pi-12);i<=Math.min(GC-1,pi+12);i++){const n=j*GC+i,d=Math.hypot(i-pi,j-pj);if(RM.seen[n]||d>12||!RM.grid[n])continue;const o={x:(i+.5)*TS,y:(j+.5)*TS};if(d<4.5||see(p,o)||RM.wood&&seeOver(p,o))RM.seen[n]=1}
+const rim=RM.wood?3:RM.nave?4:2,F=RM.fogT,lit=new Path2D();for(let j=0;j<GR;j++)for(let i=0;i<GC;i++){let v=0;const n=j*GC+i;if(F[n]==0&&!(j<rim||j>=GR-rim))v=1;else for(let b=-rim;b<=rim&&!v;b++)for(let a=-rim;a<=rim;a++)if(a*a+b*b<=rim*rim+2&&seenAt(i+a,j+b)){v=1;break}F[n]=v?0:255;if(v)lit.rect(i*4,j*4,4,4)}
+if(first)RM.fogA.set(F);if(!RM.floorPath)return;const m=RM.mini.getContext('2d');m.clearRect(0,0,GC*4,GR*4);m.save();m.clip(lit);m.scale(4/TS,4/TS);m.fillStyle='#b4a6c855';m.fill(RM.floorPath);m.strokeStyle='#f0c468cc';m.lineWidth=14;m.lineCap='round';m.stroke(RM.edgePath);m.restore()};
+const FOGC=document.createElement('canvas');let fogBuf=null;
+function fogStep(R0){const T=R0.fogT,A=R0.fogA;if(!T||!A)return;const now=performance.now(),k=Math.min(1,(now-(R0.fogN||now))/260);R0.fogN=now;for(let n=0;n<T.length;n++)if(A[n]!=T[n]){const q=T[n]-A[n];A[n]=Math.abs(q)<2?T[n]:A[n]+q*k}}
+drawFog=function(){reveal();fogStep(RM);for(const q of nbs()){inZone(q.Z,()=>reveal(),q.ox,q.oy);fogStep(q.Z.RM)}
+const k=Math.max(.65,Math.min(1,innerHeight/520)),W=Math.ceil(innerWidth/k/TS)+8,H=Math.ceil(innerHeight/k/TS)+8,i0=Math.floor(p.x/TS)-(W>>1),j0=Math.floor(p.y/TS)-(H>>1),g=FOGC.getContext('2d');if(FOGC.width!=W||FOGC.height!=H||!fogBuf){FOGC.width=W;FOGC.height=H;fogBuf={a:new Float32Array(W*H),b:new Float32Array(W*H),I:g.createImageData(W,H)}}
+let{a,b,I}=fogBuf;const n0=RM.nb?.n,s0=RM.nb?.s,get=(i,j)=>{if(i<0||i>=GC)return 255;if(j>=0&&j<GR)return RM.fogA[j*GC+i];const q=j<0?n0:s0;if(!q||!q.Z.RM.fogA)return 255;const I2=i-Math.round(q.ox/TS),J=j-Math.round(q.oy/TS);return I2>=0&&I2<GC&&J>=0&&J<GR?q.Z.RM.fogA[J*GC+I2]:255};
+for(let y=0;y<H;y++)for(let X=0;X<W;X++)a[y*W+X]=get(i0+X,j0+y);
+for(let r=0;r<2;r++){for(let y=0;y<H;y++)for(let X=0;X<W;X++){let s=0;for(let q=-1;q<2;q++){const Y=Math.max(0,Math.min(H-1,y+q));for(let e=-1;e<2;e++)s+=a[Y*W+Math.max(0,Math.min(W-1,X+e))]}b[y*W+X]=s/9}[a,b]=[b,a]}
+const c=RM.wood?[5,10,9]:[8,7,10],d=I.data;for(let n=0;n<W*H;n++){d[n*4]=c[0];d[n*4+1]=c[1];d[n*4+2]=c[2];d[n*4+3]=a[n]}g.putImageData(I,0,0);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.globalAlpha=.97;x.drawImage(FOGC,i0*TS,j0*TS,W*TS,H*TS);x.globalAlpha=1;x.imageSmoothingEnabled=false};
+
+/* ---------- the outline of a map, worked out much faster than before ---------- */
+shapes=()=>{const g=shapesG();let q;while(!(q=g.next()).done);return q.value};
+function* shapesG(){const S=12,floor=new Path2D(),edge=new Path2D(),nx=GC*TS/S,ny=GR*TS/S,v=new Float32Array((nx+1)*(ny+1)),F=RM.soft;for(let j=0;j<=ny;j++){if(j%60==59)yield;const w=j*S/TS-.5,J=Math.floor(w),b=w-J,c=WORLD?q=>Math.max(0,Math.min(GR-1,q)):q=>q,j0=c(J),j1=c(J+1),o0=j0>=0&&j0<GR,o1=j1>=0&&j1<GR;for(let i=0;i<=nx;i++){const u=i*S/TS-.5,I=Math.floor(u),a=u-I,A=I>=0&&I<GC,B=I+1<GC&&I+1>=0;v[j*(nx+1)+i]=((o0&&A?F[j0*GC+I]:0)*(1-a)+(o0&&B?F[j0*GC+I+1]:0)*a)*(1-b)+((o1&&A?F[j1*GC+I]:0)*(1-a)+(o1&&B?F[j1*GC+I+1]:0)*a)*b-.5}}
+for(let j=0;j<ny;j++){if(j%16==0)yield;let run0=-1;const cut=i=>{if(run0>=0)floor.rect(run0*S,j*S,(i-run0)*S,S);run0=-1};for(let i=0;i<nx;i++){const k=j*(nx+1)+i,V=[v[k],v[k+1],v[k+nx+2],v[k+nx+1]],n=(V[0]>=0)+(V[1]>=0)+(V[2]>=0)+(V[3]>=0);if(n==4){if(run0<0)run0=i;continue}cut(i);if(!n)continue;const c=[[i,j,V[0]],[i+1,j,V[1]],[i+1,j+1,V[2]],[i,j+1,V[3]]],pts=[];for(let q=0;q<4;q++){const A=c[q],B=c[(q+1)%4];if(A[2]>=0)pts.push([A[0]*S,A[1]*S,0]);if((A[2]>=0)!=(B[2]>=0)){const t=A[2]/(A[2]-B[2]);pts.push([(A[0]+(B[0]-A[0])*t)*S,(A[1]+(B[1]-A[1])*t)*S,A[2]>=0?1:2])}}
+pts.forEach(([X,Y],q)=>q?floor.lineTo(X,Y):floor.moveTo(X,Y));floor.closePath();pts.forEach((a,q)=>{const b=pts[(q+1)%pts.length];if(a[2]==1&&b[2]==2){edge.moveTo(a[0],a[1]);edge.lineTo(b[0],b[1])}})}cut(nx)}return{floor,edge}};
+/*GENERATORS*/

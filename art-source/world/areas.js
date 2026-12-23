@@ -34,7 +34,7 @@ return{low,out,decals,front}}
 function paintOut(){const A=RM.area,W=RM.wood,P=WZ,c=document.createElement('canvas'),{floor,edge}=shapes();RM.floorPath=floor;RM.edgePath=edge;c.width=RM.w/P;c.height=RM.h/P;RM.bg=c;
 const wait=[...new Set([WIM,NIM,...Object.values(SHEETS)])].find(i=>!i.width);if(wait){wait.addEventListener('load',()=>{if(RM.bg===c)paintOut()},{once:true});return}
 const g=c.getContext('2d'),w=c.width,h=c.height,door=RM.door;g.imageSmoothingEnabled=false;
-const out=[[RM.exitRoom.x,RM.exitRoom.y],[door.x,door.y],[door.x+6,RM.top-60],[door.x-10,RM.top-150],[door.x+20,RM.top-290]],trails=A.exitWave==wave?W.trails:[...W.trails,out];
+const out=RM.seamN?[[RM.exitRoom.x,RM.exitRoom.y],[door.x,RM.top],[door.x,-200]]:[[RM.exitRoom.x,RM.exitRoom.y],[door.x,door.y],[door.x+6,RM.top-60],[door.x-10,RM.top-150],[door.x+20,RM.top-290]],trails=A.exitWave==wave?W.trails:[...W.trails,out];
 for(let Y=0;Y<h;Y+=48)for(let X=0;X<w;X+=48)spr(g,pickOf(A.ground),X,Y);
 /* trail strength, wetness and shade, worked out at a third of the size */
 const Q=3,lw=Math.ceil(RM.w/Q),lh=Math.ceil(RM.h/Q),M=document.createElement('canvas');M.width=lw>>1;M.height=lh>>1;const m=M.getContext('2d',{willReadFrequently:true});m.scale(.5/Q,.5/Q);m.lineCap=m.lineJoin='round';for(let k=0;k<9;k++){m.strokeStyle=`rgb(${(k+1)*28},0,0)`;m.lineWidth=168-k*17;for(const q of trails){m.beginPath();q.forEach(([X,Y],i)=>i?m.lineTo(X,Y):m.moveTo(X,Y));m.stroke()}}
@@ -56,7 +56,7 @@ g.restore();if(A.tint){g.globalCompositeOperation='multiply';g.fillStyle=A.tint;
 const BC=A.bridge||['#4a3524','#5a412b','#664b32','#7d5e40','#140d09'];
 for(const o of W.bridges){const X=Math.round((o.x-o.w)/P),Y=Math.round((o.y-o.h)/P),bw=Math.round(o.w*2/P),bh=Math.round(o.h*2/P);g.fillStyle='#0009';g.fillRect(X+2,Y+bh,bw-4,9);g.fillStyle=BC[4];g.fillRect(X-2,Y-2,bw+4,bh+4);for(let i=0;i<bw;i+=10){g.fillStyle=BC[R()*3|0];g.fillRect(X+i,Y+(R()*3|0),9,bh-(R()*3|0));g.fillStyle=BC[3];g.fillRect(X+i,Y+2,1,bh-5);g.fillStyle='#0005';for(let z=0;z<4;z++)g.fillRect(X+i+2+(R()*6|0),Y+5+(R()*(bh-12)|0),1,3+(R()*8|0))}for(const e of[0,bh-7]){g.fillStyle=BC[4];g.fillRect(X-4,Y+e-1,bw+8,9);g.fillStyle=BC[1];g.fillRect(X-3,Y+e,bw+6,6);g.fillStyle=BC[3];g.fillRect(X-3,Y+e,bw+6,2)}}
 /* what stands around the edges */
-W.trees=[];const F=W.front,free2=(X,Y,r)=>!W.trees.some(o=>Math.hypot(o.x-X,(o.y-Y)*1.35)<r),add=(q,X,Y)=>{const k=Array.isArray(q)?q[0]:q,z=(Array.isArray(q)?q[1]:1)*(.93+R()*.16);W.trees.push({k,x:X,y:Y,z,f:R()<.5,lit:Array.isArray(q)?q[2]:0,lift:Array.isArray(q)?q[3]:0,big:240})},ow=A.exitWave==wave?150:96,onOut=(X,Y)=>Y<RM.top+50&&Y>RM.top-(A.exitWave==wave?60:420)&&Math.abs(X-door.x)<ow+(RM.top-Y)*.06;
+W.trees=[];const F=W.front,free2=(X,Y,r)=>!W.trees.some(o=>Math.hypot(o.x-X,(o.y-Y)*1.35)<r),add=(q,X,Y)=>{const k=Array.isArray(q)?q[0]:q,z=(Array.isArray(q)?q[1]:1)*(.93+R()*.16);W.trees.push({k,x:X,y:Y,z,f:R()<.5,lit:Array.isArray(q)?q[2]:0,lift:Array.isArray(q)?q[3]:0,big:240})},ow=A.exitWave==wave?150:96,onOut=(X,Y)=>RM.seamN&&Y<RM.top+30&&Math.abs(X-door.x)<118||RM.seamS&&(Y>=RM.h||Y>RM.h-420&&Math.abs(X-RM.back.x)<112)||Y<RM.top+50&&Y>RM.top-(A.exitWave==wave?60:420)&&Math.abs(X-door.x)<ow+(RM.top-Y)*.06;
 for(const o of W.lone)add(pickOf(A.lone||A.tall),o.x,o.y);
 for(let Y=40;Y<RM.h+130;Y+=40)for(let X=10+(Y/40%2)*30;X<RM.w;X+=58){const a=X+(R()-.5)*34,b=Y+(R()-.5)*22,i=Math.max(0,Math.min(GC-1,Math.floor(a/TS))),j=Math.max(0,Math.min(GR-1,Math.floor(b/TS))),d=b>=RM.h?3:dep[j*GC+i];if(d<.9||A.wet&&W.wet(a,b)<1.35||onOut(a,b)||F&&Math.abs(a-F.x)<F.w/2+50&&b<F.y+70&&b>F.y-330||W.bridges.some(o=>Math.abs(a-o.x)<o.w+75&&b>o.y-o.h-20&&b<o.y+o.h+175))continue;
 let up=9;for(let e=0;e<5;e++)if(j-e>=0&&RM.grid[(j-e)*GC+i]){up=e;break}
@@ -98,7 +98,7 @@ const k=open?opened:shut,q=sprOf(k)[1],w=q[2]*WZ*z,h=q[3]*WZ*z;spr(x,k,Math.roun
 const areaCard=document.createElement('div');areaCard.id='areaCard';areaCard.innerHTML='<b></b><span></span>';document.body.append(areaCard);
 const STORY={1:['The Gloomwood','Something in the woods has been taking people from the town.'],11:['The Fallen Cathedral','The trail leads to the old cathedral. Its candles are lit again.'],/*STORY*/};
 let cardAt=0;function showCard(){const s=STORY[wave];if(!s||practice||FL)return;areaCard.firstChild.textContent=s[0];areaCard.lastChild.textContent=s[1];areaCard.className='on';msg='';msgT=0;clearTimeout(cardAt);cardAt=setTimeout(()=>areaCard.className='',4600)}
-{const s0=spawn;spawn=function(){s0();showCard()}}
+{const s0=spawn;spawn=function(){s0();if(!PREP)showCard()}}
 
 /* =====================================================================
    TOWN PORTAL: press the button, a portal opens beside you, tap it to go
@@ -133,7 +133,7 @@ const e0=enter;enter=function(w,test){tpDrop();e0(w,test)};const f0=enterFloor;e
 const g0=gate;gate=function(){if(HOLD&&TRIAL){tpDrop();town('Test over. Nothing earned or lost.')}g0()};const h0=heroes;heroes=function(...a){if(HOLD&&TRIAL){tpDrop();town('Test over.')}return h0(...a)}}
 /* an unused portal gives its charge back when you move on */
 const tpRefund=()=>{const q=tpOf();if(q.b&&q.c<TPMAX)q.c++;else q.s=Math.min(TPLOOSE,q.s+1)};
-{const u0=update;update=function(dt){if(TPR&&!HOLD&&TPR.map!==RM){if(!TPR.free)tpRefund();TPR=null}
+{const u0=update;update=function(dt){if(TPR&&!HOLD&&!WORLD&&TPR.map!==RM){if(!TPR.free)tpRefund();TPR=null}
 if(!inTown&&p&&!(p.dying>0)){for(const d of drops)if(d.pot>=9&&!d.got&&D(d,p)<34){const q=tpOf();if(d.pot==10){q.b=1;q.c=TPMAX;say('Teleport book. 20 portals home');sfx('legend');d.got=1}else if(q.b&&q.c<TPMAX){q.c++;d.got=1;say('Teleport book '+q.c+' of '+TPMAX);sfx('pick')}else if(q.s<TPLOOSE){q.s++;d.got=1;say('Town portal scroll');sfx('pick')}if(d.got)save()}
 if(tpTap&&tpTap.go&&TPR){if(Math.hypot(TPR.x-p.x,TPR.y-p.y)<70){tpTap=null;return tpLeave()}if(!WAY)tpTap=null}}u0(dt)}}
 {const d0=die;die=function(e){d0(e);if(practice||e.sum)return;const q=tpOf();if(e.b&&!q.b&&R()<.12)drops.push({x:e.x+26,y:e.y,pot:10,s:0,rar:3,v:0});else if(R()<(e.b?.5:.018))drops.push({x:e.x-18,y:e.y+10,pot:9,s:0,rar:0,v:0})}}
