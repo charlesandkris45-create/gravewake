@@ -17,7 +17,7 @@ const veil=document.createElement('div');veil.id='veil';document.body.append(vei
 function keepZone(o){const Z=LIVE.get(o.wave);if(Z&&Z.RM===o.RM){Z.en=o.en.filter(e=>e.hp>0);Z.drops=o.drops;Z.corpses=o.corpses;Z.CHEST=o.CHEST}else ZS.set(o.wave,{hero:saveKey,en:o.en.filter(e=>e.hp>0),drops:o.drops,corpses:o.corpses,CHEST:o.CHEST,finds:o.RM.finds,seen:o.RM.seen,total:o.RM.total,q:o.RM.qdone,boss:o.RM.bossDone})}
 const keepHere=()=>{if(WORLD&&RM&&!inTown)keepZone({wave,en,drops,corpses,CHEST,RM})};
 /* a door between two different places: a blink, not a loading screen, because the next place is ready */
-function fade(f){if(moving)return;moving=true;run=0;joy=null;keys={};noWay();MOUSE.down=false;veil.className='on';setTimeout(()=>{try{f()}finally{requestAnimationFrame(()=>{veil.className='';moving=false})}},110)}
+function fade(f){if(moving)return;moving=true;run=0;joy=null;keys={};noWay();MOUSE.down=false;veil.className='on';setTimeout(()=>{try{f()}catch(e){oops(e);try{f()}catch(e2){oops(e2);try{town('Something went wrong on the way, so you are safe in town.')}catch(e3){}run=1}}finally{requestAnimationFrame(()=>{veil.className='';moving=false})}},110)}
 
 /* ---------- places are made ahead of time, a little every frame ---------- */
 const LIVE=new Map();let PREP=false,GHOST=0;
@@ -42,7 +42,7 @@ function work(Z,ms){if(Z.ready)return;const k=[RM,wave,RNG,AREA],t=performance.n
 const ready=w=>{const Z=LIVE.get(w)||makeZone(w);work(Z,1e9);return Z};
 function dropZone(w){const Z=LIVE.get(w);if(!Z)return;ZS.set(w,{hero:Z.hero,en:Z.en.filter(e=>e.hp>0),drops:Z.drops,corpses:[],finds:Z.RM.finds,seen:Z.RM.seen,total:Z.RM.total,q:Z.RM.qdone,boss:Z.RM.bossDone});if(TPR&&TPR.map===Z.RM&&!HOLD){if(!TPR.free)tpRefund();TPR=null}for(const q of LIVE.values()){if(q.RM.nb.n?.Z===Z)delete q.RM.nb.n;if(q.RM.nb.s?.Z===Z)delete q.RM.nb.s}LIVE.delete(w);const R0=Z.RM;setTimeout(()=>{if(R0!==RM&&!(HOLD&&HOLD.RM===R0)){for(const c of[R0.bg,R0.mini])if(c&&c.width)c.width=c.height=0}},400)}
 /* every frame: get the neighbours ready, nearest need first */
-let zoneAge=0;function tend(dt){zoneAge+=dt;for(const[w,Z]of LIVE)if(Z.hero!=saveKey)LIVE.delete(w);if(inTown){if(!HOLD&&p.x>1180&&zoneAge>.6)work(LIVE.get(1)||makeZone(1),6);return}if(!WORLD||zoneAge<.8)return;
+let zoneAge=0;function tend(dt){zoneAge+=dt;for(const[w,Z]of LIVE)if(Z.hero!=saveKey)LIVE.delete(w);if(inTown){if(!HOLD&&p.x>1000&&zoneAge>.6)work(LIVE.get(1)||makeZone(1),6);return}if(!WORLD||zoneAge<.8)return;
 for(const w of[...LIVE.keys()])if(Math.abs(w-wave)>1)dropZone(w);
 const want=[];if(wave<LASTW)want.push(wave+1);if(wave>1)want.push(wave-1);if(RM.seamS&&p.y>RM.h-1500)want.reverse();
 for(const w of want){const Z=LIVE.get(w);if(!Z){makeZone(w);return}if(!Z.ready){const near2=w>wave?RM.seamN&&p.y<1500:RM.seamS&&p.y>RM.h-1500;work(Z,near2?11:5);return}}}
@@ -74,7 +74,7 @@ function clearWp(Z){const R0=Z.RM,w=R0.wp;if(!w||!R0.props)return;R0.props=R0.pr
 const southWay=(g,soft,i,j)=>{for(let y=j;y<GR-2;y++)for(let a=-1;a<=1;a++){g[y*GC+i+a]=1;if(soft)soft[y*GC+i+a]=1}};
 /* every step in the world */
 {const u0=update;update=function(dt){if(p&&run&&!moving){tend(dt);mustHave()}if(WORLD&&!inTown){RM.lost=p.dying>0;if(RM.lost)keepHere()}u0(dt);if(!run||moving||!p)return;
-if(inTown){if(p.x>1496&&p.y>770)goZone(1);return}
+if(inTown)return;
 if(!WORLD||p.dying>0||p.hp<=0)return;
 const boss=bossWave(wave)&&en.find(e=>e.b&&!e.lair&&!e.sum),n=leftToKill();pass=!boss||FASTX()>1;open=pass;RM.lock=!pass&&RM.seamN?RM.top:0;
 if(RM.seamN&&pass&&p.y<-24&&RM.nb.n)return cross(RM.nb.n);if(RM.seamS&&p.y>RM.h+24&&RM.nb.s)return cross(RM.nb.s);if(!pass&&RM.seamN&&Math.hypot(p.x-RM.gate.x,p.y-RM.gate.y)<80&&msgT<=0)say('Defeat '+NAMES[boss.type]+' to pass');
@@ -85,7 +85,7 @@ if(db>43.5)RM.arm=1;
 if(RM.wp){const w=RM.wp,d=Math.hypot(p.x-w.x,p.y-w.y);if(d<64&&!wd().wps.includes(wave)){wd().wps.push(wave);bank(1);sfx('legend');anim('flash2',{x:w.x,y:w.y-10,r:150,c:'#4aa0ff',d:.7});say('Waypoint found. You can come back here from town')}
 if(wpGo&&d<60){wpGo=0;return wpMenu()}if(wpGo&&!WAY)wpGo=0}
 if(dn<46&&!RM.seamN){if(open)return wave>=LASTW?walkHome('The town is safe. For now.'):goZone(wave+1);if(msgT<=0)say('Defeat '+NAMES[boss.type]+' to pass')}
-const past=RM.back.south&&p.y>RM.back.y-34&&Math.abs(p.x-RM.back.x)<110;if((RM.arm&&db<42||past)&&!RM.seamS)return wave==1?walkHome('Home again.',[1440,838]):goZone(wave-1,'back')}}
+const past=RM.back.south&&p.y>RM.back.y-34&&Math.abs(p.x-RM.back.x)<110;if((RM.arm&&db<42||past)&&!RM.seamS)return wave==1?walkHome('Home again.',[1322,724]):goZone(wave-1,'back')}}
 /* dying in the world: the place keeps what is left in it */
 {const e0=enter;enter=function(w,test){WORLD=TRAVEL;if(!TRAVEL)TPR=null;e0(w,test)};const f0=enterFloor;enterFloor=function(...a){WORLD=false;f0(...a)};const t0=town;town=function(n){if(HOLD&&inTown&&!n)return t0(n);WORLD=false;areaCard.className='';t0(n)};
 const l0=tpLeave;tpLeave=function(){const w=WORLD;l0();areaCard.className='';HOLD.world=w;HOLD.CHEST=CHEST;WORLD=false};const r0=tpReturn;tpReturn=function(){const w=HOLD?.world;r0();WORLD=!!w;if(w)RM.arm=0};
@@ -103,12 +103,12 @@ SPOTS.push([757,572,'Use the waypoint',()=>wpMenu()]);NPC.push([757,505]);
 {const a=WALK.findIndex(q=>q[0]==1380&&q[1]==740);WALK.splice(a,1,[1385,745],[1405,800],[1540,812],[1540,872],[1370,868],[1240,838])}
 let roadPic=null;function road(){if(roadPic||!WIM.width)return roadPic;const c=document.createElement('canvas'),P=2;c.width=130;c.height=80;const g=c.getContext('2d',{willReadFrequently:true}),pat=(k,f)=>{const[a,b,w,h]=WD[k],q=document.createElement('canvas');q.width=w;q.height=h;q.getContext('2d').drawImage(WIM,a,b,w,h,0,0,w,h);g.fillStyle=g.createPattern(q,'repeat');g.fillRect(0,0,130,80)};
 const G=[];for(const k of['g0','cob','dirt']){g.clearRect(0,0,130,80);pat(k);G.push(g.getImageData(0,0,130,80))}const o=g.createImageData(130,80);for(let y=0;y<80;y++)for(let X=0;X<130;X++){const n=(y*130+X)*4,q=(vn(X/6,y/5)-.5)*12,mid=42-X*.02,d=Math.abs(y-mid)+q,far=X/130,src=d<13?(vn(X/9+3,y/7)>.45?G[1]:G[2]):G[0],al=Math.min(1,Math.max(0,(X-8-(d<13?0:34)+q*2.2)/30))*Math.min(1,Math.max(0,(y-(X>88?2:22)+q*2)/16));for(let i=0;i<3;i++)o.data[n+i]=src.data[n+i]*(d>12&&d<15?.55:.78);o.data[n+3]=255*(al>.5?1:al>.25&&(X+y)%2?1:0)}g.putImageData(o,0,0);return roadPic=c}
-{const f0=townFx;townFx=function(){const r=road();if(r){x.imageSmoothingEnabled=false;x.drawImage(r,1276,764,260,160);for(const[k,X,Y,z,f]of[['bush',1448,928,.8,0],['pine',1512,934,.95,0],['oak',1530,806,.8,1],['bush',1470,800,.62,1]])wsp(k,X,Y,z,f);wsp('z_sgn',1392,812,.72)}f0();glowAt(1388,790,70,'#ffb04a',.22);
-x.font="22px 'Grenze Gotisch',serif";x.textAlign='center';x.lineWidth=5;x.strokeStyle='#0c0810';x.fillStyle='#ffe2a0';x.strokeText('To the Gloomwood',1428,752);x.fillText('To the Gloomwood',1428,752)}}
+{const f0=townFx;townFx=function(){f0();glowAt(1343,640,86,'#5ad0a0',.2+.04*Math.sin(performance.now()/900));for(let i=0;i<7;i++){const t=performance.now(),q=(t/5200+i/7)%1,X=1318+i*8+Math.sin(t/900+i*2)*12,Y=668-q*70;x.globalAlpha=Math.sin(q*3.14)*.8;x.fillStyle='#d8ff8a';x.fillRect(Math.round(X),Math.round(Y),2,2)}x.globalAlpha=1;flame(x,1505,803,6);
+x.font="24px 'Grenze Gotisch',serif";x.textAlign='center';x.lineWidth=5;x.strokeStyle='#0c1008';x.fillStyle='#d8efb0';x.strokeText('To the Gloomwood',1343,476);x.fillText('To the Gloomwood',1343,476)}}
 /* signs, waypoints and the way back, drawn on the ground */
 const sayAt=(t,X,Y)=>{x.font="20px 'Grenze Gotisch',serif";x.textAlign='center';x.lineWidth=5;x.strokeStyle='#0c0810';x.fillStyle='#ffe2a0';x.strokeText(t,X,Y);x.fillText(t,X,Y)};
 {const r0=room;room=function(){r0();if(!WORLD||!RM.back||inTown)return;const t=performance.now(),b=RM.back,near2=(o,d)=>Math.hypot(o.x-p.x,o.y-p.y)<d;
-glowAt(b.x,b.y,70,'#ffd98a',.22+.06*Math.sin(t/400));for(let i=0;i<3;i++){const u=(t/1400+i/3)%1,s=b.south||b.dn?1:-1;x.globalAlpha=Math.sin(u*Math.PI)*.9;x.strokeStyle='#ffe2a0';x.lineWidth=4;x.beginPath();x.moveTo(b.x-12,b.y+s*(-26+u*34));x.lineTo(b.x,b.y+s*(-17+u*34));x.lineTo(b.x+12,b.y+s*(-26+u*34));x.stroke()}x.globalAlpha=1;
+glowAt(b.x,b.y,70,'#ffd98a',.22+.06*Math.sin(t/400));x.globalAlpha=1;
 if(near2(b,240)&&!RM.seamS)sayAt(wave==1?'Back to town':areaTitle(wave-1)==areaTitle(wave)?'Back':'Back to '+areaTitle(wave-1).replace('The ','the '),b.x,b.y+(b.south||b.dn?58:-44));
 const d=RM.grid?RM.door:{x:RM.w/2,y:110};if(near2(d,300)&&!RM.seamN)sayAt(wave>=LASTW?'Home':areaTitle(wave+1)==areaTitle(wave)?'Onward':'To '+areaTitle(wave+1).replace('The ','the '),d.x,(RM.grid?RM.top:90)+62);
 if(RM.wp){const w=RM.wp,on=wd().wps.includes(wave);if(on){glowAt(w.x,w.y,150,'#4aa0ff',.34+.08*Math.sin(t/300))}else glowAt(w.x,w.y,110,'#9ab8d8',.13+.05*Math.sin(t/500));wsp('z_w'+(RM.area&&RM.area.from!=11||RM.arena||RM.nave?'d':'p')+(on?1:0),w.x,w.y+54,1);if(on)for(let i=0;i<8;i++){const u=(t/1800+i/8)%1,a=i*2.4;x.globalAlpha=Math.sin(u*Math.PI);x.fillStyle='#c8ecff';x.fillRect(w.x+Math.cos(a)*40,w.y+6+Math.sin(a)*14-u*70,3,5)}x.globalAlpha=1;if(near2(w,170))sayAt(on?'Tap to travel':'Waypoint',w.x,w.y-74)}}}
@@ -140,7 +140,7 @@ let f,kind='idle',N=6,i=Math.floor(t/170+e.seed*3)%6,dx=0,dy=0,sy=1,al=1;
 if(still)i=0;else if(e.atk>0){kind='atk';N=8;const u=1-Math.min(1,e.atk/.4);i=Math.min(7,Math.floor(u*8));const a=aim(e),q=Math.sin(Math.PI*Math.max(0,Math.min(1,(u-.2)/.8)));dx=Math.cos(a)*q*ht*.2;dy=Math.sin(a)*q*ht*.12}
 else if(e.hurt>0){kind='hurt';N=1;i=0;dx=Math.sin(t/18)*2}else if(t-e.mt<140){kind='walk';N=8;i=Math.floor(((e.st%1)+1)%1*8)}
 if(e.type=='stalker'&&!still)al=.78+.18*Math.sin(t/90+e.seed);if(e.type=='cimp'&&!still)dy-=5+Math.abs(Math.sin(t/140+e.seed))*7;
-f=minFrame(e.type,kind,i,N);if(!f)return;const k=ht/f.ph,W=f.width*k,H=f.height*k;x.save();x.translate(X+dx,Y+dy);x.scale(left?-1:1,sy);x.globalAlpha=al;x.drawImage(f,-W/2,-H,W,H);x.restore()}
+f=minFrame(e.type,kind,i,N);if(!f)return;const V=turnTo(e,left?-1:1,Math.abs(p.y-e.y)>Math.abs(p.x-e.x)?Math.sign(p.y-e.y):0);f=solid3(f,.5,-V.yaw,V.flip);const k=ht/f.ph,W=f.width*k,H=f.height*k;x.save();x.translate(X+dx*.5,Y);castShadow(f,-W/2,-H,W,H,V.flip,e.type=='stalker'?.2:.36);x.translate(dx*.5,dy);x.scale(V.flip?-1:1,sy);x.globalAlpha=al;x.drawImage(f,-W/2,-H,W,H);if(e.hurt>.07&&!(e.flAt&&performance.now()-e.flAt>90&&performance.now()-e.flAt<420)){if(!e.flAt||performance.now()-e.flAt>420)e.flAt=performance.now();x.globalAlpha=.4;x.drawImage(whiteOf(f),-W/2,-H,W,H)}x.restore()}
 /* regular monsters fall over when they die */
 function fallen(c){const u=12-c.t,q=Math.min(1,u*3.4),e=1-(1-q)*(1-q),dir=c.left?1:-1,hop=Math.sin(Math.min(1,u*3.4)*Math.PI)*10;if(c.type=='crawler'||c.type=='stalker')return mon(c.type,c.x-dir*e*14,c.y+c.s*.8,c.ht,c.left,{sy:c.type=='crawler'?1-e*1.55:1-e*.85,al:Math.min(c.type=='stalker'?.5:.8,c.t/3),dy:c.type=='crawler'?-e*c.ht*.5-hop:0});
 mon(c.type,c.x-dir*e*c.ht*.22,c.y+c.s*.8-e*c.ht*.1,c.ht,c.left,{rot:-dir*e*1.42,dy:-hop,al:Math.min(.85,c.t/3)})}
