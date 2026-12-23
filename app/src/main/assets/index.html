@@ -1285,21 +1285,25 @@ const L=d.firstChild,B=(t,f)=>{const b=document.createElement('button');b.textCo
 
 /* ===== townsfolk: they wander their own corner, work, and turn to you when you come close ===== */
 const FOLK=Object.entries(FOLKART).map(([k,a],i)=>({k,i,im:IM(a.im),bg:IM(a.bg),bx:a.x,by:a.y,x:a.home[0],y:a.home[1],left:false,t:1+i,mode:'idle',ph:0,
-spots:{smith:[[312,297,'work'],[372,300],[402,316],[425,338],[312,297,'work']],trainer:[[755,281,'work'],[706,286],[806,287],[757,318]],merchant:[[1090,355],[1062,374],[1110,378],[1045,392],[1090,355,'work']]}[k]}));
+spots:{smith:[[266,338,'work']],trainer:[[755,281,'work'],[706,286],[806,287],[757,318]],merchant:[[1090,355],[1062,374],[1110,378],[1045,392],[1090,355,'work']]}[k]}));
+{const f=FOLK.find(f=>f.k=='smith');f.x=266;f.y=338;f.mode='work'}
 let folkAt=0;
-function folkMove(){const now=performance.now(),dt=Math.min(.05,(now-folkAt)/1000);folkAt=now;for(const f of FOLK){const near2=Math.hypot(p.x-f.x,p.y-f.y)<105;f.near=near2;
+/* the smith's swing: lift slowly, hold, slam, rest on the metal. 0 is raised, 1 is on the anvil */
+const SWING=1150,swing=t=>{const q=(t%SWING)/SWING;return q<.5?1-(q/.5)*(q/.5)*(3-q/.5*2):q<.62?0:q<.71?((q-.62)/.09)**2:1};
+function folkMove(){const now=performance.now(),dt=Math.min(.05,(now-folkAt)/1000);folkAt=now;for(const f of FOLK){const near2=Math.hypot(p.x-f.x,p.y-f.y)<105;f.near=near2;if(f.k=='smith'){f.left=near2&&p.x<f.x-8;NPC[f.i]=[f.x,f.y-45];SPOTS[f.i][0]=f.x+20;SPOTS[f.i][1]=f.y+34;continue}
 if(near2){f.mode=f.mode=='walk'?'idle':f.mode;if(Math.abs(p.x-f.x)>8)f.left=p.x<f.x;f.t=Math.max(f.t,1.2)}
 else if(f.mode=='walk'){const dx=f.to[0]-f.x,dy=f.to[1]-f.y,d=Math.hypot(dx,dy),v=27*dt;if(Math.abs(dx)>3)f.left=dx<0;if(d<=v){f.x=f.to[0];f.y=f.to[1];f.mode=f.to[2]||'idle';f.t=f.to[2]?5+R()*5:1.5+R()*4;if(f.k=='smith'&&f.to[2])f.left=false}else{f.x+=dx/d*v;f.y+=dy/d*v;f.ph+=dt*8}}
 else if((f.t-=dt)<=0){let q;do q=f.spots[R()*f.spots.length|0];while(Math.hypot(q[0]-f.x,q[1]-f.y)<8);f.to=q;f.mode='walk'}
 NPC[f.i]=[f.x,f.y-45];SPOTS[f.i][0]=f.x;SPOTS[f.i][1]=f.y+34}}
-function folkDraw(f){const i=f.im;if(!i.width)return;const t=performance.now(),w=i.width,h=i.height,cut=Math.round(h*.72),walk=f.mode=='walk',work=f.mode=='work'&&!f.near,s=Math.sin(f.ph),br=walk?0:Math.sin(t/520+f.i*2)*1.1,sway=walk?s*.035:work?Math.sin(t/(f.k=='smith'?150:420))*.03:Math.sin(t/1100+f.i)*.012;
+function folkDraw(f){const i=f.im;if(!i.width)return;const t=performance.now(),w=i.width,h=i.height,cut=Math.round(h*.72),walk=f.mode=='walk',work=f.mode=='work'&&!f.near,s=Math.sin(f.ph),br=walk?0:Math.sin(t/520+f.i*2)*1.1,sway=walk?s*.035:work?f.k=='smith'?swing(t)*.05-.01:Math.sin(t/420)*.03:Math.sin(t/1100+f.i)*.012;
 x.fillStyle='#0007';x.beginPath();x.ellipse(f.x,f.y+1,w*.5,7,0,0,7);x.fill();x.save();x.translate(f.x,f.y);x.scale(f.left?-1:1,1);
 /* legs step one at a time, the body rocks over them */
 for(const[sx,k]of[[0,1],[w>>1,-1]]){const up=walk?Math.max(0,s*k)*5:0,fw=walk?s*k*2.5:0;x.drawImage(i,sx,cut,w>>1,h-cut,-w/2+sx+fw,-(h-cut)-up+2,w>>1,h-cut)}
 x.translate(0,-(h-cut)+2);x.rotate(sway);const bob=walk?-Math.abs(s)*1.6:0;x.drawImage(i,0,0,w,cut+1,-w/2,-cut+bob-br,w,cut+1+br);
-if(work&&f.k=='smith'){const q=(t%760)/760,a=q<.6?-1.5+q*.5:-1.2+(q-.6)*4.4;x.save();x.translate(w*.32,-cut*.42);x.rotate(a+1.1);x.fillStyle='#140c06';x.fillRect(-3,-28,6,30);x.fillRect(-11,-38,22,14);x.fillStyle='#7a5434';x.fillRect(-1.5,-27,3,28);x.fillStyle='#aab2bc';x.fillRect(-9,-36,18,10);x.restore()}
+if(work&&f.k=='smith'){const q=swing(t),hx=25+q*3,hy=-60+q*18,L2=(pts,c,v)=>{x.strokeStyle=c;x.lineWidth=v;x.lineCap='round';x.lineJoin='round';x.beginPath();pts.forEach(([a,b],n)=>n?x.lineTo(a,b):x.moveTo(a,b));x.stroke()};x.save();x.translate(0,h-cut-2);x.save();x.translate(hx,hy);x.rotate(.3+q*1.75);x.fillStyle='#140c06';x.fillRect(-3,-28,6,34);x.fillRect(-11,-38,22,14);x.fillStyle='#7a5434';x.fillRect(-1.5,-27,3,32);x.fillStyle='#8a929e';x.fillRect(-9,-36,18,10);x.fillStyle='#c8ced6';x.fillRect(-9,-36,18,3);x.restore();
+const arm=[[13,-62],[21,-51+q*4],[hx,hy]];L2(arm,'#140c06',11);L2(arm.slice(0,2),'#6a4434',7);L2(arm.slice(1),'#b87a58',7);dot({x:hx,y:hy},5.5,'#140c06');dot({x:hx,y:hy},4,'#d09870');x.restore()}
 x.restore();
-if(work&&f.k=='smith'){const q=(t%760)/760;if(q>.86||q<.16){const u=q>.86?(q-.86)/.3:(q+.14)/.3;for(let n=0;n<8;n++){const a=-2.8+n*.36;x.globalAlpha=1-u;x.fillStyle=n%2?'#ffd86a':'#ff8a2a';x.fillRect(338+Math.cos(a)*u*30,312+Math.sin(a)*u*24+u*u*16,3,3)}x.globalAlpha=1}}
+if(work&&f.k=='smith'){const u=((t%SWING)/SWING-.7)/.2;if(u>0&&u<1){if(u<.3){x.globalAlpha=.8*(1-u/.3);dot({x:326,y:313},11,'#ffe9a0')}for(let n=0;n<10;n++){const a=-2.9+n*.3,v=24+n%3*9;x.globalAlpha=1-u;x.fillStyle=n%2?'#ffd86a':'#ff8a2a';x.fillRect(326+Math.cos(a)*u*v,312+Math.sin(a)*u*v+u*u*18,3,3)}x.globalAlpha=1}}
 if(work&&f.k=='trainer')for(let n=0;n<7;n++){const a=t/600+n*.9,b=Math.sin(t/500+n)*6;x.globalAlpha=.75;x.fillStyle=n%2?'#8ac8ff':'#d8f0ff';x.fillRect(f.x+Math.cos(a)*32,f.y-52+Math.sin(a)*11+b,4,4);x.globalAlpha=1}
 if(work&&f.k=='merchant'){const q=(t%1500)/1500,y=-Math.sin(q*Math.PI)*24;x.fillStyle='#3a2206';x.beginPath();x.arc(f.x+(f.left?-20:20),f.y-46+y,5.5,0,7);x.fill();x.fillStyle='#ffd34d';x.beginPath();x.ellipse(f.x+(f.left?-20:20),f.y-46+y,4*Math.abs(Math.cos(q*12))+.6,4,0,0,7);x.fill()}
 if(f.near){x.font='bold 15px system-ui';x.textAlign='center';x.fillStyle='#ffd98a';x.strokeStyle='#140c06';x.lineWidth=4;const Y=f.y-h-8+Math.sin(t/260)*2;x.strokeText('!',f.x,Y);x.fillText('!',f.x,Y)}}
