@@ -42,9 +42,10 @@ PALF=dict(d='#120d18',a='#2e1c28',b='#523230',c='#82523e',e='#b87e5a',f='#dcaa80
 def man(o):
     # clear the skull, then the hooded man's face in shadow
     m=np.zeros((256,192),np.uint8); cv2.fillPoly(m,[np.array([(78+x,34+y) for x,y in[(25,13),(19,16),(14,20),(11,26),(8,32),(9,34),(14,37),(20,40),(23,40),(30,35),(32,32),(31,24),(30,16),(27,12)]],np.int32)],1); o[m>0]=(20,14,17)
-    for j,r in enumerate(FACE):
-        for i,c in enumerate(r):
-            if c!='.' and m[50+j,92+i]: h=PALF[c]; o[50+j,92+i]=(int(h[5:7],16),int(h[3:5],16),int(h[1:3],16))
+    # nothing but shadow under the hood, a touch lighter near the cloth
+    d=cv2.distanceTransform(m,cv2.DIST_L2,5)
+    for lim,c in((1.5,(26,16,22)),(3,(18,11,15))): o[(m>0)&(d<=lim)&(d>lim-1.5)]=c
+    o[(m>0)&(d>3)]=(10,6,8)
 out=[]
 for n in R:
     a=nat(n); f=a.astype(int); B,G,Rr=f[...,0],f[...,1],f[...,2]; mask=np.zeros((256,192),bool)
