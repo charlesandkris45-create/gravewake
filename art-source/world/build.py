@@ -126,7 +126,7 @@ rep("p.gold<30||p.pots[i]>=2))}\nif(view=='trainer')","p.gold<30||p.pots[i]>=2))
 rep("${p.pots[i]}/2</span>`).join('')+`<span class=\"coin\">","${p.pots[i]}/2</span>`).join('')+tpBag()+`<span class=\"coin\">")
 # test chest: a quick boost
 rep("const row=(k,label,fn)=>{add(`<b style=\"color:#4be37a\">","add('<b style=\"color:#4aa0ff\">Boost this hero for testing</b><br><small>Level 30, 5,000 gold and a full teleport book</small>',()=>{p.lv=Math.max(p.lv,30);p.xp=0;p.gold+=5000;Object.assign(tpOf(),{b:1,c:TPMAX});p.hp=maxHp();save();sfx('legend');testChest('Boosted to level '+p.lv+'.')});\nconst row=(k,label,fn)=>{add(`<b style=\"color:#4be37a\">")
-rep("const BUILD='23 browser test'","const BUILD='30 world test copy'")
+rep("const BUILD='23 browser test'","const BUILD='31 world test copy'")
 rep("<title>Gravewake</title>","<title>Gravewake test copy</title>")
 rep('content="A phone action RPG','content="Test copy with a town portal and new areas. A phone action RPG')
 css='''#veil{position:fixed;inset:0;background:#050406;opacity:0;pointer-events:none;transition:opacity .09s;z-index:6}#veil.on{opacity:1}
@@ -136,7 +136,16 @@ css='''#veil{position:fixed;inset:0;background:#050406;opacity:0;pointer-events:
 '''
 i=src.index('</style>',src.index('#setBtn{'));src=src[:i]+css+src[i:]
 for n in('sor','nec','bar','ang','fx','wing'): js=js.replace('/*'+n.upper()+'J*/',open(f'fig/{n}.json').read()).replace('/*'+n.upper()+'I*/',b64(f'fig/{n}.webp','webp'))
-js=js.replace('/*PALJ*/',open('fig/pal.json').read()).replace('/*FOLKJ*/',open('fig/folk.json').read()).replace('/*PALI*/',b64('fig/pal.webp','webp')).replace('/*FOLKI*/',b64('fig/folk2.webp','webp')).replace('/*TPSHEET*/',b64('fig/tp.webp','webp'))
+import numpy as _n
+from PIL import Image as _I
+for a,b in[('pal','pal'),('folk2','folk2')]+[(n,n) for n in('sor','nec','bar','ang','fx','wing')]:
+    A=_n.array(_I.open(f'fig/{a}.webp').convert('RGBA'))[...,3];J=json.load(open(f'fig/{b}.json'))
+    for L in J.values():
+        for r in L:
+            for x0,y0,w0,h0,_,_ in r:
+                q=A[y0:y0+h0,x0:x0+w0]
+                if q.shape!=(h0,w0) or not(q[0].any() and q[-1].any() and q[:,0].any() and q[:,-1].any()): raise SystemExit(f'sheet {a} does not match its map')
+js=js.replace('/*PALJ*/',open('fig/pal.json').read()).replace('/*FOLKJ*/',open('fig/folk2.json').read()).replace('/*PALI*/',b64('fig/pal.webp','webp')).replace('/*FOLKI*/',b64('fig/folk2.webp','webp')).replace('/*TPSHEET*/',b64('fig/tp.webp','webp'))
 rep("const TOWN=IM(ART.town)","const TOWN=IM('"+b64('fig/town1.webp','webp')+"')")
 rep("[1100,820],[950,880],[380,850],[280,700],","[1120,820],[1100,880],[900,945],[560,985],[340,925],[290,800],[290,745],")
 rep("[430,690,475,860],[475,825,850,900],","[1032,592,1124,676],[1118,512,1264,656],[1118,655,1222,735],[1222,640,1266,716],[1262,540,1304,664],[1380,540,1424,700],[1384,690,1424,756],")
