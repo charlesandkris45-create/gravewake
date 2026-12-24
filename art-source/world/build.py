@@ -1,4 +1,5 @@
-import json,base64,glob,re,sys
+import json,base64,glob,re,sys,os
+MOB3=not os.environ.get('NOMOB')
 src=open(glob.glob('/tmp/claude-tool-results/*/mcp-claude-artifacts-blob-*.html')[0],encoding='utf8').read()
 def rep(a,b,n=1):
     global src
@@ -6,7 +7,7 @@ def rep(a,b,n=1):
     if c!=n: raise SystemExit(f'{c} matches, wanted {n}: {a[:90]}')
     src=src.replace(a,b)
 b64=lambda f,t:f'data:image/{t};base64,'+base64.b64encode(open(f,'rb').read()).decode()
-js=open('areas.js').read()+open('journey.js').read()+open('blend.js').read()+open('figs.js').read()+open('figs2.js').read();areas=open('areadata.js').read();story=open('story.js').read()
+js=open('areas.js').read()+open('journey.js').read()+open('blend.js').read()+open('figs.js').read()+open('figs2.js').read()+(open('figs3.js').read() if MOB3 else '');areas=open('areadata.js').read();story=open('story.js').read()
 sheets=''.join(f"addSheet('{n}','{b64(f'art/sheet_{n}.webp','webp')}',{open(f'art/sheet_{n}.json').read()});\n" for n in open('sheets.txt').read().split())
 js=js.replace('/*SHEETDATA*/',sheets).replace('/*AREADATA*/',areas).replace('/*STORY*/',story).replace('/*TPICONS*/',','.join(f"{k}:'{b64(f'art/tp_{k}.png','png')}'" for k in('scr','bok','pic')))
 # map makers learn about areas
@@ -126,7 +127,7 @@ rep("p.gold<30||p.pots[i]>=2))}\nif(view=='trainer')","p.gold<30||p.pots[i]>=2))
 rep("${p.pots[i]}/2</span>`).join('')+`<span class=\"coin\">","${p.pots[i]}/2</span>`).join('')+tpBag()+`<span class=\"coin\">")
 # test chest: a quick boost
 rep("const row=(k,label,fn)=>{add(`<b style=\"color:#4be37a\">","add('<b style=\"color:#4aa0ff\">Boost this hero for testing</b><br><small>Level 30, 5,000 gold and a full teleport book</small>',()=>{p.lv=Math.max(p.lv,30);p.xp=0;p.gold+=5000;Object.assign(tpOf(),{b:1,c:TPMAX});p.hp=maxHp();save();sfx('legend');testChest('Boosted to level '+p.lv+'.')});\nconst row=(k,label,fn)=>{add(`<b style=\"color:#4be37a\">")
-rep("const BUILD='23 browser test'","const BUILD='32 world test copy'")
+rep("const BUILD='23 browser test'","const BUILD='33 world test copy'")
 rep("<title>Gravewake</title>","<title>Gravewake test copy</title>")
 rep('content="A phone action RPG','content="Test copy with a town portal and new areas. A phone action RPG')
 css='''#veil{position:fixed;inset:0;background:#050406;opacity:0;pointer-events:none;transition:opacity .09s;z-index:6}#veil.on{opacity:1}
@@ -135,10 +136,11 @@ css='''#veil{position:fixed;inset:0;background:#050406;opacity:0;pointer-events:
 #areaCard{position:fixed;left:50%;top:21%;transform:translateX(-50%);width:min(620px,86vw);text-align:center;pointer-events:none;opacity:0;transition:opacity .7s;z-index:3}#areaCard.on{opacity:1}#areaCard b{display:block;font:700 clamp(34px,6vw,58px)/1 'Grenze Gotisch',serif;color:#f0d59a;text-shadow:0 3px 0 #2a1808,0 0 18px #000,0 0 6px #000}#areaCard span{display:block;margin-top:8px;font:16px/1.35 system-ui;color:#efe6d2;text-shadow:0 1px 3px #000,0 0 8px #000}body.front #areaCard{display:none}
 '''
 i=src.index('</style>',src.index('#setBtn{'));src=src[:i]+css+src[i:]
-for n in('sor','nec','bar','ang','fx','wing'): js=js.replace('/*'+n.upper()+'J*/',open(f'fig/{n}.json').read()).replace('/*'+n.upper()+'I*/',b64(f'fig/{n}.webp','webp'))
+FN=lambda n:{'ang':'ang2'}.get(n,n)
+for n in('sor','nec','bar','ang','fx','wing','mob'): js=js.replace('/*'+n.upper()+'J*/',open(f'fig/{FN(n)}.json').read()).replace('/*'+n.upper()+'I*/',b64(f'fig/{FN(n)}.webp','webp'))
 import numpy as _n
 from PIL import Image as _I
-for a,b in[('pal','pal'),('folk2','folk2')]+[(n,n) for n in('sor','nec','bar','ang','fx','wing')]:
+for a,b in[('pal','pal'),('folk2','folk2')]+[(n,n) for n in('sor','nec','bar','ang2','fx','wing','mob')]:
     A=_n.array(_I.open(f'fig/{a}.webp').convert('RGBA'))[...,3];J=json.load(open(f'fig/{b}.json'))
     for L in J.values():
         for r in L:
@@ -168,9 +170,6 @@ js=js.replace("save();TRIAL=JSON.stringify({p,wave});enter(w)","save();TRIAL=saf
 rep("var TRIAL;","var TRIAL;\n/* a copy of the hero that can always be written down */\nfunction safeJSON(o){try{return JSON.stringify(o)}catch(e){console.warn('odd save',e);const up=[];return JSON.stringify(o,function(k,v){if(k=='map'||typeof v=='function')return;if(v&&typeof v=='object'){while(up.length&&up[up.length-1]!==this)up.pop();if(up.includes(v))return;up.push(v)}return v})}}")
 rep(",[730,730,850,800]]","]")
 rep("localStorage.setItem(saveKey,JSON.stringify({p,wave}))","localStorage.setItem(saveKey,safeJSON({p,wave}))")
-rep("f=b.left?-1:1,by=Math.sin(t/480)*4,X=p.x-f*H*.1,Y=p.y-H*.42+by,B=angelBody();if(!B)return;const bh=B.height*z*1.12,sx=X-f*H*.36*g,sy=Y-bh*.6;","f=b.left?-1:1,by=Math.sin(t/480)*4,X=p.x-f*H*.1,Y=p.y-H*.42+by,B=angelBody();if(!B)return;const bh=B.height*z*1.12,A3=FGI.ang.width?angelAt(b,H):null,sx=A3?A3.sx:X-f*H*.36*g,sy=A3?A3.sy:Y-bh*.6;")
-rep("R1=H*.55*g,hx=sx+","R1=H*(A3?.62:.55)*g,hx=sx+")
-rep("[['#fff6cf',.25,.4],['#c98a2a',.21,.62],['#ffd98a',.13,.7]]"," (A3?[['#fff6cf',.19,.5],['#8f96a4',.155,.95],['#dfe4ee',.075,.95]]:[['#fff6cf',.25,.4],['#c98a2a',.21,.62],['#ffd98a',.13,.7]])")
 # killers
 rep("const hurt=(d,soft)=>{","let WHO=null;const hurt=(d,soft)=>{")
 rep("h.hit=1;hurt(e.dmg*h.dm);","h.hit=1;WHO={e,dash:1};hurt(e.dmg*h.dm);")

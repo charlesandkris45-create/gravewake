@@ -91,3 +91,23 @@ def swalk(i,n=8):
 SK={'idle':[sp(),sp(bob=-.022,lean=8,srp=13,head=4)],'walk':[swalk(i) for i in range(8)],'atk':[sp(lean=-2,twist=-30,srp=130,er=70,wp=10,hl=16,hr=-12),sp(lean=14,twist=14,srp=74,er=12,wp=10,hl=30,hr=-18,kl=26,bob=-.05),sp(lean=18,twist=28,srp=40,srr=-8,er=14,wp=6,hl=32,hr=-20,kl=30,bob=-.06)]}
 def rp(**k): d=dict(BI);d.update(bob=.12,lean=6,twist=-20,srp=14,srr=20,er=58,slp=62,slr=-4,el=52,sw=.4,wp=0,head=0);d.update(k);return d
 RP={'idle':[rp(fl=2*pi*i/4,bob=.12+.03*sin(2*pi*i/4),lean=6+1.5*sin(2*pi*i/4)) for i in range(4)],'atk':[rp(lean=-4,twist=-62,srp=46,er=70,slp=92,el=40,fl=.5),rp(lean=12,twist=-8,srp=50,er=40,slp=84,el=16,fl=1.4,sw=.2),rp(lean=16,twist=46,srp=46,er=36,slp=66,el=10,slr=-18,fl=2.3,sw=0),rp(lean=12,twist=70,srp=36,er=48,slp=46,slr=-22,el=24,fl=3.2,sw=.2)]}
+
+def gp(**k): d=dict(IDLE);d.update(hl=6,hr=-6,kl=8,kr=6,twist=-4,lean=4,srp=16,srr=12,er=26,slp=22,slr=12,el=22,al=0,ar=0,sw=.1,wp=0,bob=0,head=0);d.update(k);return d
+def gwalk(i,A0=22,ks=34,sw=14,n=8,**k):
+    a=2*pi*i/n;s,c=sin(a),cos(a);d=dict(hl=A0*s+2,hr=-A0*s+2,kl=6+ks*max(0,c),kr=6+ks*max(0,-c),bob=-.045*s*s,lean=7+2*c,twist=-9*s,srp=16-sw*s,slp=22+sw*s,sw=.4,fl=a,head=5*s);d.update(k);return gp(**d)
+def gset(A0=22,ks=34,sw=14,**b):
+    q=lambda **k:gp(**dict(b,**k))
+    return {'idle':[q(),q(bob=-.015,lean=6,srp=20,slp=18,fl=1.5,head=4)],'walk':[gwalk(i,A0,ks,sw,**{k:v for k,v in b.items() if k in('srr','slr','er','el')}) for i in range(8)],
+    'atk':[q(lean=-8,twist=-26,srp=120,er=60,slp=60,el=50,hl=14,hr=-12,fl=.7),q(lean=16,twist=14,srp=72,er=14,slp=74,el=20,hl=26,hr=-18,kl=22,bob=-.04,fl=1.6),q(lean=20,twist=26,srp=36,er=20,slp=46,el=26,hl=28,hr=-20,kl=26,bob=-.05,fl=2.4)],
+    'die':[q(root=42,hipy=.74,lean=-10,hl=40,hr=22,kl=50,kr=36,srp=50,srr=46,slp=60,slr=46,fl=1),q(root=88,hipy=.34,lean=-24,hl=8,hr=2,kl=14,kr=4,srp=6,srr=52,er=12,slp=12,slr=48,el=18,fl=2)]}
+SPD={'idle':[gp(sw=0,fl=0,lean=0,spread=0),gp(sw=0,fl=0,lean=1.5,bob=-.02,spread=4)],'walk':[gp(sw=1,fl=2*pi*i/8,lean=0,bob=.012*sin(4*pi*i/8),spread=2) for i in range(8)],'atk':[gp(sw=0,lean=-16,bob=.05,spread=26,fl=0),gp(sw=0,lean=10,bob=-.03,spread=10,fl=0),gp(sw=0,lean=5,bob=-.02,spread=2,fl=0)],'die':[gp(sw=0,lean=8,bob=-.16,spread=10,fl=0),gp(sw=0,root=100,lean=0,bob=-.06,spread=12,fl=0)]}
+def wr(**k): return gp(**dict(dict(srp=18,er=30,slp=26,el=26,srr=16,slr=16,bob=.02),**k))
+WRA={'idle':[wr(fl=0),wr(fl=pi,bob=.045)],'walk':[wr(fl=2*pi*i/8,bob=.03+.025*sin(2*pi*i/8),lean=14,srp=40+8*sin(2*pi*i/8),slp=44-8*sin(2*pi*i/8)) for i in range(8)],'atk':[wr(lean=-8,twist=-24,srp=124,er=40,slp=80,el=40,fl=.6),wr(lean=20,twist=12,srp=80,er=6,slp=84,el=10,fl=1.6),wr(lean=22,twist=22,srp=44,er=14,slp=54,el=14,fl=2.6)],'die':[wr(lean=-20,bob=-.25,srp=70,slp=76,srr=50,slr=50,fl=1),wr(lean=-34,bob=-.55,srp=90,slp=95,srr=70,slr=70,fl=2.2)]}
+MOB={'walker':(20,gset()),'scrapper':(21,gset(28,46,20,srp=26,slp=30,er=34,el=30,srr=18,slr=18)),'cimp':(22,gset(30,30,18,srp=30,slp=34,er=46,el=42,srr=20,slr=20)),'crawler':(23,SPD),'stalker':(24,WRA)}
+
+def ag(**k): d=dict(IDLE);d.update(bob=0,lean=2,twist=0,srp=112,srr=22,er=24,wp=26,fl=0);d.update(k);return d
+def lerp(a,b,q): return {k:a[k]+(b[k]-a[k])*q for k in a}
+_w=ag(twist=58,srp=86,srr=62,er=16,wp=12,lean=-2);_x=ag(twist=-58,srp=84,srr=-24,er=10,wp=8,lean=10)
+_u=ag(twist=16,srp=166,srr=12,er=42,wp=20,lean=-10);_d=ag(twist=-10,srp=62,srr=2,er=6,wp=4,lean=20)
+ANG={'idle':[ag(fl=2*pi*i/6,srp=112+3*sin(2*pi*i/6)) for i in range(6)],
+ 'sweep':[dict(lerp(_w,_x,q),fl=1+q*3) for q in (0,.22,.45,.68,1)],'slam':[dict(_u,fl=.6),dict(lerp(_u,_d,.4),fl=1.2),dict(lerp(_u,_d,.75),fl=1.8),dict(_d,fl=2.4)]}

@@ -45,14 +45,14 @@ if(a.st=='spin'){x.save();x.globalCompositeOperation='lighter';x.translate(a.x,a
 
 /* ----- wings, and the Guardian Angel behind him ----- */
 function wingFig(X,Y,H,al){const im=FGI.wing,L=FG.wing.wing,t=performance.now();if(!im.width)return false;const r=L[Math.floor(t/95)%6][sideOf(p.hd??1.2,8)],s=H*1.12/118;x.save();x.imageSmoothingEnabled=true;for(const[m,a]of[['source-over',al],['lighter',al*.3]]){x.globalCompositeOperation=m;x.globalAlpha=a;x.drawImage(im,r[0],r[1],r[2],r[3],X-r[4]*s,Y-r[5]*s,r[2]*s,r[3]*s)}x.restore();return true}
-let angelAt=null;
 {const w0=wingsAt;wingsAt=function(X,Y,H){if(!wingFig(X,Y+H*.62,H,.96))w0(X,Y,H)};
-const d0=drawAngel;
-/* where the angel stands, and where its sword shoulder is, whichever way it faces */
-angelAt=(b,H)=>{const t=performance.now(),g=1-(1-Math.min(1,b.age/.75))**3,hd=b.hd??p.hd??1.2,X=p.x-Math.cos(hd)*H*.3,Y=p.y-H*.12-Math.abs(Math.sin(hd))*H*.16+Math.sin(t/480)*4,s=H*2.45/118*(.55+.45*g);return{g,hd,X,Y,s,sx:X-Math.sin(hd)*17*s,sy:Y-91*s+Math.cos(hd)*6*s}};
-const t0=angelTip;angelTip=function(b,H){if(!FGI.ang.width)return t0(b,H);const o=angelAt(b,H),bob=Math.sin(performance.now()/420)*4,rest={x:o.sx+Math.cos(o.hd)*H*1.15-Math.sin(o.hd)*H*.5,y:o.sy-H*1.35+Math.sin(o.hd)*H*.3+bob},s=b.sw;if(!s)return rest;const E=v=>v*v*(3-2*v),mix=(a,c,v)=>({x:a.x+(c.x-a.x)*v,y:a.y+(c.y-a.y)*v}),at=q=>({x:p.x+Math.cos(q)*205,y:p.y-16+Math.sin(q)*145});if(s.slam){const up={x:o.sx-Math.cos(o.hd)*H*.5,y:o.sy-H*1.9},dn={x:s.x,y:s.y};return s.u<.36?mix(rest,up,E(s.u/.36)):s.u<.6?mix(up,dn,((s.u-.36)/.24)**2):s.u<.78?dn:mix(dn,rest,E((s.u-.78)/.22))}const A=s.a-1.5*s.dir,B=s.a+1.5*s.dir;return s.u<.34?mix(rest,at(A),E(s.u/.34)):s.u<.72?at(A+(B-A)*E((s.u-.34)/.38)):mix(at(B),rest,E((s.u-.72)/.28))};
-drawAngel=function(H,front){const b=ANGEL;if(!FGI.ang.width)return d0(H,front);if(!front)easeTo(b,'hd',b.sw?b.sw.a:p.hd??1.2,b.sw?11:9);/* the arm on the far side goes behind the body */const far=!b.sw&&Math.cos(b.hd)<-.25;if(front){if(!far)d0(H,1);return}if(far)d0(H,1);const t=performance.now(),out=Math.min(1,Math.max(0,b.t+.25)*2.6),{g,hd,X,Y,s}=angelAt(b,H),r=FG.ang.idle[Math.floor(t/110)%6][sideOf(hd,8)],im=FGI.ang;
-glowAt(X,Y-H*1.35*g,H*2.5*g,'#ffb43a',.3*out);x.save();x.imageSmoothingEnabled=true;for(const[m,a]of[['source-over',.8],['lighter',.42]]){x.globalCompositeOperation=m;x.globalAlpha=a*g*out;x.drawImage(im,r[0],r[1],r[2],r[3],X-r[4]*s,Y-r[5]*s,r[2]*s,r[3]*s)}
+const d0=drawAngel;drawAngel=function(H,front){const im=FGI.ang;if(!im.width)return d0(H,front);const b=ANGEL,t=performance.now(),g=1-(1-Math.min(1,b.age/.75))**3,out=Math.min(1,Math.max(0,b.t+.25)*2.6),w=b.sw;
+/* the light its blade leaves in the air */
+if(front){if(w&&!w.slam&&w.u>.34&&w.u<.86){const q=Math.min(1,(w.u-.34)/.38),e=q*q*(3-2*q),A=w.a-1.5*w.dir,E=A+3*w.dir*e,fade=w.u>.72?1-(w.u-.72)/.14:1;x.save();x.globalCompositeOperation='lighter';x.translate(p.x,p.y-16);x.scale(1,145/205);for(let i=0;i<16;i++){const u=i/16,c=E-(E-A)*u;x.globalAlpha=(1-u)*.42*fade;x.strokeStyle=i<3?'#fffbe0':'#ffc34a';x.lineWidth=(1-u)*46+4;x.beginPath();x.arc(0,0,186-(1-u)*20,Math.min(c,c-(E-A)/15),Math.max(c,c-(E-A)/15));x.stroke()}x.restore()}return}
+/* one body: arm, hand and sword all turn together */
+const hd=easeTo(b,'hd',w?w.a:p.hd??1.2,w?14:9),F=FG.ang;let L=F.idle,i=Math.floor(t/110)%6;if(w){if(w.slam){if(w.u<.84){L=F.slam;i=w.u<.38?0:w.u<.46?1:w.u<.54?2:3}}else if(w.u>.1&&w.u<.88){L=F.sweep;const q=Math.max(0,Math.min(1,(w.u-.34)/.38)),n=Math.round(q*q*(3-2*q)*4);i=w.dir>0?n:4-n}}
+const X=p.x-Math.cos(hd)*H*.3,Y=p.y-H*.12-Math.abs(Math.sin(hd))*H*.16+Math.sin(t/480)*4,s=H*2.6/118*(.55+.45*g),r=L[i][sideOf(hd,16)];
+glowAt(X,Y-H*1.35*g,H*2.5*g,'#ffb43a',.3*out);x.save();x.imageSmoothingEnabled=true;for(const[m,a]of[['source-over',.9],['lighter',.34]]){x.globalCompositeOperation=m;x.globalAlpha=a*g*out;x.drawImage(im,r[0],r[1],r[2],r[3],X-r[4]*s,Y-r[5]*s,r[2]*s,r[3]*s)}
 x.translate(X,Y-H*2.36*g);x.scale(1,.34);x.globalCompositeOperation='lighter';for(const[l,c,a]of[[9,'#ffb52e',.45],[4,'#fff0b0',.95]]){x.globalAlpha=a*g*out;x.strokeStyle=c;x.lineWidth=l;x.beginPath();x.arc(0,0,H*.32*g,0,7);x.stroke()}x.restore();x.globalAlpha=1}}
 
 /* =====================================================================
@@ -74,10 +74,10 @@ function drawCaps(){const[c,d]=capsOf(RM),k0=Math.max(.65,Math.min(1,innerHeight
 /* =====================================================================
    PACKS WITH ELBOW ROOM: every monster keeps its own space
    ===================================================================== */
-const okAt=(X,Y)=>RM.grid?stands(X,Y,16):X>46&&Y>96&&X<RM.w-46&&Y<RM.h-46;
-function elbow(L,k){for(let i=0;i<L.length;i++){const a=L[i];for(let j=i+1;j<L.length;j++){const b=L[j];let dx=b.x-a.x,dy=(b.y-a.y)*1.22;const W=(a.ht+b.ht)*(a.b||b.b?.36:.5);if(Math.abs(dx)>W||Math.abs(dy)>W)continue;let d=Math.hypot(dx,dy);if(d>=W)continue;if(d<.5){dx=Math.cos(i*2.4+j);dy=Math.sin(i*2.4+j);d=1}const m=(W-d)/d*.5*k,mx=dx*m,my=dy*m/1.22,A=a.b?0:b.b?2:1,Bq=b.b?0:a.b?2:1;if(A&&okAt(a.x-mx*A,a.y-my*A)){a.x-=mx*A;a.y-=my*A}if(Bq&&okAt(b.x+mx*Bq,b.y+my*Bq)){b.x+=mx*Bq;b.y+=my*Bq}}}}
+let ELBOW=.5,ELBK=7;const okAt=(X,Y)=>RM.grid?stands(X,Y,16):X>46&&Y>96&&X<RM.w-46&&Y<RM.h-46;
+function elbow(L,k){for(let i=0;i<L.length;i++){const a=L[i];for(let j=i+1;j<L.length;j++){const b=L[j];let dx=b.x-a.x,dy=(b.y-a.y)*1.22;const W=(a.ht+b.ht)*(a.b||b.b?.36:ELBOW);if(Math.abs(dx)>W||Math.abs(dy)>W)continue;let d=Math.hypot(dx,dy);if(d>=W)continue;if(d<.5){dx=Math.cos(i*2.4+j);dy=Math.sin(i*2.4+j);d=1}const m=(W-d)/d*.5*k,mx=dx*m,my=dy*m/1.22,A=a.b?0:b.b?2:1,Bq=b.b?0:a.b?2:1;if(A&&okAt(a.x-mx*A,a.y-my*A)){a.x-=mx*A;a.y-=my*A}if(Bq&&okAt(b.x+mx*Bq,b.y+my*Bq)){b.x+=mx*Bq;b.y+=my*Bq}}}}
 {const s0=spawn;spawn=function(){s0();if(RM.grid&&!practice){const L=en.filter(e=>!e.b&&!e.lair);for(let i=0;i<46;i++)elbow(L,.7);for(const e of L)e.gx=null}};
-const u0=update;update=function(dt){u0(dt);if(p&&run&&!inTown&&!FL&&en.length>1)elbow(en.filter(e=>e.hp>0&&!e.dash&&!(e.wait2>0)&&Math.abs(e.x-p.x)<900&&Math.abs(e.y-p.y)<700),Math.min(.5,dt*7))}}
+const u0=update;update=function(dt){u0(dt);if(p&&run&&!inTown&&!FL&&en.length>1)elbow(en.filter(e=>e.hp>0&&!e.dash&&!(e.wait2>0)&&Math.abs(e.x-p.x)<900&&Math.abs(e.y-p.y)<700),Math.min(.5,dt*ELBK))}}
 /* a quick white blink when something is hit */
 const WHITE=new WeakMap();function whiteOf(im){let c=WHITE.get(im);if(c||!im.width)return c||im;c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#fff4e0';g.fillRect(0,0,c.width,c.height);WHITE.set(im,c);return c}
 
