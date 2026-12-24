@@ -18,6 +18,6 @@ const f0=fallen;fallen=function(c){if(!FGI.mob.width||!FG.mob[c.type+'_die'])ret
 
 /* ===== packs breathe, and close in from all sides ===== */
 ELBOW=.64;ELBK=18;
-{const u0=update;update=function(dt){u0(dt);if(!p||!run||inTown||FL||p.dying>0)return;for(const e of en){if(e.b||e.idle||e.dash||e.frz>0||!(e.hp>0)||e.atk>0)continue;const d=D(e,p);if(d<54||d>360)continue;
+{const u0=update;update=function(dt){u0(dt);if(!p||!run||inTown||FL||p.dying>0)return;for(const e of en){if(e.b||e.idle||e.foeA||e.pactT>0||e.stun>0||e.dash||e.frz>0||!(e.hp>0)||e.atk>0)continue;const d=D(e,p);if(d<54||d>360)continue;
 /* each one has its own place in the ring and drifts round toward it as it comes */
 if(e.slot==null)e.slot=e.seed*6.28319*7%6.28319;const a=Math.atan2(e.y-p.y,e.x-p.x),q=Math.atan2(Math.sin(e.slot-a),Math.cos(e.slot-a));if(Math.abs(q)<.25)continue;const v=(e.v||0)*Math.min(.75,Math.abs(q))*dt*Math.sign(q),X=e.x-Math.sin(a)*v,Y=e.y+Math.cos(a)*v;if(okAt(X,Y)){e.x=X;e.y=Y}else e.slot=a+(Math.random()-.5)}}}

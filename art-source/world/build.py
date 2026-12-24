@@ -7,7 +7,7 @@ def rep(a,b,n=1):
     if c!=n: raise SystemExit(f'{c} matches, wanted {n}: {a[:90]}')
     src=src.replace(a,b)
 b64=lambda f,t:f'data:image/{t};base64,'+base64.b64encode(open(f,'rb').read()).decode()
-js=open('areas.js').read()+open('journey.js').read()+open('blend.js').read()+open('figs.js').read()+open('figs2.js').read()+(open('figs3.js').read()+open('figs4.js').read() if MOB3 else '')+open('skills.js').read();areas=open('areadata.js').read();story=open('story.js').read()
+js=open('areas.js').read()+open('journey.js').read()+open('blend.js').read()+open('figs.js').read()+open('figs2.js').read()+(open('figs3.js').read()+open('figs4.js').read() if MOB3 else '')+open('skills.js').read()+open('skills2.js').read();areas=open('areadata.js').read();story=open('story.js').read()
 sheets=''.join(f"addSheet('{n}','{b64(f'art/sheet_{n}.webp','webp')}',{open(f'art/sheet_{n}.json').read()});\n" for n in open('sheets.txt').read().split())
 js=js.replace('/*SHEETDATA*/',sheets).replace('/*AREADATA*/',areas).replace('/*STORY*/',story).replace('/*TPICONS*/',','.join(f"{k}:'{b64(f'art/tp_{k}.png','png')}'" for k in('scr','bok','pic')))
 # map makers learn about areas
@@ -127,7 +127,7 @@ rep("p.gold<30||p.pots[i]>=2))}\nif(view=='trainer')","p.gold<30||p.pots[i]>=2))
 rep("${p.pots[i]}/2</span>`).join('')+`<span class=\"coin\">","${p.pots[i]}/2</span>`).join('')+tpBag()+`<span class=\"coin\">")
 # test chest: a quick boost
 rep("const row=(k,label,fn)=>{add(`<b style=\"color:#4be37a\">","add('<b style=\"color:#4aa0ff\">Boost this hero for testing</b><br><small>Level 30, 5,000 gold and a full teleport book</small>',()=>{p.lv=Math.max(p.lv,30);p.xp=0;p.gold+=5000;Object.assign(tpOf(),{b:1,c:TPMAX});p.hp=maxHp();save();sfx('legend');testChest('Boosted to level '+p.lv+'.')});\nconst row=(k,label,fn)=>{add(`<b style=\"color:#4be37a\">")
-rep("const BUILD='23 browser test'","const BUILD='35 world test copy'")
+rep("const BUILD='23 browser test'","const BUILD='36 world test copy'")
 rep("<title>Gravewake</title>","<title>Gravewake test copy</title>")
 rep('content="A phone action RPG','content="Test copy with a town portal and new areas. A phone action RPG')
 css='''#veil{position:fixed;inset:0;background:#050406;opacity:0;pointer-events:none;transition:opacity .09s;z-index:6}#veil.on{opacity:1}
@@ -141,10 +141,10 @@ for n in('sor','nec','bar','ang','fx','wing','mob'): js=js.replace('/*'+n.upper(
 GREAT=[k for k in ['varkhul','silith','ignar','morveth','maw','waker'] if os.path.exists(f'fig/g_{k}.json')] if MOB3 else [];print('great bosses in 3D:',GREAT)
 js=js.replace('/*GREATJ*/',','.join(k+':'+open(f'fig/g_{k}.json').read() for k in GREAT)).replace('/*GREATI*/',''.join(f"FGI.g_{k}=IM('{b64(f'fig/g_{k}.webp','webp')}');" for k in GREAT))
 if MOB3: js=js.replace('/*MINIJ*/',open('fig/mini.json').read()).replace('/*MINII*/',b64('fig/mini.webp','webp'))
-js=js.replace('/*SKICONS*/',open('fig/icons.json').read()).replace('/*FISTI*/',b64('fig/fist.webp','webp'))
+js=js.replace('/*SKICONS2*/',open('fig/icons2.json').read()).replace('/*SUMJ*/',open('fig/sum.json').read()).replace('/*SUMI*/',b64('fig/sum.webp','webp')).replace('/*SKICONS*/',open('fig/icons.json').read()).replace('/*FISTI*/',b64('fig/fist.webp','webp'))
 import numpy as _n
 from PIL import Image as _I
-for a,b in[('pal','pal'),('folk2','folk2')]+[(n,n) for n in('sor','nec','bar','ang2','fx','wing','mob')]+[(n,n) for n in(['mini']+['g_'+k for k in GREAT] if MOB3 else [])]:
+for a,b in[('pal','pal'),('folk2','folk2')]+[(n,n) for n in('sor','nec','bar','ang2','fx','wing','mob')]+[(n,n) for n in(['mini','sum']+['g_'+k for k in GREAT] if MOB3 else [])]:
     A=_n.array(_I.open(f'fig/{a}.webp').convert('RGBA'))[...,3];J=json.load(open(f'fig/{b}.json'))
     for L in J.values():
         for r in L:
@@ -171,7 +171,7 @@ rep("gold:['% more gold',6,.6]}","gold:['% more gold',6,.6],kb:['% chance to kno
 rep("joy=null;keys={};WAY=null;MOUSE.down=false;sfx('portal');gate()}","joy=null;keys={};WAY=null;MOUSE.down=false;goZone(1)}")
 rep("save();TRIAL=JSON.stringify({p,wave});enter(w)","save();TRIAL=safeJSON({p,wave});enter(w)",1)
 js=js.replace("save();TRIAL=JSON.stringify({p,wave});enter(w)","save();TRIAL=safeJSON({p,wave});enter(w)")
-rep("var TRIAL;","var TRIAL;\n/* a copy of the hero that can always be written down */\nfunction safeJSON(o){try{return JSON.stringify(o)}catch(e){console.warn('odd save',e);const up=[];return JSON.stringify(o,function(k,v){if(k=='map'||typeof v=='function')return;if(v&&typeof v=='object'){while(up.length&&up[up.length-1]!==this)up.pop();if(up.includes(v))return;up.push(v)}return v})}}")
+rep("var TRIAL;","var TRIAL;\n/* a copy of the hero that can always be written down */\n/* only what belongs to the hero is written down: never a map, a picture or a big table */\nconst NOSAVE=(k,v)=>k=='map'||typeof v=='function'||v&&typeof v=='object'&&(v instanceof Node||ArrayBuffer.isView(v))?undefined:v;\nfunction safeJSON(o){try{return JSON.stringify(o,NOSAVE)}catch(e){console.warn('odd save',e);const up=[];return JSON.stringify(o,function(k,v){if(k=='map'||typeof v=='function')return;if(v&&typeof v=='object'){while(up.length&&up[up.length-1]!==this)up.pop();if(up.includes(v))return;up.push(v)}return v})}}")
 rep(",[730,730,850,800]]","]")
 rep("localStorage.setItem(saveKey,JSON.stringify({p,wave}))","localStorage.setItem(saveKey,safeJSON({p,wave}))")
 # killers
@@ -206,6 +206,14 @@ rep("tpShop(m,el,done)}\n","""tpShop(m,el,done);
 {const n=p.bag.length,sum=p.bag.reduce((a,i)=>a+i.v*(i.rar+1),0),good=p.bag.filter(PRIZE).length,sure=sureAll&&performance.now()-sureAll<5000;el(m,'button','wide',!n?'Sell all: your bag is empty':sure?`Tap again to sell all, with ${good} legendary or set item${good==1?'':'s'}`:`Sell all ${n} item${n==1?'':'s'} in your bag for ${sum} gold`,()=>{if(good&&!sure){sureAll=performance.now();return inv()}sureAll=0;for(const i of p.bag){const g=i.v*(i.rar+1);p.gold+=g;soldOff(i,g)}p.bag=[];done('Sold '+n+' items for '+sum+' gold.')},!n);
 if(p.back?.length){el(m,'div','wsub','Buy back');const g=el(m,'div','grid g-stock g-back');p.back.forEach((b,i)=>{const c=el(g,'button','cell',`<img src="${GEAR[b.it.s]}" alt="${nameOf(b.it)}"><small>${b.g}</small>`,()=>{if(p.bag.length>=BAG)return done('Your bag is full.');if(p.gold<b.g)return done(nameOf(b.it)+' costs '+b.g+' gold to buy back.');p.gold-=b.g;p.back.splice(i,1);p.bag.push(b.it);done('Bought back '+nameOf(b.it)+'.')});c.style.borderColor=colorOf(b.it);c.title=nameOf(b.it)})}}}
 """)
+rep("for(const m of mins){m.t-=dt;m.cd-=dt;","for(const m of mins){if(m.al)continue;m.t-=dt;m.cd-=dt;")
+rep("for(const m of mins)if(Math.hypot(m.x-p.x,m.y-p.y)>420)","for(const m of mins)if(!m.al&&Math.hypot(m.x-p.x,m.y-p.y)>420)")
+rep("const aim=e=>Math.atan2(p.y-e.y,p.x-e.x);","let AIMF=e=>Math.atan2(p.y-e.y,p.x-e.x);const aim=e=>AIMF(e);")
+rep("'Frost Nova is twice as wide','Lightning jumps 6 more times','Blink explodes on arrival'","'Blizzard is far wider','Chain Lightning jumps 6 more times','Teleport explodes on arrival'")
+rep("'Leap Slam shockwave is huge','War Cry heals half your life','Earth Splitter cracks 3 ways'","'Leap shockwave is huge','War Horn heals half your life','Earthsplitter cracks 3 ways'")
+rep("'Command twice the skeletons','Corpse Burst is far wider','Bone Spear fires 3 spears','Wither also freezes'","'Command twice the skeletons and hounds','Corpse Explosion is far wider','Bone Spear fires 3 spears','Weaken also freezes'")
+rep("${CL[h.cls].sk.map((k,i)=>`<div><i data-i=\"${i}\"></i><span><b>${k[0]}</b>${SKINFO[h.cls][i]}<small>${k[1]?k[1]+' '+CL[h.cls].res:'Free'}, ${k[2]}s cooldown</small></span></div>`).join('')}","${SKT[h.cls].flatMap(b=>[b[2][0],b[2][4]]).filter((k,i)=>i!=4).slice(0,4).map(k=>`<div><i data-k=\"${k}\"></i><span><b>${SKD[k].n}</b>${SKD[k].t}</span></div>`).join('')}")
+rep("m.querySelectorAll('.skl i').forEach(e=>e.style.backgroundImage=`url(${SKPIC[h.cls][e.dataset.i]})`)","m.querySelectorAll('.skl i').forEach(e=>e.style.backgroundImage=`url(${skPic(e.dataset.k)})`)")
 rep("const points=()=>p.lv-1","const points=()=>typeof SKT!='undefined'&&SKT[cls]&&p.st?skPoints():p.lv-1")
 rep("if(view=='trainer'){el(","if(view=='trainer'&&typeof SKT!='undefined'&&SKT[cls])skTrainer(m,el,done);else if(view=='trainer'){el(")
 import re as _r
@@ -217,6 +225,8 @@ rep("questBoard(`Paid. You got: ${nameOf(it)}.`)","questBoard(`Paid. You got: ${
 rep("Finish a job, then claim your pay here.","Finish a job, then claim your pay here. Every third job, and every great boss, also pays a skill point.")
 rep("trainer=()=>openInv('trainer','Spend gold to make your skills stronger.')","trainer=()=>openInv('trainer',SKT[cls]?'You earn a skill point every level. I can also give your points back.':'Spend gold to make your skills stronger.')")
 rep("Paladin:['Holy hammers circle and strike'","Paladin:['Holy hammers spiral out from you'")
+rep("if(d.got){delete d.mine;delete d.hold}","if(d.got)for(const k of['mine','hold','map','gx','gy','x','y','lx','ly','pile'])delete d[k]")
+rep("localStorage.setItem('gw_shared',JSON.stringify(v))","localStorage.setItem('gw_shared',safeJSON(v))")
 i=src.rindex('</script></body></html>',0,src.rindex('</body></html>'));src=src[:i]+js+src[i:]
 def body(a,z):
     i=src.index(a);return src[i+len(a):src.index(z,i)].rstrip()

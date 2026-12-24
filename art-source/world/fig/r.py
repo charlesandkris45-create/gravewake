@@ -147,3 +147,11 @@ MAW=bset(ab_(),dict(lean=-16,bob=.06,srp=120,slp=120,spread=1.6,fl=.8),dict(lean
 def kb(**k): d=gp(srp=20,srr=18,er=50,slp=20,slr=18,el=50,lean=3,bob=.02,sw=.3,twist=0);d.update(k);return d
 WAK=bset(kb(),dict(lean=-10,twist=-14,srp=150,er=40,slp=60,el=60,fl=.7),dict(lean=18,twist=10,srp=84,er=6,slp=80,el=10,fl=1.6),dict(lean=18,twist=14,srp=56,er=14,slp=60,el=14,fl=2.5),dict(lean=-12,srp=140,srr=50,er=16,slp=140,slr=50,el=16,bob=.12,fl=1.1),lambda i:kb(lean=11,srp=24+6*sin(2*pi*i/8),slp=24-6*sin(2*pi*i/8),bob=.02+.025*sin(4*pi*i/8),sw=.5,fl=2*pi*i/8),[kb(lean=-18,bob=-.4,srp=70,slp=70,srr=50,slr=50),kb(lean=-40,bob=-.88,srp=90,slp=95,srr=70,slr=70)])
 GREAT={'varkhul':(35,VAR),'silith':(36,SIL),'ignar':(37,IGN),'morveth':(38,MOR),'maw':(39,MAW),'waker':(47,WAK)}
+
+def hy(**k): d=gp(lean=0,spread=0,fl=0,head=0,bob=0);d.update(k);return d
+HYD={'idle':[hy(lean=20+3*sin(2*pi*i/6),fl=2*pi*i/6) for i in range(6)],'atk':[hy(lean=36,spread=12,fl=.6),hy(lean=-6,spread=36,fl=1.2)]}
+def ho(**k): d=gp(lean=0,spread=4,fl=0,head=0,bob=0,sw=0);d.update(k);return d
+HOU={'idle':[ho(),ho(bob=-.015,head=6,fl=.6)],'walk':[ho(sw=1,fl=2*pi*i/8,bob=.03*sin(4*pi*i/8),lean=4*sin(2*pi*i/8),spread=10) for i in range(8)],'atk':[ho(lean=-16,bob=-.03,spread=30,head=-14),ho(lean=14,bob=.05,spread=40,head=10,sw=.8,fl=1.5)]}
+GOL={k:IGN[k] for k in('idle','walk','atk')};GOL=dict(GOL,idle=IGN['idle'][::2])
+SMG={'idle':SK['idle'],'walk':SK['walk'],'atk':SK['atk']}
+SUM={'hf':(61,HYD),'hi':(62,HYD),'hl':(63,HYD),'gb':(56,GOL),'gr':(57,GOL),'gs':(58,GOL),'hd':(59,HOU),'sm':(60,SMG)}
