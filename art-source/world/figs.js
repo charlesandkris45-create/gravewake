@@ -3,9 +3,10 @@
    FIGURES: built once as solid figures and pictured from every side
    ===================================================================== */
 const FG={pal:/*PALJ*/,folk:/*FOLKJ*/},FGI={pal:IM('/*PALI*/'),folk:IM('/*FOLKI*/')},FGD={};
-const shadeSheet=n=>{const i=FGI[n];if(!i.width)return null;return FGD[n]||(FGD[n]=darkOf(i))};
+const shadeSheet=n=>{const i=FGI[n];if(!i.width)return null;return FGD[n]||(FGD[n]=halfDark(i))};
+function halfDark(i){const c=document.createElement('canvas');c.width=Math.ceil(i.width/2);c.height=Math.ceil(i.height/2);const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(i,0,0,i.width/2,i.height/2);g.globalCompositeOperation='source-in';g.fillStyle='#04050a';g.fillRect(0,0,c.width,c.height);return c}
 /* s: size, feet at X,Y */
-function figure(n,r,X,Y,s,al=1,shade=.4){const im=FGI[n];if(!im.width||!r)return;x.save();x.translate(X,Y);if(shade){const d=shadeSheet(n);x.save();x.transform(1,0,-.62,.3,0,0);x.globalAlpha=shade*al;x.drawImage(d,r[0],r[1],r[2],r[3],-r[4]*s,-r[5]*s,r[2]*s,r[3]*s);x.restore()}x.globalAlpha=al;x.drawImage(im,r[0],r[1],r[2],r[3],-r[4]*s,-r[5]*s,r[2]*s,r[3]*s);x.restore()}
+function figure(n,r,X,Y,s,al=1,shade=.4){const im=FGI[n];if(!im.width||!r)return;x.save();x.translate(X,Y);if(shade){const d=shadeSheet(n);x.save();x.transform(1,0,-.62,.3,0,0);x.globalAlpha=shade*al;x.drawImage(d,r[0]/2,r[1]/2,r[2]/2,r[3]/2,-r[4]*s,-r[5]*s,r[2]*s,r[3]*s);x.restore()}x.globalAlpha=al;x.drawImage(im,r[0],r[1],r[2],r[3],-r[4]*s,-r[5]*s,r[2]*s,r[3]*s);x.restore()}
 const sideOf=(a,n)=>((Math.round(Math.atan2(Math.cos(a),Math.sin(a))/6.28319*n)%n)+n)%n;
 /* the paladin: sixteen sides. He turns by stepping through them */
 const FIGPX=118;

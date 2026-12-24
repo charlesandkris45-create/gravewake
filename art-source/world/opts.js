@@ -44,7 +44,7 @@ const optBox=document.createElement('div');optBox.id='opts';optBox.className='sc
 const optGet=k=>k=='mute'?!muted:OPT[k],optSet=(k,v)=>{if(k=='mute'){muted=!v;audio();try{localStorage.setItem('gw_mute',muted?'1':'0')}catch(e){}}else OPT[k]=v;optSave();optApply()};
 function optOpen(){if(OPTON||typeof moving!='undefined'&&moving)return;OPTON=true;optWas=run;run=0;joy=null;keys={};MOUSE.down=false;audio();optBox.style.display='flex';optDraw()}
 function optClose(){if(!OPTON)return;OPTON=false;optBox.style.display='none';if(optWas&&p)run=1;optSave()}
-function optHear(k){if(muted||!AC)return;if(k=='sfx'||k=='all')sfx('hit');else if(k=='voice')sfx(SFX.roar?'roar':'hurt');else if(k=='amb'&&AMB.key){const L=PLACE[AMB.key][1];SND[L[0][0]]()}}
+function optHear(k){if(muted||!AC)return;if(k=='sfx'||k=='all')sfx('hit');else if(k=='voice')shout('iron');else if(k=='amb'&&AMB.key){const L=PLACE[AMB.key][1];SND[L[0][0]]()}}
 function optDraw(){const E=(q,t,c,h,f)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;if(f)e.onclick=f;q.append(e);return e};optBox.innerHTML='';E(optBox,'button','x','',optClose).setAttribute('aria-label','Close');E(optBox,'div','wtitle','<b>Options</b>');const B=E(optBox,'div','wbody'),L=E(B,'div','otabs'),R0=E(B,'div','orows');
 for(const[k,n]of OPTS)E(L,'button',k==OPTTAB?'on':'',n,()=>{OPTTAB=k;optDraw()});E(L,'button','oreset','Reset all',function(){if(!this.sure){this.sure=1;this.textContent='Tap again';return}Object.assign(OPT,OPTDEF);muted=false;try{localStorage.setItem('gw_mute','0')}catch(e){}optSave();optApply();optDraw()});
 for(const[k,n,d,ty,a,b]of OPTS.find(o=>o[0]==OPTTAB)[2]){if(ty=='map'){const c=E(R0,'canvas','omap');c.width=360;c.height=150;c.id='omap';optMap();continue}
