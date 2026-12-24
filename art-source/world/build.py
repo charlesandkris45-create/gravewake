@@ -7,7 +7,7 @@ def rep(a,b,n=1):
     if c!=n: raise SystemExit(f'{c} matches, wanted {n}: {a[:90]}')
     src=src.replace(a,b)
 b64=lambda f,t:f'data:image/{t};base64,'+base64.b64encode(open(f,'rb').read()).decode()
-js=open('areas.js').read()+open('journey.js').read()+open('blend.js').read()+open('figs.js').read()+open('figs2.js').read()+(open('figs3.js').read()+open('figs4.js').read() if MOB3 else '')+open('skills.js').read()+open('skills2.js').read();areas=open('areadata.js').read();story=open('story.js').read()
+js=open('areas.js').read()+open('journey.js').read()+open('blend.js').read()+open('figs.js').read()+open('figs2.js').read()+(open('figs3.js').read()+open('figs4.js').read() if MOB3 else '')+open('skills.js').read()+open('skills2.js').read()+open('items.js').read();areas=open('areadata.js').read();story=open('story.js').read()
 sheets=''.join(f"addSheet('{n}','{b64(f'art/sheet_{n}.webp','webp')}',{open(f'art/sheet_{n}.json').read()});\n" for n in open('sheets.txt').read().split())
 js=js.replace('/*SHEETDATA*/',sheets).replace('/*AREADATA*/',areas).replace('/*STORY*/',story).replace('/*TPICONS*/',','.join(f"{k}:'{b64(f'art/tp_{k}.png','png')}'" for k in('scr','bok','pic')))
 # map makers learn about areas
@@ -127,7 +127,7 @@ rep("p.gold<30||p.pots[i]>=2))}\nif(view=='trainer')","p.gold<30||p.pots[i]>=2))
 rep("${p.pots[i]}/2</span>`).join('')+`<span class=\"coin\">","${p.pots[i]}/2</span>`).join('')+tpBag()+`<span class=\"coin\">")
 # test chest: a quick boost
 rep("const row=(k,label,fn)=>{add(`<b style=\"color:#4be37a\">","add('<b style=\"color:#4aa0ff\">Boost this hero for testing</b><br><small>Level 30, 5,000 gold and a full teleport book</small>',()=>{p.lv=Math.max(p.lv,30);p.xp=0;p.gold+=5000;Object.assign(tpOf(),{b:1,c:TPMAX});p.hp=maxHp();save();sfx('legend');testChest('Boosted to level '+p.lv+'.')});\nconst row=(k,label,fn)=>{add(`<b style=\"color:#4be37a\">")
-rep("const BUILD='23 browser test'","const BUILD='36 world test copy'")
+rep("const BUILD='23 browser test'","const BUILD='37 world test copy'")
 rep("<title>Gravewake</title>","<title>Gravewake test copy</title>")
 rep('content="A phone action RPG','content="Test copy with a town portal and new areas. A phone action RPG')
 css='''#veil{position:fixed;inset:0;background:#050406;opacity:0;pointer-events:none;transition:opacity .09s;z-index:6}#veil.on{opacity:1}
@@ -135,12 +135,13 @@ css='''#veil{position:fixed;inset:0;background:#050406;opacity:0;pointer-events:
 #atkBtn{overflow:hidden;position:fixed;display:none;right:170px;bottom:calc(14px + env(safe-area-inset-bottom));width:88px;height:88px;border-radius:50%;border:3px solid #ffd98a;padding:0;align-items:center;justify-content:center;background:radial-gradient(#8a3028,#3a1010 75%);box-shadow:0 3px 10px #000a;touch-action:none}#atkBtn canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;border-radius:50%;pointer-events:none}.wsub{font:600 20px 'Grenze Gotisch',serif;color:#ffe2a0;margin:8px 0 2px}.grid.g-back{background:none;border-color:#3a322c}.g-back .cell small{position:absolute;right:3px;bottom:1px;color:#ffe08a;font-size:11px}#c{transition:filter .9s}body.dead #c{filter:grayscale(1) brightness(.6)}body.dead #skills,body.dead #pots,body.dead #atkBtn,body.dead #roll,body.dead #tpBtn,body.dead #setBtn{opacity:.15;pointer-events:none}#deathBox{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:16px;background:radial-gradient(#0a0a0c66,#050506d9);z-index:60;color:#d8d4cc;font:17px/1.45 Inter,system-ui,sans-serif}#deathBox.on{display:flex}#deathBox h1{font:700 clamp(38px,9vh,64px)/1 'Grenze Gotisch',serif;color:#a82a24;text-shadow:0 2px 10px #000;margin:0 0 6px}#deathBox p{margin:0;max-width:520px}#deathBox .by{font-size:24px;color:#efe8da}#deathBox .by b{color:#ff8a6a}#deathBox .sm{font-size:14px;color:#a8a49c;margin-top:4px}#deathBox button{margin-top:16px;min-height:50px;padding:0 28px;font:700 22px 'Grenze Gotisch',serif;color:#ffe9b8;background:#2a1a14;border:2px solid #b98a3a;border-radius:8px;cursor:pointer}#atkBtn.on{transform:scale(.93);background:radial-gradient(#c04a34,#5a1a14 75%)}#roll{right:268px!important}#tpBtn{right:268px!important;bottom:calc(86px + env(safe-area-inset-bottom))!important;width:62px!important;height:62px!important;background:#14100c!important;border:2px solid #b98a3a!important;box-shadow:0 2px 6px #0008!important}#tpBtn svg{width:70%;height:70%}#setBtn{right:181px!important;bottom:calc(112px + env(safe-area-inset-bottom))!important}@media(max-height:500px){#atkBtn{right:149px;width:76px;height:76px}#roll{right:234px!important}#tpBtn{right:234px!important;bottom:calc(80px + env(safe-area-inset-bottom))!important;width:58px!important;height:58px!important}#setBtn{right:156px!important;bottom:calc(98px + env(safe-area-inset-bottom))!important}}body.front #atkBtn{display:none!important}
 #areaCard{position:fixed;left:50%;top:21%;transform:translateX(-50%);width:min(620px,86vw);text-align:center;pointer-events:none;opacity:0;transition:opacity .7s;z-index:3}#areaCard.on{opacity:1}#areaCard b{display:block;font:700 clamp(34px,6vw,58px)/1 'Grenze Gotisch',serif;color:#f0d59a;text-shadow:0 3px 0 #2a1808,0 0 18px #000,0 0 6px #000}#areaCard span{display:block;margin-top:8px;font:16px/1.35 system-ui;color:#efe6d2;text-shadow:0 1px 3px #000,0 0 8px #000}body.front #areaCard{display:none}
 '''
-i=src.index('</style>',src.index('#setBtn{'));src=src[:i]+css+open('skills.css').read()+src[i:]
+i=src.index('</style>',src.index('#setBtn{'));src=src[:i]+css+open('skills.css').read()+open('items.css').read()+src[i:]
 FN=lambda n:{'ang':'ang2'}.get(n,n)
 for n in('sor','nec','bar','ang','fx','wing','mob'): js=js.replace('/*'+n.upper()+'J*/',open(f'fig/{FN(n)}.json').read()).replace('/*'+n.upper()+'I*/',b64(f'fig/{FN(n)}.webp','webp'))
 GREAT=[k for k in ['varkhul','silith','ignar','morveth','maw','waker'] if os.path.exists(f'fig/g_{k}.json')] if MOB3 else [];print('great bosses in 3D:',GREAT)
 js=js.replace('/*GREATJ*/',','.join(k+':'+open(f'fig/g_{k}.json').read() for k in GREAT)).replace('/*GREATI*/',''.join(f"FGI.g_{k}=IM('{b64(f'fig/g_{k}.webp','webp')}');" for k in GREAT))
 if MOB3: js=js.replace('/*MINIJ*/',open('fig/mini.json').read()).replace('/*MINII*/',b64('fig/mini.webp','webp'))
+js=js.replace('/*ICONS3*/',open('fig/icons3.json').read()).replace('/*ALCHJ*/',open('fig/alch.json').read()).replace('/*ALCHI*/',b64('fig/alch.webp','webp')).replace('/*ALSIGN*/',b64('fig/sign.webp','webp')).replace('/*ALFACE*/',b64('fig/alch_face.jpg','jpeg'))
 js=js.replace('/*SKICONS2*/',open('fig/icons2.json').read()).replace('/*SUMJ*/',open('fig/sum.json').read()).replace('/*SUMI*/',b64('fig/sum.webp','webp')).replace('/*SKICONS*/',open('fig/icons.json').read()).replace('/*FISTI*/',b64('fig/fist.webp','webp'))
 import numpy as _n
 from PIL import Image as _I
@@ -152,7 +153,7 @@ for a,b in[('pal','pal'),('folk2','folk2')]+[(n,n) for n in('sor','nec','bar','a
                 q=A[y0:y0+h0,x0:x0+w0]
                 if q.shape!=(h0,w0) or not(q[0].any() and q[-1].any() and q[:,0].any() and q[:,-1].any()): raise SystemExit(f'sheet {a} does not match its map')
 js=js.replace('/*PALJ*/',open('fig/pal.json').read()).replace('/*FOLKJ*/',open('fig/folk2.json').read()).replace('/*PALI*/',b64('fig/pal.webp','webp')).replace('/*FOLKI*/',b64('fig/folk2.webp','webp')).replace('/*TPSHEET*/',b64('fig/tp.webp','webp'))
-rep("const TOWN=IM(ART.town)","const TOWN=IM('"+b64('fig/town1.webp','webp')+"')")
+rep("const TOWN=IM(ART.town)","const TOWN=IM('"+b64('fig/town2.webp','webp')+"')")
 rep("[1100,820],[950,880],[380,850],[280,700],","[1120,820],[1100,880],[900,945],[560,985],[340,925],[290,800],[290,745],")
 rep("[430,690,475,860],[475,825,850,900],","[1032,592,1124,676],[1118,512,1264,656],[1118,655,1222,735],[1222,640,1266,716],[1262,540,1304,664],[1380,540,1424,700],[1384,690,1424,756],")
 rep("const BOARD=[950,610]","const BOARD=[535,268]")
@@ -214,6 +215,10 @@ rep("'Leap Slam shockwave is huge','War Cry heals half your life','Earth Splitte
 rep("'Command twice the skeletons','Corpse Burst is far wider','Bone Spear fires 3 spears','Wither also freezes'","'Command twice the skeletons and hounds','Corpse Explosion is far wider','Bone Spear fires 3 spears','Weaken also freezes'")
 rep("${CL[h.cls].sk.map((k,i)=>`<div><i data-i=\"${i}\"></i><span><b>${k[0]}</b>${SKINFO[h.cls][i]}<small>${k[1]?k[1]+' '+CL[h.cls].res:'Free'}, ${k[2]}s cooldown</small></span></div>`).join('')}","${SKT[h.cls].flatMap(b=>[b[2][0],b[2][4]]).filter((k,i)=>i!=4).slice(0,4).map(k=>`<div><i data-k=\"${k}\"></i><span><b>${SKD[k].n}</b>${SKD[k].t}</span></div>`).join('')}")
 rep("m.querySelectorAll('.skl i').forEach(e=>e.style.backgroundImage=`url(${SKPIC[h.cls][e.dataset.i]})`)","m.querySelectorAll('.skl i').forEach(e=>e.style.backgroundImage=`url(${skPic(e.dataset.k)})`)")
+rep("x.save();x.translate(757,505);x.globalCompositeOperation='lighter';x.fillStyle='#2060ff30';","return;x.save();x.translate(757,505);x.globalCompositeOperation='lighter';x.fillStyle='#2060ff30';")
+rep("function draw(){const d=devicePixelRatio||1,","function draw(){const d=DPR(),")
+rep("if(practice){reset0();town('Practice fight won.')}else if(bossKind(wave)","if(practice)practiceWon();else if(bossKind(wave)")
+rep("}else if(open&&(RM.grid?","}else if(open&&!practice&&(RM.grid?")
 rep("const points=()=>p.lv-1","const points=()=>typeof SKT!='undefined'&&SKT[cls]&&p.st?skPoints():p.lv-1")
 rep("if(view=='trainer'){el(","if(view=='trainer'&&typeof SKT!='undefined'&&SKT[cls])skTrainer(m,el,done);else if(view=='trainer'){el(")
 import re as _r
@@ -246,6 +251,56 @@ O=cut(O,[("const dep=new Float32Array(GC*GR).fill(99);","yield;const dep=new Flo
 W,O,I,N=[t.replace('=shapes()','=yield* shapesG()',1) for t in (W,O,I,N)]
 gen=''.join(f"function* {n}(){{yield;{t}\n" for n,t in(('paintWoodG',W),('paintOutG',O),('paintInG',I),('paintNaveG',N)))
 rep("/*GENERATORS*/",gen)
+# ---- charms, uniques, worked gear, the alchemist
+rep("setE(E,'Gravewarden')>=2?.2:0","setE(E,'Gravewarden')>=2?.12:0");rep("ownSet(E)>=2?.2:0","ownSet(E)>=2?.12:0");rep("bigSet(E)>=2?.25:0","bigSet(E)>=2?.15:0")
+rep("setE(E,'Gravewarden')>=3?.3:0","setE(E,'Gravewarden')>=3?.15:0");rep("ownSet(E)>=3?.25:0","ownSet(E)>=3?.15:0");rep("bigSet(E)>=4?.4:0","bigSet(E)>=4?.22:0")
+rep("ownSet(E)>=2?.15:0","ownSet(E)>=2?.1:0");rep("bigSet(E)>=6?.2:0","bigSet(E)>=6?.12:0")
+rep("two:'15% faster cooldowns'","two:'10% faster cooldowns'",2);rep("three:'+25% damage'","three:'+15% damage'",4);rep("two:'+20% max health'","two:'+12% max health'",3);rep("two:'+25% max health'","two:'+15% max health'",4);rep("four:'+40% damage'","four:'+22% damage'",4);rep("six:'20% faster cooldowns'","six:'12% faster cooldowns'",4);rep("three:'+30% damage'","three:'+15% damage'")
+rep("it.v=Math.round(it.v*1.12)","it.v=Math.round(it.v*1.06)");rep("(S.cl?1.12:1)","(S.cl?1.06:1)")
+rep("function enrich(it){const n=","function enrich(it){let n=");rep("break}}\nif(n){const keys","break}}\nif(it.set)n=2;if(n){const keys")
+rep("modE=(E,k)=>E.reduce((a,i)=>a+(i?.mods?.[k]||0),0)","modE=(E,k)=>E.reduce((a,i)=>a+(i?.mods?.[k]||0),0)+(E.nc?0:charmMod(k))")
+rep("kb:['% chance to knock back',7,.12]","kb:['% chance to knock back',7,.12],res:['% magic resist',3,.2]")
+rep("['Gold found',100+m('gold'),'%']]}","['Gold found',100+m('gold'),'%'],['Magic resist',Math.min(60,m('res')),'%']]}")
+rep("const none=NOEQ(),A=statsWith(p.eq)","const none=Object.assign(NOEQ(),{nc:1}),A=statsWith(p.eq)")
+rep("row('Health regained','Health a second',' a second'),","row('Magic resist','Magic resist','%','Less damage from spells, shots, fire and poison'),row('Health regained','Health a second',' a second'),")
+rep('"Items" is what you are wearing.','"Items" is what you are wearing and the charms in your bag.')
+rep("hurt(h.dmg*dt,1)","hurt(h.dmg*dt*RESF(),1)");rep("hurt(h.dmg)","hurt(h.dmg*RESF())",2);rep("hurt(b.dmg)","hurt(b.dmg*RESF())")
+js0="function RESF(){return 1-Math.min(60,mod('res'))/100}\n"
+rep("function hazards(dt){",js0+"function hazards(dt){")
+rep("colorOf=i=>i.set?'#4be37a':RC[i.rar]","colorOf=i=>i.uniq?UCOL:i.set?'#4be37a':i.mw>3?'#bfeaff':RC[i.rar]")
+rep("nameOf=i=>i.set?","nameOf=i=>i.uniq?UNQ[i.uniq].n:i.ch?chName(i):i.mw?MWN[i.mw]+' '+SL[i.s]:i.set?")
+rep("const score=i=>i?i.v","const score=i=>i?.ch?-1:i?i.v");rep("+(i.rar==3?6:0)","+(i.uniq?8:i.rar==3?6:0)")
+rep("const pow=i=>i&&i.rar==3?","const pow=i=>i&&i.rar==3&&i.cl?");rep("${i.rar==3?`<br>${i.cl}:","${ucWords(i)}${i.rar==3&&i.cl?`<br>${i.cl}:")
+rep("const desc=i=>`","const desc=i=>i.ch?chDesc(i):`")
+rep(":i.set?'#4be37a':['#e8e8e8','#4f94ff','#ffd83d','#ff8a1a'][i.rar]",":i.uniq?UCOL:i.set?'#4be37a':['#e8e8e8','#4f94ff','#ffd83d','#ff8a1a'][i.rar]")
+rep("const im=GI[pot?8+i.pot:i.s];","const im=pot?GI[8+i.pot]:imgOf(i);")
+rep('`<img src="${GEAR[it.s]}" alt="${nameOf(it)}">${it.plus','`<img src="${picOf(it)}" alt="${nameOf(it)}">${it.plus');rep("g.src=GEAR[it.s]","g.src=picOf(it)");rep('<img src="${GEAR[b.it.s]}"','<img src="${picOf(b.it)}"');rep('<img class="ic" src="${GEAR[it.s]}" alt="">','<img class="ic" src="${picOf(it)}" alt="">')
+rep("</b>${score(it)>score(p.eq[slotFor(it)])","</b>${!it.ch&&score(it)>score(p.eq[slotFor(it)])");rep('${nameOf(it)} +${it.v}</b>','${nameOf(it)}${it.ch?"":" +"+it.v}</b>')
+rep("el(g,'button','cell'+(sel&&","el(g,'button','cell'+(it?.ch>1&&key=='bag'?' z'+it.ch:'')+(sel&&")
+rep("for(let i=0;i<n;i++){const c=cell(g,list[i],key,i);","if(key=='bag')n=Math.max(list.length,list.length+BAG-bagUse());for(let i=0;i<n;i++){const c=cell(g,list[i],key,i);")
+rep("<span>${p.bag.length}/${BAG}</span>","<span>${bagUse()}/${BAG}</span>");rep("<p>Bag ${p.bag.length}/${BAG}</p>","<p>Bag ${bagUse()}/${BAG}</p>")
+rep("p.bag.sort((a,b)=>b.rar-a.rar","p.bag.sort((a,b)=>(a.ch||0)-(b.ch||0)||b.rar-a.rar")
+rep("if(k=='bag'&&view!='stash'&&view!='merchant')return move(k,i,'eq');","if(k=='bag'&&view!='stash'&&view!='merchant'&&view!='alch'&&!it.ch)return move(k,i,'eq');")
+rep("if(view=='merchant'&&k=='bag'){if(it.rar==3)","if(view=='merchant'&&k=='bag'){if(it.rar==3||it.ch)")
+rep("if(view=='stash'&&k=='box'){if(p.bag.length>=BAG)","if(view=='stash'&&k=='box'){if(!hasRoom(it))")
+rep("if(to=='eq'){if(it.cl","if(to=='eq'){if(it.ch)return done('A charm works from your bag. There is no need to wear it.');if(it.cl")
+rep("if(dst.length>=(to=='bag'?BAG:30))return done('No room there.')","if(to=='bag'?!hasRoom(it):dst.length>=30)return done('No room there.')")
+rep("if(k=='bag'){act('Equip',","if(k=='bag'){if(!it.ch&&view!='smith'&&view!='alch')act('Equip',")
+rep("box.innerHTML=k=='eq'?`<div><small>Wearing</small><br>${desc(it)}</div>`:compare(it);","box.innerHTML=k=='eq'||(view=='smith'||view=='alch')&&!it.ch?`<div>${k=='eq'?'<small>Wearing</small><br>':''}${desc(it)}</div>`:compare(it);")
+rep("done('Unequipped.')},p.bag.length>=BAG)","done('Unequipped.')},!hasRoom(it))");rep("done('Taken.')}},p.bag.length>=BAG)","done('Taken.')}},!hasRoom(it))");rep("p.gold<price*8||p.bag.length>=BAG)","p.gold<price*8||!hasRoom(it))")
+rep("()=>{if(p.bag.length>=BAG)return done('Your bag is full.');if(p.gold<b.g)","()=>{if(!hasRoom(b.it))return done('Your bag is full.');if(p.gold<b.g)")
+rep("else if(p.bag.length<BAG)","else if(hasRoom(d))",3)
+rep("{const n=p.bag.length,sum=p.bag.reduce(","{const SA=p.bag.filter(i=>!i.ch),n=SA.length,sum=SA.reduce(");rep("good=p.bag.filter(PRIZE)","good=SA.filter(PRIZE)");rep("`Tap again to sell all, with ${good} legendary or set item","`Tap again to sell all, with ${good} legendary, unique or set item");rep("'Sell all: your bag is empty'","'Sell all: nothing to sell'");rep("in your bag for ${sum} gold`","for ${sum} gold. Charms stay`");rep("for(const i of p.bag){const g=i.v*(i.rar+1);p.gold+=g;soldOff(i,g)}p.bag=[];","for(const i of SA){const g=i.v*(i.rar+1);p.gold+=g;soldOff(i,g)}p.bag=p.bag.filter(i=>i.ch);")
+rep("const PRIZE=i=>i.rar==3||","const PRIZE=i=>i.rar==3||i.mw>1||i.ch>1||")
+rep("p.stock=[0,1,2].map(()=>item({x:0,y:0,b:3}))","p.stock=[0,1,2].map(()=>item({x:0,y:0,b:3})).concat(R()<.6?[charm()]:[])")
+rep("<b>Send everything in my bag</b>',()=>send([...p.bag]),!p.bag.length)","<b>Send everything but my charms</b>',()=>send(p.bag.filter(i=>!i.ch)),!p.bag.some(i=>!i.ch))")
+rep("stash:'Stash',bag:'Inventory'}[view]","stash:'Stash',bag:'Inventory',alch:'Alchemist'}[view]")
+rep("if(view=='trainer'&&typeof SKT!='undefined'&&SKT[cls])","if(view=='alch')alchPane(m,el,done);if(view=='smith')el(m,'div','matw',matRow());\nif(view=='trainer'&&typeof SKT!='undefined'&&SKT[cls])")
+rep("if(view=='smith'&&(k=='eq'||k=='bag')&&it.s<2)","if(view=='alch')alchCard(it,k,i,act,(t,keep)=>{if(!keep)return done(t);info=t;save();inv()},sel);if(view=='smith'&&(k=='eq'||k=='bag')&&mwOk(it))mwCard(box,it,act,t=>{sel={k,i};info=t;save();inv()});if(view=='smith'&&(k=='eq'||k=='bag')&&it.s<2)")
+rep("'Sharpen your weapon or armor with gold.'","'Sharpen your weapon or armor with gold, or tap a plain white item to work it into something fine.'")
+rep("const save=()=>{if(TRIAL)return;","const save=()=>{if(TRIAL)return;if(typeof lendSync=='function')lendSync();")
+rep("gearSk=id=>p.eq.reduce((a,i)=>a+(i?.sk&&(i.sk.k==id||i.sk.k=='all'&&(!i.sk.c||i.sk.c==cls))?i.sk.n:0),0),skRank=id=>{const b=skBase(id);return b?b+gearSk(id):0}","gearSk=id=>gearSkN(id),skRank=id=>{const b=skBase(id);return b?b+gearSk(id):lent(id)?gearSk(id):0}")
+src=src.replace("p.bag.length>=BAG","bagUse()>=BAG").replace("p.bag.length+","bagUse()+")
 # drop the outer wrapper that a reader of the page adds
 j=src.index('<!doctype html>\n<html lang="en">');src=src[j:];k=src.index('</script></body></html>',src.index('function tpShop'));src=src[:k]+'</script></body></html>\n'
 open('build/index.html','w',encoding='utf8').write(src);print(len(src))

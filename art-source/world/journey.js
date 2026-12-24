@@ -98,7 +98,7 @@ for(const w of WPW){const on=wd().wps.includes(w);add(on?`<b>${areaTitle(w)}</b>
 let wpGo=0;const wpHit=e=>{if(!WORLD||inTown||!run||!RM.wp)return false;const k=Math.max(.65,Math.min(1,innerHeight/520)),X=p.x+(e.clientX-innerWidth/2)/k,Y=p.y+(e.clientY-innerHeight/2)/k;return Math.abs(X-RM.wp.x)<62&&Math.abs(Y-RM.wp.y+12)<46};
 {const D0=cv.onpointerdown,U0=cv.onpointerup;let T=null;cv.onpointerdown=e=>{T=!e.button&&wpHit(e)?{x:e.clientX,y:e.clientY}:null;wpGo=0;return D0(e)};
 cv.onpointerup=e=>{const t=T;T=null;U0(e);if(!t||Math.hypot(e.clientX-t.x,e.clientY-t.y)>14||!RM.wp||!run)return;if(Math.hypot(RM.wp.x-p.x,RM.wp.y-p.y)<110){noWay();wpMenu()}else if(e.pointerType=='mouse'){goTo({x:RM.wp.x,y:RM.wp.y+20});wpGo=1}else say('Walk closer to the waypoint')}}
-SPOTS.push([757,572,'Use the waypoint',()=>wpMenu()]);NPC.push([757,505]);
+SPOTS.push([757,572,'Use the waypoint',()=>wpMenu()]);NPC.push([757,540]);
 /* the road out of town, past the dungeon gate */
 {const a=WALK.findIndex(q=>q[0]==1380&&q[1]==740);WALK.splice(a,1,[1385,745],[1405,800],[1540,812],[1540,872],[1370,868],[1240,838])}
 let roadPic=null;function road(){if(roadPic||!WIM.width)return roadPic;const c=document.createElement('canvas'),P=2;c.width=130;c.height=80;const g=c.getContext('2d',{willReadFrequently:true}),pat=(k,f)=>{const[a,b,w,h]=WD[k],q=document.createElement('canvas');q.width=w;q.height=h;q.getContext('2d').drawImage(WIM,a,b,w,h,0,0,w,h);g.fillStyle=g.createPattern(q,'repeat');g.fillRect(0,0,130,80)};

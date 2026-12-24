@@ -15,3 +15,4 @@
 #menu.skt .skbar.three{grid-template-columns:repeat(3,1fr)}#menu.skt .skbar.three button{aspect-ratio:auto;min-height:34px;padding:4px;text-align:center;font-size:14px}
 @media(max-width:920px){.sknm{font-size:13px}}
 @media(max-height:460px){.skcard{padding:6px 9px;gap:4px}.skc1 img{width:38px;height:38px}.skc1 b{font-size:20px}.skc1 span{font-size:12px}.skcard p{font-size:12.5px;line-height:1.22}.skcard small{font-size:11px}.skv{gap:2px 4px}.skv small{flex-basis:50px}.skv span{font-size:11.5px;padding:1px 6px}#menu.skt .skcard button{min-height:31px;padding:3px 9px;font-size:14px}.skbar{gap:5px}.skbar small{margin-bottom:-3px}#menu.skt .skbar button{height:38px;aspect-ratio:auto;padding:0}#menu.skt .skbar.three button{min-height:27px;height:27px}}
+#menu.skt,#menu.skt .skn,.sknm{touch-action:manipulation}.sknm{user-select:none;-webkit-user-select:none}
