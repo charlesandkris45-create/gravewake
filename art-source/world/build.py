@@ -7,7 +7,7 @@ def rep(a,b,n=1):
     if c!=n: raise SystemExit(f'{c} matches, wanted {n}: {a[:90]}')
     src=src.replace(a,b)
 b64=lambda f,t:f'data:image/{t};base64,'+base64.b64encode(open(f,'rb').read()).decode()
-js=open('areas.js').read()+open('journey.js').read()+open('blend.js').read()+open('figs.js').read()+open('figs2.js').read()+(open('figs3.js').read()+open('figs4.js').read() if MOB3 else '')+open('skills.js').read()+open('skills2.js').read()+open('items.js').read();areas=open('areadata.js').read();story=open('story.js').read()
+js=open('areas.js').read()+open('journey.js').read()+open('blend.js').read()+open('figs.js').read()+open('figs2.js').read()+(open('figs3.js').read()+open('figs4.js').read() if MOB3 else '')+open('skills.js').read()+open('skills2.js').read()+open('items.js').read()+open('light.js').read();areas=open('areadata.js').read();story=open('story.js').read()
 sheets=''.join(f"addSheet('{n}','{b64(f'art/sheet_{n}.webp','webp')}',{open(f'art/sheet_{n}.json').read()});\n" for n in open('sheets.txt').read().split())
 js=js.replace('/*SHEETDATA*/',sheets).replace('/*AREADATA*/',areas).replace('/*STORY*/',story).replace('/*TPICONS*/',','.join(f"{k}:'{b64(f'art/tp_{k}.png','png')}'" for k in('scr','bok','pic')))
 # map makers learn about areas
@@ -127,7 +127,7 @@ rep("p.gold<30||p.pots[i]>=2))}\nif(view=='trainer')","p.gold<30||p.pots[i]>=2))
 rep("${p.pots[i]}/2</span>`).join('')+`<span class=\"coin\">","${p.pots[i]}/2</span>`).join('')+tpBag()+`<span class=\"coin\">")
 # test chest: a quick boost
 rep("const row=(k,label,fn)=>{add(`<b style=\"color:#4be37a\">","add('<b style=\"color:#4aa0ff\">Boost this hero for testing</b><br><small>Level 30, 5,000 gold and a full teleport book</small>',()=>{p.lv=Math.max(p.lv,30);p.xp=0;p.gold+=5000;Object.assign(tpOf(),{b:1,c:TPMAX});p.hp=maxHp();save();sfx('legend');testChest('Boosted to level '+p.lv+'.')});\nconst row=(k,label,fn)=>{add(`<b style=\"color:#4be37a\">")
-rep("const BUILD='23 browser test'","const BUILD='37 world test copy'")
+rep("const BUILD='23 browser test'","const BUILD='38 world test copy'")
 rep("<title>Gravewake</title>","<title>Gravewake test copy</title>")
 rep('content="A phone action RPG','content="Test copy with a town portal and new areas. A phone action RPG')
 css='''#veil{position:fixed;inset:0;background:#050406;opacity:0;pointer-events:none;transition:opacity .09s;z-index:6}#veil.on{opacity:1}
@@ -301,6 +301,16 @@ rep("'Sharpen your weapon or armor with gold.'","'Sharpen your weapon or armor w
 rep("const save=()=>{if(TRIAL)return;","const save=()=>{if(TRIAL)return;if(typeof lendSync=='function')lendSync();")
 rep("gearSk=id=>p.eq.reduce((a,i)=>a+(i?.sk&&(i.sk.k==id||i.sk.k=='all'&&(!i.sk.c||i.sk.c==cls))?i.sk.n:0),0),skRank=id=>{const b=skBase(id);return b?b+gearSk(id):0}","gearSk=id=>gearSkN(id),skRank=id=>{const b=skBase(id);return b?b+gearSk(id):lent(id)?gearSk(id):0}")
 src=src.replace("p.bag.length>=BAG","bagUse()>=BAG").replace("p.bag.length+","bagUse()+")
+# ---- lighter on a phone
+rep("const inView=(o,m)=>{const k=Math.max(.65,Math.min(1,innerHeight/520)),w=innerWidth/2/k,h=innerHeight/2/k;return Math.abs(o.x-p.x)<w+m&&o.y>p.y-h-20&&o.y<p.y+h+m*1.6};","var VWK=0,VHK=0;function vsize(){const k=Math.max(.65,Math.min(1,innerHeight/520));VWK=innerWidth/2/k;VHK=innerHeight/2/k}vsize();addEventListener('resize',vsize);const inView=(o,m)=>Math.abs(o.x-p.x)<VWK+m&&o.y>p.y-VHK-20&&o.y<p.y+VHK+m*1.6;")
+rep("for(const e of en)L.push([e.y+e.s*.8,1,e]);","for(const e of en)if(inView(e,e.b?420:200))L.push([e.y+e.s*.8,1,e]);")
+rep("for(const m of mins)L.push([m.y+12,2,m]);","for(const m of mins)if(!m.al||inView(m,240))L.push([m.y+12,2,m]);")
+rep("x.globalAlpha=.34;x.fillStyle='#04050a';x.beginPath();x.ellipse(o.x,o.y+3,W*.46,W*.15+3,0,0,7);x.fill();x.globalAlpha=1;if(H<34)continue;","x.globalAlpha=.34;x.imageSmoothingEnabled=true;dotXY(x,7,o.x,o.y+3,W*.46,W*.15+3);x.imageSmoothingEnabled=false;x.globalAlpha=1;if(H<34)continue;")
+rep("for(let n=0;n<T.length;n++)if(A[n]!=T[n]){const q=T[n]-A[n];","for(let n=0;n<T.length;n++)if(A[n]!=T[n]){FOGD=1;const q=T[n]-A[n];")
+rep("function fogStep(R0){","var FOGD=1,FOGK='';function fogStep(R0){")
+rep("for(let y=0;y<H;y++)for(let X=0;X<W;X++)a[y*W+X]=get(i0+X,j0+y);","const fk=[W,H,i0,j0,wave,!!n0?.Z.RM.fogA,!!s0?.Z.RM.fogA].join();if(FOGD||fk!=FOGK||FOGR!==RM){FOGD=0;FOGK=fk;FOGR=RM;for(let y=0;y<H;y++)for(let X=0;X<W;X++)a[y*W+X]=get(i0+X,j0+y);")
+rep("d[n*4+3]=a[n]}g.putImageData(I,0,0);x.imageSmoothingEnabled=true;x.imageSmoothingQuality","d[n*4+3]=a[n]}g.putImageData(I,0,0)}x.imageSmoothingEnabled=true;x.imageSmoothingQuality")
+rep("var FOGD=1,","var FOGR=null,FOGD=1,")
 # drop the outer wrapper that a reader of the page adds
 j=src.index('<!doctype html>\n<html lang="en">');src=src[j:];k=src.index('</script></body></html>',src.index('function tpShop'));src=src[:k]+'</script></body></html>\n'
 open('build/index.html','w',encoding='utf8').write(src);print(len(src))

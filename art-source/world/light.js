@@ -1,0 +1,21 @@
+
+/* =====================================================================
+   THE SAME PICTURE FOR LESS WORK: fires and the waypoint are stamped from
+   small ready-made pictures, and the town skips what is off the screen
+   ===================================================================== */
+const DOTC=['#ffe08a','#ff9a30','#c8381a','#d8f4ff','#4aa8ff','#2448c8','#bfe4ff','#04050a'],DOTS=(()=>{const c=document.createElement('canvas');c.width=64*DOTC.length;c.height=64;const g=c.getContext('2d');DOTC.forEach((k,i)=>{g.fillStyle=k;g.beginPath();g.arc(i*64+32,32,30,0,7);g.fill()});return c})(),dotXY=(g,i,X,Y,a,b)=>{const k=32/30;g.drawImage(DOTS,i*64,0,64,64,X-a*k,Y-b*k,a*k*2,b*k*2)},dotAt=(g,i,X,Y,r)=>{const k=r*32/30;g.drawImage(DOTS,i*64,0,64,64,X-k,Y-k,k*2,k*2)};
+/* is this spot of the town on the screen, give or take m */
+function townSees(X,Y,m){const w=innerWidth,h=innerHeight,z=Math.max(.6,w/1536,h/1024),cam=(v,view,size)=>view>=size?size/2:Math.max(view/2,Math.min(size-view/2,v)),vw=w/z,vh=h/z;return Math.abs(X-cam(p.x,vw,1536))<vw/2+m&&Math.abs(Y-cam(p.y,vh,1024))<vh/2+m}
+flame=function(g,X,Y,s,blue){if(inTown&&g===x&&!townSees(X,Y,s*3))return;const t=performance.now(),o=blue?3:0;g.save();g.globalCompositeOperation='lighter';g.imageSmoothingEnabled=true;
+g.globalAlpha*=.1333;dotAt(g,blue?4:1,X,Y-s*.4,s*(1.6+Math.sin(t/90+X)*.12));
+for(let i=0;i<16;i++){const q=(t/650+i*.137+X*.01)%1,px=X+((i*37%11)-5)/10*s*.9*(1-q)+Math.sin(t/140+i*2)*s*.22*q;g.globalAlpha=(1-q)*.8;dotAt(g,o+(q<.25?0:q<.6?1:2),px,Y-q*s*1.7,s*.34*(1-q*.7))}g.restore()};
+/* the waypoint symbol, cut once in the dark and once in light */
+let WPP=null;function wpPics(){const mk=L=>{const c=document.createElement('canvas');c.width=432;c.height=216;const x=c.getContext('2d');x.translate(216,108);x.scale(3,1.5);x.lineJoin='round';x.lineCap='round';if(L.length>1)x.globalCompositeOperation='lighter';for(const[w,col,al]of L){x.strokeStyle=col;x.lineWidth=w;x.globalAlpha=al;x.beginPath();x.arc(0,0,62,0,7);x.moveTo(50,0);x.arc(0,0,50,0,7);x.moveTo(17,0);x.arc(0,0,17,0,7);for(const o of[-1.5708,1.5708])for(let i=0;i<=3;i++){const a=o+i*2.0944;x[i?'lineTo':'moveTo'](Math.cos(a)*50,Math.sin(a)*50)}for(let i=0;i<8;i++){const a=i*.7854+.3927,c1=Math.cos(a),s1=Math.sin(a),q=i%2?3:-3;x.moveTo(c1*53-s1*q,s1*53+c1*q);x.lineTo(c1*56,s1*56);x.lineTo(c1*59-s1*q,s1*59+c1*q)}x.moveTo(0,-10);x.lineTo(7,0);x.lineTo(0,10);x.lineTo(-7,0);x.closePath();x.stroke()}return c};return WPP=[mk([[6,'#050914',.75]]),mk([[8,'#1b55e0',.34],[3.4,'#3f97ff',.75],[1.3,'#d6efff',.8]])]}
+wpSign=function(X,Y){if(!townSees(X,Y,100))return;const t=performance.now(),b=.78+.22*Math.sin(t/620),near=Math.hypot(p.x-X,p.y-Y)<95?1:0;WPN+=(near-WPN)*.08;const k=b+WPN*.35,P=WPP||wpPics();glowAt(X,Y,96,'#2f7dff',.3*k);x.save();x.imageSmoothingEnabled=true;x.drawImage(P[0],X-72,Y-36,144,72);x.globalCompositeOperation='lighter';x.globalAlpha=Math.min(1,k);x.drawImage(P[1],X-72,Y-36,144,72);if(k>1){x.globalAlpha=k-1;x.drawImage(P[1],X-72,Y-36,144,72)}
+x.translate(X,Y);x.scale(1,.5);for(let i=0;i<2;i++){const a=t/1500+i*3.1416;for(let j=0;j<9;j++){x.globalAlpha=Math.min(1,(1-j/9)*.7*k);dotAt(x,6,Math.cos(a-j*.06)*62,Math.sin(a-j*.06)*62,3.6-j*.28)}}x.restore();
+x.save();x.globalCompositeOperation='lighter';for(let i=0;i<9;i++){const u=(t/2600+i/9)%1,a=i*2.4+Math.floor(t/2600+i/9)*1.3;x.globalAlpha=Math.min(1,Math.sin(u*3.1416)*.75*k);x.fillStyle=i%3?'#5fb0ff':'#e0f4ff';const s=i%3?2:3;x.fillRect(Math.round(X+Math.cos(a)*54),Math.round(Y+Math.sin(a)*27-u*(30+WPN*22)),s,s)}x.restore()};
+{const f0=folkFig;folkFig=function(f){if(f.x!=null&&!townSees(f.x,f.y-40,f.k=='stall'?170:90))return;f0(f)}}
+/* behind an open menu the world stands still, so it is painted a few times a second, not sixty */
+{const d0=draw;let at=0;draw=function(){const t=performance.now();if(p&&!run&&!titleOn&&t-at<180&&cv.width==innerWidth*DPR()){const m=$('menu');if(m.style.display=='block'&&/screen/.test(m.className))return}at=t;d0()}}
+/* the buttons and labels are checked fifteen times a second, and at once when the place or the hero changes: touching them every frame makes a phone lay the whole page out again each time */
+{const h0=hud;let at=0,was='';hud=function(){const t=performance.now(),k=[inTown,run,cls,wave,p?.dying>0,practice].join();if(t-at<66&&k==was)return;at=t;was=k;h0()}}
