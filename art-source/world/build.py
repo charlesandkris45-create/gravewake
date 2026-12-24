@@ -7,7 +7,7 @@ def rep(a,b,n=1):
     if c!=n: raise SystemExit(f'{c} matches, wanted {n}: {a[:90]}')
     src=src.replace(a,b)
 b64=lambda f,t:f'data:image/{t};base64,'+base64.b64encode(open(f,'rb').read()).decode()
-js=open('areas.js').read()+open('journey.js').read()+open('blend.js').read()+open('figs.js').read()+open('figs2.js').read()+(open('figs3.js').read() if MOB3 else '');areas=open('areadata.js').read();story=open('story.js').read()
+js=open('areas.js').read()+open('journey.js').read()+open('blend.js').read()+open('figs.js').read()+open('figs2.js').read()+(open('figs3.js').read()+open('figs4.js').read() if MOB3 else '');areas=open('areadata.js').read();story=open('story.js').read()
 sheets=''.join(f"addSheet('{n}','{b64(f'art/sheet_{n}.webp','webp')}',{open(f'art/sheet_{n}.json').read()});\n" for n in open('sheets.txt').read().split())
 js=js.replace('/*SHEETDATA*/',sheets).replace('/*AREADATA*/',areas).replace('/*STORY*/',story).replace('/*TPICONS*/',','.join(f"{k}:'{b64(f'art/tp_{k}.png','png')}'" for k in('scr','bok','pic')))
 # map makers learn about areas
@@ -121,13 +121,13 @@ rep("onOut=(X,Y)=>Y<RM.top+30&&Y>RM.top-420&&Math.abs(X-door.x)<76+(RM.top-Y)*.0
 # faster regular monsters, with real frames
 rep("walker:[1.6,42,1.3,74],scrapper:[1,78,1,74],cimp:[.7,108,.8,62],crawler:[1,66,.9,56],stalker:[.9,72,1.1,92,1]","walker:[1.6,68,1.3,74],scrapper:[1,122,1,74],cimp:[.7,150,.8,62],crawler:[1,108,.9,56],stalker:[.9,112,1.1,92,1]")
 rep("e.wait2>.25?0:mon(e.type,e.x,base,e.ht,left,o);","e.wait2>.25?0:minion(e,e.x,base,e.ht,left,o);")
-rep("for(const c of corpses){const q=","for(const c of corpses){if(MF&&['walker','scrapper','cimp','crawler','stalker'].includes(c.type)){fallen(c);continue}const q=")
+rep("for(const c of corpses){const q=","for(const c of corpses){if(MF&&(['walker','scrapper','cimp','crawler','stalker'].includes(c.type)||typeof B3!='undefined'&&B3[c.type])){fallen(c);continue}const q=")
 # shop and bag
 rep("p.gold<30||p.pots[i]>=2))}\nif(view=='trainer')","p.gold<30||p.pots[i]>=2));tpShop(m,el,done)}\nif(view=='trainer')")
 rep("${p.pots[i]}/2</span>`).join('')+`<span class=\"coin\">","${p.pots[i]}/2</span>`).join('')+tpBag()+`<span class=\"coin\">")
 # test chest: a quick boost
 rep("const row=(k,label,fn)=>{add(`<b style=\"color:#4be37a\">","add('<b style=\"color:#4aa0ff\">Boost this hero for testing</b><br><small>Level 30, 5,000 gold and a full teleport book</small>',()=>{p.lv=Math.max(p.lv,30);p.xp=0;p.gold+=5000;Object.assign(tpOf(),{b:1,c:TPMAX});p.hp=maxHp();save();sfx('legend');testChest('Boosted to level '+p.lv+'.')});\nconst row=(k,label,fn)=>{add(`<b style=\"color:#4be37a\">")
-rep("const BUILD='23 browser test'","const BUILD='33 world test copy'")
+rep("const BUILD='23 browser test'","const BUILD='34 world test copy'")
 rep("<title>Gravewake</title>","<title>Gravewake test copy</title>")
 rep('content="A phone action RPG','content="Test copy with a town portal and new areas. A phone action RPG')
 css='''#veil{position:fixed;inset:0;background:#050406;opacity:0;pointer-events:none;transition:opacity .09s;z-index:6}#veil.on{opacity:1}
@@ -138,9 +138,12 @@ css='''#veil{position:fixed;inset:0;background:#050406;opacity:0;pointer-events:
 i=src.index('</style>',src.index('#setBtn{'));src=src[:i]+css+src[i:]
 FN=lambda n:{'ang':'ang2'}.get(n,n)
 for n in('sor','nec','bar','ang','fx','wing','mob'): js=js.replace('/*'+n.upper()+'J*/',open(f'fig/{FN(n)}.json').read()).replace('/*'+n.upper()+'I*/',b64(f'fig/{FN(n)}.webp','webp'))
+GREAT=[k for k in ['varkhul','silith','ignar','morveth','maw','waker'] if os.path.exists(f'fig/g_{k}.json')] if MOB3 else [];print('great bosses in 3D:',GREAT)
+js=js.replace('/*GREATJ*/',','.join(k+':'+open(f'fig/g_{k}.json').read() for k in GREAT)).replace('/*GREATI*/',''.join(f"FGI.g_{k}=IM('{b64(f'fig/g_{k}.webp','webp')}');" for k in GREAT))
+if MOB3: js=js.replace('/*MINIJ*/',open('fig/mini.json').read()).replace('/*MINII*/',b64('fig/mini.webp','webp'))
 import numpy as _n
 from PIL import Image as _I
-for a,b in[('pal','pal'),('folk2','folk2')]+[(n,n) for n in('sor','nec','bar','ang2','fx','wing','mob')]:
+for a,b in[('pal','pal'),('folk2','folk2')]+[(n,n) for n in('sor','nec','bar','ang2','fx','wing','mob')]+[(n,n) for n in(['mini']+['g_'+k for k in GREAT] if MOB3 else [])]:
     A=_n.array(_I.open(f'fig/{a}.webp').convert('RGBA'))[...,3];J=json.load(open(f'fig/{b}.json'))
     for L in J.values():
         for r in L:

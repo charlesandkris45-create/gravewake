@@ -111,3 +111,39 @@ _w=ag(twist=58,srp=86,srr=62,er=16,wp=12,lean=-2);_x=ag(twist=-58,srp=84,srr=-24
 _u=ag(twist=16,srp=166,srr=12,er=42,wp=20,lean=-10);_d=ag(twist=-10,srp=62,srr=2,er=6,wp=4,lean=20)
 ANG={'idle':[ag(fl=2*pi*i/6,srp=112+3*sin(2*pi*i/6)) for i in range(6)],
  'sweep':[dict(lerp(_w,_x,q),fl=1+q*3) for q in (0,.22,.45,.68,1)],'slam':[dict(_u,fl=.6),dict(lerp(_u,_d,.4),fl=1.2),dict(lerp(_u,_d,.75),fl=1.8),dict(_d,fl=2.4)]}
+
+# mini bosses: idle 4, walk 8, atk 3 (wind, strike, follow), call 1, die 2
+def bset(base,wind,strike,follow,call,walkf,die):
+    q=lambda **k:dict(base,**k)
+    return {'idle':[q(fl=pi*i/2,bob=base['bob']+.012*sin(pi*i/2),lean=base['lean']+1.3*sin(pi*i/2)) for i in range(4)],'walk':[walkf(i) for i in range(8)],'atk':[q(**wind),q(**strike),q(**follow)],'call':[q(**call)],'die':[q(**x) for x in die]}
+DIE=[dict(root=38,hipy=.74,lean=-8,hl=46,hr=26,kl=62,kr=44,srp=50,srr=50,slp=56,slr=48),dict(root=84,hipy=.22,bob=0,lean=-4,hl=14,hr=4,kl=24,kr=6,srp=8,srr=58,er=14,slp=14,slr=54,el=22)]
+_cb=pose(bob=-.02,lean=5,wp=30,wy=16,srp=0,srr=18,er=34,slp=10,slr=20,el=44)
+def cw(i,**k): d=walk(i);d.update(lean=11,slp=14+10*sin(2*pi*i/8),slr=18,el=46,wp=30);d.update(k);return d
+CAP=bset(_cb,dict(lean=-8,twist=-46,srp=150,srr=26,er=70,wp=4,wy=0,hl=24,hr=-18,kl=18,slp=50,sw=.4),dict(lean=18,twist=10,srp=82,srr=4,er=10,wp=8,wy=0,hl=38,hr=-24,kl=36,bob=-.075,slp=-10,fl=1.4),dict(lean=24,twist=36,srp=36,srr=-8,er=14,wp=4,wy=0,hl=40,hr=-26,kl=40,bob=-.09,slp=-16,fl=2.3),dict(lean=-10,srp=150,srr=30,er=14,wp=12,wy=0,slp=110,slr=50,el=40,sw=.6),cw,DIE)
+_wb=pose(bob=-.02,lean=5,wp=20,wy=0,srp=6,srr=20,er=40,slp=26,slr=12,el=58,shy=24,spread=0)
+def ww(i,**k): d=walk(i);d.update(lean=9,slp=26+5*sin(2*pi*i/8),el=58,shy=24,wp=20,spread=16*sin(2*pi*i/8));return d
+WAR=bset(_wb,dict(lean=-8,twist=-44,srp=150,srr=24,er=50,wp=10,spread=-60,hl=24,hr=-18,kl=18),dict(lean=18,twist=12,srp=86,srr=4,er=8,wp=4,spread=24,hl=38,hr=-24,kl=36,bob=-.075,fl=1.4),dict(lean=22,twist=32,srp=40,srr=-4,er=10,wp=4,spread=-20,hl=40,hr=-26,kl=40,bob=-.09,fl=2.3),dict(lean=-8,srp=140,srr=40,er=20,wp=10,spread=-120,slp=70,slr=30,el=30,shy=10),ww,DIE)
+def hb(**k): d=gp(srp=20,srr=22,er=40,slp=22,slr=22,el=42,lean=6,bob=.05,sw=.4);d.update(k);return d
+HER=bset(hb(),dict(lean=-10,twist=-20,srp=120,er=60,slp=110,el=60,fl=.7),dict(lean=16,srp=86,er=6,slp=88,el=6,srr=8,slr=8,fl=1.6),dict(lean=18,srp=66,er=14,slp=68,el=14,fl=2.5),dict(lean=-12,srp=150,srr=40,er=16,slp=150,slr=40,el=16,bob=.12,fl=1.1),lambda i:hb(lean=15,srp=6+6*sin(2*pi*i/8),slp=6-6*sin(2*pi*i/8),er=30,el=30,bob=.05+.03*sin(2*pi*i/8),fl=2*pi*i/8),[hb(lean=-24,bob=-.3,srp=70,slp=70,srr=60,slr=60),hb(lean=-52,bob=-.72,srp=90,slp=95,srr=70,slr=70)])
+def bb(**k): d=gp(srp=24,srr=20,er=40,slp=26,slr=20,el=40,lean=3,bob=0,spread=.4,sw=0);d.update(k);return d
+BIL=bset(bb(),dict(bob=.14,lean=-10,srp=120,slp=118,er=40,el=40,spread=1.4,fl=.6),dict(bob=-.16,lean=16,srp=66,slp=66,er=16,el=16,spread=1.8,fl=1.4),dict(bob=-.08,lean=10,srp=40,slp=40,spread=1.0,fl=2.2),dict(bob=.12,srp=130,slp=130,srr=60,slr=60,er=20,el=20,spread=2.0,fl=1),lambda i:bb(bob=.07*sin(4*pi*i/8),lean=8+5*sin(4*pi*i/8),twist=6*sin(2*pi*i/8),srp=24+18*sin(2*pi*i/8),slp=26-18*sin(2*pi*i/8),fl=2*pi*i/8),[bb(bob=-.35,lean=0,spread=1.6,srp=50,slp=50),bb(bob=-.68,lean=0,spread=.8,srp=70,slp=70)])
+_sb=gp(sw=0,fl=0,lean=0,spread=0)
+BRO={'idle':[gp(sw=0,fl=0,lean=1.2*sin(pi*i/2),bob=.012*sin(pi*i/2),spread=4*(i%2)) for i in range(4)],'walk':SPD['walk'],'atk':[gp(sw=0,lean=-18,bob=.06,spread=28,fl=0),gp(sw=0,lean=12,bob=-.04,spread=10,fl=0),gp(sw=0,lean=6,bob=-.02,spread=2,fl=0)],'call':[gp(sw=0,lean=-12,bob=.07,spread=20,fl=0)],'die':[gp(sw=0,lean=10,bob=-.2,spread=12,fl=0),gp(sw=0,lean=3,bob=-.32,spread=2,fl=0)]}
+MINI={'captain':(25,CAP),'brood':(26,BRO),'herald':(27,HER),'warden':(28,WAR),'bile':(29,BIL)}
+
+# great bosses
+_vb=gp(bob=-.02,lean=6,wp=26,wy=6,srp=8,srr=20,er=34,slp=16,slr=22,el=50,sw=.4)
+def vw(i,**k): d=gwalk(i,24,36,10);d.update(lean=11,wp=26,wy=6,srr=20,er=34,slr=22,el=50);d.update(k);return d
+VAR=bset(_vb,dict(lean=-10,twist=-44,srp=150,srr=26,er=66,wp=4,wy=0,hl=24,hr=-18,kl=18,slp=54,sw=.5),dict(lean=20,twist=12,srp=82,srr=6,er=10,wp=8,wy=0,hl=38,hr=-24,kl=36,bob=-.075,slp=-10,fl=1.4),dict(lean=24,twist=36,srp=38,srr=-6,er=14,wp=6,wy=0,hl=40,hr=-26,kl=40,bob=-.09,slp=-16,fl=2.3),dict(lean=-12,srp=150,srr=46,er=14,wp=12,wy=0,slp=130,slr=56,el=24,sw=.7),vw,DIE)
+def sb(**k): d=gp(sw=0,lean=0,srp=22,srr=24,er=44,slp=22,slr=24,el=44,spread=0,twist=0);d.update(k);return d
+SIL=bset(sb(bob=0),dict(lean=-16,srp=130,er=50,slp=130,el=50,bob=.07,spread=34),dict(lean=22,srp=84,er=8,slp=84,el=8,bob=-.05,spread=12),dict(lean=16,srp=60,er=16,slp=60,el=16,bob=-.03,spread=4),dict(lean=-14,srp=150,srr=50,er=10,slp=150,slr=50,el=10,bob=.1,spread=26),lambda i:sb(sw=1,fl=2*pi*i/8,lean=8,bob=.014*sin(4*pi*i/8),srp=22+8*sin(2*pi*i/8),slp=22-8*sin(2*pi*i/8)),[sb(lean=24,bob=-.3,srp=60,slp=60,spread=14),sb(lean=58,bob=-.56,srp=100,slp=100,srr=50,slr=50,spread=2)])
+_ib=gp(bob=0,lean=5,srp=10,srr=24,er=26,slp=12,slr=24,el=26)
+def iw(i,**k): d=gwalk(i,22,26,16);d.update(srr=24,slr=24,er=26,el=26);d.update(k);return d
+IGN=bset(_ib,dict(lean=-12,srp=160,srr=16,er=40,slp=160,slr=16,el=40,hl=16,hr=-14),dict(lean=26,srp=78,srr=8,er=6,slp=78,slr=8,el=6,hl=32,hr=-22,kl=30,bob=-.07,fl=1.4),dict(lean=30,srp=50,srr=6,er=6,slp=50,slr=6,el=6,hl=34,hr=-24,kl=34,bob=-.09,fl=2.3),dict(lean=-14,srp=60,srr=70,er=50,slp=60,slr=70,el=50,fl=1),iw,DIE)
+def mb(**k): d=gp(srp=48,srr=20,er=62,slp=14,slr=22,el=34,lean=3,bob=.03,sw=.3,wp=0);d.update(k);return d
+MOR=bset(mb(),dict(lean=-10,twist=-14,srp=110,er=60,slp=70,el=60,wp=-14,fl=.7),dict(lean=14,twist=10,srp=84,er=14,slp=86,el=6,slr=8,wp=30,fl=1.6),dict(lean=12,twist=14,srp=66,er=24,slp=66,el=14,wp=22,fl=2.5),dict(lean=-10,srp=140,srr=30,er=20,slp=150,slr=40,el=14,bob=.12,wp=0,fl=1.1),lambda i:mb(lean=10,srp=48+5*sin(2*pi*i/8),slp=14-10*sin(2*pi*i/8),bob=.03+.025*sin(4*pi*i/8),sw=.5,wp=8,fl=2*pi*i/8),[mb(lean=-18,bob=-.35,srp=70,slp=70,slr=60),mb(lean=-44,bob=-.8,srp=90,slp=95,srr=70,slr=70,wp=50)])
+def ab_(**k): d=gp(srp=30,srr=10,er=20,slp=30,slr=10,el=20,lean=0,bob=0,spread=.5,twist=0);d.update(k);return d
+MAW=bset(ab_(),dict(lean=-16,bob=.06,srp=120,slp=120,spread=1.6,fl=.8),dict(lean=18,bob=-.08,srp=86,slp=86,er=0,el=0,spread=1.9,fl=1.6),dict(lean=14,bob=-.06,srp=60,slp=60,spread=1.1,fl=2.4),dict(lean=-8,bob=.12,srp=140,slp=140,srr=60,slr=60,spread=2.1,fl=1.2),lambda i:ab_(lean=9,bob=.04*sin(2*pi*i/8),srp=36+14*sin(2*pi*i/8),slp=36-14*sin(2*pi*i/8),spread=.6,fl=2*pi*i/8),[ab_(bob=-.35,lean=-12,spread=1.4,srp=70,slp=70),ab_(bob=-.68,lean=-24,spread=.6,srp=95,slp=95,srr=60,slr=60)])
+def kb(**k): d=gp(srp=20,srr=18,er=50,slp=20,slr=18,el=50,lean=3,bob=.02,sw=.3,twist=0);d.update(k);return d
+WAK=bset(kb(),dict(lean=-10,twist=-14,srp=150,er=40,slp=60,el=60,fl=.7),dict(lean=18,twist=10,srp=84,er=6,slp=80,el=10,fl=1.6),dict(lean=18,twist=14,srp=56,er=14,slp=60,el=14,fl=2.5),dict(lean=-12,srp=140,srr=50,er=16,slp=140,slr=50,el=16,bob=.12,fl=1.1),lambda i:kb(lean=11,srp=24+6*sin(2*pi*i/8),slp=24-6*sin(2*pi*i/8),bob=.02+.025*sin(4*pi*i/8),sw=.5,fl=2*pi*i/8),[kb(lean=-18,bob=-.4,srp=70,slp=70,srr=50,slr=50),kb(lean=-40,bob=-.88,srp=90,slp=95,srr=70,slr=70)])
+GREAT={'varkhul':(35,VAR),'silith':(36,SIL),'ignar':(37,IGN),'morveth':(38,MOR),'maw':(39,MAW),'waker':(47,WAK)}
