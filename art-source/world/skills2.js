@@ -217,6 +217,6 @@ x.save();x.globalCompositeOperation='lighter';for(let i=0;i<9;i++){const u=(t/26
 let WPN=0;{const f0=townFx;townFx=function(){if(p)wpSign(757,546);f0()}}
 
 /* a phone that cannot keep up at full sharpness is eased down one step. One that can is left alone */
-/* two screen dots to a point is as sharp as this art gets; three costs over twice the work */let DCAP=2;var DPR=()=>Math.min(devicePixelRatio||1,DCAP);
-{let n=0,slow=0,l=0;const d0=draw;draw=function(){const t=performance.now(),d=t-l;l=t;if(run&&p&&DCAP>1.5&&(devicePixelRatio||1)>1.5&&d<400){n++;if(d>23)slow++;if(n>=120){if(slow>70){if(++SLOWN>=2)DCAP=1.5}else SLOWN=0;n=slow=0}}d0()}}
+/* two screen dots to a point is as sharp as this art gets; three costs over twice the work */let DCAP=2;var DPR=()=>Math.min(devicePixelRatio||1,OPT.pic=='sharp'?3:OPT.pic=='fast'?1.5:DCAP);
+{let n=0,slow=0,l=0;const d0=draw;draw=function(){const t=performance.now(),d=t-l;l=t;if(run&&p&&OPT.pic=='auto'&&OPT.fps==60&&DCAP>1.5&&(devicePixelRatio||1)>1.5&&d<400){n++;if(d>23)slow++;if(n>=120){if(slow>70){if(++SLOWN>=2)DCAP=1.5}else SLOWN=0;n=slow=0}}d0()}}
 var SLOWN=0;

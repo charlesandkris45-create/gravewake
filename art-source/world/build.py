@@ -7,7 +7,7 @@ def rep(a,b,n=1):
     if c!=n: raise SystemExit(f'{c} matches, wanted {n}: {a[:90]}')
     src=src.replace(a,b)
 b64=lambda f,t:f'data:image/{t};base64,'+base64.b64encode(open(f,'rb').read()).decode()
-js=open('areas.js').read()+open('journey.js').read()+open('blend.js').read()+open('figs.js').read()+open('figs2.js').read()+(open('figs3.js').read()+open('figs4.js').read() if MOB3 else '')+open('skills.js').read()+open('skills2.js').read()+open('items.js').read()+open('light.js').read();areas=open('areadata.js').read();story=open('story.js').read()
+js=open('areas.js').read()+open('journey.js').read()+open('blend.js').read()+open('figs.js').read()+open('figs2.js').read()+(open('figs3.js').read()+open('figs4.js').read() if MOB3 else '')+open('skills.js').read()+open('skills2.js').read()+open('items.js').read()+open('light.js').read()+open('opts.js').read();areas=open('areadata.js').read();story=open('story.js').read()
 sheets=''.join(f"addSheet('{n}','{b64(f'art/sheet_{n}.webp','webp')}',{open(f'art/sheet_{n}.json').read()});\n" for n in open('sheets.txt').read().split())
 js=js.replace('/*SHEETDATA*/',sheets).replace('/*AREADATA*/',areas).replace('/*STORY*/',story).replace('/*TPICONS*/',','.join(f"{k}:'{b64(f'art/tp_{k}.png','png')}'" for k in('scr','bok','pic')))
 # map makers learn about areas
@@ -127,7 +127,7 @@ rep("p.gold<30||p.pots[i]>=2))}\nif(view=='trainer')","p.gold<30||p.pots[i]>=2))
 rep("${p.pots[i]}/2</span>`).join('')+`<span class=\"coin\">","${p.pots[i]}/2</span>`).join('')+tpBag()+`<span class=\"coin\">")
 # test chest: a quick boost
 rep("const row=(k,label,fn)=>{add(`<b style=\"color:#4be37a\">","add('<b style=\"color:#4aa0ff\">Boost this hero for testing</b><br><small>Level 30, 5,000 gold and a full teleport book</small>',()=>{p.lv=Math.max(p.lv,30);p.xp=0;p.gold+=5000;Object.assign(tpOf(),{b:1,c:TPMAX});p.hp=maxHp();save();sfx('legend');testChest('Boosted to level '+p.lv+'.')});\nconst row=(k,label,fn)=>{add(`<b style=\"color:#4be37a\">")
-rep("const BUILD='23 browser test'","const BUILD='39 world test copy'")
+rep("const BUILD='23 browser test'","const BUILD='40 world test copy'")
 rep("<title>Gravewake</title>","<title>Gravewake test copy</title>")
 rep('content="A phone action RPG','content="Test copy with a town portal and new areas. A phone action RPG')
 css='''#veil{position:fixed;inset:0;background:#050406;opacity:0;pointer-events:none;transition:opacity .09s;z-index:6}#veil.on{opacity:1}
@@ -135,7 +135,7 @@ css='''#veil{position:fixed;inset:0;background:#050406;opacity:0;pointer-events:
 #atkBtn{overflow:hidden;position:fixed;display:none;right:170px;bottom:calc(14px + env(safe-area-inset-bottom));width:88px;height:88px;border-radius:50%;border:3px solid #ffd98a;padding:0;align-items:center;justify-content:center;background:radial-gradient(#8a3028,#3a1010 75%);box-shadow:0 3px 10px #000a;touch-action:none}#atkBtn canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;border-radius:50%;pointer-events:none}.wsub{font:600 20px 'Grenze Gotisch',serif;color:#ffe2a0;margin:8px 0 2px}.grid.g-back{background:none;border-color:#3a322c}.g-back .cell small{position:absolute;right:3px;bottom:1px;color:#ffe08a;font-size:11px}#c{transition:filter .9s}body.dead #c{filter:grayscale(1) brightness(.6)}body.dead #skills,body.dead #pots,body.dead #atkBtn,body.dead #roll,body.dead #tpBtn,body.dead #setBtn{opacity:.15;pointer-events:none}#deathBox{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:16px;background:radial-gradient(#0a0a0c66,#050506d9);z-index:60;color:#d8d4cc;font:17px/1.45 Inter,system-ui,sans-serif}#deathBox.on{display:flex}#deathBox h1{font:700 clamp(38px,9vh,64px)/1 'Grenze Gotisch',serif;color:#a82a24;text-shadow:0 2px 10px #000;margin:0 0 6px}#deathBox p{margin:0;max-width:520px}#deathBox .by{font-size:24px;color:#efe8da}#deathBox .by b{color:#ff8a6a}#deathBox .sm{font-size:14px;color:#a8a49c;margin-top:4px}#deathBox button{margin-top:16px;min-height:50px;padding:0 28px;font:700 22px 'Grenze Gotisch',serif;color:#ffe9b8;background:#2a1a14;border:2px solid #b98a3a;border-radius:8px;cursor:pointer}#atkBtn.on{transform:scale(.93);background:radial-gradient(#c04a34,#5a1a14 75%)}#roll{right:268px!important}#tpBtn{right:268px!important;bottom:calc(86px + env(safe-area-inset-bottom))!important;width:62px!important;height:62px!important;background:#14100c!important;border:2px solid #b98a3a!important;box-shadow:0 2px 6px #0008!important}#tpBtn svg{width:70%;height:70%}#setBtn{right:181px!important;bottom:calc(112px + env(safe-area-inset-bottom))!important}@media(max-height:500px){#atkBtn{right:149px;width:76px;height:76px}#roll{right:234px!important}#tpBtn{right:234px!important;bottom:calc(80px + env(safe-area-inset-bottom))!important;width:58px!important;height:58px!important}#setBtn{right:156px!important;bottom:calc(98px + env(safe-area-inset-bottom))!important}}body.front #atkBtn{display:none!important}
 #areaCard{position:fixed;left:50%;top:21%;transform:translateX(-50%);width:min(620px,86vw);text-align:center;pointer-events:none;opacity:0;transition:opacity .7s;z-index:3}#areaCard.on{opacity:1}#areaCard b{display:block;font:700 clamp(34px,6vw,58px)/1 'Grenze Gotisch',serif;color:#f0d59a;text-shadow:0 3px 0 #2a1808,0 0 18px #000,0 0 6px #000}#areaCard span{display:block;margin-top:8px;font:16px/1.35 system-ui;color:#efe6d2;text-shadow:0 1px 3px #000,0 0 8px #000}body.front #areaCard{display:none}
 '''
-i=src.index('</style>',src.index('#setBtn{'));src=src[:i]+css+open('skills.css').read()+open('items.css').read()+src[i:]
+i=src.index('</style>',src.index('#setBtn{'));src=src[:i]+css+open('skills.css').read()+open('items.css').read()+open('opts.css').read()+src[i:]
 FN=lambda n:{'ang':'ang2'}.get(n,n)
 for n in('sor','nec','bar','ang','fx','wing','mob'): js=js.replace('/*'+n.upper()+'J*/',open(f'fig/{FN(n)}.json').read()).replace('/*'+n.upper()+'I*/',b64(f'fig/{FN(n)}.webp','webp'))
 GREAT=[k for k in ['varkhul','silith','ignar','morveth','maw','waker'] if os.path.exists(f'fig/g_{k}.json')] if MOB3 else [];print('great bosses in 3D:',GREAT)
@@ -311,6 +311,20 @@ rep("function fogStep(R0){","var FOGD=1,FOGK='';function fogStep(R0){")
 rep("for(let y=0;y<H;y++)for(let X=0;X<W;X++)a[y*W+X]=get(i0+X,j0+y);","const fk=[W,H,i0,j0,wave,!!n0?.Z.RM.fogA,!!s0?.Z.RM.fogA].join();if(FOGD||fk!=FOGK||FOGR!==RM){FOGD=0;FOGK=fk;FOGR=RM;for(let y=0;y<H;y++)for(let X=0;X<W;X++)a[y*W+X]=get(i0+X,j0+y);")
 rep("d[n*4+3]=a[n]}g.putImageData(I,0,0);x.imageSmoothingEnabled=true;x.imageSmoothingQuality","d[n*4+3]=a[n]}g.putImageData(I,0,0)}x.imageSmoothingEnabled=true;x.imageSmoothingQuality")
 rep("var FOGD=1,","var FOGR=null,FOGD=1,")
+# ---- options
+rep("g.connect(master);o.start(t)","g.connect(outBus());o.start(t)");rep("g.connect(master);s.start(t)","g.connect(outBus());s.start(t)");rep("e2.connect(master);","e2.connect(outBus('amb'));")
+rep("function loop(t){","function loop(t){if(OPT.fps==30&&t-last<29){requestAnimationFrame(loop);return}")
+rep("-p.x+(p.shake>0?R()*8-4:0),-p.y+(p.shake>0?R()*8-4:0)","-p.x+(p.shake>0&&OPT.shake?R()*8-4:0),-p.y+(p.shake>0&&OPT.shake?R()*8-4:0)")
+rep("else if(f.txt){x.font=f.big?","else if(f.txt!=null&&!numOn(f));else if(f.txt){x.font=f.big?")
+rep("if(!e.idle||u<1||e.b){","if(barOn(e,u)){")
+rep("if(!pot&&r>1){x.font=","if(!pot&&nameOn(i,r)){x.font=")
+rep("if(D(d,p)<30){if(d.pot!=null)","if(D(d,p)<30&&wantIt(d)){if(d.pot!=null)")
+rep("ox=W2-mw-12,oy=12,k=c/TS;x.globalAlpha=.9;","ox=W2-mw-12-mapShift(),oy=12,k=c/TS;x.globalAlpha=OPT.mapa/100;")
+rep("x.globalAlpha=1;youDot(ox+p.x*k,oy+p.y*k)}","youDot(ox+p.x*k,oy+p.y*k);x.globalAlpha=1}")
+rep("dmap=function(){dmapF();if(!RM.finds)return;const c=dmapScale(),ox=innerWidth-GC*c-12,","dmap=function(){dmapF();if(!RM.finds)return;x.globalAlpha=OPT.mapa/100;const c=dmapScale(),ox=innerWidth-GC*c-12-mapShift(),")
+rep("f.kind=='chest'?'#ffd34d':'#6fe0ff')}};","f.kind=='chest'?'#ffd34d':'#6fe0ff')}x.globalAlpha=1};")
+rep("const dmapScale=()=>Math.max(1.6,Math.min(2.1,(innerHeight-270)/GR));","const dmapScale=()=>Math.max(1.6,Math.min(2.1,(innerHeight-270)/GR))*OPT.maps/100,mapShift=()=>OPT.maps>100&&!OPT.left?62:0;")
+rep("||titleOn||moving||","||OPTON||titleOn||moving||")
 # drop the outer wrapper that a reader of the page adds
 j=src.index('<!doctype html>\n<html lang="en">');src=src[j:];k=src.index('</script></body></html>',src.index('function tpShop'));src=src[:k]+'</script></body></html>\n'
 open('build/index.html','w',encoding='utf8').write(src);print(len(src))

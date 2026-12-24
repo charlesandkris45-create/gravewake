@@ -45,7 +45,7 @@ public class MainActivity extends Activity {
     @Override
     public void onBackPressed() {
         web.evaluateJavascript(
-            "(function(){var m=document.getElementById('menu'),x=m&&m.style.display=='block'&&m.querySelector('.x');"
+            "(function(){var o=document.getElementById('opts');if(o&&o.style.display=='flex'){o.querySelector('.x').click();return 1}var m=document.getElementById('menu'),x=m&&m.style.display=='block'&&m.querySelector('.x');"
           + "if(x){x.click();return 1}return 0})()",
             result -> {
                 if ("1".equals(result)) return;

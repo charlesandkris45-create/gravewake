@@ -16,6 +16,6 @@ x.translate(X,Y);x.scale(1,.5);for(let i=0;i<2;i++){const a=t/1500+i*3.1416;for(
 x.save();x.globalCompositeOperation='lighter';for(let i=0;i<9;i++){const u=(t/2600+i/9)%1,a=i*2.4+Math.floor(t/2600+i/9)*1.3;x.globalAlpha=Math.min(1,Math.sin(u*3.1416)*.75*k);x.fillStyle=i%3?'#5fb0ff':'#e0f4ff';const s=i%3?2:3;x.fillRect(Math.round(X+Math.cos(a)*54),Math.round(Y+Math.sin(a)*27-u*(30+WPN*22)),s,s)}x.restore()};
 {const f0=folkFig;folkFig=function(f){if(f.x!=null&&!townSees(f.x,f.y-40,f.k=='stall'?170:90))return;f0(f)}}
 /* behind an open menu the world stands still, so it is painted a few times a second, not sixty */
-{const d0=draw;let at=0;draw=function(){const t=performance.now();if(p&&!run&&!titleOn&&t-at<180&&cv.width==innerWidth*DPR()){const m=$('menu');if(m.style.display=='block'&&/screen/.test(m.className))return}at=t;d0()}}
+{const d0=draw;let at=0;draw=function(){const t=performance.now();if(p&&!run&&OPTON&&!titleOn&&t-at<180&&cv.width==innerWidth*DPR())return;if(p&&!run&&!titleOn&&t-at<180&&cv.width==innerWidth*DPR()){const m=$('menu');if(m.style.display=='block'&&/screen/.test(m.className))return}at=t;d0()}}
 /* the buttons and labels are checked fifteen times a second, and at once when the place or the hero changes: touching them every frame makes a phone lay the whole page out again each time */
 {const h0=hud;let at=0,was='';hud=function(){const t=performance.now(),k=[inTown,run,cls,wave,p?.dying>0,practice].join();if(t-at<66&&k==was)return;at=t;was=k;h0()}}
