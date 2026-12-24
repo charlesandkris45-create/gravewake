@@ -7,7 +7,7 @@ def rep(a,b,n=1):
     if c!=n: raise SystemExit(f'{c} matches, wanted {n}: {a[:90]}')
     src=src.replace(a,b)
 b64=lambda f,t:f'data:image/{t};base64,'+base64.b64encode(open(f,'rb').read()).decode()
-js=open('areas.js').read()+open('journey.js').read()+open('blend.js').read()+open('figs.js').read()+open('figs2.js').read()+(open('figs3.js').read()+open('figs4.js').read() if MOB3 else '');areas=open('areadata.js').read();story=open('story.js').read()
+js=open('areas.js').read()+open('journey.js').read()+open('blend.js').read()+open('figs.js').read()+open('figs2.js').read()+(open('figs3.js').read()+open('figs4.js').read() if MOB3 else '')+open('skills.js').read();areas=open('areadata.js').read();story=open('story.js').read()
 sheets=''.join(f"addSheet('{n}','{b64(f'art/sheet_{n}.webp','webp')}',{open(f'art/sheet_{n}.json').read()});\n" for n in open('sheets.txt').read().split())
 js=js.replace('/*SHEETDATA*/',sheets).replace('/*AREADATA*/',areas).replace('/*STORY*/',story).replace('/*TPICONS*/',','.join(f"{k}:'{b64(f'art/tp_{k}.png','png')}'" for k in('scr','bok','pic')))
 # map makers learn about areas
@@ -127,7 +127,7 @@ rep("p.gold<30||p.pots[i]>=2))}\nif(view=='trainer')","p.gold<30||p.pots[i]>=2))
 rep("${p.pots[i]}/2</span>`).join('')+`<span class=\"coin\">","${p.pots[i]}/2</span>`).join('')+tpBag()+`<span class=\"coin\">")
 # test chest: a quick boost
 rep("const row=(k,label,fn)=>{add(`<b style=\"color:#4be37a\">","add('<b style=\"color:#4aa0ff\">Boost this hero for testing</b><br><small>Level 30, 5,000 gold and a full teleport book</small>',()=>{p.lv=Math.max(p.lv,30);p.xp=0;p.gold+=5000;Object.assign(tpOf(),{b:1,c:TPMAX});p.hp=maxHp();save();sfx('legend');testChest('Boosted to level '+p.lv+'.')});\nconst row=(k,label,fn)=>{add(`<b style=\"color:#4be37a\">")
-rep("const BUILD='23 browser test'","const BUILD='34 world test copy'")
+rep("const BUILD='23 browser test'","const BUILD='35 world test copy'")
 rep("<title>Gravewake</title>","<title>Gravewake test copy</title>")
 rep('content="A phone action RPG','content="Test copy with a town portal and new areas. A phone action RPG')
 css='''#veil{position:fixed;inset:0;background:#050406;opacity:0;pointer-events:none;transition:opacity .09s;z-index:6}#veil.on{opacity:1}
@@ -135,12 +135,13 @@ css='''#veil{position:fixed;inset:0;background:#050406;opacity:0;pointer-events:
 #atkBtn{overflow:hidden;position:fixed;display:none;right:170px;bottom:calc(14px + env(safe-area-inset-bottom));width:88px;height:88px;border-radius:50%;border:3px solid #ffd98a;padding:0;align-items:center;justify-content:center;background:radial-gradient(#8a3028,#3a1010 75%);box-shadow:0 3px 10px #000a;touch-action:none}#atkBtn canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;border-radius:50%;pointer-events:none}.wsub{font:600 20px 'Grenze Gotisch',serif;color:#ffe2a0;margin:8px 0 2px}.grid.g-back{background:none;border-color:#3a322c}.g-back .cell small{position:absolute;right:3px;bottom:1px;color:#ffe08a;font-size:11px}#c{transition:filter .9s}body.dead #c{filter:grayscale(1) brightness(.6)}body.dead #skills,body.dead #pots,body.dead #atkBtn,body.dead #roll,body.dead #tpBtn,body.dead #setBtn{opacity:.15;pointer-events:none}#deathBox{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:16px;background:radial-gradient(#0a0a0c66,#050506d9);z-index:60;color:#d8d4cc;font:17px/1.45 Inter,system-ui,sans-serif}#deathBox.on{display:flex}#deathBox h1{font:700 clamp(38px,9vh,64px)/1 'Grenze Gotisch',serif;color:#a82a24;text-shadow:0 2px 10px #000;margin:0 0 6px}#deathBox p{margin:0;max-width:520px}#deathBox .by{font-size:24px;color:#efe8da}#deathBox .by b{color:#ff8a6a}#deathBox .sm{font-size:14px;color:#a8a49c;margin-top:4px}#deathBox button{margin-top:16px;min-height:50px;padding:0 28px;font:700 22px 'Grenze Gotisch',serif;color:#ffe9b8;background:#2a1a14;border:2px solid #b98a3a;border-radius:8px;cursor:pointer}#atkBtn.on{transform:scale(.93);background:radial-gradient(#c04a34,#5a1a14 75%)}#roll{right:268px!important}#tpBtn{right:268px!important;bottom:calc(86px + env(safe-area-inset-bottom))!important;width:62px!important;height:62px!important;background:#14100c!important;border:2px solid #b98a3a!important;box-shadow:0 2px 6px #0008!important}#tpBtn svg{width:70%;height:70%}#setBtn{right:181px!important;bottom:calc(112px + env(safe-area-inset-bottom))!important}@media(max-height:500px){#atkBtn{right:149px;width:76px;height:76px}#roll{right:234px!important}#tpBtn{right:234px!important;bottom:calc(80px + env(safe-area-inset-bottom))!important;width:58px!important;height:58px!important}#setBtn{right:156px!important;bottom:calc(98px + env(safe-area-inset-bottom))!important}}body.front #atkBtn{display:none!important}
 #areaCard{position:fixed;left:50%;top:21%;transform:translateX(-50%);width:min(620px,86vw);text-align:center;pointer-events:none;opacity:0;transition:opacity .7s;z-index:3}#areaCard.on{opacity:1}#areaCard b{display:block;font:700 clamp(34px,6vw,58px)/1 'Grenze Gotisch',serif;color:#f0d59a;text-shadow:0 3px 0 #2a1808,0 0 18px #000,0 0 6px #000}#areaCard span{display:block;margin-top:8px;font:16px/1.35 system-ui;color:#efe6d2;text-shadow:0 1px 3px #000,0 0 8px #000}body.front #areaCard{display:none}
 '''
-i=src.index('</style>',src.index('#setBtn{'));src=src[:i]+css+src[i:]
+i=src.index('</style>',src.index('#setBtn{'));src=src[:i]+css+open('skills.css').read()+src[i:]
 FN=lambda n:{'ang':'ang2'}.get(n,n)
 for n in('sor','nec','bar','ang','fx','wing','mob'): js=js.replace('/*'+n.upper()+'J*/',open(f'fig/{FN(n)}.json').read()).replace('/*'+n.upper()+'I*/',b64(f'fig/{FN(n)}.webp','webp'))
 GREAT=[k for k in ['varkhul','silith','ignar','morveth','maw','waker'] if os.path.exists(f'fig/g_{k}.json')] if MOB3 else [];print('great bosses in 3D:',GREAT)
 js=js.replace('/*GREATJ*/',','.join(k+':'+open(f'fig/g_{k}.json').read() for k in GREAT)).replace('/*GREATI*/',''.join(f"FGI.g_{k}=IM('{b64(f'fig/g_{k}.webp','webp')}');" for k in GREAT))
 if MOB3: js=js.replace('/*MINIJ*/',open('fig/mini.json').read()).replace('/*MINII*/',b64('fig/mini.webp','webp'))
+js=js.replace('/*SKICONS*/',open('fig/icons.json').read()).replace('/*FISTI*/',b64('fig/fist.webp','webp'))
 import numpy as _n
 from PIL import Image as _I
 for a,b in[('pal','pal'),('folk2','folk2')]+[(n,n) for n in('sor','nec','bar','ang2','fx','wing','mob')]+[(n,n) for n in(['mini']+['g_'+k for k in GREAT] if MOB3 else [])]:
@@ -205,6 +206,17 @@ rep("tpShop(m,el,done)}\n","""tpShop(m,el,done);
 {const n=p.bag.length,sum=p.bag.reduce((a,i)=>a+i.v*(i.rar+1),0),good=p.bag.filter(PRIZE).length,sure=sureAll&&performance.now()-sureAll<5000;el(m,'button','wide',!n?'Sell all: your bag is empty':sure?`Tap again to sell all, with ${good} legendary or set item${good==1?'':'s'}`:`Sell all ${n} item${n==1?'':'s'} in your bag for ${sum} gold`,()=>{if(good&&!sure){sureAll=performance.now();return inv()}sureAll=0;for(const i of p.bag){const g=i.v*(i.rar+1);p.gold+=g;soldOff(i,g)}p.bag=[];done('Sold '+n+' items for '+sum+' gold.')},!n);
 if(p.back?.length){el(m,'div','wsub','Buy back');const g=el(m,'div','grid g-stock g-back');p.back.forEach((b,i)=>{const c=el(g,'button','cell',`<img src="${GEAR[b.it.s]}" alt="${nameOf(b.it)}"><small>${b.g}</small>`,()=>{if(p.bag.length>=BAG)return done('Your bag is full.');if(p.gold<b.g)return done(nameOf(b.it)+' costs '+b.g+' gold to buy back.');p.gold-=b.g;p.back.splice(i,1);p.bag.push(b.it);done('Bought back '+nameOf(b.it)+'.')});c.style.borderColor=colorOf(b.it);c.title=nameOf(b.it)})}}}
 """)
+rep("const points=()=>p.lv-1","const points=()=>typeof SKT!='undefined'&&SKT[cls]&&p.st?skPoints():p.lv-1")
+rep("if(view=='trainer'){el(","if(view=='trainer'&&typeof SKT!='undefined'&&SKT[cls])skTrainer(m,el,done);else if(view=='trainer'){el(")
+import re as _r
+_m=_r.search(r"if\(p\.hp<=0\|\|HEAVEN[^;]*;p\.hp-=(.*?);if\(!soft\)",src);src=src[:_m.start(1)]+'SOAK('+_m.group(1)+')'+src[_m.end(1):]
+rep("sk:[['Hammer Orbit',30,7],['Shield Charge',15,4],['Consecrate',30,9],['Judgment',25,5]],leg:['Twice as many hammers','Shield Charge stuns'","sk:[['Blessed Hammer',9,.8],['Charge',15,4],['Consecrate',28,9],['Judgment',25,5]],leg:['Twice as many Blessed Hammers','Charge stuns'")
+rep("boom(at,cls=='Necromancer'?'soul':'ice',44,0,.28)","boom(at,s.kind=='holy'?'holy':cls=='Necromancer'?'soul':'ice',44,0,.28)")
+rep("p.gold+=d.gold;p.xp+=d.xp;p.bag.push(it);","p.gold+=d.gold;p.xp+=d.xp;p.bag.push(it);p.qn=(p.qn||0)+1;const pt=q.id=='big'||p.qn%3==0;if(pt)p.bonus=(p.bonus||0)+1;")
+rep("questBoard(`Paid. You got: ${nameOf(it)}.`)","questBoard(`Paid. You got: ${nameOf(it)}${pt?' and a bonus skill point':''}.`)")
+rep("Finish a job, then claim your pay here.","Finish a job, then claim your pay here. Every third job, and every great boss, also pays a skill point.")
+rep("trainer=()=>openInv('trainer','Spend gold to make your skills stronger.')","trainer=()=>openInv('trainer',SKT[cls]?'You earn a skill point every level. I can also give your points back.':'Spend gold to make your skills stronger.')")
+rep("Paladin:['Holy hammers circle and strike'","Paladin:['Holy hammers spiral out from you'")
 i=src.rindex('</script></body></html>',0,src.rindex('</body></html>'));src=src[:i]+js+src[i:]
 def body(a,z):
     i=src.index(a);return src[i+len(a):src.index(z,i)].rstrip()
