@@ -11,6 +11,7 @@ const isize=i=>i?.ch||1;function bagUse(){let n=0;for(const i of p.bag)n+=isize(
 function hasRoom(i){return bagUse()+isize(i)<=BAG}
 const atBest=f=>{const w=wave;wave=Math.max(1,p.best+1);try{return f()}finally{wave=w}},lvNow=()=>Math.min(lvOf(wave),60),one=(k,v)=>k=='life'||k=='regen'||k=='crit'||k=='cdr'?Math.max(.5,Math.round(v*2)/2):Math.max(1,Math.round(v));
 
+SFX.roar=()=>{tone(150,.5,'sawtooth',.09,0,62);tone(104,.6,'square',.05,.03,48);noise(.5,.16,700);noise(.25,.1,1600,.05)};
 /* ---- charms ---- */
 const CHZ=['','Small','Medium','Big'],CHM={hp:[4,.45],dmg:[1,.03],armor:[1.5,.15],crit:[.5,.02],cdr:[.5,.02],life:[.4,.03],spd:[1,.02],fire:[1.5,.25],regen:[.5,.05],gold:[2,.1],res:[1.4,.04]},CHN={hp:'of the Ox',dmg:'of Wrath',armor:'of Iron',crit:'of the Hawk',cdr:'of Haste',life:'of the Leech',spd:'of the Hare',fire:'of Cinders',regen:'of Mending',gold:'of Greed',res:'of Warding'},CHCAP={spd:15,cdr:15,crit:20,res:30};
 function charm(z,rar){z=z||(R()<.6?1:R()<.72?2:3);rar=rar||(R()<.24?2:1);const it={s:10,ch:z,rar,v:Math.round(z*(4+lvNow()*.3)),mods:{}};chRoll(it);
@@ -47,9 +48,16 @@ function newUniq(u){const it={s:UNQ[u].s,rar:3,v:Math.round((5+lvOf(wave))*2.3)}
 /* a skill lent by what he wears: anyone can put it on a button */
 const lends=()=>[...new Set(p?.eq?.filter(i=>i?.sk?.lend).map(i=>i.sk.k)||[])],lent=id=>!!p?.eq?.some(i=>i?.sk?.lend&&i.sk.k==id);
 let LENTAT='';
-function lendSync(){if(!p?.st||!SKT[cls])return;const L=lends(),s=cls+saveKey+L.join();for(const id of L){const c=SKD[id].cl;if(typeof SKD[id].ic=='number'&&c&&!SKPIC[c])try{buildPics(c)}catch(e){}}if(s==LENTAT)return;const was=LENTAT.startsWith(cls+saveKey);LENTAT=s;const b=p.st.bar;for(let i=0;i<4;i++)if(b[i]&&!skBase(b[i])&&!L.includes(b[i]))b[i]=null;if(was||1)for(const id of L)if(!b.includes(id)&&!p.st.off?.[id]){const i=b.indexOf(null);if(i>=0)b[i]=id}skBar()}
+function lendSync(){if(!p?.st||!SKT[cls])return;const L=lends(),s=cls+saveKey+L.join();for(const id of L){const c=SKD[id].cl;if(typeof SKD[id].ic=='number'&&c&&!SKPIC[c])try{buildPics(c)}catch(e){}}if(s==LENTAT)return;LENTAT=s;const b=p.st.bar;for(let i=0;i<4;i++)if(b[i]&&!skBase(b[i])&&!L.includes(b[i]))b[i]=null;skBar()}
 {const b0=skBar;skBar=function(){if(p?.st)for(let i=0;i<4;i++){const id=p.st.bar[i];if(id&&!skBase(id)&&!lent(id))p.st.bar[i]=null}b0()}}
 {const s0=start;start=function(n){s0(n);LENTAT='';lendSync()}}
+/* a lent skill always shows: any that is not on the four buttons gets a purple one of its own */
+const gearRow=document.createElement('div');gearRow.id='gearRow';document.getElementById('tpBtn').after(gearRow);let GEARK='';
+const gearFree=()=>p?.st&&SKT[cls]?lends().filter(id=>!p.st.bar.includes(id)).slice(0,5):[];
+function castGear(id){if(!run||inTown||!p?.st||p.dying>0||DEATH||!gearFree().includes(id))return;/* it borrows the first button for a moment */const b=p.st.bar,o=b[0],c=cds[0],k=C.sk[0],d=SKD[id];b[0]=id;cds[0]=Math.max(0,((SKCD[id]||0)-performance.now())/1000);C.sk[0]=[d.n,d.cost,d.cd];try{cast(0)}finally{b[0]=o;cds[0]=c;C.sk[0]=k}}
+{const h0=hud;hud=function(){h0();const L=inTown||DEATH?[]:gearFree(),pics=L.map(id=>skPic(id)?1:0).join(''),k=L.join()+cls+pics;if(k!=GEARK){GEARK=k;gearRow.innerHTML='';for(const id of L){const c=SKD[id].cl;if(!skPic(id)&&c)try{buildPics(c)}catch(e){}const e=document.createElement('button');e.innerHTML=`<img src="${skPic(id)}" alt=""><span></span>`;e.setAttribute('aria-label',SKD[id].n+', from your gear');e.onpointerdown=v=>{v.preventDefault();v.stopPropagation();castGear(id)};e.sk=id;gearRow.append(e)}}
+for(const e of gearRow.children){const w=((SKCD[e.sk]||0)-performance.now())/1000,t=w>0?String(Math.ceil(w)):'',o=w>0||p.r<SKD[e.sk].cost?'.5':'1';if(e.lastChild.textContent!=t)e.lastChild.textContent=t;if(e.style.opacity!=o)e.style.opacity=o}}}
+addEventListener('keydown',e=>{const n='6789'.indexOf(e.key);if(n>=0&&!e.repeat&&e.target.tagName!='INPUT'){const id=gearFree()[n];if(id)castGear(id)}});
 /* Teleport for those who never learned it */
 {const t0=SKDO.tele;SKDO.tele=function(o){if(cls=='Sorcerer')return t0(o);const a=joy&&Math.hypot(joy.dx,joy.dy)>6?Math.atan2(joy.dy,joy.dx):o.t?o.a+Math.PI:p.face??o.a,f={x:p.x,y:p.y};let to=null;for(let d=180;d>=30&&!to;d-=10){const q={x:p.x+Math.cos(a)*d,y:p.y+Math.sin(a)*d};if(okAt(q.x,q.y))to=q}if(!to){say('No room to blink there');return false}p.x=to.x;p.y=to.y;fix(p,14);o.pose(2,.25);for(const m of mins)if(ALLYK[m.al]){m.x=p.x+R()*50-25;m.y=p.y+R()*40-20;m.gx=null}anim('tgo',{...f,d:.2});anim('tland',{x:p.x,y:p.y,d:.34});sfx('cast')}}
 /* what the others do */
@@ -101,14 +109,14 @@ const chDesc=i=>`<b style="color:${colorOf(i)}">${nameOf(i)}</b><br>${modText(i)
 
 /* lent skills in the skill tree */
 {const t0=treeScreen;treeScreen=function(back){t0(back);if(!SKT[cls]||!p?.st)return;lendSync();const L=lends(),m=$('menu'),h=m.querySelector('.skh .skp'),card=m.querySelector('.skcard');if(!L.length||!h||!card)return;const w=document.createElement('span');w.className='sklent';w.innerHTML='<small>From gear</small>';h.after(w);
-const show=id=>{const d=SKD[id],r=skRank(id);card.innerHTML=`<div class="skc1"><img src="${skPic(id)}" alt=""><div><b>${d.n}</b><span>Rank ${r}, lent by your gear</span></div></div><p>${d.t} <small>${d.cost} ${C.res}, every ${d.cdf?+d.cdf(r).toFixed(1):d.cd} s</small></p><div class="skv now"><small>Now</small>${d.v(r).map(v=>`<span>${v}</span>`).join('')}</div><div class="skbar"><small>Put it on a button</small></div>`;p.st.bar.forEach((o,i)=>{const e=document.createElement('button');e.className=o==id?'on':'';e.innerHTML=(o?`<img src="${skPic(o)}" alt="">`:'')+`<u>${i+1}</u>`;e.onclick=()=>{const off=p.st.off||(p.st.off={});skPut(id,i);if(p.st.bar.includes(id))delete off[id];else off[id]=1;show(id)};card.lastChild.append(e)})};
+const show=id=>{const d=SKD[id],r=skRank(id);card.innerHTML=`<div class="skc1"><img src="${skPic(id)}" alt=""><div><b>${d.n}</b><span>Rank ${r}, lent by your gear</span></div></div><p>${d.t} <small>${d.cost} ${C.res}, every ${d.cdf?+d.cdf(r).toFixed(1):d.cd} s</small></p><div class="skv now"><small>Now</small>${d.v(r).map(v=>`<span>${v}</span>`).join('')}</div><div class="skbar"><small>${p.st.bar.includes(id)?'On your bar':'It has its own button in the fight. You can also put it on your bar'}</small></div>`;p.st.bar.forEach((o,i)=>{const e=document.createElement('button');e.className=o==id?'on':'';e.innerHTML=(o?`<img src="${skPic(o)}" alt="">`:'')+`<u>${i+1}</u>`;e.onclick=()=>{skPut(id,i);show(id)};card.lastChild.append(e)})};
 for(const id of L){const b=document.createElement('button');b.innerHTML=`<img src="${skPic(id)}" alt="${SKD[id].n}">`;b.onclick=()=>show(id);w.append(b)}}}
 
 /* ---- the alchemist's corner of the town ---- */
 FG.alch=/*ALCHJ*/;FGI.alch=IM('/*ALCHI*/');const ASIGN=IM('/*ALSIGN*/');UI.alch='/*ALFACE*/';
 const AX=1002,AY=812;{const q=TF.find(f=>f.k=='man'&&f.x==1010);if(q){q.x=q.hx=850;q.y=q.hy=850}}
 TF.push({k:'alch',x:AX-26,y:AY-20,hx:AX-26,hy:AY-20,post:1,a:1.4,t:1,ph:0,mode:'idle',i:31},{k:'stall',x:AX,y:AY,hx:AX,hy:AY,post:1,a:1.57,t:1,ph:0,mode:'idle',i:32});
-SPOTS.push([AX,AY+28,'Talk to the Alchemist',()=>alch()]);BLOCK.push([AX-62,AY-36,AX+66,AY+8]);
+/* his bench is wide, so the talk reaches all round it, not just the middle of the front */SPOTS.push([AX+2,AY-14,'Talk to the Alchemist',()=>alch(),64,22]);BLOCK.push([AX-62,AY-36,AX+66,AY+8]);
 {const f0=folkFig;folkFig=function(f){if(f.k!='alch'&&f.k!='stall')return f0(f);const t=performance.now();
 if(f.k=='alch'){const a=Math.hypot(p.x-f.x,p.y-f.y)<150?Math.atan2(p.y-f.y,p.x-f.x):1.45+Math.sin(t/2600)*.75;if(f.sa==null)f.sa=a;let d=((a-f.sa+Math.PI)%6.28319+6.28319)%6.28319-Math.PI;f.sa+=d*.12;figure('alch',FG.alch.idle[Math.floor(t/420)%4][sideOf(f.sa,8)],f.x,f.y,1.06,1,.36);return}
 figure('alch',FG.alch.stall,f.x,f.y,1.1,1,.3);const X=f.x+47,Y=f.y-34;glowAt(X,f.y-2,26,'#ff8a2a',.2+.07*Math.sin(t/130));glowAt(X,Y-8,34,'#8aff3a',.2+.06*Math.sin(t/420));
@@ -118,7 +126,7 @@ if(ASIGN.width)x.drawImage(ASIGN,f.x-104,f.y-168,ASIGN.width*.86,ASIGN.height*.8
 /* test chest: some of everything */
 if(TESTCHEST){const t0=testChest;testChest=function(note){t0(note);const m=$('menu'),x0=[...m.querySelectorAll('button')].filter(q=>q.className!='x')[0];const add=(c,h,s,f)=>{const b=document.createElement('button');b.innerHTML=`<b style="color:${c}">${h}</b><br><small>${s}</small>`;b.onclick=f;x0?x0.before(b):m.append(b)},give=(L,t)=>{L=atBest(()=>L());const n=L.reduce((a,i)=>a+isize(i),0);if(bagUse()+n>BAG)return testChest(`You need ${n} free spaces in your bag for that.`);p.bag.push(...L.map(i=>(i.test=1,i)));save();sfx('legend');testChest(t)};
 add('#7adcff','A handful of charms','Two small, one medium and one big with a skill bonus',()=>give(()=>{const b=charm(3,2);return[charm(1),charm(1,2),charm(2),b]},'The charms are in your bag, and they are already working.'));
-const U=(n,s,K)=>add(UCOL,n,K.map(k=>UNQ[k].n).join(', '),()=>give(()=>K.map(k=>newUniq(k)),'They are in your bag. Put one on, and any lent skill goes to an empty button.'));
+const U=(n,s,K)=>add(UCOL,n,K.map(k=>UNQ[k].n).join(', '),()=>give(()=>K.map(k=>newUniq(k)),'They are in your bag. Put one on, and any lent skill gets its own button.'));
 U('Unique weapons and armor','',['rift','cinder','tooth','drown','thorn','crown','stag']);U('Unique rings, gloves, belt and boots','',['ember','twin','storm','dawn','digger','butcher','wyrm','ash','stride']);
 add('#ffa04a','Crafting stuff','60 iron scrap, 60 arcane dust, 15 soul embers and 3 dark hearts, for the blacksmith and the alchemist',()=>{gain([60,60,15,3]);save();sfx('chest');testChest('You have the crafting stuff.')});
 add('#dddddd','Three plain white items','To work up at the blacksmith',()=>give(()=>[0,1,2].map(s=>({s,rar:0,v:Math.round(5+lvOf(wave))})),'Take them to the blacksmith and tap one.'))}}

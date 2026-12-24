@@ -9,7 +9,7 @@ const optSave=()=>{try{localStorage.setItem('gw_opts',JSON.stringify(OPT))}catch
 function outBus(k=OUTK||'sfx'){if(!BUS){BUS={};for(const n of['music','sfx','voice','amb']){BUS[n]=AC.createGain();BUS[n].connect(master)}optSound()}return BUS[k]}
 function optSound(){if(!AC||!BUS)return;const t=AC.currentTime,set=(g,v)=>g.gain.setTargetAtTime(v,t,.02);for(const k in BUS)set(BUS[k],OPT[k]/OPTDEF[k]);master.gain.cancelScheduledValues(t);master.gain.value=muted?0:.9*OPT.all/100}
 {const m0=music;music=function(){OUTK='music';try{m0()}finally{OUTK=''}}}
-{const s0=sfx,CRY={hurt:1,die:1,roar:1};let vt=0;sfx=function(n){if(OPT.vib&&(n=='hurt'||n=='legend')&&performance.now()-vt>220){vt=performance.now();try{navigator.vibrate?.(n=='hurt'?28:[40,50,70])}catch(e){}}OUTK=CRY[n]?'voice':'sfx';try{s0(n)}finally{OUTK=''}}}
+{const s0=sfx,CRY={hurt:1,die:1,roar:1};let vt=0;sfx=function(n){if(OPT.vib&&(n=='hurt'||n=='legend')&&performance.now()-vt>220){vt=performance.now();try{navigator.vibrate?.(n=='hurt'?28:[40,50,70])}catch(e){}}if(!SFX[n])return;OUTK=CRY[n]?'voice':'sfx';try{s0(n)}finally{OUTK=''}}}
 /* ---- what the game asks before it draws or picks up ---- */
 function numOn(f){return OPT.dmg==2||typeof f.txt!='number'&&!/^\d+!?$/.test(f.txt)||OPT.dmg==1&&!!f.big}
 function barOn(e,u){return!!e.b||OPT.bars=='all'||OPT.bars=='std'&&(!e.idle||u<1)||OPT.bars=='hurt'&&u<1}
@@ -21,8 +21,16 @@ function wantIt(d){return d.pot!=null||!!d.ch||!!d.mine||d.rar>=OPT.pick}
 /* frames a second, in the corner */
 const fpsBox=document.createElement('div');fpsBox.id='fps';document.body.append(fpsBox);{const d0=draw;let n=0,at=0;draw=function(){d0();if(!OPT.count)return;n++;const t=performance.now();if(t-at>500){fpsBox.textContent=Math.round(n*1000/(t-at))+' fps';at=t;n=0}}}
 /* ---- the buttons: how big, how solid, which hand ---- */
-function optLayout(){for(const id of['pots','skills','roll','atkBtn','tpBtn','auraBtn','setBtn']){const b=$(id);if(!b)continue;b.style.left=b.style.right='';const c=getComputedStyle(b),R0=parseFloat(c.right)||0,B0=parseFloat(c.bottom)||0;if(OPT.left){b.style.left=R0+'px';b.style.right='auto'}b.style.scale=OPT.size==100?'':OPT.size/100;b.style.transformOrigin=OPT.size==100?'':`${OPT.left?-R0+'px':`calc(100% + ${R0}px)`} calc(100% + ${B0}px)`;b.style.filter=OPT.see<100?`opacity(${OPT.see/100})`:''}
-const bg=$('bagBtn');bg.style.filter=OPT.see<100?`opacity(${OPT.see/100})`:'';sndBtn.style.left=OPT.left?'auto':'calc(8px + env(safe-area-inset-left))';sndBtn.style.right=OPT.left?'calc(8px + env(safe-area-inset-right))':'auto'}
+/* one big attack button under the thumb, the four skills in an arc round it, then dodge and whatever his gear lends in a second, outer arc. Potions run along the bottom; portal, aura and bag sit up by the map */
+const SAFEB=' + env(safe-area-inset-bottom))',SAFER=' + env(safe-area-inset-right))',SAFEL=' + env(safe-area-inset-left))',SAFET=' + env(safe-area-inset-top))';
+function optPut(b,cx,cy,w,h=w,top=0){/* middle of the button, measured in from the corner */if(!b)return;const s=b.style,L=OPT.left&&!top,X=`calc(${(cx-w/2).toFixed(1)}px`,Y=`calc(${(cy-h/2).toFixed(1)}px`,put=(k,v)=>s.setProperty(k,v,'important');put('position','fixed');put('margin','0');put('left',L?X+SAFEL:'auto');put('right',L?'auto':X+SAFER);put('top',top?Y+SAFET:'auto');put('bottom',top?'auto':Y+SAFEB);put('width',w.toFixed(1)+'px');put('height',h.toFixed(1)+'px');s.filter=OPT.see<100?`opacity(${OPT.see/100})`:''}
+function optLayout(){const k=OPT.size/100*(innerHeight>520?1.12:1)*Math.min(1,innerHeight/372),AT=[62*k,62*k],on=(a,r)=>[AT[0]+Math.cos(a*Math.PI/180)*r*k,AT[1]+Math.sin(a*Math.PI/180)*r*k];
+optPut($('atkBtn'),AT[0],AT[1],96*k);[...$('skills').children].forEach((b,i)=>optPut(b,...on(i*30.5-1,125),61*k));
+optPut($('roll'),...on(9,190),56*k);[...gearRow.children].forEach((b,i)=>optPut(b,...on(25+i*13.6,190),43*k));optPut($('setBtn'),...on(98,200),58*k);
+const pots=[...$('pots').children],bx=AT[0]+on(9,190)[0]-AT[0]+38*k;pots.forEach((b,i)=>optPut(b,bx+(32+i*70)*k,25*k,64*k,38*k));
+/* up by the map, level with it */const u=Math.min(1,innerHeight/372)*(innerHeight>520?1.1:1),mapw=OPT.map?GC*2.1*OPT.maps/100*Math.min(1,innerHeight/390)+26:20,y=32*u;[$('bagBtn'),$('tpBtn'),$('auraBtn')].forEach((b,i)=>{if(i==0&&inTown){b.style.cssText=OPT.left?'left:10px;right:auto!important':'';return}optPut(b,mapw+(24+i*56)*u,y,47*u,47*u,1)});
+sndBtn.style.left=OPT.left?'auto':'calc(8px + env(safe-area-inset-left))';sndBtn.style.right=OPT.left?'calc(8px + env(safe-area-inset-right))':'auto'}
+{let was=null;const h0=hud;hud=function(){h0();const n=[inTown,gearRow.children.length,innerWidth,innerHeight].join();if(n!=was){was=n;optLayout()}}}
 function optApply(){optSound();cv.style.filter=OPT.bright==100?'':`brightness(${OPT.bright/100})`;fpsBox.style.display=OPT.count?'block':'none';optLayout()}
 addEventListener('resize',()=>setTimeout(optLayout,60));
 /* ---- the screen itself ---- */

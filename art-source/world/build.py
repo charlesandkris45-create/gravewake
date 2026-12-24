@@ -127,7 +127,7 @@ rep("p.gold<30||p.pots[i]>=2))}\nif(view=='trainer')","p.gold<30||p.pots[i]>=2))
 rep("${p.pots[i]}/2</span>`).join('')+`<span class=\"coin\">","${p.pots[i]}/2</span>`).join('')+tpBag()+`<span class=\"coin\">")
 # test chest: a quick boost
 rep("const row=(k,label,fn)=>{add(`<b style=\"color:#4be37a\">","add('<b style=\"color:#4aa0ff\">Boost this hero for testing</b><br><small>Level 30, 5,000 gold and a full teleport book</small>',()=>{p.lv=Math.max(p.lv,30);p.xp=0;p.gold+=5000;Object.assign(tpOf(),{b:1,c:TPMAX});p.hp=maxHp();save();sfx('legend');testChest('Boosted to level '+p.lv+'.')});\nconst row=(k,label,fn)=>{add(`<b style=\"color:#4be37a\">")
-rep("const BUILD='23 browser test'","const BUILD='40 world test copy'")
+rep("const BUILD='23 browser test'","const BUILD='41 world test copy'")
 rep("<title>Gravewake</title>","<title>Gravewake test copy</title>")
 rep('content="A phone action RPG','content="Test copy with a town portal and new areas. A phone action RPG')
 css='''#veil{position:fixed;inset:0;background:#050406;opacity:0;pointer-events:none;transition:opacity .09s;z-index:6}#veil.on{opacity:1}
@@ -325,6 +325,12 @@ rep("dmap=function(){dmapF();if(!RM.finds)return;const c=dmapScale(),ox=innerWid
 rep("f.kind=='chest'?'#ffd34d':'#6fe0ff')}};","f.kind=='chest'?'#ffd34d':'#6fe0ff')}x.globalAlpha=1};")
 rep("const dmapScale=()=>Math.max(1.6,Math.min(2.1,(innerHeight-270)/GR));","const dmapScale=()=>Math.max(1.6,Math.min(2.1,(innerHeight-270)/GR))*OPT.maps/100,mapShift=()=>OPT.maps>100&&!OPT.left?62:0;")
 rep("||titleOn||moving||","||OPTON||titleOn||moving||")
+rep("spot=SPOTS.find(q=>Math.hypot(q[0]-p.x,q[1]-p.y)<75)","spot=spotNear()")
+rep("function hud(){$('bagBtn').classList.toggle('low',!!inTown);{const b=$('bagBtn'),m=!inTown&&$('pots').children[1].getBoundingClientRect();if(m&&m.width){b.style.right=(innerWidth-m.right+(m.width-46)/2)+'px';b.style.bottom=(innerHeight-m.top+6)+'px'}else b.style.right=b.style.bottom=''};","function spotNear(){let b=null,bd=75;for(const q of SPOTS){const d=Math.hypot(Math.max(0,Math.abs(q[0]-p.x)-(q[4]||0)),Math.max(0,Math.abs(q[1]-p.y)-(q[5]||0)));if(d<(q[4]?58:75)&&d<bd){bd=d;b=q}}return b||undefined}\nfunction hud(){$('bagBtn').classList.toggle('low',!!inTown);")
+rep("}x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';","}x.imageSmoothingEnabled=true;x.imageSmoothingQuality='low';")
+# the next map is built in the gaps: a sliver of each second frame while the border is far off, more as he nears it
+rep("work(Z,near2?11:5);return}}}","const far=w>wave?(RM.seamN?p.y:1e9):(RM.seamS?RM.h-p.y:1e9);WTICK=(WTICK+1)%6;if(far<700)work(Z,11);else if(far<1500){if(WTICK%2==0)work(Z,5)}else if(WTICK%3==0)work(Z,3);return}}}")
+rep("let zoneAge=0;function tend(","let zoneAge=0,WTICK=0;function tend(")
 # drop the outer wrapper that a reader of the page adds
 j=src.index('<!doctype html>\n<html lang="en">');src=src[j:];k=src.index('</script></body></html>',src.index('function tpShop'));src=src[:k]+'</script></body></html>\n'
 open('build/index.html','w',encoding='utf8').write(src);print(len(src))
