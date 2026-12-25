@@ -146,7 +146,7 @@ function fallen(c){const u=12-c.t,q=Math.min(1,u*3.4),e=1-(1-q)*(1-q),dir=c.left
 mon(c.type,c.x-dir*e*c.ht*.22,c.y+c.s*.8-e*c.ht*.1,c.ht,c.left,{rot:-dir*e*1.42,dy:-hop,al:Math.min(.85,c.t/3)})}
 
 /* the hero remembers which map he stands on; that must never go into the save file */
-{const s0=start;start=function(n){s0(n);const m=p.map;delete p.map;Object.defineProperty(p,'map',{value:m,writable:true,enumerable:false,configurable:true});if(p.road!=2){const o=p.best||0;p.best=BOSSW.filter(b=>b<48&&lvOf(b)<=o).pop()||0;if(p.world?.wps)p.world.wps=p.world.wps.map(w=>WPW[OLDWP.indexOf(w)]).filter(Boolean);p.road=2}save()}}
+{const s0=start;start=function(n){s0(n);const m=p.map;delete p.map;Object.defineProperty(p,'map',{value:m,writable:true,enumerable:false,configurable:true});if(p.road!=2){const o=p.best||0;p.best=BOSSW.filter(b=>b<48&&lvOf(b)<=o).pop()||0;if(p.world?.wps)p.world.wps=p.world.wps.map(w=>[5,10,14,19,24,28,35,42,47][OLDWP.indexOf(w)]).filter(Boolean);p.road=2}save()}}
 
 /* the imp's picture carries a sliver of the spider beside it; clean it once */
 {const c0=()=>{const im=MS.cimp;if(!im.width||im.getContext)return;const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);const I=g.getImageData(0,0,c.width,c.height),d=I.data;for(let y=0;y<c.height;y++)for(let X=Math.floor(c.width*.86);X<c.width;X++){const n=(y*c.width+X)*4;if(y>c.height*.5)d[n+3]=0}g.putImageData(I,0,0);MS.cimp=c};if(MS.cimp.width)c0();else MS.cimp.addEventListener('load',c0,{once:true})}

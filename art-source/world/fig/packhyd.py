@@ -2,9 +2,9 @@
 # build first:  gcc -O3 -ffast-math -w -o k k.c -lm   (K9 points at it)
 import os,json,sys
 here=os.path.dirname(os.path.abspath(__file__));src=open(here+'/r.py').read();src=src[:src.index('from math')].replace('/home/claude/fig/k',os.environ.get('K9','./k'));exec(src)
-from math import pi
+from math import pi,cos
 from PIL import Image
-IDL=[pose(bob=0,lean=0,spread=5+3*(i%3==1),fl=2*pi*i/6,head=0) for i in range(6)];ATK=[pose(lean=-14,spread=16,fl=.4),pose(lean=30,spread=34,fl=1.0)]
+IDL=[pose(bob=0,lean=0,spread=5+1.5*(1-cos(2*pi*i/9)),fl=2*pi*i/9,head=0) for i in range(9)];ATK=[pose(lean=-14,spread=16,fl=.4),pose(lean=30,spread=34,fl=1.0)]
 W0,H0c,S1=210,220,62;jobs=[];tags=[]
 for n,k in(('hf',61),('hi',62),('hl',63)):
     for a,L in(('idle',IDL),('atk',ATK)):

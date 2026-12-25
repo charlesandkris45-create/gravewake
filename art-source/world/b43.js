@@ -26,7 +26,7 @@ const f0=fallen;fallen=function(c){if(c.type!='waker')return f0(c);const u=12-c.
 
 /* ---- the war cries: five shouts, each its own ---- */
 const SHB={};function shBuf(k){if(SHB[k]||!AC)return SHB[k];SHB[k]=1;const b=atob(SHOUT[k]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);AC.decodeAudioData(a.buffer,q=>SHB[k]=q,()=>SHB[k]=0);return 0}
-function shout(k){if(!AC||muted)return;const b=shBuf(k);if(!b||!b.duration)return sfx('roar');const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;s.playbackRate.value=.97+Math.random()*.06;g.gain.value=.3;s.connect(g);g.connect(outBus('voice'));s.start()}
+function shout(k){if(!AC||muted)return;const b=shBuf(k);if(!b||!b.duration)return sfx('roar');const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;s.playbackRate.value=.97+Math.random()*.06;g.gain.value=.22;s.connect(g);g.connect(outBus('voice'));s.start()}
 setInterval(()=>{if(AC&&cls&&p?.st&&!titleOn&&(cls=='Barbarian'||['howl','ishout','roar','bcall','whorn'].some(k=>skRank(k)>0)))for(const k in SHOUT)if(!SHB[k])return shBuf(k)},400);
 
 /* ---- a leash: whatever he summons stays within sight of him, and comes up beside him when he gets too far ahead ---- */
@@ -68,11 +68,10 @@ function colLayout(){const pic=document.querySelector('#hud .pic').getBoundingCl
 const h=$('hud').getBoundingClientRect();fxRow.style.left=h.right+8+'px';fxRow.style.top=h.top+4+'px';}
 {const l0=optLayout;optLayout=function(){l0();colLayout()}}
 /* ---- what is on him: a square for each effect, right of his life. It darkens like a clock face as the time runs out, then goes ---- */
-const FXG=(d,c)=>`<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="${c}"/><g fill="none" stroke="#fff3d6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${d}</g></svg>`;
-const FXS=[['might','Might',()=>p.buff,FXG('<path d="M24 7L13 18M24 7l-1 5-9 9-3-3 9-9zM9 17l6 6M12 20l-5 5"/>','#8a2a1c')],['farmor','Frozen Armor',()=>p.farm],['tstorm','Thunderstorm',()=>p.tst],['ishout','Iron Shout',()=>p.ish],['whorn','War Horn',()=>p.horn],['ward','Holy shield',()=>p.soak>0?p.soakT:0],
-['web','Webbed',()=>p.webbed?p.root:0,FXG('<path d="M16 4v24M4 16h24M7.500 7.500l17 17M24.500 7.500l-17 17M16 9l5 2 2 5-2 5-5 2-5-2-2-5 2-5z"/>','#4a4a5c'),1],['stun','Stunned',()=>p.webbed?0:p.root,FXG('<path d="M16 6l2.500 6.500 6.500.5-5 4.500 1.700 6.500-5.700-3.500L10.300 24l1.700-6.500-5-4.500 6.500-.5z"/>','#7a5a14'),1],['slow','Slowed',()=>BEAM?0:p.slow,FXG('<path d="M8 8l8 6 8-6M8 15l8 6 8-6M8 22l8 6 8-6"/>','#1e4a7a'),2]];
+const FXS=[['might','Might',()=>p.buff,0],['farmor','Frozen Armor',()=>p.farm],['tstorm','Thunderstorm',()=>p.tst],['ishout','Iron Shout',()=>p.ish],['whorn','War Horn',()=>p.horn],['ward','Holy shield',()=>p.soak>0?p.soakT:0],
+['web','Webbed',()=>p.webbed?p.root:0,0,1],['stun','Stunned',()=>p.webbed?0:p.root,0,1],['slow','Slowed',()=>BEAM?0:p.slow,0,2]];
 const FXN={};let fxAt=0;function fxShow(){const t=performance.now();if(t-fxAt<90)return;fxAt=t;for(const[k,name,f,svg,bad]of FXS){const v=!p||inTown||p.dying>0?0:f()||0;let q=FXN[k];if(!(v>0)){/* a pool slows only while he stands in it: hold the square a moment so it does not flicker */if(q&&(bad!=2||t-q.seen>350)){q.el.remove();delete FXN[k]}continue}
-if(!q){const el=document.createElement('div');el.className='fxi'+(bad?' bad':'');el.setAttribute('aria-label',name);el.innerHTML=(svg||`<img src="${skPic(k)}" alt="">`)+'<i></i><b></b>';fxRow.append(el);q=FXN[k]={el,max:v,i:el.children[1],b:el.children[2]}}
+if(!q){const el=document.createElement('div');el.className='fxi'+(bad?' bad':'');el.setAttribute('aria-label',name);el.innerHTML=(`<img src="${FXPIC[k]||skPic(k)}" alt="">`)+'<i></i><b></b>';fxRow.append(el);q=FXN[k]={el,max:v,i:el.children[1],b:el.children[2]}}
 q.seen=t;if(v>q.last+.15||v>q.max)q.max=v;q.last=v;if(bad==2)continue;const n=Math.ceil(v)+'';if(q.b.textContent!=n)q.b.textContent=n;q.i.style.setProperty('--k',(1-v/q.max).toFixed(3))}}
 {const h0=hud;let was='';hud=function(){h0();plus.style.display=run?'flex':'none';plus.classList.toggle('none',!(points()>0));if(!(points()>0))plus.setAttribute('aria-label','Skills');fxShow();const r=$('hud').getBoundingClientRect(),k=[r.right,r.bottom,inTown,innerHeight].join();if(k!=was){was=k;colLayout()}}}
 /* ---- pictures of their own for dodge and town portal ---- */
@@ -88,6 +87,6 @@ const debOn=k=>!inTown&&p?.deb?.[k]?.t>0,HISARMOR=()=>(eq(1)?.v||0)+Math.round((
 /* standing in a pool is not a blow: only poison gets in that way */if(D0&&(w.pool?D0[0]=='poison':Math.random()<D0[1]))debuff(D0[0]);return v}}
 {const d0=dmgMul;dmgMul=function(E){return d0(E)*(debOn('weak')?.75:1)}}
 {const u0=update;update=function(dt){u0(dt);if(!p)return;if(inTown||p.dying>0||p.hp<=0){p.deb=null;return}if(!run||!p.deb)return;for(const k in p.deb){const q=p.deb[k];if(q.t>0)q.t-=dt;else if(q.safe>0)q.safe-=dt}
-/* poison: about an eighth of his life in all, less with magic resist, and it never lands the last blow */const q=p.deb.poison;if(q?.t>0&&!HEAVEN){q.k=(q.k||0)-dt;if(q.k<=0){q.k=.5;const d=Math.min(maxHp()*.009*RESF(),p.hp-1);if(d>0){p.hp-=d;fx.push({x:p.x+Math.random()*16-8,y:p.y-60,txt:Math.max(1,Math.round(d)),c:'#8cff4a',t:.5})}burst({x:p.x,y:p.y-26},'#8cff4a',2,60)}}}}
+/* poison: next to nothing for a young hero, about an eighth of his life in all from level 35. Less with magic resist, he heals through it as usual, and it never lands the last blow */const q=p.deb.poison;if(q?.t>0&&!HEAVEN){q.k=(q.k||0)-dt;if(q.k<=0){q.k=.5;const d=Math.min(maxHp()*(.0022+.0066*Math.max(0,Math.min(1,(p.lv-5)/30)))*RESF(),p.hp-1);if(d>0){p.hp-=d;fx.push({x:p.x+Math.random()*16-8,y:p.y-60,txt:Math.max(1,Math.round(d)),c:'#8cff4a',t:.5})}burst({x:p.x,y:p.y-26},'#8cff4a',2,60)}}}}
 {const s0=start;start=function(n){s0(n);if(p)p.deb=null}}
-FXS.splice(FXS.length-1,0,['poison','Poisoned',()=>p.deb?.poison?.t,FXG('<path d="M16 5c5 7 8 10 8 14a8 8 0 01-16 0c0-4 3-7 8-14z"/><path d="M13 18h.1M19 18h.1M13.500 23h5"/>','#2c5a16'),1],['broken','Armor broken',()=>p.deb?.broken?.t,FXG('<path d="M7 7l9-2 9 2v8c0 6-4 10-9 12-5-2-9-6-9-12zM17 5l-4 8 6 4-4 10"/>','#7a4018'),1],['weak','Weakened',()=>p.deb?.weak?.t,FXG('<path d="M10 5v12M10 17l-3 0M10 17h3M10 17v5M22 8v16M17.500 19.500L22 24l4.500-4.500"/>','#4a2a74'),1]);
+FXS.splice(FXS.length-1,0,['poison','Poisoned',()=>p.deb?.poison?.t,0,1],['broken','Armor broken',()=>p.deb?.broken?.t,0,1],['weak','Weakened',()=>p.deb?.weak?.t,0,1]);
