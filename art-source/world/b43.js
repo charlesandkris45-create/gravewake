@@ -50,3 +50,32 @@ if(a.st=='spin'){x.save();x.globalCompositeOperation='lighter';x.translate(a.x,a
 /* ---- the elements about a hydra: embers, frost, sparks ---- */
 {const a0=allyDraw;allyDraw=function(m){a0(m);if(m.al!='hyd'||m.age<.45||m.t<.4)return;const t=performance.now(),e=m.el;x.save();x.globalCompositeOperation='lighter';if(e=='l'){if((t/70+m.x|0)%5==0){const a=t/90%6.28,X=m.x+Math.cos(a)*20,Y=m.y-44+Math.sin(a*2)*22;jag([[X,Y],[X+9,Y-10],[X+4,Y-19],[X+16,Y-32]],t/70|0,5,2,'#d8d0ff',.9)}}
 else for(let i=0;i<7;i++){const u=(t/(e=='f'?900:1700)+i*.29)%1,a=i*2.4;x.globalAlpha=Math.sin(u*3.1416)*.85;x.fillStyle=e=='f'?i%2?'#ff7a1e':'#ffd060':i%2?'#9fdcff':'#fff';const s=i%3?2:3;x.fillRect(m.x+Math.cos(a)*30+Math.sin(t/260+i)*5,e=='f'?m.y-20-u*80:m.y-74+u*76,s,s)}x.restore()}}
+
+/* ---- under his picture: bag, skills, portal and, for a Paladin, aura, always in that order. The skill button breathes light while there are points to spend ---- */
+document.head.insertAdjacentHTML('beforeend',`<style>
+#plus{overflow:visible}#plus.none{filter:grayscale(.7) brightness(.62)}#plus.none span{display:none}
+#plus:not(.none)::before{content:'';position:absolute;inset:-9px;border-radius:50%;background:radial-gradient(#c87a1a70 0 42%,#ffd36a 56%,#ffb83a90 62%,#ffb83a00 71%);z-index:-1;pointer-events:none;animation:soul 1.9s ease-in-out infinite}
+@keyframes soul{0%,100%{opacity:.08;transform:scale(.88)}50%{opacity:1;transform:scale(1.12)}}
+#fxRow{position:fixed;display:flex;gap:6px;pointer-events:none}body.front #fxRow{display:none}
+.fxi{position:relative;width:34px;height:34px;border-radius:6px;border:2px solid #6fd08a;background:#0d0a14;overflow:hidden;box-shadow:0 1px 4px #000a}.fxi.bad{border-color:#e8404a}
+.fxi img,.fxi svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fxi i{position:absolute;inset:0;background:conic-gradient(#000b calc(var(--k)*1turn),#0000 0)}
+.fxi b{position:absolute;inset:0;display:grid;place-items:center;font:bold 15px/1 system-ui;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 1px 2px #000}
+@media (prefers-reduced-motion:reduce){#plus:not(.none)::before{animation:none;opacity:.7}}</style>`);
+const fxRow=document.createElement('div');fxRow.id='fxRow';$('hud').after(fxRow);
+function colLayout(){const pic=document.querySelector('#hud .pic').getBoundingClientRect();if(!pic.width)return;const u=Math.min(1,innerHeight/372)*(innerHeight>520?1.1:1),w=45*u,g=9*u,cx=pic.left+pic.width/2,y0=pic.bottom+13*u+w/2;
+[$('bagBtn'),plus,tpBtn,auraBtn].forEach((b,i)=>{const s=b.style,put=(k,v)=>s.setProperty(k,v,'important'),L=OPT.left,z=b==plus?w*.94:w;put('position','fixed');put('margin','0');put('transform','none');put('right','auto');put('bottom','auto');put('left',(cx+(L?i*(w+g):0)-z/2).toFixed(1)+'px');put('top',(y0+(L?0:i*(w+g))-z/2).toFixed(1)+'px');put('width',z.toFixed(1)+'px');put('height',z.toFixed(1)+'px');s.filter=OPT.see<100&&b!=plus?`opacity(${OPT.see/100})`:''});
+const h=$('hud').getBoundingClientRect();fxRow.style.left=h.right+8+'px';fxRow.style.top=h.top+4+'px';}
+{const l0=optLayout;optLayout=function(){l0();colLayout()}}
+/* ---- what is on him: a square for each effect, right of his life. It darkens like a clock face as the time runs out, then goes ---- */
+const FXG=(d,c)=>`<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="${c}"/><g fill="none" stroke="#fff3d6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${d}</g></svg>`;
+const FXS=[['might','Might',()=>p.buff,FXG('<path d="M24 7L13 18M24 7l-1 5-9 9-3-3 9-9zM9 17l6 6M12 20l-5 5"/>','#8a2a1c')],['farmor','Frozen Armor',()=>p.farm],['tstorm','Thunderstorm',()=>p.tst],['ishout','Iron Shout',()=>p.ish],['whorn','War Horn',()=>p.horn],['ward','Holy shield',()=>p.soak>0?p.soakT:0],
+['web','Webbed',()=>p.webbed?p.root:0,FXG('<path d="M16 4v24M4 16h24M7.500 7.500l17 17M24.500 7.500l-17 17M16 9l5 2 2 5-2 5-5 2-5-2-2-5 2-5z"/>','#4a4a5c'),1],['stun','Stunned',()=>p.webbed?0:p.root,FXG('<path d="M16 6l2.500 6.500 6.500.5-5 4.500 1.700 6.500-5.700-3.500L10.300 24l1.700-6.500-5-4.500 6.500-.5z"/>','#7a5a14'),1],['slow','Slowed',()=>BEAM?0:p.slow,FXG('<path d="M8 8l8 6 8-6M8 15l8 6 8-6M8 22l8 6 8-6"/>','#1e4a7a'),2]];
+const FXN={};let fxAt=0;function fxShow(){const t=performance.now();if(t-fxAt<90)return;fxAt=t;for(const[k,name,f,svg,bad]of FXS){const v=!p||inTown||p.dying>0?0:f()||0;let q=FXN[k];if(!(v>0)){/* a pool slows only while he stands in it: hold the square a moment so it does not flicker */if(q&&(bad!=2||t-q.seen>350)){q.el.remove();delete FXN[k]}continue}
+if(!q){const el=document.createElement('div');el.className='fxi'+(bad?' bad':'');el.setAttribute('aria-label',name);el.innerHTML=(svg||`<img src="${skPic(k)}" alt="">`)+'<i></i><b></b>';fxRow.append(el);q=FXN[k]={el,max:v,i:el.children[1],b:el.children[2]}}
+q.seen=t;if(v>q.last+.15||v>q.max)q.max=v;q.last=v;if(bad==2)continue;const n=Math.ceil(v)+'';if(q.b.textContent!=n)q.b.textContent=n;q.i.style.setProperty('--k',(1-v/q.max).toFixed(3))}}
+{const h0=hud;let was='';hud=function(){h0();plus.style.display=run?'flex':'none';plus.classList.toggle('none',!(points()>0));if(!(points()>0))plus.setAttribute('aria-label','Skills');fxShow();const r=$('hud').getBoundingClientRect(),k=[r.right,r.bottom,inTown,innerHeight].join();if(k!=was){was=k;colLayout()}}}
+/* ---- pictures of their own for dodge and town portal ---- */
+document.head.insertAdjacentHTML('beforeend',`<style>#roll,#tpBtn{border:2px solid var(--gold)!important;background:#0a0810!important;box-shadow:0 2px 6px #000a}#roll{overflow:hidden}#roll img,#tpBtn img{position:absolute;inset:0;width:100%!important;height:100%!important;border-radius:50%;object-fit:cover;image-rendering:auto;pointer-events:none}#roll i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#0000 calc(var(--k)*1turn),#000b 0)}#tpBtn span{z-index:1}#tpBtn.hot{box-shadow:0 0 14px 3px #ffb83a}</style>`);
+rollBtn.innerHTML=`<img src="${BTNPIC.dodge}" alt=""><i style="--k:1"></i><span></span>`;rollPic=()=>{rollBtn.cl=cls};tpBtn.innerHTML=`<img src="${BTNPIC.portal}" alt=""><span></span>`;
+{const h0=hud;let mx=1;hud=function(){h0();const c=Math.max(0,p?.rollCd||0);if(!c)mx=0;else if(c>mx)mx=c;rollBtn.style.opacity=1;rollBtn.children[1].style.setProperty('--k',c?(1-c/mx).toFixed(2):1)}}
