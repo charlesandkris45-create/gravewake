@@ -57,7 +57,8 @@ class Updater {
 
     void start() {
         new Thread(() -> {
-            try {
+            // one at a time: Android may rebuild the screen while the last one is still downloading
+            synchronized (Updater.class) { if (closed) return; try {
                 Offer o = parse(readText(LATEST), installed());
                 clean(o);
                 if (o == null) return;
@@ -65,7 +66,7 @@ class Updater {
                 if (good(f, o)) whenCalm(() -> offer(f, o));
                 else if (metered()) whenCalm(() -> askDownload(f, o));
                 else fetch(f, o);
-            } catch (Exception e) { /* no network, or GitHub is busy: try again next time */ }
+            } catch (Exception e) { /* no network, or GitHub is busy: try again next time */ } }
         }, "updater").start();
     }
 
@@ -186,15 +187,22 @@ class Updater {
         return s.toString();
     }
 
-    /** Waits for the title screen or town, so nothing pops up in the middle of a fight. */
+    /**
+     * Waits for the title screen or town, so nothing pops up in the middle of a fight.
+     * It asks again on a clock: a question put while the page is still loading never gets an answer.
+     */
     private void whenCalm(Runnable then) {
-        ui.post(() -> {
-            if (closed) return;
-            web.evaluateJavascript("(function(){try{return titleOn||inTown?1:0}catch(e){return 0}})()", r -> {
-                if (closed) return;
-                if ("1".equals(r) && act.hasWindowFocus()) then.run();
-                else ui.postDelayed(() -> whenCalm(then), 3000);
-            });
+        boolean[] done = {false};
+        ui.post(new Runnable() {
+            @Override public void run() {
+                if (closed || done[0]) return;
+                web.evaluateJavascript("(function(){try{return titleOn||inTown?1:0}catch(e){return 0}})()", r -> {
+                    if (closed || done[0] || !"1".equals(r) || !act.hasWindowFocus()) return;
+                    done[0] = true;
+                    then.run();
+                });
+                ui.postDelayed(this, 2000);
+            }
         });
     }
 
@@ -202,7 +210,7 @@ class Updater {
         new AlertDialog.Builder(act).setTitle("New version of Gravewake")
             .setMessage("Build " + o.build + " is out. Download it over mobile data (" + Math.max(1, o.size / 1_000_000) + " MB)?")
             .setPositiveButton("Download", (d, w) -> new Thread(() -> {
-                try { fetch(f, o); }
+                try { synchronized (Updater.class) { fetch(f, o); } }
                 catch (Exception e) { toast("The update did not download. The game will try again next time."); }
             }, "updater").start())
             .setNegativeButton("Later", null).show();

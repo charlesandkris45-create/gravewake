@@ -27,6 +27,6 @@ for i in $(seq 1 30); do sleep 3; [ $((i%6)) = 1 ] && shot step$i
 done
 sleep 4; shot end; echo "after $(ver) kept=$(adb shell run-as $P ls files | tr '\n' ' ')"
 adb shell am start -n $P/.MainActivity; sleep 12; shot reopened
-adb logcat -d | grep -E 'AndroidRuntime|FATAL|gravewake|PackageInstaller|chromium' | tail -60 > $O/log.txt
+adb logcat -d | grep -E 'FATAL|E AndroidRuntime|PackageInstaller|chromium' | tail -12 > $O/log.txt
 echo '--- focus'; adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp'; echo '--- cache'; adb shell run-as $P ls -l cache/update; echo '--- server'; cat server.log; echo '--- log'; cut -c1-300 $O/log.txt
 [ "$(ver)" = versionCode=2 ] && echo "RESULT $2 ok" || { echo "RESULT $2 FAILED"; exit 1; }
