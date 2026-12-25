@@ -3,7 +3,7 @@ import subprocess,re
 import os
 R=os.path.dirname(os.path.abspath(__file__))+'/../../';f=R+'app/src/main/assets/index.html';s=open(f).read()
 import re as _q
-s=_q.sub(r'\n*/\*B(48|49|50|51|52|53|54)START\*/.*?/\*B\1END\*/\n*','\n',s,flags=_q.S)
+s=_q.sub(r'\n*/\*B(48|49|50|51|52|53|54|55)START\*/.*?/\*B\1END\*/\n*','\n',s,flags=_q.S)
 A='\n/*B48START*/\n';Z='\n/*B48END*/\n'
 if A in s:s=s[:s.index(A)]+s[s.index(Z)+len(Z):]
 d=subprocess.check_output(['python3',R+'art-source/world/b48data.py']).decode();e='</script></body></html>';i=s.rindex(e)
@@ -17,9 +17,9 @@ A='\n/*B49START*/\n';Z='\n/*B49END*/\n';s=open(f).read()
 if A in s:s=s[:s.index(A)]+s[s.index(Z)+len(Z):]
 def ed(a,b,src=None):
     global s
-    if b in s or(a not in s and 'LASTW=60' in s):pass
+    if b in s or(a not in s and 'LASTW=6' in s):pass
     else:assert s.count(a)==1,(s.count(a),a);s=s.replace(a,b)
-    if src:
+    if src and False:
         p=R+'art-source/world/'+src;t=open(p).read()
         if a in t:open(p,'w').write(t.replace(a,b))
 ed("w>=LASTW?'The Gate of Hell'","w>=LASTW?'The Last Grave'",'journey.js')
@@ -43,8 +43,9 @@ for a in("Math.max(.6,w/1536,h/1024)","w/z,1536)","vw,1536)"):s=s.replace(a,a.re
 if 'const TWN=' not in s:s=s.replace("const TOWN=IM(","const TWN=2048,TOWN=IM(",1)
 def rs(a,b,n=None):
     global s
+    if b in s and a in b:return
     if a not in s:
-        if b in s or'LASTW=60' in s:return
+        if b in s or'LASTW=6' in s:return
         raise Exception('missing '+a)
     assert n is None or s.count(a)==n,(a,s.count(a));s=s.replace(a,b)
 rs("[1244,652,14],[1402,703,14]","[1505,803,6]");rs("glowAt(1343,640,86,'#5ad0a0',.2+.04*Math.sin(performance.now()/900));for(let i=0;i<7;i++){","for(let i=0;i<0;i++){")
@@ -68,7 +69,11 @@ s=s[:i].rstrip('\n')+A+d+open(R+'art-source/world/b50.js').read()+Z+s[i:]
 s=s.replace("const BUILD='49 (APK 42)'","const BUILD='50 (APK 43)'")
 open(f,'w').write(s);print('b50',len(s)/1e6)
 # ---- build 51
-rs("LASTW=48","LASTW=60");rs("w>=LASTW?'The Last Grave':(","w==48?'The Last Grave':(");rs("w>=43&&w<LASTW?'Hell'","w>=43&&w<48?'Hell'")
+s=_r.sub(r"(wave==60\|\|)(?:wave==60\|\|)+",r"\1",s)
+s=_r.sub(r"(?:\(TNOW\?LIVE\.get\(49\)\|\|makeZone\(49\):)+LIVE\.get\(1\)\|\|makeZone\(1\)\)+,6\)","(TNOW?LIVE.get(49)||makeZone(49):LIVE.get(1)||makeZone(1)),6)",s)
+_q2="add('Act Two boss: '+NAMES.hroth,()=>a2Need(()=>{TESTB='hroth';try{enter(76,true)}finally{TESTB=''}}));"
+while _q2+_q2 in s:s=s.replace(_q2+_q2,_q2)
+rs("LASTW=48,","LASTW=60,");rs("w>=LASTW?'The Last Grave':(","w==48?'The Last Grave':(");rs("w>=43&&w<LASTW?'Hell'","w>=43&&w<48?'Hell'")
 rs("Math.min(wave,47)","Math.min(wave,59)");rs("Math.min(47,wave)","Math.min(59,wave)")
 rs("say(wave==LASTW?'The digging has stopped':'The way on is open')","say(wave==48?'The digging has stopped':wave==60?'The wind has stopped':'The way on is open')")
 rs("if(wave<LASTW)want.push(wave+1);if(wave>1)want","if(wave<LASTW&&wave!=48)want.push(wave+1);if(wave>1&&wave!=49)want")
@@ -87,7 +92,7 @@ rs("x.drawImage(TOWN,0,0,TWN,1024)","x.drawImage(townPic(),0,0,TWN,1024)")
 rs("UI[k]||QFACE[{elder","UI[k]||QFACE[k]||QFACE[{elder")
 rs("add('Act One boss: '","add('Act Two boss: '+NAMES.hroth,()=>a2Need(()=>{TESTB='hroth';try{enter(76,true)}finally{TESTB=''}}));add('Act One boss: '")
 A='\n/*B51START*/\n';Z='\n/*B51END*/\n';i=s.rindex(e)
-s=s[:i].rstrip('\n')+A+open(R+'art-source/world/b51.js').read()+Z+'\n/*B52START*/\n'+open(R+'art-source/world/b52.js').read()+'\n/*B52END*/\n/*B53START*/\n'+open(R+'art-source/world/b53.js').read()+'\n/*B53END*/\n/*B54START*/\n'+open(R+'art-source/world/b54.js').read()+open(R+'art-source/world/boot.js').read()+'\n/*B54END*/\n'+s[i:]
+s=s[:i].rstrip('\n')+A+open(R+'art-source/world/b51.js').read()+Z+'\n/*B52START*/\n'+open(R+'art-source/world/b52.js').read()+'\n/*B52END*/\n/*B53START*/\n'+open(R+'art-source/world/b53.js').read()+'\n/*B53END*/\n/*B54START*/\n'+open(R+'art-source/world/b54.js').read()+'\n/*B54END*/\n/*B55START*/\n'+open(R+'art-source/world/b55.js').read()+open(R+'art-source/world/boot.js').read()+'\n/*B55END*/\n'+s[i:]
 s=s.replace("const BUILD='50 (APK 43)'","const BUILD='51 (APK 44)'")
 s=s.replace("const BUILD='51 (APK 44)'","const BUILD='52 (APK 45)'")
 def r3(a,b):
@@ -97,12 +102,63 @@ def r3(a,b):
 r3("const CROWD=w=>1.15*(","const CROWD=w=>.8625*(")
 r3("const d=TI.door;if(d.width)x.drawImage(d,c-58,0,116,100);if(open&&!FL){x.fillStyle='#000';x.fillRect(c-27,34,54,62);x.strokeStyle='#ff6a1a';x.lineWidth=4;x.strokeRect(c-27,34,54,62);glowAt(c,70,80,'#ff8a3a',.7)}","wayOut(c)")
 r3("function shout(k){if(!AC||muted)return;const b=shBuf(k);if(!b||!b.duration)return sfx('roar');","function shout(k){if(!AC||muted||!SHOUT[k])return;const b=shBuf(k);if(!b||!b.duration)return;")
-r3("const worth=e=>practice||FL||e.b==2||wave>42?1:e.b?1.6:Math.max(1,lvOf(wave+1)-lvOf(wave));","const worth=e=>practice||FL||e.b==2?1:e.b?wave>42?1:1.6:4/3*(wave>42?1:Math.max(1,lvOf(wave+1)-lvOf(wave)));")
-r3("let g=null,last='';for(const w of WPW.filter(w=>w<49||northOpen())){","if(northOpen()){const t=E(m,'div','','ac'),L=[...m.children];for(const a of[1,2])E(t,'button','Act '+(a==1?'One':'Two'),wpAct==a?'on':'',()=>{wpAct=a;wpMenuAgain()})}let g=null,last='';for(const w of WPW.filter(w=>wpAct==2&&northOpen()?w>=49:w<49)){")
+r3("let g=null,last='';for(const w of WPW.filter(w=>w<49||northOpen())){","const AT=wpActs();if(AT.length>1){const t=E(m,'div','','ac');for(const a of AT)E(t,'button','Act '+NUM[a],wpAct==a?'on':'',()=>{wpAct=a;wpMenuAgain()})}let g=null,last='';for(const w of WPW.filter(w=>actW(w)==wpAct)){")
 s=s.replace("const BUILD='52 (APK 45)'","const BUILD='53 (APK 46)'")
 s=s.replace("const BUILD='53 (APK 46)'","const BUILD='54 (APK 47)'")
 r3("!e.idle)&&!inTown?.45:1)","!e.idle)&&!inTown?.2:1)")
 s,n=_r.subn(r"FGI\.mini\s*=\s*IM\('data:image/webp;base64,[A-Za-z0-9+/=]+'\)",lambda m:"FGI.mini=IM('data:image/webp;base64,"+_b.b64encode(open(R+'art-source/world/fig/mini.webp','rb').read()).decode()+"')",s,count=1);assert n==1
+s=s.replace("const BUILD='54 (APK 47)'","const BUILD='55 (APK 48)'")
+# ---- build 55: the road is a list of places in four acts, not a count from 1 to 60
+def r4(a,b,n=1):
+    global s
+    if a not in s and b in s:return
+    assert s.count(a)==n,(s.count(a),a);s=s.replace(a,b)
+_road="""/* the road, act by act. The numbers are only names for places now: what comes after what is this list. Places that are not in it were filler and are skipped */
+const ACTR=[[1,2,3,5,6,7,8,10,11,12,14,15,17,18,19,48],[49,50,51,52,29,30,32,33,35,53,54,55,56,57,58,59,60],[20,21,22,23,24,25,26,27,28],[36,37,39,40,42,43,44,45,47,61]],ROAD=ACTR.flat(),ORDX={};ROAD.forEach((w,i)=>ORDX[w]=i+1);
+const ORD=w=>w<1?0:ORDX[w]||(w>61?w:(ORDX[w-1]||0)+.5),NX=w=>ROAD[Math.floor(ORD(w))]||62,PV=w=>ROAD[Math.ceil(ORD(w))-2]||0,FAR=(a,b)=>ORD(b)>ORD(a)?b:a,actW=w=>1+ACTR.findIndex(a=>a.includes(ORDX[w]?w:w-1));
+"""
+if 'const ACTR=' not in s:r4("/* strength: place on the road, and the old wave",_road+"/* strength: place on the road, and the old wave")
+else:s=s[:s.index("/* the road, act by act.")]+_road+s[s.index("/* strength: place on the road, and the old wave"):]
+s=_r.sub(r"const POWER=\[.*?\];","const POWER=[[1,1],[4,5],[8,15],[11,21],[15,29],[16,31],[20,37],[25,46],[29,52],[33,58],[42,68],[52,80]];",s,count=1)
+r4("const lvOf=w=>{if(w>=48)return 76+(w-48)*1.5;for(","const lvOf=w0=>{const w=ORD(w0);for(");r4("return Math.round(x0+(x1-x0)*(w-a)/(b-a))}return w};","return Math.round((x0+(x1-x0)*(w-a)/(b-a))*2)/2}return 80};")
+r4("wave==76:wave==48||wave==60||wave==60,","wave==76:wave==48||wave==60||wave==61,") if "wave==48||wave==60||wave==60," in s else r4("wave==76:wave==48||wave==60,","wave==76:wave==48||wave==60||wave==61,")
+r4("e.b?wave>42?1:1.6:4/3*(wave>42?1:Math.max(1,lvOf(wave+1)-lvOf(wave)));","e.b?1.6:4/3*Math.max(1,lvOf(NX(wave))-lvOf(wave));")
+r4("LASTW=60,","LASTW=61,");r4("w==48?'The Last Grave':(","w==48?'The Last Grave':w==61?'The First Grave':(")
+s=s.replace("zoneN(p.best+1)","zoneN(NX(p.best))").replace("enter(p.best+1)","enter(NX(p.best))").replace("enterFloor(p.best+1)","enterFloor(NX(p.best))").replace("wave=Math.max(1,p.best+1)","wave=NX(p.best)").replace("wave=p.best+1","wave=NX(p.best)")
+r4("[1,...BOSSW.map(b=>b+1)].filter(w=>w<=NX(p.best)&&w<=48)","[1,...BOSSW.map(NX)].filter(w=>w<62&&ORD(w)<=ORD(p.best)+1)") if "w<=NX(p.best)&&w<=48" in s else r4("[1,...BOSSW.map(b=>b+1)].filter(w=>w<=p.best+1&&w<=48)","[1,...BOSSW.map(NX)].filter(w=>w<62&&ORD(w)<=ORD(p.best)+1)")
+r4("p.best=Math.max(p.best,Math.min(wave,59))","p.best=FAR(p.best,wave==61?47:wave)");r4("p.best=Math.max(p.best,Math.min(59,wave))","p.best=FAR(p.best,wave==61?47:wave)")
+r4("p.best=Math.max(p.best,bossBefore(wave))","p.best=FAR(p.best,bossBefore(wave))")
+r4("bossBefore=w=>BOSSW.filter(b=>b<=w&&b<48).pop()||0","bossBefore=w=>ROAD.filter(b=>bossKind(b)&&b!=61&&ORD(b)<=ORD(w)).pop()||0")
+r4("!isArena(w)&&!isArena(w+1)&&areaTitle(w)==areaTitle(w+1)","!isArena(w)&&!isArena(NX(w))&&NX(w)<62&&areaTitle(w)==areaTitle(NX(w))")
+r4("RM.seamS=seamless(wave-1)","RM.seamS=seamless(PV(wave))")
+r4("LIVE.get(w+1),s=LIVE.get(w-1);if(n)link(Z,n)","LIVE.get(NX(w)),s=LIVE.get(PV(w));if(n)link(Z,n)")
+r4("if(Math.abs(w-wave)>1)dropZone(w)","if(w!=wave&&w!=NX(wave)&&w!=PV(wave))dropZone(w)")
+r4("if(wave<LASTW&&wave!=48)want.push(wave+1);if(wave>1&&wave!=49)want.push(wave-1)","if(wave<LASTW&&wave!=48)want.push(NX(wave));if(wave>1&&wave!=49)want.push(PV(wave))")
+s=s.replace("w>wave?","ORD(w)>ORD(wave)?")
+r4("ready(wave+1);if(RM.seamS","ready(NX(wave));if(RM.seamS");r4("!RM.nb.s?.Z.ready)ready(wave-1)","!RM.nb.s?.Z.ready)ready(PV(wave))")
+r4("wave==60?'The wind has stopped':","wave==60?'The wind has stopped':wave==61?'It is quiet':")
+r4("wave>=LASTW?walkHome('The road is open. Stillbone is waiting.',[757,602]):goZone(wave+1)","wave>=LASTW?endHome():goZone(NX(wave))")
+r4("p.y<90&&Math.abs(p.x-RM.w/2)<50?0:999","p.y<(wave==28&&!practice?205:90)&&Math.abs(p.x-RM.w/2)<50?0:999")
+r4("p.y=d.y+(RM.grid?74:80)","p.y=d.y+(RM.grid?74:230)")
+r4("d.x,(RM.grid?RM.top:90)+62)","d.x,(RM.grid?RM.top:wave==28?176:90)+62)")
+r4("goZone(wave-1,'back')","goZone(PV(wave),'back')")
+r4("zoneN(wave-1).replace(","zoneN(PV(wave)).replace(")
+r4("(areaTitle(wave+1)==areaTitle(wave)?zoneN(wave+1):areaTitle(wave+1))","(areaTitle(NX(wave))==areaTitle(wave)?zoneN(NX(wave)):areaTitle(NX(wave)))")
+r4("if(p.road!=2){","if(!(p.road>=2)){");r4("p.road=2}save()","p.road=2}if(p.road<3)roadMove();save()")
+i=s.index("const zoneIx=w=>");j=s.index("const blendAt=Y=>",i);k=s.index("const u=Math.max(0,Math.min(1,1-y/H))",j)
+s=s[:i]+"""const zoneIx=w=>ZONES.findIndex(z=>w>=z[0]&&w<=z[1]),mixNow=()=>{const M=MIX[zoneIx(wave)];return M?.cold&&!A2.ok?null:M};
+/* 0 when you enter a land, 1 at the way out of it; runs on evenly over the line between two maps, and only counts places that are on the road */
+const zrun=w=>{const z=ZONES[zoneIx(w)];return z?ROAD.filter(v=>v>=z[0]&&v<=z[1]&&bossKind(v)!=2):[]};
+const turnOf=w=>{const L=zrun(w);return L.length?Math.max(0,L.filter(v=>v<w).length)/L.length:0},turnTop=w=>{const L=zrun(w);return L.length?Math.min(1,(L.filter(v=>v<w).length+1)/L.length):0};
+"""+s[j:k].replace("w++;y+=H","w=NX(w);y+=H").replace("seamless(w-1)){w--;y-=H","seamless(PV(w))){w=PV(w);y-=H")+s[k:]
+s=s.replace("Array.from({length:60}","Array.from({length:61}")
+# the barbarian's swing: longer, and wide enough to catch who stands beside the one he aims at
+s=_r.sub(r"(\nBarbarian:\{c:[^\n]*?range:)\d+",r"\g<1>96",s,count=1)
+r4("else{const at={x:t.x,y:t.y-t.ht*.4};spark(at,cls=='Barbarian'?'slash':'crescent',cls=='Barbarian'?90:70)","else if(cls=='Barbarian')barbSwing(Math.atan2(t.y-p.y,t.x-p.x),t);else{const at={x:t.x,y:t.y-t.ht*.4};spark(at,cls=='Barbarian'?'slash':'crescent',cls=='Barbarian'?90:70)")
+s=s.replace('C.range>200','C.range>100').replace('C.range<200','C.range<100')
+r4("if(C.range>100)shoot(a,power(),{basic:1});else spark({x:p.x+Math.cos(a)*44","if(cls=='Barbarian')barbSwing(a);else if(C.range>100)shoot(a,power(),{basic:1});else spark({x:p.x+Math.cos(a)*44")
+s=s.replace('C.range>200','C.range>100').replace('C.range<200','C.range<100')
+r4("Two fast blows, one after the other, on up to three enemies.","Two long blows that cross in front of you, on up to five enemies.")
+r4("'Reach '+(116+2*r)]","'Reach '+(150+2*r)]");r4("const q=116+2*r;sfx('swing');anim('cleave'","const q=150+2*r;sfx('swing');anim('cleave'")
+i=s.index("dswing({d,a}){");j=s.index("\n",i);s=s[:i]+"""dswing({d,a}){p.castT=0;for(let k=0;k<2;k++)vLater(.03+k*.17,null,()=>{p.atkT=.34;p.swT=-1;sfx('swing');const L=inReach(p,152).sort((x1,y1)=>D(p,x1)-D(p,y1)).slice(0,5),b=L[0]?Math.atan2(L[0].y-p.y,L[0].x-p.x):a;anim('barbx',{a:b,s:k?-1:1,r:158,d:.3});for(const e of L){hit(e,d*1.5);spark({x:e.x,y:e.y-e.ht*.4},'burst',34)}})},"""+s[j:]
 open(f,'w').write(s);print('b52',len(s)/1e6)
-for q in("w==48?'The Last Grave':(","w<48?'Hell'","Math.min(wave,59)","wave!=48)want","wave==49?walkHome","wave==48||wave==60","(TNOW?LIVE.get(49)","length:60}","[59,'Hroth']","!e.wolf&&d<250","MOBN?'#8ad8ff'","!e.wolf&&!e.sum","mother:['broken'","townPic()","QFACE[k]||QFACE","NAMES.hroth,()=>a2Need","wpAct==2","wave==60?'The wind"):
-    if q not in s:print('MISSING',q)

@@ -207,7 +207,32 @@ BLOWS=dict(
  ice0=(lambda:cluster(ice(),10,1.45,.27,1,mat('snow',(.62,.70,.80),dark=.75),.10,5),C_,200,200),ice1=(lambda:cluster(ice(),8,1.1,.26,4,mat('snow',(.62,.70,.80),dark=.75),.10,5),C_,190,170),ice2=(lambda:cluster(ice(),6,.75,.2,9,mat('snow',(.62,.70,.80),dark=.75),.085,5),C_,150,120),
  tent0=(lambda:tentacle(1),W_,190,210),tent1=(lambda:tentacle(2),W_,190,210),leg=(lambda:leg(1),W_,190,260),jaw0=(lambda:jaws(0),W_,200,190),jaw1=(lambda:jaws(1),W_,200,190),
  axe=(ax,W_,170,210),tomb=(tomb,W_,170,210))
-GATES=dict(cathedral=g_cathedral,bone=g_bone,volcano=g_volcano,forge=g_forge,crystal=g_crystal,abyss=g_abyss,hell=g_hell,frost=g_frost)
+def g_rift(o):
+    # not a door: a hole torn in the air, and the broken ring of black stone that still hangs around it
+    b=mat('obs',(.11,.095,.14),rough=.28,bump=.5,coat=.5,crack=(.62,.16,1.,16 if o else 1.2,3.2,.075));st=mat('ost',(.20,.18,.21),rough=.8,bump=.8);bn=BNE();ir=mat('oir',(.05,.045,.045),rough=.45,metal=.9)
+    r_=random.Random(5);cz=1.52
+    for i in range(24):
+        a=i*2*math.pi/24+r_.uniform(-.07,.07);rr=1.30+r_.uniform(-.05,.16);x,z=math.cos(a)*rr,cz+math.sin(a)*rr
+        if z<.12:continue
+        s=r_.uniform(.30,.50);rock(b,(x,r_.uniform(-.1,.15),z),(s,.42,s*r_.uniform(.7,1.05)),i+3,(0,r_.uniform(0,3),0))
+    for i in range(15):      # teeth pointing in
+        a=i*2*math.pi/15+.2;z=cz+math.sin(a)*1.18
+        if z<.45:continue
+        l=r_.uniform(.22,.46);spike(b,(math.cos(a)*1.24,-.08,cz+math.sin(a)*1.24),(math.cos(a+.16)*(1.18-l),-.12,cz+math.sin(a+.16)*(1.18-l)),.11,5,i,.02)
+    for i in range(11):      # outer blades, longest at the top
+        a=math.pi*(-.06+1.12*i/10);l=r_.uniform(.35,.6)+.55*max(0,math.sin(a))**3;spike(b,(math.cos(a)*1.42,.1,cz+math.sin(a)*1.42),(math.cos(a)*(1.42+l),.1,cz+math.sin(a)*(1.42+l*.9)),.17,5,i+40,.03)
+    for i in range(16):      # pieces that never came down
+        a=r_.uniform(-.2,math.pi+.2);q=r_.uniform(1.75,2.15);s=r_.uniform(.06,.16);rock(b,(math.cos(a)*q*.92,.2,cz+math.sin(a)*q*.72),(s,s,s*1.3),i+60,(0,r_.uniform(0,3),0))
+    for k in(-1,1):          # two dead men of stone holding it open
+        tube(bn,[(k*1.66,-.45,.02),(k*1.72,-.45,.42),(k*1.62,-.45,.86),(k*1.36,-.42,1.16)],[.13,.10,.10,.075],12,disp=.02)
+        for j in range(4):tube(bn,[(k*1.36,-.45,1.10+j*.07),(k*1.18,-.52,1.15+j*.10),(k*1.0,-.45,1.12+j*.11)],[.04,.034,.012],8)
+        skull(bn,(k*1.62,-.6,.42),.21,(.15,0,-k*.5))
+        for j in range(3):spike(bn,(k*(1.45+j*.16),-.5,.0),(k*(1.45+j*.18),-.6,.24+.06*j),.05,6,j)
+        for j in range(7):   # chains to the floor
+            bpy.ops.mesh.primitive_torus_add(major_radius=.075,minor_radius=.02,location=(k*(1.18+j*.085),-.38,.62-j*.085),rotation=(1.57*(j%2),.6*k,0));bpy.context.object.data.materials.append(ir)
+    for i in range(4):box(st,(0,-.1-.24*(3-i)+.35,.05+i*.055),(2.5-i*.24,.26,.12),(0,0,R.uniform(-.02,.02)),rough=.05)
+    lights((1,.88,.95),6.5,(.5,.35,1),3.2,[((0,-1.6,1.5),46 if o else 10,(.6,.2,1),.5)])
+GATES=dict(rift=g_rift,cathedral=g_cathedral,bone=g_bone,volcano=g_volcano,forge=g_forge,crystal=g_crystal,abyss=g_abyss,hell=g_hell,frost=g_frost)
 if sys.argv[1]=='gates':
     for n in sys.argv[2:] or GATES:
         for o in(0,1):R.seed(sum(map(ord,n)));clear();GATES[n](o);shoot(f'g_{n}{o}',380,400,.09,24)

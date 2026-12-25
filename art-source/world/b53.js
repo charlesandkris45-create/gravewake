@@ -19,6 +19,9 @@ x.drawImage(Q[0],a,b,w,h,c-w*s/2,102-h*s,w*s,h*s);if(open)glowAt(c,62,90,'#cfe4f
 const O=OUTS[k],q=O&&AK[open?O[1]:O[0]];if(!q){const d=TI.door;if(d.width)x.drawImage(d,c-58,0,116,100);if(open){x.fillStyle='#000';x.fillRect(c-27,34,54,62);glowAt(c,70,80,'#ffd060',.55)}return}
 const[a,b,w,h]=q[1],z=O[2];x.fillStyle='#0007';x.beginPath();x.ellipse(c,100,w*z*.5,12,0,0,7);x.fill();x.drawImage(q[0],a,b,w,h,c-w*z/2,106-h*z,w*z,h*z);if(open)glowAt(c,66,96,O[3],.32*u+.08*Math.sin(t/400))}
 
+const NUM=['','One','Two','Three','Four'],ACTN=['','The Digging','The Frozen Road','The Burning City','The Wake'];
+/* an act has a page once you have set foot in it */
+const wpActs=()=>[1,2,3,4].filter(a=>a==1||a==2&&northOpen()||wd().wps.some(w=>actW(w)==a)||!inTown&&WORLD&&actW(wave)==a);
 /* ---- waypoints by act: you see the act you are in, the other is one tap away ---- */
-let wpAct=0,wpMenuAgain=wpMenu;{const m0=wpMenu;wpMenu=function(){wpAct=(inTown&&!HOLD?TNOW:wave>=49)?2:1;m0()}}
-document.head.insertAdjacentHTML('beforeend',`<style>#menu.wpm .ac{display:flex;gap:7px;margin:10px 0 2px}#menu.wpm .ac button{flex:1;margin:0;width:auto;min-height:46px;border-image:none;border:1px solid #5a4a36;border-radius:7px;background:#17131d;color:#b8a888;font:600 19px/1.1 'Grenze Gotisch',serif;text-align:center}#menu.wpm .ac button.on{background:#4a1418;border-color:#b98a3a;color:#ffe2a0}</style>`);
+let wpAct=0,wpMenuAgain=wpMenu;{const m0=wpMenu;wpMenu=function(){const A=wpActs();wpAct=inTown&&!HOLD?TNOW?Math.max(2,...A):1:actW(wave);if(!A.includes(wpAct))wpAct=A[A.length-1];m0()}}
+document.head.insertAdjacentHTML('beforeend',`<style>#menu.wpm .ac{display:flex;gap:7px;margin:10px 0 2px}#menu.wpm .ac button{flex:1;margin:0;width:auto;min-height:46px;border-image:none;border:1px solid #5a4a36;border-radius:7px;background:#17131d;color:#b8a888;font:600 18px/1.1 'Grenze Gotisch',serif;text-align:center;padding:4px 2px}#menu.wpm .ac button.on{background:#4a1418;border-color:#b98a3a;color:#ffe2a0}</style>`);

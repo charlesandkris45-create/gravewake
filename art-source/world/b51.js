@@ -3,7 +3,9 @@
    Abbey and the White Waste, and Hroth at the end of it. The pictures live in
    act2.js and are only fetched when somebody is about to go north
    ===================================================================== */
-const northOpen=()=>!!p&&(!!p.tale?.p?.last||(p.best||0)>=49||!!p.still);
+const northOpen=()=>!!p&&(!!p.tale?.p?.last||!!p.still);
+/* does this place lie on the road that starts in Stillbone */
+const cold60=w=>w>=49&&w<=60,nTown=w=>cold60(w)||ORD(w)>ORD(48)&&northOpen()?1:0;
 const A2={ok:0,wait:[],on:0};
 /* act2.js calls this with everything in it */
 window.ACT2=function(d){const im=k=>IM(d.pic[k]);addSheet('north',d.pic.north,d.map.north);
@@ -52,10 +54,10 @@ function setTown(n){n=n&&A2.ok?1:0;if(n==TNOW)return;tpDrop();const A=n?T0:T1,B=
 const homeAt=()=>{if(TNOW&&Math.abs(tpos.x-757)<4&&Math.abs(tpos.y-602)<6)tpos={x:985,y:726}};
 const walkable2=o=>{const w=inTown;inTown=true;try{return walkable(o.x,o.y)}finally{inTown=w}};
 const townPic=()=>TNOW?A2.town:TOWN;
-{const t0=town;town=function(n){if(p&&!TRIAL)setTown(p.north);homeAt();t0(n)};const l0=tpLeave;tpLeave=function(){if(p)setTown(TRIAL&&wave>=49?1:p.north);l0()}}
-{const a0=arrive;arrive=function(w,how){if(p){p.north=w>=49?1:0;if(p.north)p.still=1}a0(w,how)};const g0=goZone;goZone=function(w,how){if(w>=49&&!A2.ok)return a2Need(()=>goZone(w,how));return g0(w,how)};const e0=enter;enter=function(w,test){if(!test&&w>=49&&!A2.ok)return a2Need(()=>enter(w,test));return e0(w,test)}}
-{const s0=start;start=function(n){s0(n);if(!p)return;if((p.tale?.b?.[48]||p.tale?.p?.last)&&(p.best||0)<48)p.best=48;if(p.north&&!A2.ok){setTown(0);a2Need(()=>{setTown(p.north);if(inTown){tpos={x:757,y:602};homeAt();p.x=tpos.x;p.y=tpos.y;p.gx=null}})}else setTown(p.north);if(northOpen()||p.tale?.b?.[45])setTimeout(()=>a2Load(),2500)}}
-{const h0=hereBack;hereBack=function(h){let N=h.w>=49;try{N=N||!!JSON.parse(localStorage.getItem(h.k)).p.north}catch(e){}if(N&&!A2.ok){a2Need(()=>{try{h0(h)}catch(e){oops(e);BACKTO=null;title()}});return true}return h0(h)}}
+{const t0=town;town=function(n){if(p&&!TRIAL)setTown(p.north);homeAt();t0(n)};const l0=tpLeave;tpLeave=function(){if(p)setTown(TRIAL?nTown(wave):p.north);l0()}}
+{const a0=arrive;arrive=function(w,how){if(p){p.north=nTown(w);if(p.north)p.still=1}a0(w,how)};const g0=goZone;goZone=function(w,how){if(nTown(w)&&!A2.ok)return a2Need(()=>goZone(w,how));return g0(w,how)};const e0=enter;enter=function(w,test){if(!test&&nTown(w)&&!A2.ok)return a2Need(()=>enter(w,test));return e0(w,test)}}
+{const s0=start;start=function(n){s0(n);if(!p)return;if((p.tale?.b?.[48]||p.tale?.p?.last)&&ORD(p.best||0)<ORD(48))p.best=48;if(p.north&&!A2.ok){setTown(0);a2Need(()=>{setTown(p.north);if(inTown){tpos={x:757,y:602};homeAt();p.x=tpos.x;p.y=tpos.y;p.gx=null}})}else setTown(p.north);if(northOpen()||p.tale?.b?.[19])setTimeout(()=>a2Load(),2500)}}
+{const h0=hereBack;hereBack=function(h){let N=cold60(h.w);try{N=N||!!JSON.parse(localStorage.getItem(h.k)).p.north}catch(e){}if(N&&!A2.ok){a2Need(()=>{try{h0(h)}catch(e){oops(e);BACKTO=null;title()}});return true}return h0(h)}}
 /* between the towns */
 function ride(n){const m=$('menu');wpShut();m.style.display='none';a2Need(()=>fade(()=>{tpDrop();for(const k of[...LIVE.keys()])dropZone(k);p.north=n;if(n)p.still=1;setTown(n);tpos=n?{x:760,y:890}:{x:757,y:640};reset0();town(n?'Stillbone. Mind the bones.':'Hollowmere. It smells of rain.');save()}))}
 let hush=0;Object.defineProperty(SHOPS,'joss',{get:()=>hush?undefined:TNOW?()=>ride(0):northOpen()?()=>ride(1):undefined});Object.defineProperty(SHOPN,'joss',{get:()=>TNOW?'Ride back to Hollowmere':'Ride north to Stillbone'});
@@ -86,9 +88,9 @@ const coldAt=()=>!inTown&&(RM?.area?.cold||(RM?.arena=='hroth'?4:0));
 {const h0=hero;hero=function(H){h0(H);if(inTown||!p||coldAt()!=4&&coldAt()!=3&&coldAt()!=1)return;/* breath */const t=performance.now(),u=(t/2600)%1;if(u<.5){x.globalAlpha=(.5-u)*.34;x.fillStyle='#e8f2ff';x.beginPath();x.arc(p.x+10+u*22,p.y-52-u*14,4+u*13,0,7);x.fill();x.globalAlpha=1}}}
 /* the monsters up here are other monsters */
 const MOB1=FG.mob,MOB1I=FGI.mob,FOE1={...FOE},BITE1={...BITE};let MOBN=0;
-function mobSkin(){const n=A2.ok&&(!inTown&&(practice?RM?.arena=='hroth':wave>=49))?1:0;if(n==MOBN)return;MOBN=n;FG.mob=n?A2.mob:MOB1;FGI.mob=n?A2.mobI:MOB1I;for(const k in MOBPX)delete MOBPX[k];MOBSTEP.crawler=n?.2:.1;delete FGD.mob;Object.assign(FOE,n?{walker:'a Frozen Walker',scrapper:'an Ice Scrapper',cimp:'a Frost Imp',crawler:'a Grave Wolf',stalker:'a Snow Stalker'}:FOE1);Object.assign(BITE,n?{crawler:'It went for your throat.'}:BITE1)}
+function mobSkin(){const n=A2.ok&&(!inTown&&(practice?RM?.arena=='hroth':cold60(wave)))?1:0;if(n==MOBN)return;MOBN=n;FG.mob=n?A2.mob:MOB1;FGI.mob=n?A2.mobI:MOB1I;for(const k in MOBPX)delete MOBPX[k];MOBSTEP.crawler=n?.2:.1;delete FGD.mob;Object.assign(FOE,n?{walker:'a Frozen Walker',scrapper:'an Ice Scrapper',cimp:'a Frost Imp',crawler:'a Grave Wolf',stalker:'a Snow Stalker'}:FOE1);Object.assign(BITE,n?{crawler:'It went for your throat.'}:BITE1)}
 {const d0=draw;draw=function(...a){if(p)mobSkin();return d0(...a)}}
-{const f0=foe;foe=function(type,b,X,Y){const e=f0(type,b,X,Y);if(!b&&type=='crawler'&&(wave>=49||RM?.arena=='hroth')){e.v*=1.3;e.wolf=1;e.ht*=1.12}return e}}
+{const f0=foe;foe=function(type,b,X,Y){const e=f0(type,b,X,Y);if(!b&&type=='crawler'&&(cold60(wave)||RM?.arena=='hroth')){e.v*=1.3;e.wolf=1;e.ht*=1.12}return e}}
 
 /* ---- the three who hold the road ---- */
 Object.assign(NAMES,{mother:'Ashmaw, the Pack Mother',abbot:'The Frozen Abbot',hroth:'Hroth, the White Hunger'});Object.assign(KIND,{mother:[1.1,78,1.05,118],abbot:[1,46,1,134,1],hroth:[1.5,58,1.12,238]});
@@ -115,7 +117,7 @@ const COLDB={mother:1,abbot:1,hroth:1};
 {const a0=arenaRoom;arenaRoom=function(){a0();if(RM.arena!='hroth')return;const c=ARS/2,t=performance.now();/* what walked in from the north still smoulders */for(let i=0;i<6;i++){const Y=c-ARR*(.74-.105*i),X=c+(i%2?26:-26);if(Math.abs(X-p.x)>700||Math.abs(Y-p.y)>480)continue;glowAt(X,Y,40,'#e8641a',.2+.07*Math.sin(t/500+i));for(let k=0;k<3;k++){const u=(t/3400+k/3+i*.2)%1;x.globalAlpha=(1-u)*.2;x.fillStyle='#d8dce8';x.beginPath();x.arc(X+Math.sin(k*3+t/900)*8,Y-u*50,5+u*12,0,7);x.fill()}x.globalAlpha=1}}}
 /* sound: wind, and what lives in it */
 Object.assign(PLACE,{still:[()=>{aBed('white','bandpass',340,1.6,.05,.8,.07,170);aBed('brown','lowpass',420,.4,.04,.4,.06)},[['crackle',.9,2.6],['howl',26,60],['dog',18,44],['gust',9,20]]],snow:[()=>{aBed('white','bandpass',360,1.8,.075,.85,.08,190);aBed('white','bandpass',1500,3,.008,.9,.12,600)},[['howl',10,26],['twig',7,18],['gust',6,14],['crow',20,44]]],abbey:[()=>{aBed('brown','lowpass',240,.5,.08,.4,.05);aBed('white','bandpass',520,4,.026,.85,.06,180);aHum(196,'sine',.006,.06)},[['chant',14,30],['drip',3,9],['crackice',8,18],['gust',14,30],['bell',30,60]]],waste:[()=>{aBed('white','bandpass',300,2.2,.11,.9,.11,170);aBed('white','bandpass',900,5,.02,.95,.16,340)},[['gust',4,9],['crackice',9,22],['howl',20,44],['whisper',22,48]]]});
-{const k0=placeKey;placeKey=()=>!p||DEATH||practice?k0():inTown?(TNOW?'still':k0()):wave>=57?'waste':wave>=53?'abbey':wave>=49?'snow':k0()}
+{const k0=placeKey;placeKey=()=>!p||DEATH||practice?k0():inTown?(TNOW?'still':k0()):!cold60(wave)?k0():wave>=57?'waste':wave>=53?'abbey':wave>=49?'snow':k0()}
 
 /* ---- the quests of the north ---- */
 Object.assign(RELIC,{psalter:[54,'The Abbot\u2019s Psalter','The last prayer in it is written over and over, smaller every time'],spear:[58,'Sigge\u2019s Spear','A boar spear, frozen into a skull. S. S. is burned into the shaft'],traps:[51,'Hask\u2019s Traps','Every one has been sprung. Nothing is in them'],butter:[50,'Butter','A yellow dog with a rope in her teeth. She licks your hand and bolts for Stillbone'],iron:[57,'Star Iron','It fell out of the sky and it is still warm']});
@@ -138,4 +140,7 @@ Q1.push(
  say:['There are three dogs. You can only see two. The best one ran after the wolves because she thinks she is one.'],seen:'Butter! She came through the gate all by herself with your smell on her!',end:'She won\u2019t let go of my hood. Here, this was my father\u2019s, he hunted too. You found Butter, so you are a hunter.',rw:{pt:1}},
 {id:'iron',n:'Star Iron',who:'brynja',home:1,at:52,it:'iron',goal:'Find the iron that fell in the White Waste',hail:'You carry southern steel. I am sorry for you.',
  say:['Something came down over the waste the night before the snow. It burned all the way to the ground. Sky iron, I would bet my hand on it, and I only have the one I like.'],seen:'It is still warm? Forty days in the snow and still warm? Put it on the anvil. Slowly.',end:'It will not cool. I put it in the drift and the drift boiled. I beat a strip of it into your armor. Whatever threw this did not throw it at you. Yet.',rw:{armor:15,res:5}});
-for(const q of Q1)QBY[q.id]=q;mains.splice(0,mains.length,...Q1.filter(q=>q.main));const NORTHQ=new Set(['tracks','psalter','spear','hroth','traps','butter','iron']),homeOf=w=>N_TF.some(f=>f.who==w&&w!='joss')?'Stillbone':TOWNNM;
+for(const q of Q1)QBY[q.id]=q;Q1.push({id:'foot',act:3,main:1,n:'The Footprints',who:'eyvind',home:1,boss:24,goal:'Follow the melted footprints past the White Waste and kill the Herald',hail:'The tracks. The melted ones. I followed them as far as I dared.',
+ say:['They go on past the place where Hroth stood. The snow stops, just like that, at a black line. Then it is ash, and behind the ash a city is burning. It has been burning for three hundred years.','Something is standing on the steps there and calling out a name. Find out whose, and then make it stop.'],
+ seen:'There is ash in your hair. You have crossed the black line.',end:'It was announcing him? Like a servant at a door? Then he is not running, and he is not hiding. He wants us to know he is coming home.',rw:{pt:1}});
+for(const q of Q1)q.act=q.act||2;mains.splice(0,mains.length,...['graves','ledger','bell','last','tracks','shard','psalter','spear','hroth','foot','hammer','eye','waker'].map(i=>Q1.find(q=>q.id==i)));const homeOf=w=>N_TF.some(f=>f.who==w&&w!='joss')?'Stillbone':TOWNNM;
