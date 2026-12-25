@@ -11,6 +11,7 @@ import android.widget.Toast;
 public class MainActivity extends Activity {
     private WebView web;
     private long lastBack;
+    private Updater updater;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -26,7 +27,11 @@ public class MainActivity extends Activity {
         web.loadUrl("file:///android_asset/index.html");
         setContentView(web);
         hideBars();
+        updater = new Updater(this, web);
+        updater.start();
     }
+
+    @Override protected void onDestroy() { updater.close(); super.onDestroy(); }
 
     private void hideBars() {
         getWindow().getDecorView().setSystemUiVisibility(
@@ -59,5 +64,5 @@ public class MainActivity extends Activity {
     }
 
     @Override protected void onPause() { super.onPause(); web.onPause(); web.pauseTimers(); }
-    @Override protected void onResume() { super.onResume(); web.resumeTimers(); web.onResume(); }
+    @Override protected void onResume() { super.onResume(); web.resumeTimers(); web.onResume(); updater.resume(); }
 }
