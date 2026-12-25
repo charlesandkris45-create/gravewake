@@ -201,7 +201,7 @@ const maxHp=()=>Math.round((C.hp+p.lv*10+(eq(1)?.v||0)*4+(eq(2)?.v||0)*3+(eq(6)?
 const power=()=>(10+p.lv*2+(eq(0)?.v||0)*1.5+(eq(5)?.v||0)*.5)*dmgMul(p.eq);
 const leg=i=>p.eq.some(e=>e&&e.leg===i&&e.cl==cls);
 function screen(h){run=0;joy=null;keys={};const m=$('menu');m.className='screen';m.style.display='block';m.innerHTML=h;m.scrollTop=0;return(t,f,off)=>{const b=document.createElement('button');b.innerHTML=t;b.onclick=f;if(off){b.disabled=true;b.style.opacity=.45}m.append(b)}}
-const BUILD='64 (APK 57)';
+const BUILD='65 (APK 58)';
 let pick=null;
 const SPOT={Sorcerer:{box:[160,330,270,355],x:322,y:592,tip:305},Barbarian:{box:[430,195,260,340],x:570,y:460,tip:178},Necromancer:{box:[870,135,265,400],x:1002,y:460,tip:122},Paladin:{box:[1150,320,190,365],x:1243,y:592,tip:302}};
 function menu(){screen('');const m=$('menu');m.className='screen camp';let last;try{last=localStorage.getItem('gw_last')}catch(e){}
@@ -2139,7 +2139,7 @@ W.trees.push(...(W.extra||[]));RM.props=W.trees;
 for(let k=0;k<230;k++){const X=R()*RM.w,Y=R()*RM.h;if(!stands(X,Y,18)||W.wet(X,Y)<1.3||W.bridges.some(o=>Math.abs(o.x-X)<o.w+30&&Math.abs(o.y-Y)<o.h+20))continue;const q=R();W.small.push({x:X,y:Y,t:q<.72?0:q<.86?1:q<.95?2:3,s:R()*7})}W.small.sort((a,b)=>a.y-b.y);
 W.flies=Array.from({length:70},()=>({x:R()*RM.w,y:R()*RM.h,s:R()*9}));W.lamps=[];for(const o of W.bridges)for(const s of[-1,1])W.lamps.push({x:o.x+s*(o.w+20),y:o.y-o.h-2});for(const s of[-1,1])W.lamps.push({x:door.x+s*78,y:RM.top+4});
 W.pads=[];for(const o of W.ponds)for(let k=0;k<5;k++){const a=R()*7,q=.25+R()*.45;W.pads.push({x:o.x+Math.cos(a)*o.a*q,y:o.y+Math.sin(a)*o.b*q,s:R()*7})}if(W.river)for(let Y=60;Y<RM.h;Y+=120+R()*150){const s=R()<.5?-1:1;if(!W.bridges.some(o=>Math.abs(o.y-Y)<130))W.pads.push({x:W.rx(Y)+s*W.rw(Y)*.68,y:Y,s:R()*7})}}
-const wsp=(k,X,Y,z,f,al=1)=>{const[im,[a,b,w,h]]=sprOf(k),W=w*WZ*z,H=h*WZ*z;if(!im.width)return;x.globalAlpha=al;if(f){x.save();x.translate(X,0);x.scale(-1,1);x.drawImage(im,a,b,w,h,-W/2,Y-H+9,W,H);x.restore()}else x.drawImage(im,a,b,w,h,Math.round(X-W/2),Math.round(Y-H+9),W,H);x.globalAlpha=1};
+const wsp=(k,X,Y,z,f,al=1)=>{const[im,[a,b,w,h]]=sprOf(k),W=w*WZ*z*(im.zk||1),H=h*WZ*z*(im.zk||1);if(!im.width)return;x.globalAlpha=al;if(f){x.save();x.translate(X,0);x.scale(-1,1);x.drawImage(im,a,b,w,h,-W/2,Y-H+9,W,H);x.restore()}else x.drawImage(im,a,b,w,h,Math.round(X-W/2),Math.round(Y-H+9),W,H);x.globalAlpha=1};
 var VWK=0,VHK=0;function vsize(){const k=Math.max(.65,Math.min(1,innerHeight/520));VWK=innerWidth/2/k;VHK=innerHeight/2/k}vsize();addEventListener('resize',vsize);const inView=(o,m)=>Math.abs(o.x-p.x)<VWK+m&&o.y>p.y-VHK-20&&o.y<p.y+VHK+m*1.6;
 /* water, reeds, grass and lamps, drawn on the ground every frame */
 function woodFloor(){const W=RM.wood,t=performance.now();x.fillStyle='#050a09';for(const[a,b,c,d]of[[-900,-600,900,RM.h+1200],[RM.w,-600,900,RM.h+1200],[0,-600,RM.w,600],[0,RM.h,RM.w,600]])x.fillRect(a,b,c,d);
@@ -2155,7 +2155,7 @@ for(const[k,a,b,z]of[['moss1',-96,14,1.15],['moss0',96,14,1.15],['rock1',-62,-52
 if(open){glowAt(X,Y-30,190,'#ffd98a',.4+.08*Math.sin(t/500));for(let i=0;i<9;i++){const u=(t/2200+i/9)%1;x.globalAlpha=Math.sin(u*Math.PI);x.fillStyle='#ffe9a8';x.fillRect(X+Math.sin(i*2.3)*46,Y+10-u*120,3,3)}x.globalAlpha=1}else{wsp('log1',X-36,Y+2,1.05);wsp('log0',X+38,Y+6,1.05);wsp('thorn',X-2,Y+16,1)}}
 /* one tall thing; it thins out, slowly, while it stands in front of you or a monster near you */
 let sprOf=k=>WD[k]?[WIM,WD[k]]:[NIM,ND[k]];
-function prop(o){const[im,[a,b,w,h]]=sprOf(o.k);if(!im.width)return;const W=w*WZ*o.z,H=h*WZ*o.z,T=o.y-H;let to=1;if(H>85&&!o.wall){const pad=o.al<.95?16:4,hides=(q,ht)=>Math.abs(q.x-o.x)<W/2+pad&&q.y+12<o.y&&q.y>T+ht*.25-pad;if(hides(p,68))to=.38;else for(const e of en)if(D(e,p)<520&&hides(e,e.ht)){to=.55;break}}
+function prop(o){const[im,[a,b,w,h]]=sprOf(o.k);if(!im.width)return;const W=w*WZ*o.z*(im.zk||1),H=h*WZ*o.z*(im.zk||1),T=o.y-H;let to=1;if(H>85&&!o.wall){const pad=o.al<.95?16:4,hides=(q,ht)=>Math.abs(q.x-o.x)<W/2+pad&&q.y+12<o.y&&q.y>T+ht*.25-pad;if(hides(p,68))to=.38;else for(const e of en)if(D(e,p)<520&&hides(e,e.ht)){to=.55;break}}
 const now=RM.tick||0;if(o.al==null||now-o.seen>400)o.al=to;else o.al+=(to-o.al)*Math.min(1,(now-o.seen)/130);o.seen=now;x.globalAlpha=o.al;const X=Math.round(o.x-W/2),Y=Math.round(T+9);if(o.f){x.save();x.translate(Math.round(o.x),0);x.scale(-1,1);x.drawImage(im,a,b,w,h,-Math.round(W/2),Y,W,H);x.restore()}else x.drawImage(im,a,b,w,h,X,Y,W,H);x.globalAlpha=1}
 function inDepth(){RM.tick=performance.now();const L=[];for(const o of RM.props)if(inView(o,o.big||170))L.push([o.y,0,o]);for(const e of en)if(inView(e,e.b?420:200))L.push([e.y+e.s*.8,1,e]);for(const m of mins)if(!m.al||inView(m,240))L.push([m.y+12,2,m]);if(!STORM&&!GHOST)L.push([p.y+12,3,p]);L.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
 const E=en,M=mins,HZ=hz,RK=ROCK;let run2=[],kind=-1;const flush=()=>{if(kind==1){en=run2;hz=[];ROCK=[];try{foes()}finally{en=E;hz=HZ;ROCK=RK}}else if(kind==2){mins=run2;try{skeletons()}finally{mins=M}}run2=[];kind=-1};
@@ -2825,7 +2825,7 @@ const TB=document.createElement('canvas');
 tilt=()=>{const W=cv.width,H=cv.height;if(TB.width!=W)TB.width=W;if(TB.height!=H)TB.height=H;const b=TB.getContext('2d',{alpha:false});b.drawImage(cv,0,0);x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.imageSmoothingEnabled=true;const N=Math.min(90,Math.round(innerHeight/7));
 for(let i=0;i<N;i++){const y0=Math.round(H*i/N),y1=Math.round(H*(i+1)/N),s=1+TILT*(i+.5)/N,a=tiltY(y0/H)*H,c=tiltY(y1/H)*H,w=W/s;x.drawImage(TB,(W-w)/2,a,w,c-a,0,y0,W,y1-y0)}x.restore();x.imageSmoothingEnabled=false};
 const PSH={};function propShade(k){let c=PSH[k];if(c)return c;const[im,[a,b,w,h]]=sprOf(k);if(!im.width)return null;c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(im,a,b,w,h,0,0,w,h);g.globalCompositeOperation='source-in';g.fillStyle='#04050a';g.fillRect(0,0,w,h);return PSH[k]=c}
-{const d0=inDepth;inDepth=function(){for(const o of RM.props)if(!o.wall&&inView(o,(o.big||170)+60)){if(o.sh==null)o.sh=[[34,14],[64,-6],[20,30],[95,-20]].some(([a,b])=>stands(o.x+a,o.y+b,4))?1:0;if(!o.sh)continue;const c=propShade(o.k);if(!c)continue;const W=c.width*WZ*o.z,H=c.height*WZ*o.z;x.globalAlpha=.34;x.imageSmoothingEnabled=true;dotXY(x,7,o.x,o.y+3,W*.46,W*.15+3);x.imageSmoothingEnabled=false;x.globalAlpha=1;if(H<34)continue;x.save();x.translate(o.x,o.y+4);x.transform(1,0,-.62,.3,0,0);if(o.f)x.scale(-1,1);x.globalAlpha=.34;x.drawImage(c,-W/2,-H,W,H);x.restore()}d0()}}
+{const d0=inDepth;inDepth=function(){for(const o of RM.props)if(!o.wall&&inView(o,(o.big||170)+60)){if(o.sh==null)o.sh=[[34,14],[64,-6],[20,30],[95,-20]].some(([a,b])=>stands(o.x+a,o.y+b,4))?1:0;if(!o.sh)continue;const c=propShade(o.k);if(!c)continue;const zk=SCN[o.k]?SCI.zk:1,W=c.width*WZ*o.z*zk,H=c.height*WZ*o.z*zk;x.globalAlpha=.34;x.imageSmoothingEnabled=true;dotXY(x,7,o.x,o.y+3,W*.46,W*.15+3);x.imageSmoothingEnabled=false;x.globalAlpha=1;if(H<34)continue;x.save();x.translate(o.x,o.y+4);x.transform(1,0,-.62,.3,0,0);if(o.f)x.scale(-1,1);x.globalAlpha=.34;x.drawImage(c,-W/2,-H,W,H);x.restore()}d0()}}
 {const q0=prop;prop=function(o){const s=o.wall||!p?0:Math.max(-.15,Math.min(.15,(o.x-p.x)*.00026));if(Math.abs(s)<.004)return q0(o);x.save();x.translate(o.x,o.y);x.transform(1,0,-s,1,0,0);x.translate(-o.x,-o.y);q0(o);x.restore()}}
 /* banks and hollows, painted into open ground */
 function rollGround(g,skip){if(!RM.wood)return;const Q=6,w=Math.ceil(RM.w/Q),h=Math.ceil(RM.h/Q),c=document.createElement('canvas');c.width=w;c.height=h;const q=c.getContext('2d'),I=q.createImageData(w,h),D=I.data,sd=wave*5.3+9,T=new Float32Array(w*h);
@@ -4931,7 +4931,27 @@ SKD.whirl={...SKD.whirl,t:'Spin through your enemies and hit everything you touc
 /* ---- snow lies on the floor. It does not lie on the front of a wall ---- */
 function floorCut(im,X,Y,rx,ry){const Q=6,W=Math.ceil(rx*2/Q),H=Math.ceil(ry*2/Q),c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),I=g.createImageData(W,H);let all=1;for(let j=0;j<H;j++)for(let i=0;i<W;i++){const f=stands(X-rx+(i+.5)*Q,Y-ry+(j+.5)*Q,1);if(!f)all=0;I.data[(j*W+i)*4+3]=f?255:0}if(all)return im;g.putImageData(I,0,0);const o=document.createElement('canvas');o.width=im.width;o.height=im.height;const h=o.getContext('2d');h.drawImage(im,0,0);h.globalCompositeOperation='destination-in';h.imageSmoothingEnabled=true;h.drawImage(c,0,0,o.width,o.height);return o}
 UNDER.snowbed=(a,q)=>{const S=snowArt(),u=q*a.d,L=a.m.t0,g=Math.min(1,u*1.6)*Math.min(1,(a.d-u)/1.3),k=Math.min(2,u/L*3.4),i=Math.floor(k),f=k-i,R1=a.m.rad*1.12;if(!a.bed)a.bed=RM.grid?S.bed.map(b=>floorCut(b,a.x,a.y,R1,R1*.8)):S.bed;const P=(c,al)=>{x.globalAlpha=al*g;x.drawImage(c,a.x-R1,a.y-R1*.8,R1*2,R1*1.6)};x.save();P(a.bed[i],.92);if(i<2)P(a.bed[i+1],.92*f);x.restore();x.globalAlpha=1};
-/*BOOT*/hereBoot();
 
 /*B63END*/
+/*B64START*/
+
+/* =====================================================================
+   BUILD 65: the burning lands and hell stand in real stone. The pictures
+   are modelled (art-source/world/scenery) and take the places of the old
+   ones; the lava is a crust with fire under it
+   ===================================================================== */
+const SCN={};let SCI=null;
+window.SCENE=d=>{const lv=IM(d.lava),gr=IM(d.grime);Promise.all([lv.decode(),gr.decode()]).then(()=>{LAVP=lv;GRIME=gr;if(RM)RM.lava=null}).catch(()=>0);const i=IM(d.p);i.decode().then(()=>{i.zk=1/d.k;for(const k in d.m){SCN[k]=[i,d.m[k]];delete PSH[k]}SCI=i;for(const o of RM?.props||[])hookSwap(o)}).catch(()=>0)};
+{const s0=sprOf;sprOf=k=>SCN[k]||s0(k)}
+setTimeout(()=>{const s=document.createElement('script');s.src='scene.js';document.head.append(s)},1100);
+/* the Field of Hooks has hooks in it */
+const hookSwap=o=>{if(!SCN.z_hook||wave!=44||o.wall||o.hk)return;o.hk=1;const n=Math.abs(Math.floor(o.x*7+o.y*13))%100;if(/^h_st/.test(o.k)&&n<62||o.k=='z_erb'||o.k=='z_es2'&&n<20||o.k=='z_esp'&&n<50){o.k=n%4?'z_hook':'z_ecg';o.z=(o.z||1)*(/^h_st/.test(o.k)?1:1.05)}};
+{const g0=ground;let W0=null;ground=function(){if(wave==44&&RM?.props&&W0!=RM&&SCN.z_hook){W0=RM;for(const o of RM.props)hookSwap(o)}g0()}}
+/* black crust, broken into plates of every size (scenery/bake.js paints it); the old lava until it has loaded */
+let LAVP=null,GRIME=null;{const l0=lavaTile;lavaTile=function(){if(!LAVP)return l0();if(hellCut.lavaS)return hellCut.lava;const N=320,q=document.createElement('canvas'),c=document.createElement('canvas');q.width=q.height=N;q.getContext('2d').drawImage(LAVP,0,0);c.width=c.height=N*2;const h=c.getContext('2d');h.imageSmoothingEnabled=false;h.drawImage(q,0,0,N*2,N*2);hellCut.lavaS=q;return hellCut.lava=c}}
+/* the ground of those lands: the same earth, but walked on, burnt and split. One big patch of wear laid over the small tiles so nobody sees them repeat */
+{const p0=patOf,memo={};patOf=function(g,k){if(!GRIME)return p0(g,k);if(k=='z_vlv'||k=='z_elv'){lavaTile();return g.createPattern(hellCut.lavaS,'repeat')}if(!/^z_(v|e|f)(g\d|tr|pt|st)/.test(k))return p0(g,k);if(!memo[k]){const c=document.createElement('canvas');c.width=c.height=512;const q=c.getContext('2d');q.fillStyle=p0(q,k);q.fillRect(0,0,512,512);q.globalCompositeOperation='multiply';q.drawImage(GRIME,0,0);q.globalCompositeOperation='destination-in';q.fillStyle=p0(q,k);q.fillRect(0,0,512,512);q.globalCompositeOperation='source-over';memo[k]=c}return g.createPattern(memo[k],'repeat')}}
+/*BOOT*/hereBoot();
+
+/*B64END*/
 </script></body></html>
