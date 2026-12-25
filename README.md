@@ -1,6 +1,6 @@
 # Gravewake
 
-A phone action RPG. The game is `app/src/main/assets/index.html`. Act Two's pictures are in `act2.js` next to it, fetched only when a hero goes north. `art-source/world/assemble.py` rebuilds the page from its sources.
+A phone action RPG. The game is `app/src/main/assets/index.html`. Act Two's pictures are in `act2.js` next to it, fetched only when a hero goes north. The gates and boss blows are in `grit.js` (`art-source/gates`). `art-source/world/assemble.py` rebuilds the page from its sources.
 
 - Browser version: https://claude.ai/artifact/LpVKnroFcXSmUjmcEsZnxU
 - Android: every push to `main` builds an APK. Download `gravewake.apk` from the **Releases** page. From build 37 on, the app looks there itself when it opens and offers the newest build (`Updater.java`). It relies on the tag `build-N`, the file name `gravewake.apk`, and the same signing key every time.

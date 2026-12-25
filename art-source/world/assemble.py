@@ -3,7 +3,7 @@ import subprocess,re
 import os
 R=os.path.dirname(os.path.abspath(__file__))+'/../../';f=R+'app/src/main/assets/index.html';s=open(f).read()
 import re as _q
-s=_q.sub(r'\n*/\*B(48|49|50|51|52|53)START\*/.*?/\*B\1END\*/\n*','\n',s,flags=_q.S)
+s=_q.sub(r'\n*/\*B(48|49|50|51|52|53|54)START\*/.*?/\*B\1END\*/\n*','\n',s,flags=_q.S)
 A='\n/*B48START*/\n';Z='\n/*B48END*/\n'
 if A in s:s=s[:s.index(A)]+s[s.index(Z)+len(Z):]
 d=subprocess.check_output(['python3',R+'art-source/world/b48data.py']).decode();e='</script></body></html>';i=s.rindex(e)
@@ -87,7 +87,7 @@ rs("x.drawImage(TOWN,0,0,TWN,1024)","x.drawImage(townPic(),0,0,TWN,1024)")
 rs("UI[k]||QFACE[{elder","UI[k]||QFACE[k]||QFACE[{elder")
 rs("add('Act One boss: '","add('Act Two boss: '+NAMES.hroth,()=>a2Need(()=>{TESTB='hroth';try{enter(76,true)}finally{TESTB=''}}));add('Act One boss: '")
 A='\n/*B51START*/\n';Z='\n/*B51END*/\n';i=s.rindex(e)
-s=s[:i].rstrip('\n')+A+open(R+'art-source/world/b51.js').read()+Z+'\n/*B52START*/\n'+open(R+'art-source/world/b52.js').read()+'\n/*B52END*/\n/*B53START*/\n'+open(R+'art-source/world/b53.js').read()+open(R+'art-source/world/boot.js').read()+'\n/*B53END*/\n'+s[i:]
+s=s[:i].rstrip('\n')+A+open(R+'art-source/world/b51.js').read()+Z+'\n/*B52START*/\n'+open(R+'art-source/world/b52.js').read()+'\n/*B52END*/\n/*B53START*/\n'+open(R+'art-source/world/b53.js').read()+'\n/*B53END*/\n/*B54START*/\n'+open(R+'art-source/world/b54.js').read()+open(R+'art-source/world/boot.js').read()+'\n/*B54END*/\n'+s[i:]
 s=s.replace("const BUILD='50 (APK 43)'","const BUILD='51 (APK 44)'")
 s=s.replace("const BUILD='51 (APK 44)'","const BUILD='52 (APK 45)'")
 def r3(a,b):
@@ -96,9 +96,13 @@ def r3(a,b):
     assert s.count(a)==1,(s.count(a),a);s=s.replace(a,b)
 r3("const CROWD=w=>1.15*(","const CROWD=w=>.8625*(")
 r3("const d=TI.door;if(d.width)x.drawImage(d,c-58,0,116,100);if(open&&!FL){x.fillStyle='#000';x.fillRect(c-27,34,54,62);x.strokeStyle='#ff6a1a';x.lineWidth=4;x.strokeRect(c-27,34,54,62);glowAt(c,70,80,'#ff8a3a',.7)}","wayOut(c)")
+r3("function shout(k){if(!AC||muted)return;const b=shBuf(k);if(!b||!b.duration)return sfx('roar');","function shout(k){if(!AC||muted||!SHOUT[k])return;const b=shBuf(k);if(!b||!b.duration)return;")
 r3("const worth=e=>practice||FL||e.b==2||wave>42?1:e.b?1.6:Math.max(1,lvOf(wave+1)-lvOf(wave));","const worth=e=>practice||FL||e.b==2?1:e.b?wave>42?1:1.6:4/3*(wave>42?1:Math.max(1,lvOf(wave+1)-lvOf(wave)));")
 r3("let g=null,last='';for(const w of WPW.filter(w=>w<49||northOpen())){","if(northOpen()){const t=E(m,'div','','ac'),L=[...m.children];for(const a of[1,2])E(t,'button','Act '+(a==1?'One':'Two'),wpAct==a?'on':'',()=>{wpAct=a;wpMenuAgain()})}let g=null,last='';for(const w of WPW.filter(w=>wpAct==2&&northOpen()?w>=49:w<49)){")
 s=s.replace("const BUILD='52 (APK 45)'","const BUILD='53 (APK 46)'")
+s=s.replace("const BUILD='53 (APK 46)'","const BUILD='54 (APK 47)'")
+r3("!e.idle)&&!inTown?.45:1)","!e.idle)&&!inTown?.2:1)")
+s,n=_r.subn(r"FGI\.mini\s*=\s*IM\('data:image/webp;base64,[A-Za-z0-9+/=]+'\)",lambda m:"FGI.mini=IM('data:image/webp;base64,"+_b.b64encode(open(R+'art-source/world/fig/mini.webp','rb').read()).decode()+"')",s,count=1);assert n==1
 open(f,'w').write(s);print('b52',len(s)/1e6)
 for q in("w==48?'The Last Grave':(","w<48?'Hell'","Math.min(wave,59)","wave!=48)want","wave==49?walkHome","wave==48||wave==60","(TNOW?LIVE.get(49)","length:60}","[59,'Hroth']","!e.wolf&&d<250","MOBN?'#8ad8ff'","!e.wolf&&!e.sum","mother:['broken'","townPic()","QFACE[k]||QFACE","NAMES.hroth,()=>a2Need","wpAct==2","wave==60?'The wind"):
     if q not in s:print('MISSING',q)

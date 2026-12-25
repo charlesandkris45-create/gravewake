@@ -1,0 +1,238 @@
+# ---- the gates. Opening 1.3 wide, 1.9 high, its sill at the ground line
+def ground(m,W=3.4,n=26,seed=2):
+    for i in range(n):
+        x=R.uniform(-W/2,W/2)
+        if abs(x)<.72:continue
+        s=R.uniform(.12,.34);rock(m,(x,R.uniform(-.28,.12),s*.15),(s,s*.8,s*.7),seed+i,(R.random(),R.random(),R.random()))
+def voussoirs(m,w,spring,rise,d=.5,t=.26,n=11,point=0.,y=0,key=None):
+    """a stone arch: round, or drawn up to a point"""
+    P=[]
+    for i in range(n+1):
+        a=math.pi*i/n;x=-math.cos(a)*w/2;z=math.sin(a)*rise
+        if point:u=1-abs(x)/(w/2);z=rise*(1-(1-u)**(1.9))**(.62)
+        P.append(Vector((x,y,spring+z)))
+    for i in range(n):
+        a,b=P[i],P[i+1];mid=(a+b)/2;dr=b-a;ang=math.atan2(dr.z,dr.x);nrm=Vector((-dr.z,0,dr.x)).normalized();L_=dr.length;c=mid+nrm*t/2;box(key if key and i==n//2 else m,c,(L_*1.06,d*(1.18 if i==n//2 else 1),t*(1.3 if i==n//2 else R.uniform(.92,1.1))),(0,-ang,0),j=.05)
+def jamb(m,x,h,w=.34,d=.55,rows=6,y=0):
+    z=0
+    for i in range(rows):q=h/rows*R.uniform(.9,1.1) if i<rows-1 else h-z;box(m,(x+R.uniform(-.012,.012),y,z+q/2),(w*R.uniform(.94,1.08),d*R.uniform(.96,1.06),q*.97),j=.04);z+=q
+def wall(m,x0,x1,h,y=.12,d=.4,row=.24,broken=0,hole=None):
+    z=0;k=0
+    while z<h:
+        x=x0-(.2 if k%2 else 0)
+        while x<x1:
+            L_=R.uniform(.34,.52);a=max(x0,x);b=min(x1,x+L_)
+            if b-a>.08 and not(broken and z>h-broken*(1+math.sin(a*5)) ) and not(hole and hole((a+b)/2,z+row/2)):box(m,((a+b)/2,y,z+row/2),(b-a-.012,d*R.uniform(.94,1.06),row*.95),j=.03,bev=.03)
+            x+=L_
+        z+=row;k+=1
+def dark(w,h,col,e=1.6,y=.55,point=0):
+    """what waits on the other side: black at the top, light spilling along the floor"""
+    m=bpy.data.materials.new('dk');m.use_nodes=True;N=m.node_tree.nodes;L=m.node_tree.links;b=N['Principled BSDF'];b.inputs['Base Color'].default_value=(0,0,0,1);b.inputs['Roughness'].default_value=1;g=N.new('ShaderNodeNewGeometry');s=N.new('ShaderNodeSeparateXYZ');L.new(g.outputs['Position'],s.inputs[0]);r=N.new('ShaderNodeMapRange');r.inputs[1].default_value=h*.78;r.inputs[2].default_value=-.1;r.inputs[3].default_value=0;r.inputs[4].default_value=e;L.new(s.outputs['Z'],r.inputs[0]);pw=N.new('ShaderNodeMath');pw.operation='POWER';pw.inputs[1].default_value=2.6;r.inputs[4].default_value=1;L.new(r.outputs[0],pw.inputs[0]);ml=N.new('ShaderNodeMath');ml.operation='MULTIPLY';ml.inputs[1].default_value=e*.62;L.new(pw.outputs[0],ml.inputs[0]);b.inputs['Emission Color'].default_value=(*col,1);L.new(ml.outputs[0],b.inputs['Emission Strength']);mesh([(-w/2-.1,y,-.05),(w/2+.1,y,-.05),(w/2+.1,y,h),(-w/2-.1,y,h)],[(0,1,2,3)],m)
+    for i in range(5):box(mat('step',(.10,.09,.085)),(0,.1+.09*i,.02+.05*i),(w,.13,.06),rough=.01)
+def leaves(open_,wood,iron,w=1.3,h=1.9,y=.05,arch=1,studs=1):
+    """two plank doors with iron straps"""
+    for s in(-1,1):
+        P=bpy.data.objects.new('hinge',None);bpy.context.collection.objects.link(P);P.location=(s*w/2,y,0);P.rotation_euler=(0,0,-s*math.radians(78 if open_ else 0));K=4
+        def put(o):o.parent=P
+        for i in range(K):
+            pw=w/2/K;cx=-s*(pw*(i+.5));u=1-abs(w/2-pw*(i+.5))/(w/2);hh=h*(1 if not arch else .70+.30*math.sin(min(1,(pw*(i+.7))/(w/2))*math.pi/2));put(box(wood,(cx,0,hh/2),(pw*.95,.1,hh),rough=.02,bev=.012))
+        for z in(.32,.95,1.38):
+            if z<h:
+                put(box(iron,(-s*w/4*.92,-.065,z),(w/2*.86,.035,.085),rough=.008,bev=.01))
+                for i in range(4):
+                    bpy.ops.mesh.primitive_uv_sphere_add(segments=10,ring_count=6,radius=.028,location=(-s*(w/2)*(.12+.24*i),-.09,z));o=bpy.context.object;o.data.materials.append(iron);put(o)
+        o=bpy.ops.mesh.primitive_torus_add(major_radius=.085,minor_radius=.017,location=(-s*w/2*.84,-.1,.8),rotation=(math.radians(90),0,0));o=bpy.context.object;o.data.materials.append(iron);put(o)
+def bars(iron,w=1.3,h=1.9,n=7,open_=0,y=.0):
+    lift=1.75 if open_ else 0
+    for i in range(n):x=-w/2+w*(i+.5)/n;tube(iron,[(x,y,.02+lift),(x,y,.14+lift),(x,y,h+.1)],[.004,.035,.035],seg=8)
+    for z in np.arange(.45,h,.42):
+        if z+lift<h+.2:tube(iron,[(-w/2,y,z+lift),(w/2,y,z+lift)],.026,seg=8)
+def torch(x,z,iron,col=(1,.42,.08),e=9,s=1.):
+    tube(iron,[(x,-.36,z-.34*s),(x,-.38,z-.02)],.03*s,.045*s,seg=8);m=mat('fl%.1f%.1f'%(col[0],col[2]),(0,0,0),bump=0,emit=(*col,e))
+    for i in range(3):P=[(x+R.uniform(-.03,.03),-.38,z+.02),(x+R.uniform(-.05,.05),-.38,z+.12*s),(x+R.uniform(-.05,.05),-.38,z+R.uniform(.22,.34)*s)];tube(m,P,[.05*s,.042*s,.004],seg=8)
+def g_cathedral(o):
+    st=mat('st',(.30,.28,.245));dk=mat('st2',(.20,.19,.17));w=mat('oak',(.17,.085,.04),scale=9);ir=mat('ir',(.10,.10,.11),rough=.45,metal=.8,bump=.2);hole=lambda x,z:abs(x)<.72 and z<2.1-abs(x)*.5
+    wall(dk,-1.55,1.55,2.2,hole=hole);[jamb(st,s*.84,1.35,.32,.62) for s in(-1,1)];voussoirs(st,1.36,1.35,.86,.62,.3,12,1);voussoirs(dk,1.98,1.35,1.16,.44,.16,14,1,y=.02)
+    for s in(-1,1):
+        jamb(st,s*1.42,2.3,.36,.7,8);spike(st,(s*1.42,0,2.25),(s*1.42,0,3.),.2,4,disp=.02)
+        # a stone watcher on each side
+        x=s*1.42;tube(dk,[(x,-.42,.5),(x,-.44,.85),(x,-.42,1.15),(x,-.44,1.3)],[.17,.13,.12,.05],disp=.03);rock(dk,(x,-.46,1.36),(.17,.19,.22),3);box(st,(x,-.42,.42),(.4,.34,.14))
+        torch(s*.98,1.18,ir)
+    leaves(o,w,ir);dark(1.3,2,(1,.52,.18),1.5 if o else 0);spike(st,(0,0,2.42),(0,0,3.0),.11,4);box(st,(0,0,2.78),(.34,.08,.08));lights(glow=[((-.98,-.8,1.4),9,(1,.45,.12),.1),((.98,-.8,1.4),9,(1,.45,.12),.1)])
+def g_bone(o):
+    st=mat('b1',(.21,.175,.13));bn=mat('bn',(.52,.44,.31),scale=8);ir=mat('ir',(.11,.09,.08),rough=.5,metal=.8,bump=.2);hole=lambda x,z:abs(x)<.72 and z<2.0;wall(st,-1.5,1.5,2.3,hole=hole,broken=.12);[jamb(st,s*.84,1.2,.3,.56) for s in(-1,1)];voussoirs(st,1.36,1.2,.74,.56,.26,11)
+    for i in range(13):
+        a=math.pi*i/12;skull(bn,(-math.cos(a)*.98,-.36,1.2+math.sin(a)*.9),.115,(0,-(a-math.pi/2)*.6,0))
+    for s in(-1,1):
+        for k in range(5):skull(bn,(s*(.98+.03*(k%2)),-.36,.14+.22*k),.115,(0,0,s*.2))
+        for k in range(4):tube(bn,[(s*1.25,-.12,.2+k*.45),(s*(1.36+.1*(k%2)),-.2,.45+k*.45)],[.05,.035],disp=.01)
+    skull(bn,(0,-.42,2.32),.3);
+    for s in(-1,1):tube(bn,[(s*.2,-.36,2.5),(s*.55,-.36,2.72),(s*.72,-.36,3.05)],[.075,.055,.008],disp=.01)
+    bars(ir,1.3,2,open_=o);dark(1.3,2,(1,.5,.16),1.3 if o else .12);lights(glow=[((0,-1.4,.5),6,(1,.55,.2),.2)])
+def g_volcano(o):
+    b=mat('ba',(.085,.075,.075),crack=(1,.23,.02,9,2.1,.05));b2=mat('bb',(.07,.062,.062));ir=mat('ir',(.09,.08,.08),rough=.5,metal=.8,bump=.2)
+    for s in(-1,1):
+        for i in range(8):
+            x=s*(.82+.13*i);h=2.5-.21*i+R.uniform(-.16,.16);y=R.uniform(-.12,.16);tube(b if i%3 else b2,[(x,y,0),(x+R.uniform(-.02,.02),y,h*.5),(x,y,h)],.13,seg=6,sm=0,disp=.03,dsc=5)
+    for i in range(5):rock(b,((i-2)*.36,0,2.2+.13*(2-abs(i-2))),(.5,.62,.46),10+i,(.2*i,.1,.3*i))
+    for i in range(9):spike(b2,((i-4)*.2,-.02,2.4),((i-4)*.27,-.05,2.95-.06*abs(i-4)+R.uniform(-.1,.1)),.075,5,i)
+    bars(ir,1.3,2.1,open_=o);dark(1.3,2.1,(1,.2,.02),2.6 if o else .9);ground(b);lights((1,.7,.5),4,(.8,.3,.2),1.2,[((0,-.8,.3),16,(1,.25,.03),.3)])
+def g_forge(o):
+    st=mat('fs',(.16,.115,.10));ir=mat('fi',(.20,.18,.17),rough=.42,metal=.9,bump=.35);br=mat('br',(.45,.27,.09),rough=.35,metal=1,bump=.25);hole=lambda x,z:abs(x)<.74 and z<2.05;wall(st,-1.55,1.55,2.35,hole=hole);[jamb(ir,s*.86,2.05,.36,.62,4) for s in(-1,1)];box(ir,(0,0,2.22),(2.12,.7,.36),j=.01)
+    for i in range(7):bpy.ops.mesh.primitive_uv_sphere_add(segments=12,ring_count=8,radius=.05,location=((i-3)*.3,-.36,2.22));bpy.context.object.data.materials.append(br)
+    # two great wheels that work the door
+    for s in(-1,1):
+        c=Vector((s*1.28,-.24,1.52));bpy.ops.mesh.primitive_torus_add(major_radius=.3,minor_radius=.07,location=c,rotation=(math.radians(90),0,0));bpy.context.object.data.materials.append(br)
+        for k in range(10):a=k*math.pi/5+s*.1;box(br,c+Vector((math.cos(a)*.4,0,math.sin(a)*.4)),(.12,.13,.1),(0,-a,0),rough=.0,bev=.012)
+        for k in range(3):a=k*math.pi/3;box(ir,c,(.56,.06,.07),(0,a,0),rough=0)
+        for k in range(7):bpy.ops.mesh.primitive_torus_add(major_radius=.05,minor_radius=.015,location=(s*1.0,-.36,2.0-k*.085),rotation=(math.radians(90),0,math.radians(90*(k%2))));bpy.context.object.data.materials.append(ir)
+        torch(s*1.3,.72,ir,s=1.2)
+    if not o:
+        for s in(-1,1):
+            box(ir,(s*.33,.02,1.0),(.64,.12,2.0),rough=.01)
+            for z in(.3,1.0,1.7):box(br,(s*.33,-.06,z),(.6,.05,.1),rough=0,bev=.01)
+        bpy.ops.mesh.primitive_torus_add(major_radius=.2,minor_radius=.05,location=(0,-.12,1.02),rotation=(math.radians(90),0,0));bpy.context.object.data.materials.append(br)
+    else:
+        for s in(-1,1):box(ir,(s*.6,.1,1.0),(.14,.12,2.0),rough=.01)
+    dark(1.3,2.1,(1,.32,.05),2.4 if o else 0);lights((1,.75,.55),4.2,(.5,.4,.6),1.1,[((-1.3,-1,.9),12,(1,.4,.08),.15),((1.3,-1,.9),12,(1,.4,.08),.15)])
+def crystal(m,p,h,r,lean=(0,0),seed=0):spike(m,p,(p[0]+lean[0]*h,p[1]+lean[1]*h,p[2]+h),r,6,seed,disp=0)
+def g_crystal(o):
+    st=mat('cs',(.105,.135,.21));a=mat('ca',(.05,.24,.36),rough=.12,bump=.15,emit=(.04,.35,.6,.10),coat=1);v=mat('cv',(.20,.07,.33),rough=.12,bump=.15,emit=(.35,.08,.6,.10),coat=1);k=0
+    for s in(-1,1):
+        for i in range(7):q=.62-.035*i;rock(st,(s*(1.02+.03*(i%2)+.10*(i<2)),R.uniform(-.05,.1),.22+.34*i),(q+.25*(i<3),.8,.5),20+i+s,(R.random(),R.random(),R.random()))
+        for i in range(5):rock(st,(s*(1.5+.05*i),.05,.18+.3*i),(.62-.07*i,.7,.46),40+i+s,(R.random(),0,R.random()))
+        for i in range(8):x=s*R.uniform(.82,1.5);z=R.choice([0,0,.5,1.1,1.7]);crystal((a,v)[i%2],(x,-.32,z),R.uniform(.35,.8),R.uniform(.06,.11),(s*R.uniform(-.1,.5),-.25),i)
+    for i in range(6):rock(st,((i-2.5)*.34,0,2.32+.1*(2.5-abs(i-2.5))),(.58,.75,.5),60+i,(R.random(),0,R.random()))
+    for i in range(9):x=(i-4)*.2;crystal((v,a)[i%2],(x,-.2,2.45),R.uniform(.3,.72)-.05*abs(i-4),.075,(x*.5,-.1),i+9)
+    for i in range(7):x=(i-3)*.2;spike((a,v)[i%2],(x,-.1,2.18),(x,-.12,2.18-R.uniform(.15,.4)),.05,6,i,disp=0)
+    if not o:
+        for i in range(9):x=(i-4)*.155;crystal((a,v)[(i*5)%3%2],(x,R.uniform(-.1,.15),0),R.uniform(1.2,2.),.12,(R.uniform(-.12,.12),0),i+30)
+    dark(1.5,2.2,(.45,.2,1),2. if o else .5);ground(st);lights((.75,.85,1),3.6,(.6,.3,.9),1.6,[((-1,-.9,.6),9,(.2,.8,1),.2),((1,-.9,.8),9,(.7,.25,1),.2)])
+def g_abyss(o):
+    f=mat('fl',(.17,.045,.085),rough=.35,bump=.8,coat=.5,scale=4);f2=mat('f2',(.09,.03,.07),rough=.4,coat=.4);t=mat('to',(.55,.47,.36),rough=.4,scale=9);ey=mat('ey',(.75,.68,.5),rough=.08,bump=.05,coat=1);ir=mat('irs',(.9,.35,.02),rough=.1,bump=0,emit=(1,.3,.02,1.2));ink=mat('ink',(.004,.003,.003),bump=0)
+    for s in(-1,1):
+        tube(f,[(s*1.1,0,-.05),(s*1.02,0,.5),(s*.95,0,1.1),(s*.86,0,1.7),(s*.52,0,2.16),(0,0,2.32)],[.42,.33,.29,.29,.3,.31],20,disp=.14,dsc=3.5);tube(f2,[(s*1.55,.1,0),(s*1.42,.05,.7),(s*1.26,.05,1.4),(s*.9,.05,2.15),(s*.35,.05,2.62)],[.32,.25,.2,.16,.05],16,disp=.1)
+        for i in range(8):a=.1+i*.3;x=s*(.73-.02*i*(i>4));z=.2+i*.23;spike(t,(s*(.86-.055*max(0,i-4)**1.2),-.16,z),(s*(.42-.02*i),-.24,z-.05+R.uniform(-.06,.06)),.062,7,i,disp=.01)
+        for i in range(3):tube(f2,[(s*(1.2+.2*i),-.2,0),(s*(1.35+.2*i),-.34,.35+.1*i),(s*(1.25+.24*i),-.3,.75+.16*i),(s*(1.42+.2*i),-.3,1.05+.2*i)],[.1,.075,.05,.006],12)
+    for x,z,q in((0,2.4,.23),(-1.02,1.42,.12),(1.04,1.05,.13),(.98,1.95,.09),(-1.2,.66,.1)):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=32,ring_count=20,radius=q,location=(x,-.27,z));bpy.context.object.data.materials.append(ey);bpy.ops.object.shade_smooth()
+        for rr,m_,dy in((.55,ir,.83),(.24,ink,.94)):bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=12,radius=q*rr,location=(x,-.27-q*dy*.88,z+q*.22));u=bpy.context.object;u.scale=(1 if rr>.3 else .5,.45,1);u.data.materials.append(m_)
+    if not o:
+        for i in range(7):x=(i-3)*.2;tube(f,[(x,.05,-.05),(x+.1*math.sin(i*2),.02,.7),(x-.1*math.sin(i*2),.05,1.4),(x*.8,.05,2.15)],[.12,.075,.075,.13],12,disp=.05)
+    dark(1.5,2.2,(.75,.08,.45),1.8 if o else .3);lights((1,.8,.75),3.8,(.5,.3,.9),1.5,[((0,-1.3,.4),8,(1,.15,.4),.3)])
+def g_hell(o):
+    b=mat('hb',(.115,.05,.04),crack=(1,.17,.01,10,2.6,.045));b2=mat('h2',(.09,.045,.04));bn=mat('bn',(.42,.33,.23),scale=8);ir=mat('ir',(.10,.085,.08),rough=.45,metal=.85,bump=.25);[jamb(b,s*.92,1.9,.5,.8,5) for s in(-1,1)];voussoirs(b,1.4,1.5,.72,.8,.4,9)
+    for s in(-1,1):
+        tube(bn,[(s*.55,-.1,2.35),(s*1.15,-.12,2.62),(s*1.55,-.14,3.05),(s*1.42,-.14,3.55)],[.2,.17,.11,.01],16,disp=.03)
+        for i in range(5):spike(b2,(s*(1.12+.12*i),0,0),(s*(1.3+.17*i),-.1,1.5-.22*i),.12,5,i)
+        for i in range(6):skull(bn,(s*(.86+.17*(i%2)),-.46,.15+.27*i),.12)
+        torch(s*1.28,1.75,ir,(1,.16,.02),12,1.3)
+    skull(bn,(0,-.5,2.42),.4)
+    for i in range(6):x=(i-2.5)*.22;spike(bn,(x,-.32,2.12),(x,-.36,1.86),.05,7,i,disp=0)
+    bars(ir,1.4,2.1,open_=o);dark(1.4,2.1,(1,.1,.01),3. if o else 1.);ground(b2);lights((1,.6,.45),4,(.9,.2,.15),1.4,[((0,-1,.4),16,(1,.14,.02),.3)])
+def g_frost(o):
+    st=mat('fr',(.27,.31,.38));dk=mat('fd',(.17,.20,.26));sn=mat('sn',(.80,.86,.95),bump=.25,dark=.8,rough=.9,sss=.2);ic=mat('ic',(.35,.62,.80),rough=.08,bump=.1,coat=1,emit=(.2,.5,.8,.18));w=mat('ok',(.13,.10,.085),scale=9);ir=mat('ir',(.13,.14,.17),rough=.4,metal=.85,bump=.2);hole=lambda x,z:abs(x)<.72 and z<2.1-abs(x)*.5;wall(dk,-1.55,1.55,2.15,hole=hole,broken=.1);[jamb(st,s*.84,1.35,.32,.62) for s in(-1,1)];voussoirs(st,1.36,1.35,.86,.62,.3,12,1)
+    for s in(-1,1):
+        jamb(st,s*1.42,2.25,.36,.7,8);rock(sn,(s*1.42,-.02,2.36),(.5,.78,.3),4)
+        for i in range(6):rock(sn,(s*(.95+.13*i),-.38+.04*i,.06),(.5,.5,.3),i+7)
+        for i in range(5):x=s*(.9+.15*i);spike(ic,(x,-.3,2.1),(x,-.32,2.1-R.uniform(.2,.6)),.05,7,i,disp=0)
+        torch(s*1.02,1.15,ir,(.25,.6,1),8)
+    for i in range(12):a=math.pi*(i+.5)/12;x=-math.cos(a)*.86;z=1.35+.86*(1-(abs(x)/.86)**1.9)**.62;rock(sn,(x,-.08,z+.30),(.36,.7,.16),30+i,(0,0,R.random()))
+    for i in range(9):x=(i-4)*.15;z=1.35+.83*(1-(abs(x)/.72)**1.9)**.62;spike(ic,(x,-.24,z),(x,-.25,z-R.uniform(.15,.5)),.035,7,i,disp=0)
+    leaves(o,w,ir)
+    if not o:
+        for i in range(7):x=(i-3)*.19;crystal(ic,(x,-.18,0),R.uniform(.35,1.),.09,(R.uniform(-.2,.2),-.1),i)
+    dark(1.3,2,(.35,.65,1),1.6 if o else 0);lights((.85,.92,1),4.6,(.35,.55,1),1.6,[((-1,-.9,1.3),7,(.3,.65,1),.1),((1,-.9,1.3),7,(.3,.65,1),.1)])
+# ---- what comes out of the ground. The foot is at the ground line
+BNE=lambda:mat('bone',(.50,.42,.29),scale=8,bump=.7)
+def hand(grip):
+    """a dead giant's hand, clawing up through the floor"""
+    b=BNE();d=mat('dirt',(.10,.075,.055));tube(b,[(-.10,0,-.1),(-.09,0,.55),(-.08,-.02,.8)],[.085,.07,.10],disp=.015);tube(b,[(.10,0,-.1),(.085,0,.55),(.08,-.02,.8)],[.075,.06,.09],disp=.015)
+    for i in range(6):rock(b,((i%3-1)*.10,-.02,.86+.10*(i//3)),(.13,.13,.12),i)
+    for i in range(5):
+        x=(i-1.8)*.115;a=(i-2)*.16 if i else -.95;L=[.42,.30,.24,.17] if i else [.30,.24,.18,.1];p=Vector((x,-.02,1.02)) if i else Vector((-.17,-.04,.90));ang=a;curl=0;fw=0
+        for k,l in enumerate(L):
+            fw=grip*(.25+.62*k);dv=Vector((math.sin(ang)*math.cos(fw*.8),-math.sin(fw),math.cos(ang)*math.cos(fw))).normalized();q=p+dv*l;r=.052-.007*k;tube(b,[p,p+dv*l*.12,p+dv*l*.5,q-dv*l*.12,q] if k<3 else [p,p+dv*l*.4,q],[r*1.2,r*1.05,r*.72,r*1.0,r*1.15] if k<3 else [r,r*.7,.004],seg=10,disp=.006);p=q;ang*=1-.25*grip
+    for i in range(16):a=R.uniform(0,6.28);r=R.uniform(.22,.42);s=R.uniform(.08,.2);rock(d,(math.cos(a)*r,math.sin(a)*r*.6,s*.2),(s,s,s*.8),i)
+def cluster(m,n,h,w,seed,dirt,r=.085,sides=6):
+    R.seed(seed)
+    for i in range(n):a=i*2.4;q=math.sqrt(i/n)*w;x=math.cos(a)*q;y=math.sin(a)*q*.55;hh=h*(1-.62*(i/n)**.8)*R.uniform(.85,1.1);spike(m,(x,y,-.05),(x*2.1+R.uniform(-.06,.06),y*1.4,hh),r*(1-.4*i/n)*R.uniform(.9,1.3),sides,seed+i,disp=.012)
+    for i in range(14):a=R.uniform(0,6.28);q=w*R.uniform(.8,1.5);s=R.uniform(.06,.17);rock(dirt,(math.cos(a)*q,math.sin(a)*q*.6,s*.2),(s,s,s*.8),i)
+def slabs(m,n,h,w,seed,dirt):
+    """the floor itself, broken and thrown up on edge"""
+    R.seed(seed)
+    for i in range(n):a=i*2*math.pi/n+R.uniform(-.3,.3);q=w*R.uniform(.5,1);x=math.cos(a)*q;y=math.sin(a)*q*.6;hh=h*R.uniform(.55,1.1)*(1 if y>0 else .7);o=rock(m,(x,y,hh*.36),(R.uniform(.2,.34),R.uniform(.10,.16),hh),seed*7+i,(math.sin(a)*-.35,math.cos(a)*.5,R.uniform(-.5,.5)))
+    for i in range(18):a=R.uniform(0,6.28);q=w*R.uniform(.3,1.6);s=R.uniform(.05,.16);rock(dirt,(math.cos(a)*q,math.sin(a)*q*.6,s*.2),(s,s,s*.8),i)
+def tentacle(seed):
+    R.seed(seed);f=mat('tf',(.15,.035,.10),rough=.25,bump=.8,coat=.8,scale=5);u=mat('tu',(.42,.26,.26),rough=.3,coat=.6);s=1 if seed%2 else -1;P=[];rs=[]
+    for i in range(16):t=i/15;P.append(Vector((s*(.12*math.sin(t*3)+.42*t**3),-.12*t,1.5*math.sin(t*1.75)/1.0-(.35*max(0,t-.75)*2))));rs.append(.21*(1-t)**.75+.012)
+    tube(f,P,rs,18,disp=.025,dsc=6)
+    for i in range(1,14):
+        d=(P[i+1]-P[i-1]).normalized();n=Vector((-d.z*s,-.7,d.x*s)).normalized()
+        for k in(-1,1):bpy.ops.mesh.primitive_torus_add(major_radius=rs[i]*.30,minor_radius=rs[i]*.12,location=P[i]+n*rs[i]*.93+d.cross(n)*k*rs[i]*.42,rotation=n.to_track_quat('Z','Y').to_euler());bpy.context.object.data.materials.append(u)
+    e=mat('gore',(.10,.015,.04),rough=.2,coat=.8)
+    for i in range(16):a=R.uniform(0,6.28);q=R.uniform(.18,.36);z=R.uniform(.08,.2);rock(e,(math.cos(a)*q,math.sin(a)*q*.6,z*.2),(z,z,z*.8),i)
+def leg(seed):
+    """one spider leg, stabbed down"""
+    c=mat('ch',(.075,.055,.085),rough=.28,bump=.5,coat=.7);h=mat('hr',(.03,.025,.03));P=[(.62,.1,1.62),(.50,.05,1.95),(.22,-.02,1.30),(.05,-.04,.55),(0,-.05,-.04)];tube(c,P,[.10,.085,.075,.045,.006],12,disp=.02)
+    for p in P[1:4]:rock(c,p,(.19,.19,.19),3)
+    for i in range(22):t=R.random()*3.6+.2;k=int(t);a,b=Vector(P[k]),Vector(P[k+1]);q=a.lerp(b,t-k);spike(h,q,q+Vector((R.uniform(-.13,.13),-.05,R.uniform(.0,.13))),.010,4,i,disp=0)
+    d=mat('dirt',(.10,.09,.10))
+    for i in range(12):a=R.uniform(0,6.28);q=R.uniform(.08,.26);s=R.uniform(.05,.13);rock(d,(math.cos(a)*q,math.sin(a)*q*.6,s*.2),(s,s,s*.8),i)
+def jaws(shut):
+    b=mat('tooth',(.55,.47,.34),rough=.35,scale=9);g=mat('gum',(.20,.035,.06),rough=.25,bump=.8,coat=.7);n=16
+    for i in range(n):
+        a=i*2*math.pi/n;x=math.cos(a)*.62;y=math.sin(a)*.62*.8;h=.62*(1 if i%2 else .75);q=.18 if shut else 1.12;spike(b,(x,y,0),(x*q,y*q,h),.095,7,i,disp=.01);rock(g,(x*1.03,y*1.03,.02),(.30,.26,.24),i)
+def ax():
+    """a cleaver the size of a door"""
+    s=mat('cs',(.23,.22,.22),rough=.45,metal=.85,bump=.6);w=mat('hw',(.10,.06,.035));e=mat('ed',(.55,.54,.52),rough=.25,metal=1,bump=.3);vs=[];pr=[(-.06,1.42),(-.62,1.55),(-.74,.95),(-.62,.52),(-.06,.80)]
+    for y in(-.05,.05):vs+=[(x,y*(1 if x>-.5 else .12),z) for x,z in pr]
+    mesh(vs,[(0,1,2,3,4),(9,8,7,6,5)]+[(i,(i+1)%5+0 if 0 else i+5,(i+1)%5+5,(i+1)%5) for i in range(5)],s,sub=2,disp=.02,dsc=5);tube(w,[(-.10,0,-.1),(-.10,0,1.65)],.055,disp=.01)
+def tomb():
+    s=mat('ts',(.23,.235,.225),scale=4);d=mat('dirt',(.09,.07,.05));box(s,(0,0,.62),(.82,.22,1.24),rough=.04,j=.04);voussoirs(s,.82,1.2,.36,.22,.02,8);rock(s,(0,0,1.26),(.84,.24,.66),4);box(s,(0,.02,.08),(1.0,.36,.18));k=mat('cut',(.05,.05,.05));box(k,(0,-.125,.95),(.07,.03,.5),rough=0);box(k,(0,-.125,1.05),(.3,.03,.07),rough=0)
+    for i in range(3):box(k,(R.uniform(-.05,.05),-.125,.5-.1*i),(.46-.1*i,.02,.025),rough=0)
+    for i in range(16):a=R.uniform(0,6.28);q=R.uniform(.35,.6);z=R.uniform(.07,.2);rock(d,(math.cos(a)*q,math.sin(a)*q*.5,z*.2),(z,z,z*.8),i)
+def splash(seed):
+    R.seed(seed);m=mat('bile',(.20,.24,.035),rough=.12,bump=.5,coat=1,sss=.2)
+    for i in range(15):a=i*2*math.pi/15+R.uniform(-.1,.1);x,y=math.cos(a),math.sin(a)*.6;h=R.uniform(.55,1.25);tube(m,[(x*.22,y*.22,-.03),(x*.34,y*.34,h*.5),(x*.52,y*.52,h*.88),(x*.60,y*.60,h*.80)],[.10,.055,.045,.03],10,disp=.02);rock(m,(x*.62,y*.62,h*.82),(.13,.13,.13),i)
+    for i in range(12):a=R.uniform(0,6.28);q=R.uniform(.3,.8);z=R.uniform(.05,.12);rock(m,(math.cos(a)*q,math.sin(a)*q*.6,R.uniform(0,1.1)),(z,z,z),i)
+def L_(k):lights(*k)
+W_=((1,.84,.66),4.6,(.4,.45,.7),1.2);C_=((.85,.92,1),4.8,(.3,.5,1),1.5)
+def ice():return mat('ice',(.16,.33,.46),rough=.07,bump=.35,coat=1,scale=4,emit=(.1,.35,.6,.06))
+BLOWS=dict(
+ hand0=(lambda:hand(.25),W_,170,230),hand1=(lambda:hand(.95),W_,170,230),
+ spire0=(lambda:cluster(BNE(),9,1.35,.26,1,mat('dirt',(.10,.075,.055))),W_,190,190),spire1=(lambda:cluster(BNE(),7,1.05,.24,5,mat('dirt',(.10,.075,.055))),W_,170,160),
+ slab0=(lambda:slabs(mat('sl',(.22,.20,.18)),7,.85,.34,1,mat('dirt',(.10,.08,.065))),W_,200,150),slab1=(lambda:slabs(mat('sl',(.22,.20,.18)),6,.7,.3,2,mat('dirt',(.10,.08,.065))),W_,190,140),
+ lava0=(lambda:slabs(mat('lv',(.09,.07,.065),crack=(1,.22,.02,12,3.,.07)),8,.95,.34,3,mat('d2',(.07,.05,.045))),((1,.7,.5),3.6,(.8,.3,.2),1.2,[((0,0,.3),14,(1,.25,.03),.2)]),200,160),
+ ice0=(lambda:cluster(ice(),10,1.45,.27,1,mat('snow',(.62,.70,.80),dark=.75),.10,5),C_,200,200),ice1=(lambda:cluster(ice(),8,1.1,.26,4,mat('snow',(.62,.70,.80),dark=.75),.10,5),C_,190,170),ice2=(lambda:cluster(ice(),6,.75,.2,9,mat('snow',(.62,.70,.80),dark=.75),.085,5),C_,150,120),
+ tent0=(lambda:tentacle(1),W_,190,210),tent1=(lambda:tentacle(2),W_,190,210),leg=(lambda:leg(1),W_,190,260),jaw0=(lambda:jaws(0),W_,200,190),jaw1=(lambda:jaws(1),W_,200,190),
+ axe=(ax,W_,170,210),tomb=(tomb,W_,170,210))
+GATES=dict(cathedral=g_cathedral,bone=g_bone,volcano=g_volcano,forge=g_forge,crystal=g_crystal,abyss=g_abyss,hell=g_hell,frost=g_frost)
+if sys.argv[1]=='gates':
+    for n in sys.argv[2:] or GATES:
+        for o in(0,1):R.seed(sum(map(ord,n)));clear();GATES[n](o);shoot(f'g_{n}{o}',380,400,.09,24)
+
+if sys.argv[1]=='blows':
+    for n in sys.argv[2:] or BLOWS:R.seed(sum(map(ord,n)));clear();fn,l,w,h=BLOWS[n];fn();lights(*l);shoot('w_'+n,w,h,.3 if n[:3]=='jaw' else .14,30)
+
+# ---- what they throw, lying along x, seen from the side
+def p_rib():b=BNE();tube(b,[(-.26,0,-.10),(-.14,0,.08),(.02,0,.13),(.17,0,.07),(.28,0,-.12)],[.05,.048,.046,.042,.012],10,disp=.01)
+def p_skull():skull(BNE(),(0,0,0),.24,(0,0,.5))
+def p_ice():
+    m=ice()
+    for i in range(5):spike(m,(-.30+.05*i,0,(i-2)*.05),(.36-.10*abs(i-2),-.02,(i-2)*.035),.075,5,i,disp=0)
+def p_magma():rock(mat('mg',(.10,.07,.06),crack=(1,.26,.03,14,4.,.10)),(0,0,0),(.42,.42,.42),5)
+def p_glob():
+    m=mat('gl',(.22,.30,.03),rough=.08,bump=.4,coat=1,sss=.3);rock(m,(.05,0,0),(.34,.34,.32),2)
+    for i in range(5):rock(m,(-.10-.07*i,0,.03*math.sin(i*2)),(.2-.03*i,.2,.17-.025*i),i)
+def p_eye():
+    e=mat('ey2',(.62,.55,.42),rough=.06,bump=.25,coat=1);ir=mat('ir2',(.55,.16,.02),rough=.1,bump=.3);k=mat('ink',(.004,.003,.003),bump=0);v=mat('vn',(.32,.03,.04),rough=.3)
+    for r_,m,dx,sx in((.22,e,0,1),(.13,ir,.175,.55),(.07,k,.225,.4)):bpy.ops.mesh.primitive_uv_sphere_add(segments=28,ring_count=18,radius=r_,location=(dx,-.02,0));bpy.context.object.scale=(sx,1,1);bpy.context.object.data.materials.append(m)
+    for i in range(7):a=i*.9;tube(v,[(-.16,math.sin(a)*.08,math.cos(a)*.08),(-.32,math.sin(a)*.10,math.cos(a+.4)*.11),(-.44-.03*(i%3),math.sin(a)*.05,math.cos(a+.8)*.13)],[.030,.02,.004],8)
+def p_web():
+    m=mat('wb',(.62,.60,.62),rough=.6,bump=.1)
+    for i in range(16):a=R.uniform(0,6.28);b=a+R.uniform(1.8,4.);tube(m,[(math.cos(a)*.20,math.sin(a)*.1,math.sin(a)*.19),(0,-.12,0),(math.cos(b)*.20,-.05,math.sin(b)*.19)],[.014,.012,.012],6)
+    for i in range(6):tube(m,[(-.1,0,(i-2.5)*.05),(-.34,0,(i-2.5)*.07),(-.5,0,(i-2.5)*.05)],[.012,.008,.002],6)
+PR=dict(rib=(p_rib,W_),skl=(p_skull,W_),ice=(p_ice,C_),magma=(p_magma,((1,.7,.5),3.6,(.8,.3,.2),1.2)),glob=(p_glob,W_),eye=(p_eye,W_),web=(p_web,C_))
+if sys.argv[1]=='shots':
+    for n in sys.argv[2:] or PR:R.seed(4);clear();PR[n][0]();lights(*PR[n][1]);shoot('p_'+n,120,80,.5,12)
