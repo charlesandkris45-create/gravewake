@@ -18,4 +18,6 @@ for w in sys.argv[1:]:
         S.paste(im,(X,Y));L=O.setdefault(w+'_'+a,[]);
         while len(L)<=f:L.append([0]*8)
         L[f][d]=[X,Y,im.width,im.height,round(W/2)-b[0],round(H*(1-foot))-b[1]]
+    if w in('ash','hound'):# they walk on black ground
+        import numpy as np;a=np.asarray(S).astype(np.float32);a[...,:3]=255*(1-(1-a[...,:3]/255)**1.7);S=Image.fromarray(a.astype(np.uint8))
     S.save(here+f'/../fig/bst_{w}.webp',quality=82,alpha_quality=95,method=6);json.dump(O,open(here+f'/../fig/bst_{w}.json','w'),separators=(',',':'));print(w,S.size,os.path.getsize(here+f'/../fig/bst_{w}.webp'))

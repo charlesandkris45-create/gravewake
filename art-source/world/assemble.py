@@ -200,8 +200,8 @@ r4("n?n+' monsters left':'All clear'","''")
 s=s.replace("const BUILD='56 (APK 49)'","const BUILD='57 (APK 50)'")
 s=_q.sub(r"(?:MSET\?MTH\[MSET\]\.c:)*e\.type=='cimp'\?MOBN\?'#8ad8ff'","MSET?MTH[MSET].c:e.type=='cimp'?MOBN?'#8ad8ff'",s)
 s=s.replace("const BUILD='57 (APK 50)'","const BUILD='58 (APK 51)'")
-s=s.replace("const BUILD='58 (APK 51)'","const BUILD='59 (APK 52)'");s=s.replace("const BUILD='59 (APK 52)'","const BUILD='60 (APK 53)'");s=s.replace("const BUILD='60 (APK 53)'","const BUILD='61 (APK 54)'");s=s.replace("const BUILD='61 (APK 54)'","const BUILD='62 (APK 55)'")
-for k in('hulk','golem','imp','scorp','yeti','watcher','ram'):
+s=s.replace("const BUILD='58 (APK 51)'","const BUILD='59 (APK 52)'");s=s.replace("const BUILD='59 (APK 52)'","const BUILD='60 (APK 53)'");s=s.replace("const BUILD='60 (APK 53)'","const BUILD='61 (APK 54)'");s=s.replace("const BUILD='61 (APK 54)'","const BUILD='62 (APK 55)'");s=s.replace("const BUILD='62 (APK 55)'","const BUILD='63 (APK 56)'")
+for k in('hulk','golem','imp','scorp','yeti','watcher','ram','ash','hound'):
     g=R+'art-source/world/fig/bst_'+k
     if os.path.exists(g+'.webp'):open(R+'app/src/main/assets/bst_'+k+'.js','w').write("BSTSET('"+k+"',"+json.dumps({'p':'data:image/webp;base64,'+base64.b64encode(open(g+'.webp','rb').read()).decode(),'m':json.load(open(g+'.json'))},separators=(',',':'))+')')
 for k in('crys','burn','void','hell'):
@@ -209,6 +209,7 @@ for k in('crys','burn','void','hell'):
     if os.path.exists(g+'.webp'):open(R+'app/src/main/assets/mob_'+k+'.js','w').write("MOBSET('"+k+"',"+json.dumps({'p':'data:image/webp;base64,'+base64.b64encode(open(g+'.webp','rb').read()).decode(),'m':json.load(open(g+'.json'))},separators=(',',':'))+')')
 _i={k:'data:image/webp;base64,'+base64.b64encode(open(R+'art-source/world/fig/ic_'+k+'.webp','rb').read()).decode() for k in('leap','split','zerk','fist','judge')}
 s=s.replace('/*B58END*/',"\nObject.assign(SKIC,"+json.dumps(_i)+");SKD.leap.ic='leap';SKD.split.ic='split';SKD.zerk.ic='zerk';\n/*B58END*/",1)
+s=s.replace('for(const e of en)if(e.elite){x.globalAlpha=.25+','for(const e of en)if(e.elite&&SKR())eliteMark(e);else if(e.elite){x.globalAlpha=.25+',1)
 # some edits above find their own work again on a second run; this folds the copies back into one
 for u in(");else if(cls=='Barbarian')barbSwing(Math.atan2(t.y-p.y,t.x-p.x),t","'':LAB?LABSET||","':wave==61?'It is quiet","if(cls=='Barbarian')barbSwing(a);else ",". Fourteen of your dead can stand at once, of every kind together","SKX?anim('sbolt',{x:p.x+Math.max(-70,Math.min(70,(e.x-p.x)*.4)),y:p.y-150,x2:e.x,y2:e.y-6,seed:Math.random()*999|0,d:.36}):"):
     while u+u in s:s=s.replace(u+u,u)
