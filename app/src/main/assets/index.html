@@ -201,7 +201,7 @@ const maxHp=()=>Math.round((C.hp+p.lv*10+(eq(1)?.v||0)*4+(eq(2)?.v||0)*3+(eq(6)?
 const power=()=>(10+p.lv*2+(eq(0)?.v||0)*1.5+(eq(5)?.v||0)*.5)*dmgMul(p.eq);
 const leg=i=>p.eq.some(e=>e&&e.leg===i&&e.cl==cls);
 function screen(h){run=0;joy=null;keys={};const m=$('menu');m.className='screen';m.style.display='block';m.innerHTML=h;m.scrollTop=0;return(t,f,off)=>{const b=document.createElement('button');b.innerHTML=t;b.onclick=f;if(off){b.disabled=true;b.style.opacity=.45}m.append(b)}}
-const BUILD='65 (APK 58)';
+const BUILD='66 (APK 59)';
 let pick=null;
 const SPOT={Sorcerer:{box:[160,330,270,355],x:322,y:592,tip:305},Barbarian:{box:[430,195,260,340],x:570,y:460,tip:178},Necromancer:{box:[870,135,265,400],x:1002,y:460,tip:122},Paladin:{box:[1150,320,190,365],x:1243,y:592,tip:302}};
 function menu(){screen('');const m=$('menu');m.className='screen camp';let last;try{last=localStorage.getItem('gw_last')}catch(e){}
@@ -4951,7 +4951,108 @@ const hookSwap=o=>{if(!SCN.z_hook||wave!=44||o.wall||o.hk)return;o.hk=1;const n=
 let LAVP=null,GRIME=null;{const l0=lavaTile;lavaTile=function(){if(!LAVP)return l0();if(hellCut.lavaS)return hellCut.lava;const N=320,q=document.createElement('canvas'),c=document.createElement('canvas');q.width=q.height=N;q.getContext('2d').drawImage(LAVP,0,0);c.width=c.height=N*2;const h=c.getContext('2d');h.imageSmoothingEnabled=false;h.drawImage(q,0,0,N*2,N*2);hellCut.lavaS=q;return hellCut.lava=c}}
 /* the ground of those lands: the same earth, but walked on, burnt and split. One big patch of wear laid over the small tiles so nobody sees them repeat */
 {const p0=patOf,memo={};patOf=function(g,k){if(!GRIME)return p0(g,k);if(k=='z_vlv'||k=='z_elv'){lavaTile();return g.createPattern(hellCut.lavaS,'repeat')}if(!/^z_(v|e|f)(g\d|tr|pt|st)/.test(k))return p0(g,k);if(!memo[k]){const c=document.createElement('canvas');c.width=c.height=512;const q=c.getContext('2d');q.fillStyle=p0(q,k);q.fillRect(0,0,512,512);q.globalCompositeOperation='multiply';q.drawImage(GRIME,0,0);q.globalCompositeOperation='destination-in';q.fillStyle=p0(q,k);q.fillRect(0,0,512,512);q.globalCompositeOperation='source-over';memo[k]=c}return g.createPattern(memo[k],'repeat')}}
-/*BOOT*/hereBoot();
 
 /*B64END*/
+/*B65START*/
+
+/* =====================================================================
+   BUILD 66: the great ones move. Ignar has a picture for every moment of
+   every move (art-source/world/beasts/bosses.py), one file, fetched near
+   his lair, and fights with fire that looks like fire
+   ===================================================================== */
+/* act: pictures, seconds a round (for what goes round) or the moment the blow lands (for what does not), and how long it takes to come back from it */
+const BIGB={ignar:{w:[26,27,28],z:1.08,step:.62,act:{idle:[8,2.6],walk:[10,0],slam:[10,.60,.75],hurl:[9,.60,.6],roar:[9,.50,.7],die:[7,1.5]}},
+waker1:{w:[47,61],z:1.02,step:.55,act:{idle:[8,2.8],walk:[10,0],slash:[11,.60,.55],plunge:[11,.61,.85],cast:[9,.52,.6]}},waker2:{w:[47,61],z:1.12,step:9,fly:1,act:{idle:[10,1.7],dive:[10,.60,.6],cast:[10,.54,.6],storm:[10,.55,.7]}},waker3:{w:[47,61],z:1.02,step:9,act:{idle:[8,2.4],slam:[10,.61,.85],roar:[10,.52,.7],die:[8,2.2]}}},BGOTS={},bigK=e=>e.type=='waker'?'waker'+(e.wph||1):e.type,bigC=c=>c.type=='waker'?'waker3':c.type;
+window.GREATSET=(k,a,d)=>{const i=IM(d.p);i.decode().then(()=>{const n='B_'+k+'_'+a;FG[n]=d.m;FGI[n]=i;(BGOTS[k]||(BGOTS[k]={}))[a]=1;setTimeout(()=>{try{x.save();x.globalAlpha=.004;x.drawImage(i,0,0,2,2,0,0,1,1);x.restore()}catch(e){}},60)}).catch(()=>0)};
+const bigOk=k=>BIGB[k]&&BGOTS[k]&&Object.keys(BIGB[k].act).every(a=>BGOTS[k][a]),bigAsk={};
+function bigLoad(k){if(bigAsk[k])return;bigAsk[k]=1;const s=document.createElement('script');s.src='big_'+k+'.js';s.onload=()=>s.remove();s.onerror=()=>{s.remove();setTimeout(()=>delete bigAsk[k],9000)};document.head.append(s)}
+setInterval(()=>{if(!p||titleOn)return;const w=inTown&&!HOLD?0:wave;for(const k in BIGB){const W1=en.find(e=>e.type=='waker'&&!e.sum),n=k.startsWith('waker')?+k[5]:0,here=en.some(e=>bigK(e)==k)||corpses.some(c=>bigC(c)==k),near3=BIGB[k].w.includes(w)&&!(n&&W1&&n<(W1.wph||1)-(performance.now()-(W1.wchg||0)<3000?1:0));if(here||near3)bigLoad(k);else if(bigOk(k)){for(const a in BIGB[k].act){delete FG['B_'+k+'_'+a];delete FGI['B_'+k+'_'+a]}delete BGOTS[k];delete bigAsk[k]}}},700);
+/* what he is doing: a move in time. Between two pictures the next one is already coming through, so nothing jumps */
+const bigPose=(e,a,w,hold=0)=>{e.ps={a,w,hold,t:0}};
+{const h0=hazards;hazards=function(dt){h0(dt);for(const e of en)if(e.ps){const A=BIGB[bigK(e)]?.act[e.ps.a];if(!(e.frz>0))e.ps.t+=dt;if(!A||e.ps.t>e.ps.w+e.ps.hold+A[2])e.ps=null}}}
+function bigDraw(k,a,f,hd,X,Y,ht,o={}){const F=FG['B_'+k+'_'+a],n='B_'+k+'_'+a,d8=sideOf(hd,8),half=F[0].length<8||!F[0][5],d=half&&d8>4?8-d8:d8,N=F.length,i=Math.floor(f),u=f-i,s=ht*BIGB[k].z/FG['B_'+k+'_idle'][0][0][3],L=BIGB[k].act[a].length<3,r=F[L?(i%N+N)%N:Math.min(N-1,i)][d];if(d!=d8)o={...o,sx:-(o.sx||1)};b3Draw(n,r,X,Y,s,o);if(u>.04&&(L||i<N-1))b3Draw(n,F[L?((i+1)%N+N)%N:i+1][d],X,Y,s,{...o,shade:0,blink:0,al:(o.al??1)*u})}
+{const m0=monB;monB=function(e,X,Y,ht,left,o){let k=bigK(e),B=BIGB[k];if(!B||!bigOk(k))return m0(e,X,Y,ht,left,o);const t=performance.now(),still=e.frz>0;
+if(e.lx==null){e.lx=e.x;e.ly=e.y;e.gone=0;e.vx1=e.vy1=0;e.mt=0}if(t-(e.lt||0)>12){const dx=e.x-e.lx,dy=e.y-e.ly,d=Math.hypot(dx,dy);if(d<90){e.gone+=d;e.vx1+=(dx-e.vx1)*.16;e.vy1+=(dy-e.vy1)*.16;if(d>.1)e.mt=t}e.lx=e.x;e.ly=e.y;e.lt=t}
+const m=e.ps;if(e.dir==null||!m||m.t<m.w*.8&&!m.lock)e.dir=aim(e);if(m?.turn!=null)e.dir=m.turn;if(!still)easeTo(e,'hd',e.dir,m?4:3);const hd=e.hd??1.57;
+let a='idle',f=0,push=0,sx=1,sy=o.sy||1;const wq=e.type=='waker'&&e.wchg?(t-e.wchg)/1700:2;const go=t-e.mt<160&&!m;e.wk=(e.wk||0)+((go?1:0)-(e.wk||0))*.2;
+if(m){a=m.a;const[N,hit1,rec]=B.act[a],T=m.t;let u=T<m.w?hit1*Math.pow(T/m.w,a!='roar'&&a!='cast'?1.25:1):T<m.w+m.hold?hit1+(.10+.08*Math.sin(T*9)):hit1+(m.hold?.14:0)+(1-hit1-(m.hold?.14:0))*Math.min(1,(T-m.w-m.hold)/rec);f=u*(N-1);push=a=='slam'&&T>m.w*.8?ht*.05*Math.max(0,1-Math.abs(T-m.w)/.4):0}
+else if(e.wk>.35){a='walk';f=e.gone/(ht*B.step)*B.act.walk[0]}else f=t/1000/B.act.idle[1]*B.act.idle[0]+(e.seed||0);
+if(still)f=Math.floor(f);if(e.hurt>0&&!m&&!still)X+=Math.sin(t/18)*1.2;let heat0=0;if(wq<1){/* one of him comes apart, and the next one stands up out of it */const K0='waker'+((e.wph||2)-1);if(wq<.5){if(bigOk(K0)){k=K0;a=e.wph==2?'cast':'storm'}else a='idle';const N=BIGB[k].act[a][0];f=Math.min(.62,wq*1.5)*(N-1);X+=Math.sin(t/16)*7*wq*2;heat0=wq*2}else{a=e.wph==2?'storm':'roar';const N=BIGB[k].act[a][0],v=(wq-.5)*2;f=(.30+.70*v)*(N-1);const g=1-Math.pow(1-Math.min(1,v*1.7),3);sy*=.35+.65*g;sx=1.25-.25*g;heat0=1-v}}
+const heat=Math.max(heat0,m?Math.min(1,m.t/m.w)*(m.t>m.w+m.hold?Math.max(0,1-(m.t-m.w-m.hold)*2):1):0);glowAt(X,Y-ht*.6,ht*(.72+.2*heat),TH[e.type].g,.14+.04*Math.sin(t/130)+.30*heat);
+let blink=0;if(e.hurt>.07&&!(e.flAt&&t-e.flAt>90&&t-e.flAt<420)){if(!e.flAt||t-e.flAt>420)e.flAt=t;blink=.22}
+bigDraw(k,a,f,hd,X+Math.cos(hd)*push,Y+Math.sin(hd)*push*.6,ht,{blink,ice:still,sx,sy,al:o.al<1&&!blink?Math.max(.85,o.al):1});
+/* what comes off him: sparks, and heat from the back */
+if(!still){const wk=k[0]=='w';x.save();x.globalCompositeOperation='lighter';for(let i=0;i<16;i++){const u=(t/(1300+i%5*260)+i*.377)%1,b=i*2.4;x.globalAlpha=Math.sin(u*3.1416)*.85;x.fillStyle=i%3?(wk?'#ff3a2e':'#ff7a2a'):wk?'#ffb090':'#ffd08a';const z=1.6+i%2;x.fillRect(X+Math.cos(b)*ht*.26+Math.sin(t/300+i)*7,Y-ht*.25-u*ht*1.1,z,z)}x.restore()}};
+const f0=fallen;fallen=function(c){const k=bigC(c),B=BIGB[k];if(!B||!bigOk(k))return f0(c);const u=12-c.t,[N,T]=B.act.die,a=c.hd??(c.left?.4:2.7),f=Math.min(N-1,u/T*(N-1));bigDraw(k,'die',f,a,c.x,c.y+c.s*.5,c.ht,{al:Math.min(1,c.t/3),shade:.25,blink:u<.07?.4:0})}}
+/* he plants his feet to strike */
+{const t0=think;think=function(e,dt){if(!e.b||!e.ps||e.dash||!BIGB[bigK(e)])return t0(e,dt);const X=e.x,Y=e.y,V=e.v;e.v=0;e.next=Math.max(e.next,.30);t0(e,dt);e.v=V;if(!e.dash){e.x=X;e.y=Y}}}
+
+/* the same fire, but the colour of what burns under the graves */
+const RFL={};function redOf(im){const k=im===SBL?'b':'f';if(RFL[k])return RFL[k];const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);const I=g.getImageData(0,0,c.width,c.height),D=I.data;for(let i=0;i<D.length;i+=4){const G=D[i+1];D[i+1]=G*G/255*.46;D[i+2]=D[i+2]*D[i+2]/255*.30+G*.06}g.putImageData(I,0,0);return RFL[k]=c}
+const redFire=(on,f)=>{if(!on||!SKR())return f();const a=SFL,b=SBL;SFL=redOf(a);if(b)SBL=redOf(b);try{f()}finally{SFL=a;SBL=b}},isRed=()=>!!BM&&BM.startsWith('waker'),igGlow=a=>a.red?'#ff2a1a':'#ff6a1a';
+/* ---- his fire ---- */
+const safe=()=>p.roll>ROLLSAFE,igBurn=(e,m)=>{if(safe())return;WHO={e};hurt(e.dmg*m*RESF())};
+/* ground splitting, one step after another */
+function igCrack(e,a,n,r0=70,gap=54,wait=0,m=1){for(let i=0;i<n;i++){const o=bAt(e,a,r0+i*gap);if(!okAt(o.x,o.y))break;circle(e,o.x,o.y,40+i*1.5,wait+i*.075,m);Object.assign(hz[hz.length-1],{ck:1,ca:a,first:i==0})}}
+/* however many of them meet under him, they burn him once */
+{const h0=hazards;hazards=function(dt){const n=performance.now();for(const h of hz)if(h.ck&&h.t<=dt){if(n<(p.ckT||0))h.dmg=0;else if(D(p,h)<h.r&&!safe())p.ckT=n+700}h0(dt)}}
+/* before it splits it glows along one jagged line, not in a row of rings */
+{const w0=warn;warn=function(h){if(!h.ck)return w0(h);const q=1-h.t/h.max,red=h.art&&h.art[0]=='w',c=red?'#ff3a2a':'#ff7a2a',g=Math.cos(h.ca),k=Math.sin(h.ca)*.86,L=30,vn2=i=>Math.sin(h.x*.37+h.y*.71+i*2.6);x.save();x.lineCap=x.lineJoin='round';x.globalAlpha=.30+.14*q;x.fillStyle='#070403';x.beginPath();x.ellipse(h.x,h.y,h.r*.98,h.r*.80,h.ca,0,7);x.fill();const P=()=>{x.beginPath();x.moveTo(h.x-g*L,h.y-k*L);for(let i=-1;i<2;i++)x.lineTo(h.x+g*i*13-k*vn2(i)*9,h.y+k*i*13+g*vn2(i)*9);x.lineTo(h.x+g*L,h.y+k*L);for(const s of[-1,1]){const b=h.ca+s*(.9+.3*vn2(s));x.moveTo(h.x+g*s*6,h.y+k*s*6);x.lineTo(h.x+Math.cos(b)*h.r*.45,h.y+Math.sin(b)*h.r*.4);x.lineTo(h.x+Math.cos(b+.5*vn2(3))*h.r*.85,h.y+Math.sin(b+.5*vn2(3))*h.r*.72)}};P();x.globalAlpha=.85;x.strokeStyle='#1a0703';x.lineWidth=9;x.stroke();x.globalAlpha=.35+.65*q;x.strokeStyle=c;x.lineWidth=2+3.5*q;x.stroke();x.globalAlpha=q*q;x.strokeStyle='#ffe0a0';x.lineWidth=1+1.6*q;x.stroke();x.restore();glowAt(h.x,h.y,h.r*1.1,c,.10+.25*q)}}
+OVER.igrise=(a,q)=>{const e=q<.16?q/.16:1-(q-.16)/.84;if(SKR())for(let i=0;i<3;i++)flamePic(a.x+(i-1)*a.r*.42,a.y+10+(i==1?8:0),a.r*(1.35-.25*Math.abs(i-1))*(.35+.65*e),a.seed+i*2.7,Math.min(1,(1-q)*2.2));glowAt(a.x,a.y-14,a.r*1.5,igGlow(a),.42*(1-q))};
+{const i0=impact;impact=function(h){if(!h.art||!/^(ignar|waker)[5-8]/.test(h.art))return i0(h);const red=h.art[0]=='w',o={x:h.x,y:h.y,red},big=h.r>80;anim('scorch',{...o,r:h.r*1.05,hot:red?'#c8201a':'#e8560e',d:big?2.2:1.5});throwRocks(h.x,h.y,big?9:3,null,big?230:120);p.shake=Math.max(p.shake||0,big?.42:.10);anim('igrise',{...o,r:h.r*(big?.9:1),d:big?.8:.62});if(big){anim('mblast',{red,x:h.x,y:h.y-12,w:h.r*2.3,d:.6});anim('shock',{...o,r:h.r*1.35,c:red?'#ff5a4a':'#ff8a3a',dust:1,d:.55});for(let i=0;i<5;i++){const n=i*1.257+h.x;anim('fslab',{x:h.x+Math.cos(n)*h.r*.62,y:h.y+Math.sin(n)*h.r*.44,h:26+(i*17%22),i:i%4,f:i%2?1:-1,l:Math.cos(n)*.36,d:1})}sfx('boom')}else if(h.sd2)anim('fslab',{...o,y:h.y+8,h:34+h.r*.3,i:Math.floor(h.x)%4&3,f:1,l:Math.sin(h.y)*.3,d:.8})}}
+/* the breath: a river of fire out of his chest that follows you, but slower than you run */
+UNDER.igwarn=(a,q)=>{const e=a.e;if(!(e.hp>0)||!e.ps){a.t=a.d;return}const s=a.s,b=e.br0;x.save();x.translate(e.x,e.y);x.scale(1,.86);x.beginPath();x.moveTo(0,0);x.arc(0,0,a.r,b-s,b+s);x.closePath();x.globalAlpha=.40;x.fillStyle='#0a0504';x.fill();x.globalAlpha=.10+.30*q;x.fillStyle='#ff5a1a';x.beginPath();x.moveTo(0,0);x.arc(0,0,a.r*q,b-s,b+s);x.closePath();x.fill();x.globalAlpha=.75;x.strokeStyle='#d83a26';x.lineWidth=2.5;x.beginPath();x.moveTo(0,0);x.arc(0,0,a.r,b-s,b+s);x.closePath();x.stroke();x.restore()};
+OVER.igjet=(a,q)=>{const e=a.e;if(!(e.hp>0)){a.t=a.d;return}if(!SKR())return;const t=a.t,b=e.br0,f=Math.min(1,t*5)*Math.min(1,(1-q)*6),L=a.r,H=e.ht*.66,n=30;for(let i=0;i<n;i++){const v=(t*1.5+i/n)%1,R1=22+v*L,w=(9+v*40)*Math.sin(i*2.39),b1=b-(e.brv||0)*v*.35,X=e.x+Math.cos(b1)*R1-Math.sin(b1)*w,Y=e.y-H*(1-v)*(1-v*.55)+Math.sin(b1)*R1*.86+Math.cos(b1)*w*.75;const dY=Math.sin(b1)*L*.86+H*(1.5-v),dX=Math.cos(b1)*L;x.save();x.translate(X,Y);x.rotate(Math.atan2(dY,dX)+1.571+.25*Math.sin(i*1.7+t*6));flamePic(0,26+v*30,62+v*92,i*3.1+a.seed,f*Math.min(1,v*8)*(1-v*v*.8)*.9);x.restore()}for(let i=0;i<5;i++)flamePic(e.x+Math.cos(b)*L*(.55+.1*i)+Math.sin(i*3)*18,e.y+Math.sin(b)*L*(.55+.1*i)*.86+14,40+i*5,i*2.7+a.seed,f*.8);glowAt(e.x+Math.cos(b)*L*.5,e.y+Math.sin(b)*L*.42,L*.62,igGlow(a),.42*f)};
+function igBreath(e,w,act2='roar'){const red=isRed();e.br0=aim(e);e.brv=0;const T=1.9,R1=330;bigPose(e,act2,w,T);anim('igwarn',{e,r:R1,s:.30,d:w});for(let i=0;i<w*20;i++)later(e,i*.05,()=>{if(i*.05<w*.72){e.br0=aim(e);if(e.ps)e.ps.turn=e.br0}});
+later(e,w,()=>{if(!e.ps)return;anim('igjet',{red,e,r:R1,d:T});vShake(.3);sfx('boom');let hot=0;for(let i=0;i<T/.05;i++)later(e,i*.05,()=>{if(!(e.hp>0)||!e.ps)return;const d=Math.atan2(Math.sin(aim(e)-e.br0),Math.cos(aim(e)-e.br0)),k=(e.hp<e.max/2?.036:.028);e.brv=Math.max(-k,Math.min(k,d))*20;e.br0+=e.brv/20;e.ps.turn=e.br0;if(i%4==0){const L=R1*(.35+.65*((i*.37)%1));pool(e.x+Math.cos(e.br0)*L,e.y+Math.sin(e.br0)*L*.86,30,1.8,e.dmg*.35,'#ff6a1a')}if(i%6==0)vShake(.16);const dd=Math.hypot(p.x-e.x,(p.y-e.y)/.86);if(dd<R1+10&&Math.abs(d)<.26+18/Math.max(40,dd)&&(hot-=.05)<=0){hot=.25;igBurn(e,.42)}else hot-=.05})})}
+/* the ring: a wall of fire goes out from his fists, and there are gaps in it */
+UNDER.igring0=(a,q)=>{const r=a.r0+(a.r-a.r0)*q;zcrackAt(igGlow(a),a.x,a.y,r*1.02,.30*(1-q),.86)};
+OVER.igring=(a,q)=>{if(!SKR())return;const r=a.r0+(a.r-a.r0)*q,N=Math.min(46,Math.ceil(r/9)),f=Math.min(1,q*8)*Math.min(1,(1-q)*9);for(let i=0;i<N;i++){const b=i*6.2832/N;if(a.gap.some(g=>Math.abs(Math.atan2(Math.sin(b-g),Math.cos(b-g)))<a.gw))continue;const X=a.x+Math.cos(b)*r,Y=a.y+Math.sin(b)*r*.86;if(i%3==0)glowAt(X,Y-6,40,igGlow(a),.34*f);flamePic(X,Y+14,76+14*Math.sin(i*2.1),i*3.7+a.seed,f)}};
+function igRing(e,o,g0,R1=430,T=1.5){const gap=[g0,g0+2.094,g0+4.189],gw=.34,A={red:isRed(),x:o.x,y:o.y,r0:30,r:R1,gap,gw,d:T};anim('igring0',A);anim('igring',A);let hitd=0;for(let i=0;i<T/.033;i++)later(e,i*.033,()=>{if(hitd)return;const r=30+(R1-30)*i*.033/T,dx=p.x-o.x,dy=(p.y-o.y)/.86,d=Math.hypot(dx,dy),b=Math.atan2(dy,dx);if(Math.abs(d-r)<20&&!gap.some(g=>Math.abs(Math.atan2(Math.sin(b-g),Math.cos(b-g)))<gw)&&!safe()){hitd=1;igBurn(e,1.05)}})}
+/* the coal out of his own heart. It breaks where it lands */
+function igCoal(e){const X=p.x+(joy?joy.dx:0),Y=p.y+(joy?joy.dy:0),b=BM;anim('blob',{x:e.x+Math.cos(e.hd||0)*46,y:e.y-e.ht*.86,x2:X,y2:Y,k:'fire',z:2.3,d:.72});circle(e,X,Y,104,.72,1.5,()=>{pool(X,Y,66,4,e.dmg*.42,'#ff6a1a');const n=e.hp<e.max/2?6:4,s=R()*6;for(let i=0;i<n;i++){const a=s+i*6.283/n,U=X+Math.cos(a)*138,V=Y+Math.sin(a)*112;if(!okAt(U,V))continue;anim('blob',{x:X,y:Y-20,x2:U,y2:V,k:'fire',z:.95,d:.55});circle(e,U,V,46,.55,.8,()=>pool(U,V,26,2,e.dmg*.35,'#ff6a1a'))}});sfx('swing')}
+{const b0=OVER.blob;OVER.blob=(a,q)=>{if(!a.z||a.k!='fire'||!SKR())return b0(a,q);const h=90+90*a.z,X=a.x+(a.x2-a.x)*q,Y=a.y+(a.y2-a.y)*q-Math.sin(q*3.1416)*h,n=Math.atan2(a.y2-a.y-Math.cos(q*3.1416)*h*3,a.x2-a.x);x.globalAlpha=.2+.35*q;x.fillStyle='#000';x.beginPath();x.ellipse(X,a.y2,16*a.z,6*a.z,0,0,7);x.fill();x.globalAlpha=1;burnStone(X,Y,n,.42*a.z,a.seed*7|0)}}
+/* the mountain answers him */
+function igRain(e,n){const s=R()*6;for(let i=0;i<n;i++){const k=i<2?0:1,a=s+i*2.4,r=k?70+((i*53)%190):0,X=p.x+Math.cos(a)*r+(i==1&&joy?joy.dx*.9:0),Y=p.y+Math.sin(a)*r*.86+(i==1&&joy?joy.dy*.9:0);if(!okAt(X,Y))continue;later(e,i*.13,()=>{const o=BM,red=isRed();BM=red?'waker6':'ignar6';try{circle(e,X,Y,62,.95,1.05,()=>i%3==0&&pool(X,Y,34,2.4,e.dmg*.35,'#ff6a1a'));anim('igfall',{red,x:X,y:Y,d:.95})}finally{BM=o}})}}
+OVER.igfall=(a,q)=>{if(q<.55||!SKR())return;const u=(q-.55)/.45,e=1-u*u,X=a.x+e*190,Y=a.y-e*560;burnStone(X,Y,1.9,1.15,a.seed*7|0)};
+for(const k of['igrise','igjet','igring','igfall','mblast']){const o0=OVER[k];OVER[k]=(a,q)=>a.red?redFire(1,()=>o0(a,q)):o0(a,q)}
+{const M=[['slam',.95,e=>{const w=.95,a=aim(e);bigPose(e,'slam',w);const o=bAt(e,a,66);circle(e,o.x,o.y,96,w,1.5);for(const s of e.hp<e.max/2?[-.72,-.36,0,.36,.72]:[-.42,0,.42])igCrack(e,a+s,8,120,52,w+.02,.95);later(e,w*.8,()=>{if(e.ps){e.ps.lock=1}})}],
+['hurl',.85,e=>{bigPose(e,'hurl',.85);const b=BM;later(e,.85,()=>{const o=BM;BM=b;try{igCoal(e)}finally{BM=o}})}],
+['roar',.9,e=>igBreath(e,.9)],
+['slam',.9,e=>{bigPose(e,'slam',.9);const o={x:e.x,y:e.y+10};circle(e,o.x,o.y,110,.9,1.3);const g=R()*6;later(e,.92,()=>igRing(e,o,g));if(e.hp<e.max/2)later(e,1.62,()=>igRing(e,o,g+1.05))}],
+['roar',.95,e=>{bigPose(e,'roar',.95,.9);later(e,.5,()=>{vShake(.4);sfx('boom');anim('shock',{x:e.x,y:e.y+14,r:260,c:'#ff8a3a',dust:1,d:.6})});later(e,.55,()=>igRain(e,e.hp<e.max/2?16:11))}]];
+MOVE.ignar=M.map(m=>[m[0]=='hurl'?'throw':m[0]=='roar'?'call':'slam',m[1]]);const old=MOVES.ignar;MOVES.ignar=M.map(([ps,w,f],i)=>e=>{if(!bigOk('ignar')&&!GRT)return old[i%old.length](e);const o=BM;BM='ignar'+(5+i%5);e.mv={pose:MOVE.ignar[i][0],w,t:0};try{f(e)}finally{BM=o}});TH.ignar.g='#ff6a1a'}
+
+/* ---- the Gravewaker ---- */
+/* a blade of fire that leaves the sword and keeps going */
+OVER.wkwave=(a,q)=>{if(!SKR())return;const f=Math.min(1,q*8)*Math.min(1,(1-q)*5),R1=a.r0+a.r*q,n=15;redFire(1,()=>{for(let i=0;i<n;i++){const u=i/(n-1)*2-1,b=a.a+u*a.s,rr=R1-26*u*u;flamePic(a.x+Math.cos(b)*rr,a.y+Math.sin(b)*rr*.86+8,(66-34*Math.abs(u)),i*2.9+a.seed,f)}});glowAt(a.x+Math.cos(a.a)*R1,a.y+Math.sin(a.a)*R1*.86,70,'#ff2a1a',.4*f)};
+function wkWave(e,a,s=.42,R1=420,T=.95,m=1.05){anim('wkwave',{x:e.x,y:e.y,a,s,r0:50,r:R1,d:T});let done=0;for(let i=0;i<T/.033;i++)later(e,i*.033,()=>{if(done)return;const r=50+R1*i*.033/T,dx=p.x-e0.x,dy=(p.y-e0.y)/.86,d=Math.hypot(dx,dy),b=Math.atan2(dy,dx);if(Math.abs(d-r)<24&&Math.abs(Math.atan2(Math.sin(b-a),Math.cos(b-a)))<s+.06&&!safe()){done=1;igBurn(e,m)}});const e0={x:e.x,y:e.y}}
+/* the cut itself: as wide as his arm and the sword together */
+OVER.wkarc=(a,q)=>{const e=a.e||a,u=Math.min(1,q*2.4),al=Math.min(1,(1-q)*2),b0=a.a-1.75,b1=b0+3.5*u;x.save();x.translate(e.x,e.y-34);x.scale(1,.72);x.globalCompositeOperation='lighter';for(let i=0;i<30;i++){const v=i/30,W3=2.5*Math.min(1,u*1.4)/30,b=b1-v*W3*30;if(b<b0)break;x.globalAlpha=al*Math.pow(1-v,1.7)*.8;x.strokeStyle=i<3?'#ffd8b8':i<9?'#ff5a3a':'#a01410';x.lineWidth=(1-v)*30+3;x.beginPath();x.arc(0,0,a.r-(1-v)*8,b-W3,b+.002);x.stroke()}x.restore();if(SKR()&&q<.6)redFire(1,()=>{for(let i=0;i<5;i++){const b=b1-i*.2;if(b>b0)flamePic(e.x+Math.cos(b)*a.r,e.y-24+Math.sin(b)*a.r*.72,44-i*5,i*2.3+a.seed,al)}})};
+function wkSlash(e,w,next){bigPose(e,'slash',w);e.br0=aim(e);const R1=185;anim('igwarn',{e,r:R1,s:1.35,d:w});for(let i=0;i<w*20*.7;i++)later(e,i*.05,()=>{e.br0=aim(e);if(e.ps)e.ps.turn=e.br0});later(e,w,()=>{const a=e.br0;anim('wkarc',{e,a,r:R1-18,d:.5});sfx('swing');vShake(.2);const dx=p.x-e.x,dy=(p.y-e.y)/.86,b=Math.atan2(dy,dx);if(Math.hypot(dx,dy)<R1+8&&Math.abs(Math.atan2(Math.sin(b-a),Math.cos(b-a)))<1.4)igBurn(e,1.45);next&&next(a)})}
+/* the dead take hold of the ground you stand on */
+function wkHands(e,n,gap=.34){for(let i=0;i<n;i++)later(e,i*gap,()=>{const X=p.x+(joy?joy.dx*.35:0),Y=p.y+(joy?joy.dy*.35:0);circle(e,X,Y,58,.72,1.05,()=>{p.slow=D(p,{x:X,y:Y})<66&&!safe()?Math.max(p.slow||0,1):p.slow});anim('graveHand',{x:X,y:Y+16,h:150,grip:1,f:i%2?1:-1,wait:.66,d:.95})})}
+/* skulls that look for you, for a while */
+function wkSouls(e,n){const b=BM;for(let i=0;i<n;i++)later(e,i*.09,()=>{const o=BM;BM='waker2';const a=(i-(n-1)/2)*.42+aim(e);bolt({x:e.x+Math.cos(a)*30,y:e.y-34+Math.sin(a)*20,dmg:e.dmg},a,165,'#ff5a4a',{r:11,t:3.6,seek:.95});BM=o})}
+{const h0=hazards;hazards=function(dt){for(const b of eb)if(b.seek>0&&b.t>1.2){const a=Math.atan2(b.vy,b.vx),v=Math.hypot(b.vx,b.vy),g=Math.atan2(p.y-b.y,p.x-b.x),d=Math.atan2(Math.sin(g-a),Math.cos(g-a)),k=a+Math.max(-b.seek*dt,Math.min(b.seek*dt,d));b.vx=Math.cos(k)*v;b.vy=Math.sin(k)*v}h0(dt)}}
+/* he folds his wings and comes down on where you were */
+function wkDive(e){const w=.95;bigPose(e,'dive',w,.12);let X=p.x,Y=p.y;const a=aim(e),l=Math.min(520,D(e,p)+60);later(e,w*.55,()=>{const b=aim(e),L=Math.min(470,Math.max(80,D(e,p)));X=e.x+Math.cos(b)*L;Y=e.y+Math.sin(b)*L;const q={x:X,y:Y};fix(q,e.s);X=q.x;Y=q.y;circle(e,X,Y,112,w*.45+.12,1.6);hz.push({x:e.x,y:e.y,x2:X,y2:Y,line:1,t:w*.45,max:w*.45,dmg:0,c:'#ff5a4a',art:BM});if(e.ps)e.ps.turn=b});
+later(e,w*.93,()=>{const T=.17;e.dash={vx:(X-e.x)/T,vy:(Y-e.y)/T,t:T,dm:.9}});later(e,w+.16,()=>{vShake(.5);igRing(e,{x:e.x,y:e.y+8},R()*6,360,1.25)})}
+{const P={1:[['slash',.72,e=>wkSlash(e,.72,a=>wkWave(e,a))],
+['plunge',1,e=>{bigPose(e,'plunge',1);const a=aim(e),o=bAt(e,a,58);circle(e,o.x,o.y,92,1,1.4);for(let i=0;i<6;i++)igCrack(e,a+i*1.047,7,112,50,1.02,.9)}],
+['cast',.85,e=>{bigPose(e,'cast',.85,.5);later(e,.5,()=>wkHands(e,4));later(e,.85,()=>wkSouls(e,3))}],
+['slash',.6,e=>wkSlash(e,.62,a=>{wkWave(e,a-.5,.30);wkWave(e,a+.5,.30)})]],
+2:[['dive',.95,wkDive],['cast',.85,e=>{bigPose(e,'cast',.85,.4);later(e,.85,()=>{vShake(.25);sfx('cast');wkSouls(e,7)})}],
+['storm',.95,e=>{bigPose(e,'storm',.95,1.1);later(e,.5,()=>{vShake(.4);sfx('boom');anim('shock',{x:e.x,y:e.y+14,r:280,c:'#ff5a4a',dust:1,d:.6})});later(e,.55,()=>igRain(e,13))}],
+['cast',.8,e=>{bigPose(e,'cast',.8,.7);const a=aim(e);later(e,.8,()=>{wkWave(e,aim(e),.34);later(e,.38,()=>wkWave(e,aim(e),.34));later(e,.76,()=>wkWave(e,aim(e),.34))})}]],
+3:[['slam',1,e=>{bigPose(e,'slam',1);const a=aim(e),o=bAt(e,a,88);circle(e,o.x,o.y,124,1,1.6);for(const s of[-.8,-.4,0,.4,.8])igCrack(e,a+s,8,150,54,1.02,1);later(e,1.05,()=>igRing(e,{x:e.x,y:e.y+10},R()*6))}],
+['roar',.95,e=>igBreath(e,.95)],['slam',.95,e=>{bigPose(e,'slam',.95,.3);later(e,.7,()=>wkHands(e,7,.26))}],
+['roar',1,e=>{bigPose(e,'roar',1,1.2);later(e,.5,()=>{vShake(.5);sfx('boom');anim('shock',{x:e.x,y:e.y+14,r:320,c:'#ff5a4a',dust:1,d:.7})});later(e,.6,()=>igRain(e,15));later(e,1.1,()=>wkSouls(e,5))}]]},old=MOVES.waker,om=MOVE.waker.slice();
+const PS={slash:'slam',plunge:'slam',cast:'call',dive:'rush',storm:'call',slam:'slam',roar:'call'};MOVE.waker=[0,1,2,3].map(i=>[PS[P[1][i][0]],P[1][i][1]]);
+MOVES.waker=[0,1,2,3].map(i=>e=>{if(e.sum||!SKR())return old[i%old.length](e);const m=P[e.wph||1][i],o=BM;BM='waker'+(5+i%4);e.mv={pose:PS[m[0]],w:m[1],t:0};try{m[2](e)}finally{BM=o}})}
+/* when one of him ends, whatever that one had begun ends with it */
+{const n0=wkNext;wkNext=function(e){n0(e);e.ps=null;hz=hz.filter(h=>h.pool);e.move=0}}
+/*BOOT*/hereBoot();
+
+/*B65END*/
 </script></body></html>

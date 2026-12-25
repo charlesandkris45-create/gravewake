@@ -73,7 +73,13 @@ def gait(i,n=6,st=26,arm=20,kn=34,bob=.03,tw=8,sway=4):
 IDLE=lambda i,k=1.:dict(bob=-.012*k*math.sin(i*pi/2),lean=2*k*math.sin(i*pi/2),arr=3*k*math.sin(i*pi/2+.6),arl=3*k*math.sin(i*pi/2),nod=3*k*math.sin(i*pi/2+1))
 def claws(M,m,mc,s,n=4,L=.13,r=.026,w=.07,i=0,cur=30):
     for k in range(n):x=(k-(n-1)/2)*w*2/(n-1) if n>1 else 0;limb(M,m,[(x*.6,0,0),(x*1.2,.03,-L*.55),(x*1.35,.045,-L)],[r*1.15,r*1.05,r*.8],i+k,s=8);horn(M,mc,(x*1.35,.045,-L*.95),(x*1.3,.10,-L*1.85),r*.85,i+k,bend=.2,s=5,n=5)
-exec(open(here+'/bodies.py').read())
+def keys(t,K_):
+    """poses at times 0..1, eased from one to the next, so a blow has a slow draw, a fast fall and a heavy end"""
+    for(a,A),(b,B) in zip(K_,K_[1:]):
+        if t<=b:u=(t-a)/(b-a);u=u*u*(3-2*u);return {k:A.get(k,0)*(1-u)+B.get(k,0)*u for k in set(A)|set(B)}
+    return dict(K_[-1][1])
+ANIM={}
+exec(open(here+'/bodies.py').read());exec(open(here+'/bosses.py').read())
 KEY,FILL,PT,PX,W,H,foot=LIGHT[WHO];HANG=None
 def scene():
     s=bpy.context.scene
@@ -90,10 +96,18 @@ def build(f,yaw):
     for m,V,F,Q in BAG.values():
         me=bpy.data.meshes.new('m');me.from_pydata([tuple(RZ_@np.array(v,float)) for v in V],[],F);a=me.attributes.new('rest','FLOAT_VECTOR','POINT');a.data.foreach_set('vector',np.array(Q,np.float32).ravel());me.materials.append(m);me.polygons.foreach_set('use_smooth',[m.name[0]!='_']*len(me.polygons));me.update();o=bpy.data.objects.new('o',me);bpy.context.collection.objects.link(o)
 import cv2
+def TESTJ():
+    """twelve looks at a boss: four sides standing, then the middle of each thing it does"""
+    if len(sys.argv)>3:return [tuple(map(int,q.split(':'))) for q in sys.argv[3].split(',')]
+    J=[(0,0),(0,1),(0,2),(0,4)];f=0
+    for a,n in ANIM[WHO]:
+        if a!='idle':J+=[(f+int(n*u),1) for u in((.3,.6) if a not in('walk','die') else (.2,) if a=='walk' else (.9,))]
+        f+=n
+    return J[:12]
 from PIL import Image
 exec(_h[_h.index('def finish('):_h.index("J=[(0,0)")])
-s=scene();N=15
-J=[(0,0),(0,1),(0,2),(0,4),(4,1),(6,2),(7,7),(10,1),(11,0),(11,1),(13,1),(14,1)] if TEST else [(f,d) for f in range(N) for d in range(8)]
+s=scene();N=sum(n for _,n in ANIM[WHO]) if WHO in ANIM else 15
+J=[(0,0),(0,1),(0,2),(0,4),(4,1),(6,2),(7,7),(10,1),(11,0),(11,1),(13,1),(14,1)] if TEST and WHO not in ANIM else TESTJ() if TEST else [(f,d) for f in range(N) for d in range(5 if WHO in('waker2','waker3') else 8)]# the last two are the same on both sides: the other three are these, turned over
 P=os.environ.get('PART')
 if P:a,b=map(int,P.split('/'));J=J[a::b]
 for f,k in J:
