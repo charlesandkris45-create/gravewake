@@ -334,3 +334,12 @@ def gauntlet():
     f=lambda x,z,r:(x,.1-.80*math.sqrt(max(0,r*r-x*x))-.03,z)
     box(g,(0,-.62,2.46),(.20,.12,.80),(-.22,0,0),bev=.03,rough=0);box(g,(0,-.64,2.58),(.60,.12,.20),(-.22,0,0),bev=.03,rough=0);box(h,(0,-.69,2.46),(.09,.10,.68),(-.22,0,0),bev=.02,rough=0);box(h,(0,-.71,2.58),(.48,.10,.09),(-.22,0,0),bev=.02,rough=0)
 if sys.argv[1]=='fist':clear();gauntlet();lights((1,.94,.82),4.6,(1,.62,.22),2.2,[((-1.6,-2.2,.2),60,(1,.6,.2),.6)]);shoot('w_fist',250,400,.14,14)
+def brand():
+    """the mark of Judgment: a sword of gold laid over a halo, with wings"""
+    g=mat('gg',(.95,.60,.17),rough=.25,bump=.25,scale=3,dark=.7,metal=.45,coat=.5,emit=(1,.50,.09,.55));h=mat('gh',(.6,.24,.03),bump=0,emit=(1,.40,.05,1.3));w=mat('gw',(.88,.82,.66),rough=.45,bump=.4,emit=(1,.6,.2,.12))
+    P=[(.34*math.cos(i*math.pi/14),.03,.12+.34*math.sin(i*math.pi/14)) for i in range(29)];tube(g,P,.032,seg=10)
+    for i in range(12):a=i*math.pi/6;spike(g,(.36*math.cos(a),.03,.12+.36*math.sin(a)),(.36*math.cos(a)*(1.42 if i%3 else 1.62),.03,.12+.36*math.sin(a)*(1.42 if i%3 else 1.62)),.035,4,i,0)
+    vs=[(-.075,0,.12),(0,-.05,.12),(.075,0,.12),(0,.05,.12),(-.06,0,-.52),(0,-.045,-.52),(.06,0,-.52),(0,.045,-.52),(0,0,-.80)];mesh(vs,[(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7),(4,5,8),(5,6,8),(6,7,8),(7,4,8),(0,3,2,1)],h);tube(g,[(-.24,-.03,.16),(0,-.05,.13),(.24,-.03,.16)],[.03,.045,.03],seg=10);tube(g,[(0,-.03,.14),(0,-.03,.42)],.032,seg=10);rock(g,(0,-.03,.47),(.11,.11,.11),2)
+    for k in(-1,1):
+        for i in range(6):a=.10+i*.20;l=.62-.055*i;b=Vector((k*.10,-.01,.16+.02*i));t=b+Vector((k*math.cos(a)*l,.05,math.sin(a)*l));m=(b+t)/2+Vector((k*.03,-.02,-.07));tube(w,[b,m,t],[.03,.055,.006],seg=8,flat=.35)
+if sys.argv[1]=='brand':clear();brand();lights((1,.94,.82),4.6,(1,.62,.22),2.2,None);shoot('p_brand',190,190,.5,6)
