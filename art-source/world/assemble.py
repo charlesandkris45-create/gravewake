@@ -3,7 +3,7 @@ import subprocess,re
 import os
 R=os.path.dirname(os.path.abspath(__file__))+'/../../';f=R+'app/src/main/assets/index.html';s=open(f).read()
 import re as _q
-s=_q.sub(r'\n*/\*B(48|49|50|51|52|53|54|55)START\*/.*?/\*B\1END\*/\n*','\n',s,flags=_q.S)
+s=_q.sub(r'\n*/\*B(48|49|50|51|52|53|54|55|56)START\*/.*?/\*B\1END\*/\n*','\n',s,flags=_q.S)
 A='\n/*B48START*/\n';Z='\n/*B48END*/\n'
 if A in s:s=s[:s.index(A)]+s[s.index(Z)+len(Z):]
 d=subprocess.check_output(['python3',R+'art-source/world/b48data.py']).decode();e='</script></body></html>';i=s.rindex(e)
@@ -92,7 +92,7 @@ rs("x.drawImage(TOWN,0,0,TWN,1024)","x.drawImage(townPic(),0,0,TWN,1024)")
 rs("UI[k]||QFACE[{elder","UI[k]||QFACE[k]||QFACE[{elder")
 rs("add('Act One boss: '","add('Act Two boss: '+NAMES.hroth,()=>a2Need(()=>{TESTB='hroth';try{enter(76,true)}finally{TESTB=''}}));add('Act One boss: '")
 A='\n/*B51START*/\n';Z='\n/*B51END*/\n';i=s.rindex(e)
-s=s[:i].rstrip('\n')+A+open(R+'art-source/world/b51.js').read()+Z+'\n/*B52START*/\n'+open(R+'art-source/world/b52.js').read()+'\n/*B52END*/\n/*B53START*/\n'+open(R+'art-source/world/b53.js').read()+'\n/*B53END*/\n/*B54START*/\n'+open(R+'art-source/world/b54.js').read()+'\n/*B54END*/\n/*B55START*/\n'+open(R+'art-source/world/b55.js').read()+open(R+'art-source/world/boot.js').read()+'\n/*B55END*/\n'+s[i:]
+s=s[:i].rstrip('\n')+A+open(R+'art-source/world/b51.js').read()+Z+'\n/*B52START*/\n'+open(R+'art-source/world/b52.js').read()+'\n/*B52END*/\n/*B53START*/\n'+open(R+'art-source/world/b53.js').read()+'\n/*B53END*/\n/*B54START*/\n'+open(R+'art-source/world/b54.js').read()+'\n/*B54END*/\n/*B55START*/\n'+open(R+'art-source/world/b55.js').read()+'\n/*B55END*/\n/*B56START*/\n'+open(R+'art-source/world/b56.js').read()+open(R+'art-source/world/boot.js').read()+'\n/*B56END*/\n'+s[i:]
 s=s.replace("const BUILD='50 (APK 43)'","const BUILD='51 (APK 44)'")
 s=s.replace("const BUILD='51 (APK 44)'","const BUILD='52 (APK 45)'")
 def r3(a,b):
@@ -161,4 +161,23 @@ s=s.replace('C.range>200','C.range>100').replace('C.range<200','C.range<100')
 r4("Two fast blows, one after the other, on up to three enemies.","Two long blows that cross in front of you, on up to five enemies.")
 r4("'Reach '+(116+2*r)]","'Reach '+(150+2*r)]");r4("const q=116+2*r;sfx('swing');anim('cleave'","const q=150+2*r;sfx('swing');anim('cleave'")
 i=s.index("dswing({d,a}){");j=s.index("\n",i);s=s[:i]+"""dswing({d,a}){p.castT=0;for(let k=0;k<2;k++)vLater(.03+k*.17,null,()=>{p.atkT=.34;p.swT=-1;sfx('swing');const L=inReach(p,152).sort((x1,y1)=>D(p,x1)-D(p,y1)).slice(0,5),b=L[0]?Math.atan2(L[0].y-p.y,L[0].x-p.x):a;anim('barbx',{a:b,s:k?-1:1,r:158,d:.3});for(const e of L){hit(e,d*1.5);spark({x:e.x,y:e.y-e.ht*.4},'burst',34)}})},"""+s[j:]
+# ---- build 56
+s=s.replace("const BUILD='55 (APK 48)'","const BUILD='56 (APK 49)'")
+r4("if(id=='slam'){pose(1,.45)","if(id=='slam'){pose(4,.5)");r4("boom({x:o.x,y:o.y-20},'holy',150,0,.32);vShake(.28)","boom({x:o.x+Math.cos(a)*62,y:o.y-14+Math.sin(a)*44},'holy',70,0,.24);vShake(.3)")
+s=s.replace("r:150,c:'#d8ccb0',dust:1,d:.5","r:150,c:'#ffd35a',dust:1,d:.42")
+r4("anim('shock',{x:o.x,y:o.y+10,r:150,c:'#ffd35a',dust:1,d:.42});boom({x:o.x+","anim('shock',{x:o.x+Math.cos(a)*46,y:o.y+12+Math.sin(a)*34,r:112,c:'#8a7a64',dust:1,d:.5});boom({x:o.x+")
+r4("for(const s of sh)if(!s.earth)fx.push(","for(const s of sh)if(!s.earth&&s.kind!='spark')fx.push(")
+r4("if(id=='charge'){pose(1,.34)","if(id=='charge'){pose(4,.34)");r4("p.castT=.2;p.sk=1;p.ghosts","p.castT=.2;p.sk=4;p.ghosts")
+r4("if(n=='pal'&&p.sk===1){L=F.atk;i=q<.6?2:4}","if(bashOn()){L=FG.palb.bash;i=bashIx(q)}else if(n=='pal'&&(p.sk===1||p.sk===4)){L=F.atk;i=q<.6?2:4}")
+r4("const s=H*1.1/FIGPX;figure(n,L[i]","const s=H*1.1/FIGPX;figure(L===FG.palb?.bash?'palb':n,L[i]")
+r4("if(on&&p.tst>0){const g=","if(on&&p.tst>0&&!SKX){const g=")
+r4("anim('zap',{x:e.x+Math.random()*70-35,y:e.y-320,x2:e.x,y2:e.y-10,d:.32})","SKX?anim('sbolt',{x:p.x+Math.max(-70,Math.min(70,(e.x-p.x)*.4)),y:p.y-150,x2:e.x,y2:e.y-6,seed:Math.random()*999|0,d:.36}):anim('zap',{x:e.x+Math.random()*70-35,y:e.y-320,x2:e.x,y2:e.y-10,d:.32})")
+r4("setOn=()=>!p?''","setOn=()=>!p?'':LAB?LABSET||''")
+r4("gap=Math.max(.05,.5/n);p.castT=0","gap=Math.max(.12,.8/n);p.castT=0")
+r4("const c=inReach(p,98).sort((x1,y1)=>D(p,x1)-D(p,y1)),e=c[0];p.atkT=.34;p.swT=-1;if(!e){anim('slash3',{x:p.x+Math.cos(a)*48,y:p.y-26+Math.sin(a)*30,a:a+(k%2?1:-1)*.9,d:.2});return}anim('slash3',{x:e.x,y:e.y-e.ht*.42,a:Math.atan2(e.y-p.y,e.x-p.x)+(k%2?1:-1)*1.1,d:.22})","const c=inReach(p,146).sort((x1,y1)=>D(p,x1)-D(p,y1)),e=c[0];if(k%2==0){p.atkT=.38;p.swT=-1}anim('barbx',{a:e?Math.atan2(e.y-p.y,e.x-p.x):a,s:k%2?1:-1,r:142,d:.32,gold:1});if(!e)return;spark({x:e.x,y:e.y-e.ht*.4},'star',34)")
+s,n=_r.subn(r"FGI\.hyd\s*=\s*IM\('data:image/webp;base64,[A-Za-z0-9+/=]+'\)",lambda m:"FGI.hyd=IM('data:image/webp;base64,"+_b.b64encode(open(R+'art-source/world/fig/hyd.webp','rb').read()).decode()+"')",s,count=1);assert n==1
+i=s.index('\nFG.hyd=')+8;import json as _j;_,j=_j.JSONDecoder().raw_decode(s[i:]);s=s[:i]+open(R+'art-source/world/fig/hyd.json').read()+s[i+j:]
+r4("s=.94,h=128;glowAt(m.x,m.y-24,64,","s=.98,h=150;glowAt(m.x,m.y-24,64,");r4("Math.floor(t/150+m.x)%F[n+'_idle'].length","Math.floor(t/170+m.x)%F[n+'_idle'].length")
+for k in('fhydra','ihydra','lhydra'):s,n=_r.subn('("'+k+r'": ?)"data:image/webp;base64,[^"]+"',lambda m:m[1]+'"data:image/webp;base64,'+_b.b64encode(open(R+'art-source/world/fig/ic_'+k+'.webp','rb').read()).decode()+'"',s,count=1);assert n==1
+r4("o={x:m.x+Math.cos(m.dir)*22,y:m.y-14+Math.sin(m.dir)*12};vLater(.1,","o={x:m.x+Math.cos(m.dir)*64,y:m.y-44+Math.sin(m.dir)*40};vLater(.1,")
 open(f,'w').write(s);print('b52',len(s)/1e6)

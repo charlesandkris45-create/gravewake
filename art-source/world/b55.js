@@ -46,7 +46,7 @@ function barbSwing(a,t){const s=p.bsw=p.bsw==1?-1:1;anim('barbx',{a,s,r:128,d:.2
 let n=0;for(const e of inReach(p,122)){if(e==t||n>1)continue;const w=Math.atan2(e.y-p.y,e.x-p.x)-a;if(Math.abs(Math.atan2(Math.sin(w),Math.cos(w)))>.95)continue;n++;hit(e,power()*.7);spark({x:e.x,y:e.y-e.ht*.4},'burst',26)}}
 /* one stroke of the X. It starts at his side, crosses in front of him and tapers off at the end of his reach */
 OVER.barbx=(a,q)=>{const r=a.r,u=Math.min(1,q*2.7),al=Math.min(1,(1-q)*1.9),cx=p.x+Math.cos(a.a)*r*.56,cy=p.y-24+Math.sin(a.a)*r*.50;x.save();x.translate(cx,cy);x.rotate(a.a+a.s*.62);x.scale(1,a.s);const L=r*.60,X0=-L,X1=-L+2*L*u;x.globalCompositeOperation='lighter';
-for(const[w,c,k]of[[32,'#b8300c',.45],[20,'#ff8a24',.55],[10,'#ffd070',.85],[4,'#fff6e0',1]]){x.globalAlpha=al*k;x.fillStyle=c;x.beginPath();x.moveTo(X0,8);x.quadraticCurveTo((X0+X1)/2+L*.25*u,-w-13,X1,2);x.quadraticCurveTo((X0+X1)/2+L*.18*u,w*.25-11,X0,8);x.fill()}
+for(const[w,c,k]of a.gold?[[30,'#7a4a08',.45],[19,'#ffb428',.55],[10,'#ffe490',.9],[4,'#ffffff',1]]:[[32,'#b8300c',.45],[20,'#ff8a24',.55],[10,'#ffd070',.85],[4,'#fff6e0',1]]){x.globalAlpha=al*k;x.fillStyle=c;x.beginPath();x.moveTo(X0,8);x.quadraticCurveTo((X0+X1)/2+L*.25*u,-w-13,X1,2);x.quadraticCurveTo((X0+X1)/2+L*.18*u,w*.25-11,X0,8);x.fill()}
 if(u>=.6)for(let i=0;i<7;i++){const v=q*1.2,X=X1-i*9-v*8,Y=-6-i*1.5+(i%2?-1:1)*v*(12+i*3);x.globalAlpha=al*(1-i/9);x.fillStyle=i%2?'#ffb050':'#fff0c0';x.fillRect(X,Y,3,2)}x.restore()};
 /* once you have walked out, home is the waypoint, however you came to town */
 {const a0=arrive;arrive=function(w,how){if(inTown&&!practice)tpos={x:757,y:602};return a0(w,how)}}
