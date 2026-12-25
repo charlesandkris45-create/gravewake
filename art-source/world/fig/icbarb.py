@@ -62,8 +62,10 @@ for X,Y,h,r,i in((40,214,64,26,0),(216,214,66,-26,2),(74,204,48,14,1),(184,204,4
 b=add(b,np.exp(-((xx-cx)/80)**2-((yy-208)/20)**2),'#ffc050',1.3);F1=rd(G+'w_fist.png');o=np.zeros((N,N,4),np.float32);m=put(np.zeros((N,N,3),np.float32),np.dstack([np.ones_like(F1[...,:3]),F1[...,3]]),cx,214,206)[...,0];b=b*(1-bl(m,8)[...,None]*.5);b=add(b,bl(m,12),'#ffb030',.7);b=put(b,F1,cx,214,206,0,0,1,0,1.3)
 for X,h,r,i in((92,34,16,3),(166,34,-16,0)):b=crag(b,i,X,238,h,r,i&1)
 save('fist',sparks(b,'#ffd060',18,54))
-# Judgment: the mark itself, hanging in its light
-b=bg('#8a5a10',y=.5,r=.75);b=add(b,rays(20,34,150,.07),'#ffb030',.5);b=add(b,bl(rays(20,34,150,.07),6),'#ff9a20',.5);b=ring(b,'#ffb030',y=.84,r=.38);B1=rd(G+'p_brand.png');m=put(np.zeros((N,N,3),np.float32),np.dstack([np.ones_like(B1[...,:3]),B1[...,3]]),cx,226,206)[...,0];b=b*(1-bl(m,7)[...,None]*.6);b=add(b,bl(m,11),'#ffb030',.9);b=put(b,B1,cx,226,206,0,0,1,0,1.45);save('judge',sparks(b,'#ffd060',20,55))
+# Judgment: the sword, standing in the ground it broke, in its own light
+b=bg('#8a5a10',y=.5,r=.72);u=np.abs(xx-cx)/60;b=add(b,np.clip(1-u*u,0,1)**1.6*(.6+.4*np.sin(xx*.5)*np.sin(xx*.23+1)),'#ffb440',.6);b=floor(b,196,33,'#ffb030',1.1);b=ring(b,'#ffb030',y=.84,r=.36)
+for X,Y,h,r,i in((52,216,52,28,0),(206,216,54,-28,2)):b=crag(b,i,X,Y,h,r,i&1)
+B1=rd(G+'w_judge.png');m=put(np.zeros((N,N,3),np.float32),np.dstack([np.ones_like(B1[...,:3]),B1[...,3]]),cx,232,222)[...,0];b=b*(1-bl(m,7)[...,None]*.6);b=add(b,bl(m,10),'#ffb030',.9);b=put(b,B1,cx,232,222,0,0,1,0,1.3);save('judge',sparks(b,'#ffd060',18,55))
 for n,im in O.items():im.save('ic_'+n+'.webp',quality=90,method=6)
 c=Image.new('RGB',(5*400,400))
 for i,n in enumerate(O):c.paste(O[n].resize((390,390),Image.LANCZOS),(i*400,0))
