@@ -190,13 +190,14 @@ class Updater {
     /**
      * Waits for the title screen or town, so nothing pops up in the middle of a fight.
      * It asks again on a clock: a question put while the page is still loading never gets an answer.
+     * A build whose game does not even start still gets its update, so a broken one can be put right.
      */
     private void whenCalm(Runnable then) {
         boolean[] done = {false};
         ui.post(new Runnable() {
             @Override public void run() {
                 if (closed || done[0]) return;
-                web.evaluateJavascript("(function(){try{return titleOn||inTown?1:0}catch(e){return 0}})()", r -> {
+                web.evaluateJavascript("(function(){try{return titleOn||inTown?1:0}catch(e){return document.readyState=='complete'?1:0}})()", r -> {
                     if (closed || done[0] || !"1".equals(r) || !act.hasWindowFocus()) return;
                     done[0] = true;
                     then.run();

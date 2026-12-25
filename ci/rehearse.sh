@@ -11,7 +11,7 @@ import os
 if not os.path.exists(sys.argv[2]): sys.exit(1)
 s=open(sys.argv[2],errors='ignore').read();print('SEEN',[t for t in re.findall(r' text="([^"]*)"',s) if t][:14],flush=True)
 for m in re.finditer(r'<node[^>]*>',s):
-    n=m[0];t=re.search(r' text="([^"]*)"',n)[1]
+    n=m[0];t=re.search(r' text="([^"]*)"',n);t=t[1] if t else ''
     if re.fullmatch(sys.argv[1],t,re.I):
         b=list(map(int,re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',n).groups()))
         subprocess.run(['adb','shell','input','tap',str((b[0]+b[2])//2),str((b[1]+b[3])//2)]);print('TAPPED',t);sys.exit(0)
@@ -23,7 +23,7 @@ adb logcat -c; adb shell am start -n $P/.MainActivity; echo "before $(ver)"
 adb shell "run-as $P mkdir -p files; run-as $P touch files/keepme" 
 for i in $(seq 1 30); do sleep 3; [ $((i%6)) = 1 ] && shot step$i
   [ "$(ver)" = versionCode=2 ] && break
-  tap 'Got it|Wait|Download|Update|Install|Continue|Allow from this source' && { shot tapped$i; [ -z "$1" ]; grep -q 'Allow from this source' $O/u.xml && { sleep 2; adb shell input keyevent BACK; }; }
+  tap 'Got it|Wait|Download|Update|Install|Continue|Allow from this source' && { shot tapped$i; [ -z "$1" ]; grep -q 'Allow from this source' $O/u.xml && { sleep 2; adb shell input keyevent BACK; sleep 2; adb shell am start -n $P/.MainActivity; }; }
 done
 sleep 4; shot end; echo "after $(ver) kept=$(adb shell run-as $P ls files | tr '\n' ' ')"
 adb shell am start -n $P/.MainActivity; sleep 12; shot reopened
