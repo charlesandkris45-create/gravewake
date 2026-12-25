@@ -52,7 +52,7 @@ class Head:
         s.A=A;ids=sorted({i for f in BODY for i in f});s.P=[bl(p) for p in A];Y=np.array([A[i][1] for i in ids]);s.top=Y.max()
         e=np.array([A[i] for f in G['helper-l-eye'] for i in f]);e2=np.array([A[i] for f in G['helper-r-eye'] for i in f]);s.el=bl((e.min(0)+e.max(0))/2);s.er=bl((e2.min(0)+e2.max(0))/2);s.erad=float((e.max(0)-e.min(0)).max()/2);s.eye=(s.el+s.er)/2
         mo=np.array([A[i] for f in G['joint-mouth'] for i in f]);s.mouthz=float((mo.min(0)[1]+mo.max(0)[1])/2)
-        s.h=s.top-A[:,1][ids].min();s.H=float(s.top-s.eye.z)*2     # head height, chin to crown, roughly
+        t1=np.array([A[i][1] for f in G['helper-upper-teeth'] for i in f]);t2=np.array([A[i][1] for f in G['helper-lower-teeth'] for i in f]);s.mouthz=float((t1.min()+t2.max())/2);s.h=s.top-A[:,1][ids].min();s.H=float(s.top-s.eye.z)*2     # head height, chin to crown, roughly
         s.mouth=(s.mouthz-s.eye.z)/s.H;s.c=Vector((0,s.eye.y+s.H*.42,s.eye.z+s.H*.05));s.bvh=BVHTree.FromPolygons(s.P,BODY)
     def ray(s,az,el,c=None):
         a,e=math.radians(az),math.radians(el);d=Vector((math.sin(a)*math.cos(e),-math.cos(a)*math.cos(e),math.sin(e)));c=c or s.c
@@ -168,6 +168,29 @@ def skin(h,tone,flush=.35,old=0.):
     for i in ids:
         p=h.P[i];d=lambda c,r:math.exp(-((p-c).length/(r*H))**2);ch=d(Vector((h.el.x*1.25,nose.y+.1*H,nose.z+.01*H)),.1)+d(Vector((h.er.x*1.25,nose.y+.1*H,nose.z+.01*H)),.1);w.append(min(.95,flush*(d(nose,.075)*1.1+ch*.8)+h.lipw(p)*.62+ (.3 if abs(p.x)>.27*H and p.z>nose.z-.1*H else 0)*flush))
     a.data.foreach_set('value',w);return o
+def carve(h,o,lines,rough=.0,pores=1.):
+    """lines: (points in heads from the middle of the eyes, width, depth, both sides?) - cut along each, with the skin pushed up beside it"""
+    dg=bpy.context.evaluated_depsgraph_get();o.modifiers[0].levels=o.modifiers[0].render_levels=3;dg.update();me=bpy.data.meshes.new_from_object(o.evaluated_get(dg));o.modifiers.clear();o.data=me;n=len(me.vertices);P=np.zeros(n*3,np.float32);N=np.zeros(n*3,np.float32);me.vertices.foreach_get('co',P);me.vertices.foreach_get('normal',N);P=P.reshape(-1,3);N=N.reshape(-1,3);H=h.H;X=(P[:,0]-h.eye.x)/H;Z=(P[:,2]-h.eye.z)/H;Y=(P[:,1]-h.eye.y)/H;m=(Y<.36)&(Z>-.62)&(N[:,1]<.35);D=np.zeros(n,np.float32)
+    for L,w,d,both in lines:
+        for sg in((1,-1) if both else(1,)):
+            Q=np.array(L,float);Q=np.stack([np.interp(np.linspace(0,1,28),np.linspace(0,1,len(Q)),Q[:,k]) for k in(0,1)],1);Q[:,0]*=sg
+            k=np.ones(3)/3;Q[1:-1]=np.stack([np.convolve(Q[:,c],k,'valid') for c in(0,1)],1);best=np.full(n,9.);u=np.zeros(n)
+            for i in range(27):
+                a,b=Q[i],Q[i+1];v=b-a;t=np.clip(((X-a[0])*v[0]+(Z-a[1])*v[1])/(v@v+1e-12),0,1);dd=np.hypot(X-a[0]-v[0]*t,Z-a[1]-v[1]*t);q=dd<best;best[q]=dd[q];u[q]=(i+t[q])/27
+            f=np.maximum(0,np.sin(np.clip(u,0,1)*3.1415))**.45;D+=f*d*(-np.exp(-(best/w)**2)+.55*np.exp(-((best-2.1*w)/(w*1.1))**2))
+    if rough:
+        for i in np.where(m)[0]:v=Vector((X[i]*9,Y[i]*9,Z[i]*9));D[i]+=rough*(MN.noise(v)*.7+MN.noise(v*2.7)*.4)
+    me.vertices.foreach_set('co',(P+N*(D*m*H)[:,None]).ravel());me.update();me.polygons.foreach_set('use_smooth',[True]*len(me.polygons));h.D=D
+def lines(old=1.,frown=1.,mz=-.275,crow=1.,soft=.25):
+    """what a face does over the years"""
+    L=[]
+    for i,z in enumerate((.165,.215,.268)):L.append(([(-.17+.01*i,z-.012),(-.08,z+.010),(0,z-.004-.006*frown),(.08,z+.012),(.17-.01*i,z-.008)],.0075,.010*old,0))
+    if frown:L+=[([(.020,.045),(.026,.085),(.020,.135)],.0085,.016*frown,1),([(-.045,.052),(0,.040),(.045,.052)],.008,.010*frown,0)]
+    L+=[([(.050,-.165),(.088,-.205),(.112,-.262),(.108,-.330)],.0115,.021*max(soft,old),1)]                                     # nose to mouth
+    L+=[([(.040,-.052),(.090,-.088),(.150,-.090),(.195,-.058)],.0095,.013*max(soft*.8,old),1),([(.052,-.080),(.100,-.122),(.158,-.128)],.011,.008*old,1)]                                                                        # under the eyes
+    if crow:L+=[([(.205,.012),(.250,.035)],.0065,.010*old*crow,1),([(.208,-.012),(.262,-.014)],.0065,.011*old*crow,1),([(.203,-.034),(.252,-.062)],.0065,.010*old*crow,1)]
+    L+=[([(.128,mz+.0),(.140,mz-.045),(.128,mz-.095)],.009,.011*old,1),([(.165,-.12),(.205,-.20),(.205,-.29)],.022,.016*old,1)]        # corners of the mouth, and the hollow of the cheek
+    return L
 def lipw(s,p):
     z=(p.z-s.eye.z)/s.H-s.mouth;return max(0,1-((p.x/s.H/.072)**2+(z/.021)**2)) if p.y<s.eye.y+.02*s.H else 0
 Head.lipw=lipw
@@ -220,7 +243,7 @@ def furry(h,m,rnd,z0=-.42,z1=-.95,r0=.24,r1=.62,n=9000,ln=.16,w=.0046):
     return strands('fur',L,m,H*w)
 def lamp(loc,power,col,size):
     d=bpy.data.lights.new('l','AREA');d.energy=power;d.color=col;d.size=size;o=bpy.data.objects.new('l',d);bpy.context.collection.objects.link(o);o.location=loc;return o
-def shoot(h,name,light,cam=(26,6),zoom=1.,dy=-.1,turn=0):
+def shoot(h,name,light,cam=(17,-1),zoom=1.,dy=-.12,turn=0):
     H=h.H;t=h.eye+Vector((0,H*.25,H*dy));a,e=math.radians(cam[0]),math.radians(cam[1]);D=H*7;c=bpy.data.cameras.new('c');c.lens=85;c.sensor_width=36;o=bpy.data.objects.new('c',c);bpy.context.collection.objects.link(o);o.location=t+Vector((math.sin(a)*math.cos(e)*D,-math.cos(a)*math.cos(e)*D,math.sin(e)*D));o.rotation_euler=(t-o.location).to_track_quat('-Z','Y').to_euler();c.lens=36*7/(1.75/zoom);s=bpy.context.scene;s.camera=o
     for loc,pw,col,sz in light:
         l=lamp(h.c+Vector(loc)*H,pw*H*H,col,sz*H);l.rotation_euler=(h.eye+Vector((0,.1*H,-.1*H))-l.location).to_track_quat('-Z','Y').to_euler()
@@ -228,22 +251,22 @@ def shoot(h,name,light,cam=(26,6),zoom=1.,dy=-.1,turn=0):
     s.render.engine='CYCLES';s.cycles.samples=SPP;s.cycles.use_denoising=True;s.cycles.max_bounces=5;s.render.threads_mode='FIXED';s.render.threads=2;s.render.film_transparent=True;s.render.resolution_x=s.render.resolution_y=HI;s.view_settings.view_transform='Standard';s.render.image_settings.file_format='PNG';s.render.image_settings.color_mode='RGBA';s.render.filepath=f'{OUT}/raw_{name}.png';bpy.ops.render.render(write_still=True)
 def clear():
     bpy.ops.wm.read_factory_settings(use_empty=True)
-WARM=[((1.9,-1.35,.75),58,(1,.60,.30),.55),((-1.8,1.0,1.1),70,(.42,.55,1),.9),((-1.2,-2.2,.1),2.6,(.6,.65,1),1.5)]
-COLD=[((1.8,-1.4,.8),46,(1,.66,.38),.55),((-1.8,1.0,1.1),110,(.45,.68,1),.9),((-1.2,-2.2,.1),4,(.55,.72,1),1.5)]
-def finish(name,bg,px=160):
+WARM=[((1.9,-1.35,.75),58,(1,.60,.30),.55),((-1.8,1.0,1.1),70,(.42,.55,1),.9),((-1.2,-2.2,.1),6.5,(.7,.72,1),1.5)]
+COLD=[((1.8,-1.4,.8),46,(1,.66,.38),.55),((-1.8,1.0,1.1),110,(.45,.68,1),.9),((-1.2,-2.2,.1),8.,(.6,.76,1),1.5)]
+def finish(name,bg,px=200):
     # brought down to coarse pixels: few colours, hard light, a dark line round the figure, and stone in the dark behind
     import cv2
     from PIL import Image
     a=np.array(Image.open(f'{OUT}/raw_{name}.png').convert('RGBA')).astype(np.float32)/255;al=a[...,3:];g=cv2.resize(a[...,:3]*al,(px,px),interpolation=cv2.INTER_AREA);q=cv2.resize(al,(px,px),interpolation=cv2.INTER_AREA);c=g/np.maximum(q,1e-3)[...,None]
     c=np.clip(c,0,1);lum=c@np.array([.3,.59,.11],np.float32);t=np.clip((lum-.03)/.78,0,1);t=(t*t*(3-2*t)*.6+t*.4)*.97;c=c*(t/np.maximum(lum,1e-3))[...,None];c=np.clip(c,0,1);bl=cv2.GaussianBlur(c*(q>.5)[...,None],(0,0),1.2)/np.maximum(cv2.GaussianBlur((q>.5).astype(np.float32),(0,0),1.1),1e-3)[...,None];c=np.clip(c+(c-bl)*.9,0,1)
     r=np.random.default_rng(sum(map(ord,name)));y,x=np.mgrid[0:px,0:px].astype(np.float32);B=np.zeros((px,px,3),np.float32);b=np.array(bg,np.float32)/255
-    for j in range(0,px,13):
+    for j in range(0,px,16):
         o=int(r.integers(0,12));i=-o
         while i<px:
-            w=int(r.integers(14,26));k=r.uniform(.55,1.05);B[j:j+12,max(0,i):max(0,i+w-1)]=b*k;B[j:j+1,max(0,i):max(0,i+w-1)]*=1.35;i+=w
+            w=int(r.integers(18,32));k=r.uniform(.55,1.05);B[j:j+15,max(0,i):max(0,i+w-1)]=b*k;B[j:j+1,max(0,i):max(0,i+w-1)]*=1.35;i+=w
     B*=(np.clip(1.25-np.hypot((x-px*.72)/px,(y-px*.36)/px)*1.5,.1,1)+r.normal(0,.05,(px,px)))[...,None]
     m=q>.5;o=np.where(m[...,None],c,B);d=cv2.dilate(m.astype(np.uint8),np.ones((3,3),np.uint8)).astype(bool)&~m;o[d]*=.12;e=m&~cv2.erode(m.astype(np.uint8),np.ones((3,3),np.uint8),borderValue=1).astype(bool);o[e]*=.55
-    by=np.array([[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]],np.float32)/16-.5;o=o*255+np.tile(by,(px//4+1,px//4+1))[:px,:px,None]*5;im=Image.fromarray(o.clip(0,255).astype(np.uint8)).quantize(72,dither=0).convert('RGB').resize((px*2,px*2),Image.NEAREST);im.save(f'{OUT}/face_{name}.png');im.save(f'{DEST}/face_{name}.webp',lossless=True)
+    by=np.array([[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]],np.float32)/16-.5;o=o*255+np.tile(by,(px//4+1,px//4+1))[:px,:px,None]*3;im=Image.fromarray(o.clip(0,255).astype(np.uint8)).quantize(96,dither=0).convert('RGB').resize((px*2,px*2),Image.NEAREST);im.save(f'{OUT}/face_{name}.png');im.save(f'{DEST}/face_{name}.webp',lossless=True)
 DEST=os.environ.get('DEST',OUT)
 exec(open(os.path.dirname(os.path.abspath(__file__))+'/people.py').read())
 if __name__=='__main__':
