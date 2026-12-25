@@ -15,3 +15,5 @@ The Barbarian's shouts are cut and layered from real recordings (`art-source/sho
 - War horn by adharca and dalas, from [The Battle for Wesnoth](https://github.com/wesnoth/wesnoth), CC0
 
 They were pitched, mixed and shortened. The finished shout files in `art-source/shouts` are shared under CC BY-SA 3.0 too.
+
+The faces of the townspeople start from the [MakeHuman](https://github.com/makehumancommunity/makehuman) base mesh and targets, CC0, and are lit and photographed in Blender (`art-source/portraits`).

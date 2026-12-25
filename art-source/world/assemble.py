@@ -3,7 +3,7 @@ import subprocess,re
 import os
 R=os.path.dirname(os.path.abspath(__file__))+'/../../';f=R+'app/src/main/assets/index.html';s=open(f).read()
 import re as _q
-s=_q.sub(r'\n*/\*B(48|49|50|51)START\*/.*?/\*B\1END\*/\n*','\n',s,flags=_q.S)
+s=_q.sub(r'\n*/\*B(48|49|50|51|52)START\*/.*?/\*B\1END\*/\n*','\n',s,flags=_q.S)
 A='\n/*B48START*/\n';Z='\n/*B48END*/\n'
 if A in s:s=s[:s.index(A)]+s[s.index(Z)+len(Z):]
 d=subprocess.check_output(['python3',R+'art-source/world/b48data.py']).decode();e='</script></body></html>';i=s.rindex(e)
@@ -87,8 +87,9 @@ rs("x.drawImage(TOWN,0,0,TWN,1024)","x.drawImage(townPic(),0,0,TWN,1024)")
 rs("UI[k]||QFACE[{elder","UI[k]||QFACE[k]||QFACE[{elder")
 rs("add('Act One boss: '","add('Act Two boss: '+NAMES.hroth,()=>a2Need(()=>{TESTB='hroth';try{enter(76,true)}finally{TESTB=''}}));add('Act One boss: '")
 A='\n/*B51START*/\n';Z='\n/*B51END*/\n';i=s.rindex(e)
-s=s[:i].rstrip('\n')+A+open(R+'art-source/world/b51.js').read()+open(R+'art-source/world/boot.js').read()+Z+s[i:]
+s=s[:i].rstrip('\n')+A+open(R+'art-source/world/b51.js').read()+Z+'\n/*B52START*/\n'+open(R+'art-source/world/b52.js').read()+open(R+'art-source/world/boot.js').read()+'\n/*B52END*/\n'+s[i:]
 s=s.replace("const BUILD='50 (APK 43)'","const BUILD='51 (APK 44)'")
-open(f,'w').write(s);print('b51',len(s)/1e6)
+s=s.replace("const BUILD='51 (APK 44)'","const BUILD='52 (APK 45)'")
+open(f,'w').write(s);print('b52',len(s)/1e6)
 for q in("w==48?'The Last Grave':(","w<48?'Hell'","Math.min(wave,59)","wave!=48)want","wave==49?walkHome","wave==48||wave==60","(TNOW?LIVE.get(49)","length:60}","[59,'Hroth']","!e.wolf&&d<250","MOBN?'#8ad8ff'","!e.wolf&&!e.sum","mother:['broken'","townPic()","QFACE[k]||QFACE","NAMES.hroth,()=>a2Need","northOpen())){const T","wave==60?'The wind"):
     if q not in s:print('MISSING',q)
