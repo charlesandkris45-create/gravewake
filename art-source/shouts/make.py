@@ -22,12 +22,11 @@ def finish(y,name,rms,wet=.16):
     L=np.sqrt(np.mean(r**2));r*=rms/L;p=abs(r).max()
     if p>.95:r=np.tanh(r/p*1.35)/np.tanh(1.35)*.93
     sf.write('/tmp/'+name+'.wav',r,FS);subprocess.run(['ffmpeg','-v','error','-y','-i','/tmp/'+name+'.wav','-ac','1','-b:a','56k',name+'.mp3'],check=True);print(name,round(len(r)/FS,2),'s rms',round(float(np.sqrt(np.mean(r**2))),3),os.path.getsize(name+'.mp3'))
-V='male_death_'
-# One man, one take, for each shout: only played a little slower, cut before it falls away, and given a room. Every attempt
-# to layer or bend the voices sounded wrong.
-def one(n,semi,start,dur,fade):return eq(load(n,semi,start,dur,fade),75,10000,.3)
-finish(one('warcry',-3,0,1.3,.3),'roar',.2,.1)
-finish(mix((one(V+'37',-4,0,.55,.15),0,1),(thump(.2,66),0,.35)),'iron',.2,.09)
-finish(one(V+'34',-3,.25,1.1,.2),'howl',.19,.14)
-finish(one(V+'42',-2,0,.95,.15),'blood',.2,.1)
+# Charles picked this one out of eight ("yell 1"): the war cry just as it was recorded. All four shouts are that same man;
+# only the length and a hair of pitch differ, so they do not sound like a machine repeating itself.
+def cry(name,semi,dur,fade,rms=.2):finish(eq(load('warcry',semi,0,dur,fade),75,10000,.25),name,rms,.09)
+cry('roar',0,1.5,.4)
+cry('howl',-.7,1.5,.4)
+cry('blood',.5,1.25,.35)
+cry('iron',-1.2,.85,.25)
 finish(eq(load('warhorn',-7,.35,1.9,.5,.03),70,6000,.8),'horn',.19,.24)

@@ -42,7 +42,7 @@ def eye():
         o.append(max(.4,lo))
     return np.array(o)
 SH=dict(varkhul=outline(SK),silith=.74+.26*np.abs(mod1(T+.3927+1.5708+.3927,8)*2-1)**1.7,ignar=.84+.09*np.sin(T*3+.8)+.05*np.sin(T*7+2)+.035*np.sin(T*13),
- morveth=.66+.34*(1-np.abs(mod1(T+1.5708+.5236,6)*2-1))**1.15,maw=eye(),sexton=outline(CO),bile=.8+.1*np.sin(T*5+.6)+.08*np.sin(T*3+2)+.02*np.sin(T*11))
+ morveth=.66+.34*(1-np.abs(mod1(T+1.5708+.5236,6)*2-1))**1.15,maw=eye(),sexton=outline(CO),hroth=.86+.06*np.sin(T*2+.5)+.045*np.sin(T*5+1)+.02*np.sin(T*9),bile=.8+.1*np.sin(T*5+.6)+.08*np.sin(T*3+2)+.02*np.sin(T*11))
 def rch(k,a):q=np.mod(a,2*pi)/(2*pi)*720;return np.interp(q,np.arange(721),np.append(SH[k],SH[k][0]))*R
 def img(n):return cv2.cvtColor(cv2.imread(f'{here}/tiles/{n}.png',-1),cv2.COLOR_BGRA2RGBA)
 F=[img('f%d'%i) for i in(1,2,3)]
@@ -279,6 +279,40 @@ def sexton():
         if q.random()<.5:b=b[:,::-1]
         put_(O,b,X,Y+20,q.uniform(.62,.95)*96/w_,.62)
     ring(k,34,tomb_,(16,64),4);ring(k,30,lambda X,Y,a,q:put_(O,(B[82] if q.random()<.6 else B[80])[q.integers(4)],X,Y+16,q.uniform(.6,1.),.7),(8,30),9);return O
+def hroth():
+    # a trampled hollow in deep snow, inside what is left of her ribs. Something hot has walked in from the north
+    k='hroth';r,e,hall,ins=base(k,0,0);n1,n2,n3=noise(150,6,151),noise(32,5,152),noise(7,3,153);rr=np.random.default_rng(8);q=rad/r
+    # the ground he has paced: a worn ring, ice showing through in the middle
+    ringm=np.exp(-((q-.62+n2*.03+n1*.05)/.13)**2);ice=ss(.34,.2,q+n2*.045+n1*.06);h=n1*11+n2*4+n3*.8-ringm*9-ice*7+ss(.86,1.05,q)*26
+    # claws
+    G=[]
+    for _ in range(15):
+        a=rr.random()*6.28;d=float(rch(k,np.array(a)))*rr.uniform(.2,.84);X,Y=C+cos(a)*d,C+sin(a)*d;b=rr.random()*6.28;L_=rr.uniform(46,104)
+        for j in range(4):
+            o=(j-1.5)*13;t=np.linspace(-1,1,11);G.append((np.stack([X+cos(b)*t*L_/2-sin(b)*(o+t*t*7),Y+(sin(b)*t*L_/2+cos(b)*(o+t*t*7))*.8],1),5,1))
+    cg=gf(strands(G),1.);h-=cg*13
+    # his tracks round the ring
+    P=np.zeros((N,N),np.float32)
+    for i in range(54):
+        a=i*2*pi/54*1.0+.05*(i%2);d=float(rch(k,np.array(a)))*(.62+.05*(i%2*2-1))+rr.normal(0,9);X,Y=C+cos(a)*d,C+sin(a)*d;P=np.maximum(P,1-ss(.7,1.1,np.hypot((xx-X)/21,(yy-Y)/16)+n3*.05))
+        for j in(-1,0,1):P=np.maximum(P,1-ss(.7,1.2,np.hypot((xx-X+sin(a)*20-cos(a)*j*10)/7,(yy-Y-cos(a)*20-sin(a)*j*10)/6)))
+    h-=P*7;L,nn=light(gf(h,.8),.44);one=np.ones((N,N,3),np.float32)
+    O=mix(rgb('#7f8fae')*one,rgb('#a9b8d2')*one,cl(.5+.28*n1+.16*n2))*(.95+.05*n3)[...,None];O=mix(O,rgb('#62697f')*one,cl(ringm*.75+P*.5+n2*.1));ce,_=cracks(150,154);cr=np.exp(-ce/1.4)
+    O=mix(O,(rgb('#1d3d58')*(1.+.25*n1+.2*n2)[...,None]+rgb('#9fc4d8')*(cr*.55)[...,None]),ice*.92);O=mix(O,rgb('#33455c')*one,cl(cg*.75));O*=(L*.82+.16)[...,None]
+    O=blood(O,k,7,155,'#4a1016');bones(O,k,16,156,.35,.92,.66)
+    # the footprints that melted the snow, and stop where he stood
+    M=np.zeros((N,N),np.float32)
+    for i in range(6):
+        Y=C-R*(.74-.105*i);X=C+(26 if i%2 else -26)+rr.normal(0,4);M=np.maximum(M,1-ss(.6,1.25,np.minimum(np.hypot((xx-X)/17,(yy-Y)/25),np.hypot((xx-X)/11,(yy-Y+20)/12))+n2*.07+n3*.05))
+    O=mix(O,rgb('#100c0c')*(1+.2*n2+.2*n3)[...,None],cl(M*1.2));em=np.exp(-((M-.42)/.13)**2)*(.6+.4*n2);O+=cl(em)[...,None]*rgb('#c8501a')*.5
+    O=finish_(k,O,e,hall,'#060a12','#6d7f9c',157);B=lairbits(k,[(445,3,112),(453,3,96),(406,2,82)])
+    ring(k,44,lambda X,Y,a,q:put_(O,B[453][q.integers(6)],X,Y+20,q.uniform(.75,1.15),.5),(56,92),3)
+    def rib_(X,Y,a,q):
+        s=B[445][2*q.integers(3)]
+        # each one leans in over the hollow
+        if cos(a)>0:s=s[:,::-1]
+        put_(O,s,X,Y+16,q.uniform(.95,1.3)*(.8 if sin(a)>.5 else 1),.68)
+    ring(k,17,rib_,(6,26),11);ring(k,9,lambda X,Y,a,q:put_(O,B[406][q.integers(2)],X-cos(a)*70,Y-sin(a)*62,.72,.8),(0,10),6);return O
 if __name__=='__main__':
     # the room is painted twice: closed all round, and with the passage. The passage is kept as a strip that is laid
     # over the closed room (turned to face any side), so one picture serves every doorway.

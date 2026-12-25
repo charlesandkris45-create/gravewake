@@ -33,3 +33,6 @@ if 'boss' in sys.argv:
 if 'relics' in sys.argv:
     R=[('ledger',100),('bell',101),('hammer',102),('lantern',103),('shard',104),('slab',105)]
     J=[(pose(fl=v),0,28,k,240,300,92,3) for n,k in R for v in(.1,.7)];T=[(n,i,0) for n,k in R for i in(0,1)];sheet(J,T,240,300,900,1.15,'relics',88)
+if 'relics2' in sys.argv:
+    R=[('spear',406),('iron',407),('traps',408)]
+    J=[(pose(fl=v),0,28,k,240,340,92,3) for n,k in R for v in(.1,.7)];T=[(n,i,0) for n,k in R for i in(0,1)];sheet(J,T,240,340,900,1.15,'relics2',88)
