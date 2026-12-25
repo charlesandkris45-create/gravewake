@@ -201,7 +201,7 @@ const maxHp=()=>Math.round((C.hp+p.lv*10+(eq(1)?.v||0)*4+(eq(2)?.v||0)*3+(eq(6)?
 const power=()=>(10+p.lv*2+(eq(0)?.v||0)*1.5+(eq(5)?.v||0)*.5)*dmgMul(p.eq);
 const leg=i=>p.eq.some(e=>e&&e.leg===i&&e.cl==cls);
 function screen(h){run=0;joy=null;keys={};const m=$('menu');m.className='screen';m.style.display='block';m.innerHTML=h;m.scrollTop=0;return(t,f,off)=>{const b=document.createElement('button');b.innerHTML=t;b.onclick=f;if(off){b.disabled=true;b.style.opacity=.45}m.append(b)}}
-const BUILD='46 (APK 39)';
+const BUILD='47 (APK 40)';
 let pick=null;
 const SPOT={Sorcerer:{box:[160,330,270,355],x:322,y:592,tip:305},Barbarian:{box:[430,195,260,340],x:570,y:460,tip:178},Necromancer:{box:[870,135,265,400],x:1002,y:460,tip:122},Paladin:{box:[1150,320,190,365],x:1243,y:592,tip:302}};
 function menu(){screen('');const m=$('menu');m.className='screen camp';let last;try{last=localStorage.getItem('gw_last')}catch(e){}
@@ -3815,4 +3815,16 @@ q.seen=t;if(v>q.last+.15||v>q.max)q.max=v;q.last=v;if(bad==2)continue;const n=Ma
 document.head.insertAdjacentHTML('beforeend',`<style>#roll,#tpBtn{border:2px solid var(--gold)!important;background:#0a0810!important;box-shadow:0 2px 6px #000a}#roll{overflow:hidden}#roll img,#tpBtn img{position:absolute;inset:0;width:100%!important;height:100%!important;border-radius:50%;object-fit:cover;image-rendering:auto;pointer-events:none}#roll i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#0000 calc(var(--k)*1turn),#000b 0)}#tpBtn span{z-index:1}#tpBtn.hot{box-shadow:0 0 14px 3px #ffb83a}</style>`);
 rollBtn.innerHTML=`<img src="${BTNPIC.dodge}" alt=""><i style="--k:1"></i><span></span>`;rollPic=()=>{rollBtn.cl=cls};tpBtn.innerHTML=`<img src="${BTNPIC.portal}" alt=""><span></span>`;
 {const h0=hud;let mx=1;hud=function(){h0();const c=Math.max(0,p?.rollCd||0);if(!c)mx=0;else if(c>mx)mx=c;rollBtn.style.opacity=1;rollBtn.children[1].style.setProperty('--k',c?(1-c/mx).toFixed(2):1)}}
+/* ---- three longer curses, and only a few that can lay them. Spiders poison now and then; elites and the great ones do the rest.
+   [effect, chance for a blow that lands]. After one wears off he is safe from it for a while ---- */
+const DEB={poison:{d:7,c:'#8cff4a',n:'Poisoned'},broken:{d:8,c:'#ffb060',n:'Armor broken'},weak:{d:8,c:'#c89aff',n:'Weakened'}},DEBSAFE=12,DEBBY=e=>e.type=='crawler'&&!e.sum?['poison',e.elite?.4:.1]:e.elite?['walker','scrapper'].includes(e.type)?['broken',.4]:['weak',.4]:({brood:['poison',.6],bile:['poison',.6],captain:['broken',.6],varkhul:['broken',.6],herald:['weak',.6],morveth:['weak',.6],waker:e.wph==2?['weak',.6]:e.wph==3?['broken',.6]:null})[e.type]||null;
+function debuff(k){const T=p.deb||(p.deb={}),q=T[k]||(T[k]={t:0,safe:0});if(q.t>0||q.safe>0)return false;q.t=DEB[k].d;q.safe=DEBSAFE;fx.push({x:p.x,y:p.y-78,txt:DEB[k].n,c:DEB[k].c,t:1.1});anim('shock',{x:p.x,y:p.y+8,r:60,c:DEB[k].c,d:.4});return true}
+const debOn=k=>!inTown&&p?.deb?.[k]?.t>0,HISARMOR=()=>(eq(1)?.v||0)+Math.round((eq(7)?.v||0)*.4)+mod('armor')+(p.buff>0?40:0);
+{const s0=SOAK;SOAK=function(v){const w=WHO,e=w?.e||w?.by,D0=e&&wave>2&&!(p.soak>0)&&!ANGEL?DEBBY(e):null;if(debOn('broken')){const A=HISARMOR();v*=Math.max(1.12,(60+A)/(60+A*.5))}v=s0(v);
+/* standing in a pool is not a blow: only poison gets in that way */if(D0&&(w.pool?D0[0]=='poison':Math.random()<D0[1]))debuff(D0[0]);return v}}
+{const d0=dmgMul;dmgMul=function(E){return d0(E)*(debOn('weak')?.75:1)}}
+{const u0=update;update=function(dt){u0(dt);if(!p)return;if(inTown||p.dying>0||p.hp<=0){p.deb=null;return}if(!run||!p.deb)return;for(const k in p.deb){const q=p.deb[k];if(q.t>0)q.t-=dt;else if(q.safe>0)q.safe-=dt}
+/* poison: about an eighth of his life in all, less with magic resist, and it never lands the last blow */const q=p.deb.poison;if(q?.t>0&&!HEAVEN){q.k=(q.k||0)-dt;if(q.k<=0){q.k=.5;const d=Math.min(maxHp()*.009*RESF(),p.hp-1);if(d>0){p.hp-=d;fx.push({x:p.x+Math.random()*16-8,y:p.y-60,txt:Math.max(1,Math.round(d)),c:'#8cff4a',t:.5})}burst({x:p.x,y:p.y-26},'#8cff4a',2,60)}}}}
+{const s0=start;start=function(n){s0(n);if(p)p.deb=null}}
+FXS.splice(FXS.length-1,0,['poison','Poisoned',()=>p.deb?.poison?.t,FXG('<path d="M16 5c5 7 8 10 8 14a8 8 0 01-16 0c0-4 3-7 8-14z"/><path d="M13 18h.1M19 18h.1M13.500 23h5"/>','#2c5a16'),1],['broken','Armor broken',()=>p.deb?.broken?.t,FXG('<path d="M7 7l9-2 9 2v8c0 6-4 10-9 12-5-2-9-6-9-12zM17 5l-4 8 6 4-4 10"/>','#7a4018'),1],['weak','Weakened',()=>p.deb?.weak?.t,FXG('<path d="M10 5v12M10 17l-3 0M10 17h3M10 17v5M22 8v16M17.500 19.500L22 24l4.500-4.500"/>','#4a2a74'),1]);
 </script></body></html>
