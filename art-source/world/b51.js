@@ -40,22 +40,24 @@ front:['n_fac',11],door:['n_pst','n_pst',1],bar:['n_fe0',1.2],exitWave:59,exit:[
 
 /* ---- which town is home. Everything in it is swapped over at once ---- */
 const isNorth=()=>!!p?.north&&A2.ok;let TNOW=0;
-const N_TF=[['brynja',430,790,1],['sigge',968,650,1],['hask',1500,770,1],['runa',1508,480,1],['eyvind',1336,424,1],['inga',1080,740],['man',660,935,1],['dog',1130,800],['dog',720,820]].map(([k,X,Y,post],i)=>({k,who:k=='man'?'joss':k=='dog'?undefined:k,x:X,y:Y,hx:X,hy:Y,post,a:1.57,t:1+i*1.3,ph:i,mode:'idle',i:30+i}));
-const N_SPOTS=[[470,452,'Open the Stash',()=>stash()],[860,748,'Rest at the fire and switch character',()=>{save();heroes()}],[757,572,'Use the waypoint',()=>wpMenu()]],N_NPC=[[470,410],[860,650],[757,540]];
+const N_TF=[['brynja',430,790,1],['sigge',866,552,1],['hask',1500,770,1],['runa',1508,480,1],['eyvind',1336,424,1],['inga',1080,740],['man',660,935,1],['dog',1130,800],['dog',720,820]].map(([k,X,Y,post],i)=>({k,who:k=='man'?'joss':k=='dog'?undefined:k,x:X,y:Y,hx:X,hy:Y,post,a:1.57,t:1+i*1.3,ph:i,mode:'idle',i:30+i}));
+const N_SPOTS=[[470,452,'Open the Stash',()=>stash()],[757,624,'Rest at the fire and switch character',()=>{save();heroes()}],[985,688,'Use the waypoint',()=>wpMenu()]],N_NPC=[[470,410],[757,530],[985,654]];
 const N_WALK=N_TF.filter(f=>f.who).map(f=>{const s=[f.x,f.y+24,'Talk to ',()=>qTalk(f.who),f.who],n=[f.x,f.y-45];N_SPOTS.push(s);N_NPC.push(n);return[f,s,n]});
 const T0={S:[...SPOTS],N:[...NPC],W:[...WALK],B:[...BLOCK],K:[...FOLK],T:[...TF]},T1={S:N_SPOTS,N:N_NPC,K:[],T:N_TF,
 W:[[230,440],[560,428],[720,474],[1000,474],[1040,345],[1336,345],[1346,130],[1438,130],[1448,365],[1548,392],[1720,560],[1900,600],[1900,740],[1690,765],[1580,835],[1480,860],[1330,815],[1200,850],[1110,880],[1100,1006],[640,1006],[590,905],[520,850],[410,800],[300,775],[190,760],[60,725],[60,600],[205,500]],
-B:[[160,490,500,745],[460,560,560,662],[220,200,575,424],[772,300,948,468],[632,520,676,560],[838,520,886,560],[782,612,938,706],[1412,600,1668,738],[1550,340,1732,522],[1722,300,2048,530],[1080,415,1226,462],[1700,560,1848,656],[1655,680,1756,756],[728,915,906,1012],[1210,300,1320,358],[1476,300,1590,358],[445,405,500,432]]};
-const RIBS=[['rib0',596,512],['rib2',628,872],['rib1',1262,560],['rib3',1352,776]];for(const[k,X,Y]of RIBS)T1.B.push([X-38,Y-22,X+38,Y+8]);
+B:[[160,490,500,745],[460,560,560,662],[220,200,575,424],[772,300,948,468],[860,632,904,674],[1066,632,1114,674],[679,500,835,594],[1412,600,1668,738],[1550,340,1732,522],[1722,300,2048,530],[1080,415,1226,462],[1700,560,1848,656],[1655,680,1756,756],[728,915,906,1012],[1210,300,1320,358],[1476,300,1590,358],[445,405,500,432]]};
+const RIBS=[['rib0',596,512],['rib2',572,868],['rib1',1262,560],['rib3',1352,776]];for(const[k,X,Y]of RIBS)T1.B.push([X-38,Y-22,X+38,Y+8]);
 function setTown(n){n=n&&A2.ok?1:0;if(n==TNOW)return;tpDrop();const A=n?T0:T1,B=n?T1:T0,put=(a,b)=>a.splice(0,a.length,...b);A.S=[...SPOTS];A.N=[...NPC];A.T=TF.filter(f=>f!=TOB);put(SPOTS,B.S);put(NPC,B.N);put(WALK,B.W);put(BLOCK,B.B);put(FOLK,B.K);put(TF,B.T);TNOW=n;if(!walkable2(tpos))tpos={x:757,y:602}}
+/* you always come home beside the waypoint, and in Stillbone it lies somewhere else */
+const homeAt=()=>{if(TNOW&&Math.abs(tpos.x-757)<4&&Math.abs(tpos.y-602)<6)tpos={x:985,y:726}};
 const walkable2=o=>{const w=inTown;inTown=true;try{return walkable(o.x,o.y)}finally{inTown=w}};
 const townPic=()=>TNOW?A2.town:TOWN;
-{const t0=town;town=function(n){if(p&&!TRIAL)setTown(p.north);t0(n)};const l0=tpLeave;tpLeave=function(){if(p)setTown(TRIAL&&wave>=49?1:p.north);l0()}}
+{const t0=town;town=function(n){if(p&&!TRIAL)setTown(p.north);homeAt();t0(n)};const l0=tpLeave;tpLeave=function(){if(p)setTown(TRIAL&&wave>=49?1:p.north);l0()}}
 {const a0=arrive;arrive=function(w,how){if(p){p.north=w>=49?1:0;if(p.north)p.still=1}a0(w,how)};const g0=goZone;goZone=function(w,how){if(w>=49&&!A2.ok)return a2Need(()=>goZone(w,how));return g0(w,how)};const e0=enter;enter=function(w,test){if(!test&&w>=49&&!A2.ok)return a2Need(()=>enter(w,test));return e0(w,test)}}
-{const s0=start;start=function(n){s0(n);if(!p)return;if((p.tale?.b?.[48]||p.tale?.p?.last)&&(p.best||0)<48)p.best=48;if(p.north&&!A2.ok){setTown(0);a2Need(()=>{setTown(p.north);if(inTown){p.x=757;p.y=602;p.gx=null}})}else setTown(p.north);if(northOpen()||p.tale?.b?.[45])setTimeout(()=>a2Load(),2500)}}
+{const s0=start;start=function(n){s0(n);if(!p)return;if((p.tale?.b?.[48]||p.tale?.p?.last)&&(p.best||0)<48)p.best=48;if(p.north&&!A2.ok){setTown(0);a2Need(()=>{setTown(p.north);if(inTown){tpos={x:757,y:602};homeAt();p.x=tpos.x;p.y=tpos.y;p.gx=null}})}else setTown(p.north);if(northOpen()||p.tale?.b?.[45])setTimeout(()=>a2Load(),2500)}}
 {const h0=hereBack;hereBack=function(h){let N=h.w>=49;try{N=N||!!JSON.parse(localStorage.getItem(h.k)).p.north}catch(e){}if(N&&!A2.ok){a2Need(()=>{try{h0(h)}catch(e){oops(e);BACKTO=null;title()}});return true}return h0(h)}}
 /* between the towns */
-function ride(n){const m=$('menu');wpShut();m.style.display='none';a2Need(()=>fade(()=>{tpDrop();for(const k of[...LIVE.keys()])dropZone(k);p.north=n;if(n)p.still=1;setTown(n);tpos=n?{x:760,y:890}:{x:1120,y:600};reset0();town(n?'Stillbone. Mind the bones.':'Hollowmere. It smells of rain.');save()}))}
+function ride(n){const m=$('menu');wpShut();m.style.display='none';a2Need(()=>fade(()=>{tpDrop();for(const k of[...LIVE.keys()])dropZone(k);p.north=n;if(n)p.still=1;setTown(n);tpos=n?{x:760,y:890}:{x:757,y:640};reset0();town(n?'Stillbone. Mind the bones.':'Hollowmere. It smells of rain.');save()}))}
 let hush=0;Object.defineProperty(SHOPS,'joss',{get:()=>hush?undefined:TNOW?()=>ride(0):northOpen()?()=>ride(1):undefined});Object.defineProperty(SHOPN,'joss',{get:()=>TNOW?'Ride back to Hollowmere':'Ride north to Stillbone'});
 /* he talks before he drives */
 {const q0=qTalk;qTalk=function(w){const go=w=='joss'&&!qFor(w)&&SHOPS.joss;if(!go)return q0(w);hush=1;try{q0(w)}finally{hush=0}const t=$('menu').querySelector('.t');if(t){const b=document.createElement('button');b.innerHTML='<b>'+SHOPN.joss+'</b>';b.onclick=go;t.prepend(b)}}}
@@ -70,10 +72,11 @@ Object.assign(CHAT,{brynja:['Iron does not freeze. It just stops forgiving you.'
 {const f0=folkFig;folkFig=folkDraw=function(f){if(!TNOW||!FG.norse[f.k+'_idle'])return f0(f);if(!townSees(f.x,f.y-40,90))return;const a=FG.folk,b=FGI.folk;FG.folk=FG.norse;FGI.folk=FGI.norse;x.save();x.translate(f.x,f.y);x.scale(.77,.77);x.translate(-f.x,-f.y);try{f0(f)}finally{x.restore();FG.folk=a;FGI.folk=b}}}
 const snowFall=(n,wind,al=1)=>{const t=performance.now(),k=Math.max(.6,Math.min(1,innerHeight/520)),W=innerWidth/k+80,H=innerHeight/k+80,m=(v,q)=>((v%q)+q)%q;x.save();for(let i=0;i<n;i++){const d=.5+(i%5)/5,s=1+(i%3),X=m(i*397.3+t*.02*wind*d+Math.sin(t/1300+i)*20-p.x*d*.25,W)-W/2,Y=m(i*211.7+t*(.035+.03*d)-p.y*d*.25,H)-H/2;x.globalAlpha=al*(.25+.12*(i%4));x.fillStyle='#eaf2ff';if(wind>5)x.fillRect(p.x+X,p.y+Y,s*3.4,Math.max(1,s*.7));else x.fillRect(p.x+X,p.y+Y,s,s)}x.restore()};
 const ribDraw=front=>{for(const[k,X,Y]of RIBS){if((Y>p.y+4)!=front||!townSees(X,Y-200,260))continue;const r=A2.R[k],l=X-r[4],T=Y-r[5],in_=front&&p.x>l-14&&p.x<l+r[2]+14&&p.y>T+30;if(!front||1){x.save();x.globalAlpha=in_?.5:1;x.drawImage(A2.ribs,r[0],r[1],r[2],r[3],l,T,r[2],r[3]);x.restore()}}};
-{const f0=townFx;townFx=function(){if(!TNOW)return f0();const t=performance.now();wpSign(757,546);fnd('chest',472,428,.8);
+{const f0=townFx;townFx=function(){if(!TNOW)return f0();const t=performance.now();wpSign(985,660);fnd('chest',472,428,.8);
 A2.F.forEach(([X,Y,k,r],i)=>{if(townSees(X,Y,r))glowAt(X,Y,r*.8,'#ff9a3a',k*(.17+.03*Math.sin(t/190+i*2)+.02*Math.sin(t/71+i)))});
-if(townSees(860,650,160)){flame(x,846,664,17);flame(x,876,668,15);flame(x,860,654,21);for(let i=0;i<9;i++){const u=(t/3100+i/9)%1;x.globalAlpha=(1-u)*.8;x.fillStyle=i%3?'#ff9a4a':'#ffe0a0';x.fillRect(860+Math.sin(i*4+t/600)*(8+u*26),640-u*130,2,2)}x.globalAlpha=1}
-if(p.y<420&&p.x>1200)sayAt('The road north',1392,372);if(HOLD)drawTP(TPT[0],TPT[1]);ribDraw(false)};
+if(townSees(757,538,160)){flame(x,743,552,17);flame(x,773,556,15);flame(x,757,542,21);for(let i=0;i<9;i++){const u=(t/3100+i/9)%1;x.globalAlpha=(1-u)*.8;x.fillStyle=i%3?'#ff9a4a':'#ffe0a0';x.fillRect(757+Math.sin(i*4+t/600)*(8+u*26),528-u*130,2,2)}x.globalAlpha=1}
+if(townSees(1392,340,120)){const u=(t/1400)%1;for(let i=0;i<3;i++){const v=(u+i/3)%1,Y=430-v*230;x.globalAlpha=Math.sin(v*3.14)*.75;x.strokeStyle='#ffd98a';x.lineWidth=5;x.lineCap='round';x.beginPath();x.moveTo(1376,Y+11);x.lineTo(1392,Y);x.lineTo(1408,Y+11);x.stroke()}x.globalAlpha=1;sayAt('North to the Winterwood',1392,452)}
+if(townSees(800,980,60))sayAt('Joss drives you south to Hollowmere',806,1012);if(HOLD)drawTP(TPT[0],TPT[1]);ribDraw(false)};
 const g0=folk;folk=function(front){g0(front);if(TNOW&&front){ribDraw(true);snowFall(90,1,.9)}}}
 {const u0=update;update=function(dt){const n=TNOW;u0(dt);if(n&&p&&inTown&&run&&!moving&&p.y<172&&p.x>1330&&p.x<1450)goZone(49)}}
 

@@ -82,6 +82,7 @@ if os.environ.get('K9'):
     P_=os.environ['HUT']+'/';w_=Image.open(P_+'wall.png');g_=Image.open(P_+'gate.png');c=Image.new('RGBA',(352,150));w_=w_.resize((78,80),Image.LANCZOS)
     for X in(0,56,232,284):c.paste(w_,(X-6 if X<100 else X,58),w_)
     g_=g_.resize((222,131),Image.LANCZOS);c.paste(g_,(65,16),g_);c=np.array(c);c[...,3]=(c[...,3]>120)*255;c[...,:3]=(c[...,:3]*.86).astype(np.uint8);O['n_gfr']=Image.fromarray(c)
+    g_=np.array(Image.open(P_+'gate.png').resize((222,131),Image.LANCZOS));g_[...,3]=(g_[...,3]>120)*255;g_[...,:3]=(g_[...,:3]*.86).astype(np.uint8);O['n_gat']=Image.fromarray(g_)
 W=1024;L=sorted(O,key=lambda k:-O[k].height);X=Y=H=0;pl={}
 for k in L:
     w,h=O[k].size

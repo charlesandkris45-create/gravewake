@@ -23,7 +23,7 @@ if(k=='maw'){glowAt(c,c,240,'#7a1f52',.2+.12*Math.sin(t/900));for(let i=0;i<8;i+
 if(k=='bile')for(let i=0;i<18;i++){const n=(t/(1900+i%4*500)+i*.37),u=n%1,[X,Y]=at(i*2.4,.15+(i*37%70)/100);if(!near2(X,Y))continue;const r=2+u*8;if(u<.88){x.globalAlpha=.9;x.drawImage(BUBBLE,X-r,Y-r*.85,r*2,r*1.7)}else{x.globalAlpha=(1-u)*5;x.strokeStyle='#7c8040';x.lineWidth=1.5;x.beginPath();x.ellipse(X,Y,r+4,(r+4)*.6,0,0,7);x.stroke()}}
 x.restore();x.globalAlpha=1;
 for(const a of[.5,2.64,3.6,5.82]){const[X,Y]=at(a,1,2);if(!near2(X,Y))continue;glowAt(X,Y-30,110,k=='morveth'?'#6ab4e8':'#ff8a3a',.34);fnd('bowl',X,Y+16,1);flame(x,X,Y-30,13,k=='morveth')}
-const d=TI.door;if(d.width&&!FL)x.drawImage(d,c-58,0,116,100);if(open&&!FL){x.fillStyle='#000';x.fillRect(c-27,34,54,62);glowAt(c,70,80,'#ffd060',.55)}}}
+wayOut(c)}}
 /* the mark in the last room: a horned head in a star, cut into the stone and burning from below */
 {const r0=runeLines;let big=null;runeLines=function(k){if(k!='ru0')return r0(k);if(big)return big;const N=440,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d',{willReadFrequently:true}),P=[];g.lineCap='round';g.lineJoin='round';
 const L=(w,...q)=>P.push([w,q]),st=[0,1,2,3,4].map(i=>{const a=Math.PI/2+i*1.2566;return[Math.cos(a)*200,Math.sin(a)*200]});for(let i=0;i<5;i++)L(4,st[i],st[(i+2)%5]);

@@ -201,7 +201,7 @@ const maxHp=()=>Math.round((C.hp+p.lv*10+(eq(1)?.v||0)*4+(eq(2)?.v||0)*3+(eq(6)?
 const power=()=>(10+p.lv*2+(eq(0)?.v||0)*1.5+(eq(5)?.v||0)*.5)*dmgMul(p.eq);
 const leg=i=>p.eq.some(e=>e&&e.leg===i&&e.cl==cls);
 function screen(h){run=0;joy=null;keys={};const m=$('menu');m.className='screen';m.style.display='block';m.innerHTML=h;m.scrollTop=0;return(t,f,off)=>{const b=document.createElement('button');b.innerHTML=t;b.onclick=f;if(off){b.disabled=true;b.style.opacity=.45}m.append(b)}}
-const BUILD='52 (APK 45)';
+const BUILD='53 (APK 46)';
 let pick=null;
 const SPOT={Sorcerer:{box:[160,330,270,355],x:322,y:592,tip:305},Barbarian:{box:[430,195,260,340],x:570,y:460,tip:178},Necromancer:{box:[870,135,265,400],x:1002,y:460,tip:122},Paladin:{box:[1150,320,190,365],x:1243,y:592,tip:302}};
 function menu(){screen('');const m=$('menu');m.className='screen camp';let last;try{last=localStorage.getItem('gw_last')}catch(e){}
@@ -326,9 +326,9 @@ const GREATS={10:'varkhul',19:'silith',28:'ignar',35:'morveth',42:'maw',48:'wake
 /* strength: place on the road, and the old wave (1 to 76) it is as strong as. Bosses are as hard as they always were */
 const POWER=[[1,1],[5,5],[10,15],[14,22],[19,30],[24,38],[28,45],[35,60],[42,75],[48,76]];
 const lvOf=w=>{if(w>=48)return 76+(w-48)*1.5;for(let i=1;i<POWER.length;i++){const[a,x0]=POWER[i-1],[b,x1]=POWER[i];if(w<=b)return Math.round(x0+(x1-x0)*(w-a)/(b-a))}return w};
-const fin=()=>practice?wave==76:wave==48||wave==60||wave==60||wave==60||wave==60||wave==60||wave==60||wave==60||wave==60||wave==60,bossKind=w=>GREATS[w]?2:MINIW[w]?1:0;
+const fin=()=>practice?wave==76:wave==48||wave==60||wave==60||wave==60||wave==60||wave==60||wave==60||wave==60||wave==60||wave==60||wave==60||wave==60||wave==60||wave==60||wave==60,bossKind=w=>GREATS[w]?2:MINIW[w]?1:0;
 /* fewer places, so each kill is worth more: the hero is as strong at every boss as before */
-const worth=e=>practice||FL||e.b==2||wave>42?1:e.b?1.6:Math.max(1,lvOf(wave+1)-lvOf(wave));
+const worth=e=>practice||FL||e.b==2?1:e.b?wave>42?1:1.6:4/3*(wave>42?1:Math.max(1,lvOf(wave+1)-lvOf(wave)));
 const actOf=w=>Math.floor(((practice?w:lvOf(w))-1)/15)%5,level=()=>practice?(wave%15&&!fin()?5:15):lvOf(wave),late=n=>1+Math.max(0,n-15)/60; /* late: extra monster damage after wave 15, double at wave 75 */
 function foe(type,b,X,Y){const[hm,v,dm,ht,fly]=KIND[type],n=level(),h=(45+n*13)*[1,13,38][b]*hm;return{type,x:X,y:Y,hp:h,max:h,s:[16,32,50][b],ht,fly,v:v*(.92+R()*.16),dmg:(5.8+n*1.95)*late(n)*[1,2.3,3][b]*dm,b,frz:0,cur:0,cd:0,hurt:0,next:2,move:0,atk:0,inv:0,seed:R()*9}}
 let RM,open=false;
@@ -370,7 +370,7 @@ for(const[a,b]of round?[[.3,.09],[.7,.09],[.07,.5],[.93,.5],[.22,.85],[.78,.85]]
 for(const[a,b]of RM.pil){x.fillStyle='#0007';x.beginPath();x.ellipse(a+38,b+66,48,16,0,0,7);x.fill();const i=TI.pillar;if(i.width){const ph=92*i.height/i.width;x.drawImage(i,a-11,b+76-ph,92,ph)}}
 const d=TI.door,dy=round?26:0;if(d.width&&!FL)x.drawImage(d,w/2-58,dy,116,100);if(open&&!FL){x.fillStyle='#000';x.fillRect(w/2-27,dy+34,54,62);x.strokeStyle='#d9a441';x.lineWidth=4;x.strokeRect(w/2-27,dy+34,54,62);glow(w/2,dy+70,60,'#ffd060')}}
 /* monsters on a walking map, by wave. Raise 115 for more */
-const CROWD=w=>1.15*(50+(115-50)*Math.min(1,(w-1)/17));
+const CROWD=w=>.8625*(50+(115-50)*Math.min(1,(w-1)/17));
 function spawn(){enterRoom();const m=fin()?15:(wave-1)%15+1,act=RM.act,boss=practice?(m==15?2:m%5==0?1:0):bossKind(wave),pool=['walker','scrapper','cimp','crawler','stalker'].slice(0,Math.max(2,Math.min(5,(lvOf(wave)+3)>>1)));
 const lead=LEAD(),n=boss==2?1:RM.grid?Math.round(CROWD(lvOf(wave))*(boss?.8:1)):boss?9:Math.round((6+Math.min(wave,18))*1.6);
 for(let i=0;i<n;i++){const b=i?0:boss,e=foe(b?lead:pool[R()*pool.length|0],b,b?RM.w/2:RM.w*(.18+R()*.64),b?RM.h*.3:RM.h*(.18+R()*.42));if(RM.grid)Object.assign(e,b&&!i?RM.exitRoom:spotIn(380));fix(e,e.s);en.push(e)}
@@ -545,7 +545,7 @@ if(e.b<2){const bw=e.b?90:e.s*2;const u=Math.max(0,e.hp/e.max);if(barOn(e,u)){x.
 for(const b of eb)boltArt(b)}
 function bossUi(w,h){const b=en.find(e=>e.b==2);if(en.some(e=>e.dark>0)){const g=x.createRadialGradient(w/2,h/2,60,w/2,h/2,Math.max(w,h)*.6);g.addColorStop(0,'#0000');g.addColorStop(1,'#000e');x.fillStyle=g;x.fillRect(0,0,w,h)}
 if(!b)return;const bw=Math.max(150,Math.min(420,w*.46,w-2*($('hud').offsetLeft+$('hud').offsetWidth+14))),X=w/2-bw/2,Y=64;x.fillStyle='#000b';x.fillRect(X-2,Y-2,bw+4,14);x.fillStyle='#a8323a';x.fillRect(X,Y,bw*Math.max(0,b.hp/b.max),10);x.fillStyle='#f3e8cc';x.font="18px 'Grenze Gotisch',serif";x.textAlign='center';if(!(msgT>0&&msg==NAMES[b.type]))x.fillText(NAMES[b.type],w/2,Y+30)}
-function testMenu(){const add=shop('Test a boss','Practice fight. Nothing is earned or lost.','gate',()=>gate());[...MINIS,...BIGS].forEach(n=>{const big=BIGS.indexOf(n),mi=MINIS.indexOf(n);add((big<0?'Mini boss: ':'Boss: ')+NAMES[n],()=>{const w=big>=0?big*15+15:[5,10,20,25,35][mi];enter(w,true)})});add('Act Two boss: '+NAMES.hroth,()=>a2Need(()=>{TESTB='hroth';try{enter(76,true)}finally{TESTB=''}}));add('Act Two boss: '+NAMES.hroth,()=>a2Need(()=>{TESTB='hroth';try{enter(76,true)}finally{TESTB=''}}));add('Act Two boss: '+NAMES.hroth,()=>a2Need(()=>{TESTB='hroth';try{enter(76,true)}finally{TESTB=''}}));add('Act Two boss: '+NAMES.hroth,()=>a2Need(()=>{TESTB='hroth';try{enter(76,true)}finally{TESTB=''}}));add('Act Two boss: '+NAMES.hroth,()=>a2Need(()=>{TESTB='hroth';try{enter(76,true)}finally{TESTB=''}}));add('Act Two boss: '+NAMES.hroth,()=>a2Need(()=>{TESTB='hroth';try{enter(76,true)}finally{TESTB=''}}));add('Act Two boss: '+NAMES.hroth,()=>a2Need(()=>{TESTB='hroth';try{enter(76,true)}finally{TESTB=''}}));add('Act Two boss: '+NAMES.hroth,()=>a2Need(()=>{TESTB='hroth';try{enter(76,true)}finally{TESTB=''}}));add('Act Two boss: '+NAMES.hroth,()=>a2Need(()=>{TESTB='hroth';try{enter(76,true)}finally{TESTB=''}}));add('Act One boss: '+NAMES.sexton,()=>{TESTB='sexton';try{enter(76,true)}finally{TESTB=''}});add('The Gravewaker (saved for the last act)',()=>{TESTB='';enter(76,true)})}
+function testMenu(){const add=shop('Test a boss','Practice fight. Nothing is earned or lost.','gate',()=>gate());[...MINIS,...BIGS].forEach(n=>{const big=BIGS.indexOf(n),mi=MINIS.indexOf(n);add((big<0?'Mini boss: ':'Boss: ')+NAMES[n],()=>{const w=big>=0?big*15+15:[5,10,20,25,35][mi];enter(w,true)})});add('Act Two boss: '+NAMES.hroth,()=>a2Need(()=>{TESTB='hroth';try{enter(76,true)}finally{TESTB=''}}));add('Act Two boss: '+NAMES.hroth,()=>a2Need(()=>{TESTB='hroth';try{enter(76,true)}finally{TESTB=''}}));add('Act Two boss: '+NAMES.hroth,()=>a2Need(()=>{TESTB='hroth';try{enter(76,true)}finally{TESTB=''}}));add('Act Two boss: '+NAMES.hroth,()=>a2Need(()=>{TESTB='hroth';try{enter(76,true)}finally{TESTB=''}}));add('Act Two boss: '+NAMES.hroth,()=>a2Need(()=>{TESTB='hroth';try{enter(76,true)}finally{TESTB=''}}));add('Act Two boss: '+NAMES.hroth,()=>a2Need(()=>{TESTB='hroth';try{enter(76,true)}finally{TESTB=''}}));add('Act Two boss: '+NAMES.hroth,()=>a2Need(()=>{TESTB='hroth';try{enter(76,true)}finally{TESTB=''}}));add('Act Two boss: '+NAMES.hroth,()=>a2Need(()=>{TESTB='hroth';try{enter(76,true)}finally{TESTB=''}}));add('Act Two boss: '+NAMES.hroth,()=>a2Need(()=>{TESTB='hroth';try{enter(76,true)}finally{TESTB=''}}));add('Act Two boss: '+NAMES.hroth,()=>a2Need(()=>{TESTB='hroth';try{enter(76,true)}finally{TESTB=''}}));add('Act Two boss: '+NAMES.hroth,()=>a2Need(()=>{TESTB='hroth';try{enter(76,true)}finally{TESTB=''}}));add('Act Two boss: '+NAMES.hroth,()=>a2Need(()=>{TESTB='hroth';try{enter(76,true)}finally{TESTB=''}}));add('Act Two boss: '+NAMES.hroth,()=>a2Need(()=>{TESTB='hroth';try{enter(76,true)}finally{TESTB=''}}));add('Act Two boss: '+NAMES.hroth,()=>a2Need(()=>{TESTB='hroth';try{enter(76,true)}finally{TESTB=''}}));add('Act One boss: '+NAMES.sexton,()=>{TESTB='sexton';try{enter(76,true)}finally{TESTB=''}});add('The Gravewaker (saved for the last act)',()=>{TESTB='';enter(76,true)})}
 function loot(){const t=performance.now();for(const i of drops){const pot=i.pot!=null,c=pot?(i.pot?'#4a8cff':'#ff4a58'):i.uniq?UCOL:i.set?'#4be37a':['#e8e8e8','#4f94ff','#ffd83d','#ff8a1a'][i.rar],r=pot?0:i.rar,ht=pot?56:[46,66,90,140][r],pulse=1+Math.sin(t/220+i.x)*.18,bob=Math.sin(t/350+i.y)*2.5;
 x.save();x.globalCompositeOperation='lighter';
 for(const[wd,al]of[[16,'30'],[8,'60'],[3,'c0']]){const g=x.createLinearGradient(0,i.y,0,i.y-ht);g.addColorStop(0,c+al);g.addColorStop(1,c+'00');x.fillStyle=g;const W2=wd*pulse*(r==3?1.4:1);x.fillRect(i.x-W2/2,i.y-ht,W2,ht)}
@@ -2473,7 +2473,7 @@ function work(Z,ms){if(Z.ready)return;const k=[RM,wave,RNG,AREA],t=performance.n
 const ready=w=>{const Z=LIVE.get(w)||makeZone(w);work(Z,1e9);return Z};
 function dropZone(w){const Z=LIVE.get(w);if(!Z)return;ZS.set(w,{hero:Z.hero,en:Z.en.filter(e=>e.hp>0),drops:Z.drops,corpses:[],finds:Z.RM.finds,seen:Z.RM.seen,total:Z.RM.total,q:Z.RM.qdone,boss:Z.RM.bossDone});if(TPR&&TPR.map===Z.RM&&!HOLD){if(!TPR.free)tpRefund();TPR=null}for(const q of LIVE.values()){if(q.RM.nb.n?.Z===Z)delete q.RM.nb.n;if(q.RM.nb.s?.Z===Z)delete q.RM.nb.s}LIVE.delete(w);const R0=Z.RM;setTimeout(()=>{if(R0!==RM&&!(HOLD&&HOLD.RM===R0)){for(const c of[R0.bg,R0.mini])if(c&&c.width)c.width=c.height=0}},400)}
 /* every frame: get the neighbours ready, nearest need first */
-let zoneAge=0,WTICK=0;function tend(dt){zoneAge+=dt;for(const[w,Z]of LIVE)if(Z.hero!=saveKey)LIVE.delete(w);if(inTown){if(!HOLD&&p.x>1000&&zoneAge>.6)work((TNOW?LIVE.get(49)||makeZone(49):(TNOW?LIVE.get(49)||makeZone(49):(TNOW?LIVE.get(49)||makeZone(49):(TNOW?LIVE.get(49)||makeZone(49):(TNOW?LIVE.get(49)||makeZone(49):(TNOW?LIVE.get(49)||makeZone(49):(TNOW?LIVE.get(49)||makeZone(49):(TNOW?LIVE.get(49)||makeZone(49):(TNOW?LIVE.get(49)||makeZone(49):LIVE.get(1)||makeZone(1)))))))))),6);return}if(!WORLD||zoneAge<.8)return;
+let zoneAge=0,WTICK=0;function tend(dt){zoneAge+=dt;for(const[w,Z]of LIVE)if(Z.hero!=saveKey)LIVE.delete(w);if(inTown){if(!HOLD&&p.x>1000&&zoneAge>.6)work((TNOW?LIVE.get(49)||makeZone(49):(TNOW?LIVE.get(49)||makeZone(49):(TNOW?LIVE.get(49)||makeZone(49):(TNOW?LIVE.get(49)||makeZone(49):(TNOW?LIVE.get(49)||makeZone(49):(TNOW?LIVE.get(49)||makeZone(49):(TNOW?LIVE.get(49)||makeZone(49):(TNOW?LIVE.get(49)||makeZone(49):(TNOW?LIVE.get(49)||makeZone(49):(TNOW?LIVE.get(49)||makeZone(49):(TNOW?LIVE.get(49)||makeZone(49):(TNOW?LIVE.get(49)||makeZone(49):(TNOW?LIVE.get(49)||makeZone(49):(TNOW?LIVE.get(49)||makeZone(49):LIVE.get(1)||makeZone(1))))))))))))))),6);return}if(!WORLD||zoneAge<.8)return;
 for(const w of[...LIVE.keys()])if(Math.abs(w-wave)>1)dropZone(w);
 const want=[];if(wave<LASTW&&wave!=48)want.push(wave+1);if(wave>1&&wave!=49)want.push(wave-1);if(RM.seamS&&p.y>RM.h-1500)want.reverse();
 for(const w of want){const Z=LIVE.get(w);if(!Z){makeZone(w);return}if(!Z.ready){const near2=w>wave?RM.seamN&&p.y<1500:RM.seamS&&p.y>RM.h-1500;const far=w>wave?(RM.seamN?p.y:1e9):(RM.seamS?RM.h-p.y:1e9);WTICK=(WTICK+1)%6;if(far<700)work(Z,11);else if(far<1500){if(WTICK%2==0)work(Z,5)}else if(WTICK%3==0)work(Z,3);return}}}
@@ -3854,7 +3854,7 @@ if(k=='maw'){glowAt(c,c,240,'#7a1f52',.2+.12*Math.sin(t/900));for(let i=0;i<8;i+
 if(k=='bile')for(let i=0;i<18;i++){const n=(t/(1900+i%4*500)+i*.37),u=n%1,[X,Y]=at(i*2.4,.15+(i*37%70)/100);if(!near2(X,Y))continue;const r=2+u*8;if(u<.88){x.globalAlpha=.9;x.drawImage(BUBBLE,X-r,Y-r*.85,r*2,r*1.7)}else{x.globalAlpha=(1-u)*5;x.strokeStyle='#7c8040';x.lineWidth=1.5;x.beginPath();x.ellipse(X,Y,r+4,(r+4)*.6,0,0,7);x.stroke()}}
 x.restore();x.globalAlpha=1;
 for(const a of[.5,2.64,3.6,5.82]){const[X,Y]=at(a,1,2);if(!near2(X,Y))continue;glowAt(X,Y-30,110,k=='morveth'?'#6ab4e8':'#ff8a3a',.34);fnd('bowl',X,Y+16,1);flame(x,X,Y-30,13,k=='morveth')}
-const d=TI.door;if(d.width&&!FL)x.drawImage(d,c-58,0,116,100);if(open&&!FL){x.fillStyle='#000';x.fillRect(c-27,34,54,62);glowAt(c,70,80,'#ffd060',.55)}}}
+wayOut(c)}}
 /* the mark in the last room: a horned head in a star, cut into the stone and burning from below */
 {const r0=runeLines;let big=null;runeLines=function(k){if(k!='ru0')return r0(k);if(big)return big;const N=440,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d',{willReadFrequently:true}),P=[];g.lineCap='round';g.lineJoin='round';
 const L=(w,...q)=>P.push([w,q]),st=[0,1,2,3,4].map(i=>{const a=Math.PI/2+i*1.2566;return[Math.cos(a)*200,Math.sin(a)*200]});for(let i=0;i<5;i++)L(4,st[i],st[(i+2)%5]);
@@ -3886,7 +3886,7 @@ wpMenu=function(){if(HOLD&&TRIAL){tpDrop();town('Test over.')}const here=!inTown
 const E=(par,tag,h,c,f)=>{const e=document.createElement(tag);e.innerHTML=h;if(c)e.className=c;if(f)e.onclick=f;par.append(e);return e};
 E(m,'button','\u2715','x',shut).setAttribute('aria-label','Close');E(m,'h1','Waypoints');E(m,'p',here?'Travel is free. This place stays as you leave it.':'Where to?');
 if(here||HOLD){const t=E(m,'div','','t');if(HOLD)E(t,'button','<b>Back to your fight</b>','',()=>{shut();tpReturn()});if(here)E(t,'button','<b>Town</b>','',()=>{wpShut();walkHome('Back in town.',[757,600])})}
-if(!here&&p.still){const t=E(m,'div','','t');E(t,'button','<b>'+(TNOW?'Hollowmere':'Stillbone')+'</b>','',()=>{shut();ride(TNOW?0:1)})}let g=null,last='';for(const w of WPW.filter(w=>w<49||northOpen())){const T=areaTitle(w),on=W.includes(w),first=T!=last;if(first){const known=WPW.some(v=>areaTitle(v)==T&&W.includes(v));E(m,'h2',known?T:'Unknown land');g=E(m,'div','','r');last=T}
+if(!here&&p.still){const t=E(m,'div','','t');E(t,'button','<b>'+(TNOW?'Hollowmere':'Stillbone')+'</b>','',()=>{shut();ride(TNOW?0:1)})}if(northOpen()){const t=E(m,'div','','ac'),L=[...m.children];for(const a of[1,2])E(t,'button','Act '+(a==1?'One':'Two'),wpAct==a?'on':'',()=>{wpAct=a;wpMenuAgain()})}let g=null,last='';for(const w of WPW.filter(w=>wpAct==2&&northOpen()?w>=49:w<49)){const T=areaTitle(w),on=W.includes(w),first=T!=last;if(first){const known=WPW.some(v=>areaTitle(v)==T&&W.includes(v));E(m,'h2',known?T:'Unknown land');g=E(m,'div','','r');last=T}
 const me=here&&w==wave&&WORLD,b=E(g,'button',`<b>${on?zoneN(w):'Not found'}</b><br><small>${me?'You are here':on&&bossWave(w)?NAMES[BOSSAT(w)]?.split(',')[0]||'':on&&first?'The way in':'&nbsp;'}</small>`,me?'on me':on?'on':'no',()=>{shut();if(!inTown||HOLD)tpDrop();goZone(w,'wp')});if(!on||me)b.disabled=true;if(me)requestAnimationFrame(()=>b.scrollIntoView({block:'nearest'}))}};
 const BOSSAT=w=>GREATS[w]||MINIW[w];
 /* anything else that opens or closes the menu puts the view back */
@@ -4132,22 +4132,24 @@ front:['n_fac',11],door:['n_pst','n_pst',1],bar:['n_fe0',1.2],exitWave:59,exit:[
 
 /* ---- which town is home. Everything in it is swapped over at once ---- */
 const isNorth=()=>!!p?.north&&A2.ok;let TNOW=0;
-const N_TF=[['brynja',430,790,1],['sigge',968,650,1],['hask',1500,770,1],['runa',1508,480,1],['eyvind',1336,424,1],['inga',1080,740],['man',660,935,1],['dog',1130,800],['dog',720,820]].map(([k,X,Y,post],i)=>({k,who:k=='man'?'joss':k=='dog'?undefined:k,x:X,y:Y,hx:X,hy:Y,post,a:1.57,t:1+i*1.3,ph:i,mode:'idle',i:30+i}));
-const N_SPOTS=[[470,452,'Open the Stash',()=>stash()],[860,748,'Rest at the fire and switch character',()=>{save();heroes()}],[757,572,'Use the waypoint',()=>wpMenu()]],N_NPC=[[470,410],[860,650],[757,540]];
+const N_TF=[['brynja',430,790,1],['sigge',866,552,1],['hask',1500,770,1],['runa',1508,480,1],['eyvind',1336,424,1],['inga',1080,740],['man',660,935,1],['dog',1130,800],['dog',720,820]].map(([k,X,Y,post],i)=>({k,who:k=='man'?'joss':k=='dog'?undefined:k,x:X,y:Y,hx:X,hy:Y,post,a:1.57,t:1+i*1.3,ph:i,mode:'idle',i:30+i}));
+const N_SPOTS=[[470,452,'Open the Stash',()=>stash()],[757,624,'Rest at the fire and switch character',()=>{save();heroes()}],[985,688,'Use the waypoint',()=>wpMenu()]],N_NPC=[[470,410],[757,530],[985,654]];
 const N_WALK=N_TF.filter(f=>f.who).map(f=>{const s=[f.x,f.y+24,'Talk to ',()=>qTalk(f.who),f.who],n=[f.x,f.y-45];N_SPOTS.push(s);N_NPC.push(n);return[f,s,n]});
 const T0={S:[...SPOTS],N:[...NPC],W:[...WALK],B:[...BLOCK],K:[...FOLK],T:[...TF]},T1={S:N_SPOTS,N:N_NPC,K:[],T:N_TF,
 W:[[230,440],[560,428],[720,474],[1000,474],[1040,345],[1336,345],[1346,130],[1438,130],[1448,365],[1548,392],[1720,560],[1900,600],[1900,740],[1690,765],[1580,835],[1480,860],[1330,815],[1200,850],[1110,880],[1100,1006],[640,1006],[590,905],[520,850],[410,800],[300,775],[190,760],[60,725],[60,600],[205,500]],
-B:[[160,490,500,745],[460,560,560,662],[220,200,575,424],[772,300,948,468],[632,520,676,560],[838,520,886,560],[782,612,938,706],[1412,600,1668,738],[1550,340,1732,522],[1722,300,2048,530],[1080,415,1226,462],[1700,560,1848,656],[1655,680,1756,756],[728,915,906,1012],[1210,300,1320,358],[1476,300,1590,358],[445,405,500,432]]};
-const RIBS=[['rib0',596,512],['rib2',628,872],['rib1',1262,560],['rib3',1352,776]];for(const[k,X,Y]of RIBS)T1.B.push([X-38,Y-22,X+38,Y+8]);
+B:[[160,490,500,745],[460,560,560,662],[220,200,575,424],[772,300,948,468],[860,632,904,674],[1066,632,1114,674],[679,500,835,594],[1412,600,1668,738],[1550,340,1732,522],[1722,300,2048,530],[1080,415,1226,462],[1700,560,1848,656],[1655,680,1756,756],[728,915,906,1012],[1210,300,1320,358],[1476,300,1590,358],[445,405,500,432]]};
+const RIBS=[['rib0',596,512],['rib2',572,868],['rib1',1262,560],['rib3',1352,776]];for(const[k,X,Y]of RIBS)T1.B.push([X-38,Y-22,X+38,Y+8]);
 function setTown(n){n=n&&A2.ok?1:0;if(n==TNOW)return;tpDrop();const A=n?T0:T1,B=n?T1:T0,put=(a,b)=>a.splice(0,a.length,...b);A.S=[...SPOTS];A.N=[...NPC];A.T=TF.filter(f=>f!=TOB);put(SPOTS,B.S);put(NPC,B.N);put(WALK,B.W);put(BLOCK,B.B);put(FOLK,B.K);put(TF,B.T);TNOW=n;if(!walkable2(tpos))tpos={x:757,y:602}}
+/* you always come home beside the waypoint, and in Stillbone it lies somewhere else */
+const homeAt=()=>{if(TNOW&&Math.abs(tpos.x-757)<4&&Math.abs(tpos.y-602)<6)tpos={x:985,y:726}};
 const walkable2=o=>{const w=inTown;inTown=true;try{return walkable(o.x,o.y)}finally{inTown=w}};
 const townPic=()=>TNOW?A2.town:TOWN;
-{const t0=town;town=function(n){if(p&&!TRIAL)setTown(p.north);t0(n)};const l0=tpLeave;tpLeave=function(){if(p)setTown(TRIAL&&wave>=49?1:p.north);l0()}}
+{const t0=town;town=function(n){if(p&&!TRIAL)setTown(p.north);homeAt();t0(n)};const l0=tpLeave;tpLeave=function(){if(p)setTown(TRIAL&&wave>=49?1:p.north);l0()}}
 {const a0=arrive;arrive=function(w,how){if(p){p.north=w>=49?1:0;if(p.north)p.still=1}a0(w,how)};const g0=goZone;goZone=function(w,how){if(w>=49&&!A2.ok)return a2Need(()=>goZone(w,how));return g0(w,how)};const e0=enter;enter=function(w,test){if(!test&&w>=49&&!A2.ok)return a2Need(()=>enter(w,test));return e0(w,test)}}
-{const s0=start;start=function(n){s0(n);if(!p)return;if((p.tale?.b?.[48]||p.tale?.p?.last)&&(p.best||0)<48)p.best=48;if(p.north&&!A2.ok){setTown(0);a2Need(()=>{setTown(p.north);if(inTown){p.x=757;p.y=602;p.gx=null}})}else setTown(p.north);if(northOpen()||p.tale?.b?.[45])setTimeout(()=>a2Load(),2500)}}
+{const s0=start;start=function(n){s0(n);if(!p)return;if((p.tale?.b?.[48]||p.tale?.p?.last)&&(p.best||0)<48)p.best=48;if(p.north&&!A2.ok){setTown(0);a2Need(()=>{setTown(p.north);if(inTown){tpos={x:757,y:602};homeAt();p.x=tpos.x;p.y=tpos.y;p.gx=null}})}else setTown(p.north);if(northOpen()||p.tale?.b?.[45])setTimeout(()=>a2Load(),2500)}}
 {const h0=hereBack;hereBack=function(h){let N=h.w>=49;try{N=N||!!JSON.parse(localStorage.getItem(h.k)).p.north}catch(e){}if(N&&!A2.ok){a2Need(()=>{try{h0(h)}catch(e){oops(e);BACKTO=null;title()}});return true}return h0(h)}}
 /* between the towns */
-function ride(n){const m=$('menu');wpShut();m.style.display='none';a2Need(()=>fade(()=>{tpDrop();for(const k of[...LIVE.keys()])dropZone(k);p.north=n;if(n)p.still=1;setTown(n);tpos=n?{x:760,y:890}:{x:1120,y:600};reset0();town(n?'Stillbone. Mind the bones.':'Hollowmere. It smells of rain.');save()}))}
+function ride(n){const m=$('menu');wpShut();m.style.display='none';a2Need(()=>fade(()=>{tpDrop();for(const k of[...LIVE.keys()])dropZone(k);p.north=n;if(n)p.still=1;setTown(n);tpos=n?{x:760,y:890}:{x:757,y:640};reset0();town(n?'Stillbone. Mind the bones.':'Hollowmere. It smells of rain.');save()}))}
 let hush=0;Object.defineProperty(SHOPS,'joss',{get:()=>hush?undefined:TNOW?()=>ride(0):northOpen()?()=>ride(1):undefined});Object.defineProperty(SHOPN,'joss',{get:()=>TNOW?'Ride back to Hollowmere':'Ride north to Stillbone'});
 /* he talks before he drives */
 {const q0=qTalk;qTalk=function(w){const go=w=='joss'&&!qFor(w)&&SHOPS.joss;if(!go)return q0(w);hush=1;try{q0(w)}finally{hush=0}const t=$('menu').querySelector('.t');if(t){const b=document.createElement('button');b.innerHTML='<b>'+SHOPN.joss+'</b>';b.onclick=go;t.prepend(b)}}}
@@ -4162,10 +4164,11 @@ Object.assign(CHAT,{brynja:['Iron does not freeze. It just stops forgiving you.'
 {const f0=folkFig;folkFig=folkDraw=function(f){if(!TNOW||!FG.norse[f.k+'_idle'])return f0(f);if(!townSees(f.x,f.y-40,90))return;const a=FG.folk,b=FGI.folk;FG.folk=FG.norse;FGI.folk=FGI.norse;x.save();x.translate(f.x,f.y);x.scale(.77,.77);x.translate(-f.x,-f.y);try{f0(f)}finally{x.restore();FG.folk=a;FGI.folk=b}}}
 const snowFall=(n,wind,al=1)=>{const t=performance.now(),k=Math.max(.6,Math.min(1,innerHeight/520)),W=innerWidth/k+80,H=innerHeight/k+80,m=(v,q)=>((v%q)+q)%q;x.save();for(let i=0;i<n;i++){const d=.5+(i%5)/5,s=1+(i%3),X=m(i*397.3+t*.02*wind*d+Math.sin(t/1300+i)*20-p.x*d*.25,W)-W/2,Y=m(i*211.7+t*(.035+.03*d)-p.y*d*.25,H)-H/2;x.globalAlpha=al*(.25+.12*(i%4));x.fillStyle='#eaf2ff';if(wind>5)x.fillRect(p.x+X,p.y+Y,s*3.4,Math.max(1,s*.7));else x.fillRect(p.x+X,p.y+Y,s,s)}x.restore()};
 const ribDraw=front=>{for(const[k,X,Y]of RIBS){if((Y>p.y+4)!=front||!townSees(X,Y-200,260))continue;const r=A2.R[k],l=X-r[4],T=Y-r[5],in_=front&&p.x>l-14&&p.x<l+r[2]+14&&p.y>T+30;if(!front||1){x.save();x.globalAlpha=in_?.5:1;x.drawImage(A2.ribs,r[0],r[1],r[2],r[3],l,T,r[2],r[3]);x.restore()}}};
-{const f0=townFx;townFx=function(){if(!TNOW)return f0();const t=performance.now();wpSign(757,546);fnd('chest',472,428,.8);
+{const f0=townFx;townFx=function(){if(!TNOW)return f0();const t=performance.now();wpSign(985,660);fnd('chest',472,428,.8);
 A2.F.forEach(([X,Y,k,r],i)=>{if(townSees(X,Y,r))glowAt(X,Y,r*.8,'#ff9a3a',k*(.17+.03*Math.sin(t/190+i*2)+.02*Math.sin(t/71+i)))});
-if(townSees(860,650,160)){flame(x,846,664,17);flame(x,876,668,15);flame(x,860,654,21);for(let i=0;i<9;i++){const u=(t/3100+i/9)%1;x.globalAlpha=(1-u)*.8;x.fillStyle=i%3?'#ff9a4a':'#ffe0a0';x.fillRect(860+Math.sin(i*4+t/600)*(8+u*26),640-u*130,2,2)}x.globalAlpha=1}
-if(p.y<420&&p.x>1200)sayAt('The road north',1392,372);if(HOLD)drawTP(TPT[0],TPT[1]);ribDraw(false)};
+if(townSees(757,538,160)){flame(x,743,552,17);flame(x,773,556,15);flame(x,757,542,21);for(let i=0;i<9;i++){const u=(t/3100+i/9)%1;x.globalAlpha=(1-u)*.8;x.fillStyle=i%3?'#ff9a4a':'#ffe0a0';x.fillRect(757+Math.sin(i*4+t/600)*(8+u*26),528-u*130,2,2)}x.globalAlpha=1}
+if(townSees(1392,340,120)){const u=(t/1400)%1;for(let i=0;i<3;i++){const v=(u+i/3)%1,Y=430-v*230;x.globalAlpha=Math.sin(v*3.14)*.75;x.strokeStyle='#ffd98a';x.lineWidth=5;x.lineCap='round';x.beginPath();x.moveTo(1376,Y+11);x.lineTo(1392,Y);x.lineTo(1408,Y+11);x.stroke()}x.globalAlpha=1;sayAt('North to the Winterwood',1392,452)}
+if(townSees(800,980,60))sayAt('Joss drives you south to Hollowmere',806,1012);if(HOLD)drawTP(TPT[0],TPT[1]);ribDraw(false)};
 const g0=folk;folk=function(front){g0(front);if(TNOW&&front){ribDraw(true);snowFall(90,1,.9)}}}
 {const u0=update;update=function(dt){const n=TNOW;u0(dt);if(n&&p&&inTown&&run&&!moving&&p.y<172&&p.x>1330&&p.x<1450)goZone(49)}}
 
@@ -4293,7 +4296,34 @@ let tmKeep=0;
 {const o0=optDraw;optDraw=function(){o0();const L=optBox.querySelector('.otabs');if(!L||!p||titleOn)return;const b=document.createElement('button');b.textContent='Test menu';b.style.color='#8fd8a0';b.onclick=()=>{optClose();tmOpen()};L.insertBefore(b,L.querySelector('.oreset'))}}
 T1.S.push([985,872,'Open the test menu',()=>tmOpen()]);T1.N.push([985,830]);T1.B.push([962,836,1008,856]);
 {const f0=townFx;townFx=function(){f0();if(!TNOW||!townSees(985,840,100))return;x.fillStyle='#0006';x.beginPath();x.ellipse(988,854,30,9,0,0,7);x.fill();spr(x,'n_sgn',954,786,1.05);if(Math.hypot(p.x-985,p.y-850)<120)sayAt('Test menu',985,776)}}
-/*BOOT*/hereBoot();
 
 /*B52END*/
+/*B53START*/
+/* =====================================================================
+   BUILD 53: fewer monsters worth more each, a way out that belongs to every
+   boss room, waypoints by act, and home means home when you die
+   ===================================================================== */
+/* ---- a quarter fewer of them, each worth a third more, so nobody levels slower ---- */
+/* (CROWD and worth are changed where they stand) */
+
+/* ---- when you come home without having walked there, you stand by the waypoint, never in the doorway you left through ---- */
+{const t0=town;town=function(n){if(p&&!(HOLD&&inTown&&!n)&&(p.north&&A2.ok?tpos.y<250:tpos.y<310&&tpos.x>1700))tpos={x:757,y:602};t0(n)}}
+T0.B.push([1096,520,1244,598]);if(!TNOW)BLOCK.push([1096,520,1244,598]);
+
+/* ---- the way out of each great boss room, shut while its master lives. [shut, open, size, light] ---- */
+const OUTS={silith:['z_cgt','z_cgo',1.55,'#ffb04a'],ignar:['z_fgc','z_fgx',1.55,'#ff7a2a'],morveth:['z_cgc','z_cgx',1.55,'#9a7aff'],maw:['z_bgc','z_bgx',1.55,'#b46aff'],waker:['z_egc','z_ego',.95,'#ff5a2a'],sexton:['z_mac','z_mau',.98,'#ffb04a']};
+let outT=0,outWas=false;
+function wayOut(c){if(FL)return;const t=performance.now(),k=RM.arena;if(open&&!outWas)outT=t;outWas=open;const u=open?Math.min(1,(t-outT)/1100):0;
+if(k=='hroth'){const Q=AK.n_gat,s=.86;if(!Q)return;/* two tusks and the skulls between them; ice stands in the gap until he falls */const[a,b,w,h]=Q[1];x.fillStyle='#0006';x.beginPath();x.ellipse(c,92,96,15,0,0,7);x.fill();
+if(u<1){x.save();x.beginPath();x.rect(c-70,-80,140,178);x.clip();for(const[i,X,z]of[[0,-36,.72],[1,34,.74],[2,0,.9]]){const q=AK[i==1?'n_cs3':i?'n_cs1':'n_cs2'],[qa,qb,qw,qh]=q[1];x.drawImage(q[0],qa,qb,qw,qh,c+X-qw*z/2,96-qh*z*(1-u*u),qw*z,qh*z)}x.restore()}
+x.drawImage(Q[0],a,b,w,h,c-w*s/2,102-h*s,w*s,h*s);if(open)glowAt(c,62,90,'#cfe4ff',.4*u);return}
+const O=OUTS[k],q=O&&AK[open?O[1]:O[0]];if(!q){const d=TI.door;if(d.width)x.drawImage(d,c-58,0,116,100);if(open){x.fillStyle='#000';x.fillRect(c-27,34,54,62);glowAt(c,70,80,'#ffd060',.55)}return}
+const[a,b,w,h]=q[1],z=O[2];x.fillStyle='#0007';x.beginPath();x.ellipse(c,100,w*z*.5,12,0,0,7);x.fill();x.drawImage(q[0],a,b,w,h,c-w*z/2,106-h*z,w*z,h*z);if(open)glowAt(c,66,96,O[3],.32*u+.08*Math.sin(t/400))}
+
+/* ---- waypoints by act: you see the act you are in, the other is one tap away ---- */
+let wpAct=0,wpMenuAgain=wpMenu;{const m0=wpMenu;wpMenu=function(){wpAct=(inTown&&!HOLD?TNOW:wave>=49)?2:1;m0()}}
+document.head.insertAdjacentHTML('beforeend',`<style>#menu.wpm .ac{display:flex;gap:7px;margin:10px 0 2px}#menu.wpm .ac button{flex:1;margin:0;width:auto;min-height:46px;border-image:none;border:1px solid #5a4a36;border-radius:7px;background:#17131d;color:#b8a888;font:600 19px/1.1 'Grenze Gotisch',serif;text-align:center}#menu.wpm .ac button.on{background:#4a1418;border-color:#b98a3a;color:#ffe2a0}</style>`);
+/*BOOT*/hereBoot();
+
+/*B53END*/
 </script></body></html>
