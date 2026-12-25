@@ -11,11 +11,11 @@ STEEL=lambda:mat('steel',(.42,.43,.46),rough=.34,metal=1,bump=(5,.18),var=.5,vsc
 OLDM={'*cheek/cheek-inner-decr':.7,'*cheek/cheek-bones-incr':.5,'*eyes/eye-bag-incr':.9,'*eyes/eye-height2-decr':.35}
 def elder(r):# Father Aldous
     h=base(r,(.50,.29,.20),GREY,.5,old=1.,mods={**OLDM,'nose/nose-hump-incr':.6,'nose/nose-scale-vert-incr':.4,'nose/nose-point-down':.4,'head/head-rectangular':.4})
-    w=hm((.74,.72,.68),.5);hair(h,dict(len=.5,bald=1,front=44,fall=.4,vol=.9,wild=.5),w,r);beard(h,dict(len=.36,wild=.7,curl=.2),w,r);brows(h,w,r,1.5)
+    w=hm((.74,.72,.68),.5);hair(h,dict(len=.5,bald=1,front=44,fall=.4,vol=.9,wild=.5),w,r);beard(h,dict(len=.40,wave=.55),w,r);brows(h,w,r,1.5)
     c=wool((.12,.095,.08));cloth(h,c,.07,fold=.09);collar(h,wool((.17,.13,.10)),.24,.46,-.5,-.8,fold=.08,seed=4,rolls=1.5);shoot(h,'elder',WARM,dy=-.14)
 def guard(r):# Ser Bram
     h=base(r,TAN,BLUE,old=.45,mods={'nose/nose-hump-incr':.5,'chin/chin-width-incr':.6,'chin/chin-prominent-incr':.4,'*cheek/cheek-inner-decr':.4,'head/head-square':.5,'*eyes/eye-bag-incr':.4})
-    w=hm((.16,.09,.05));beard(h,dict(len=.09,wild=.3),w,r);brows(h,w,r,1.4,1)
+    w=hm((.16,.09,.05));beard(h,dict(len=.13,wave=.25),w,r);brows(h,w,r,1.0,1)
     helm(h);cloth(h,STEEL(),.09,fold=.02);collar(h,mail(),.25,.44,-.42,-.72,fold=.03);cloth(h,wool((.06,.09,.20)),.12,lo=-1.15,fold=.08,seed=3);shoot(h,'guard',WARM,dy=-.1)
 def helm(h,nasal=1,brim=22):
     """an open helmet: a dome with a brow band and a nose guard, over mail"""
@@ -56,10 +56,10 @@ def wren(r):
     w=hm((.42,.22,.07));hair(h,dict(len=.62,front=32,wild=.8,fall=.42,vol=1.1,curl=.35),w,r);brows(h,w,r,.8);collar(h,wool((.26,.17,.08)),.2,.42,-.46,-.74,fold=.07,rolls=1.4);cloth(h,wool((.16,.09,.05)),.05);shoot(h,'wren',WARM)
 def odo(r):# gaunt, long-faced
     h=base(r,PALE,GREY,.25,old=.3,weight='min',mods={'head/head-rectangular':.6,'nose/nose-scale-vert-incr':.6,'*cheek/cheek-inner-decr':.8,'*eyes/eye-bag-incr':.8,'chin/chin-height-incr':.4})
-    w=hm((.05,.04,.035));hair(h,dict(len=.5,front=31,wild=.3,fall=.6,vol=.4),w,r);beard(h,dict(len=.035,wild=.2,n=3000),w,r);brows(h,w,r,1.2);collar(h,wool((.07,.075,.075)),.22,.42,-.44,-.76,fold=.07);cloth(h,wool((.09,.085,.075)),.06);shoot(h,'odo',WARM)
+    w=hm((.05,.04,.035));hair(h,dict(len=.5,front=31,wild=.3,fall=.6,vol=.4),w,r);beard(h,dict(len=.06,stubble=1),w,r);brows(h,w,r,.8);collar(h,wool((.07,.075,.075)),.22,.42,-.44,-.76,fold=.07);cloth(h,wool((.09,.085,.075)),.06);shoot(h,'odo',WARM)
 def joss(r):# the carter
     h=base(r,TAN,BROWN,.6,old=.35,weight='max',mods={'head/head-square':.4,'nose/nose-volume-incr':.6,'nose/nose-scale-horiz-incr':.4,'mouth/mouth-angles-up':.3})
-    w=hm((.17,.08,.03));beard(h,dict(len=.17,wild=.6,curl=.2),w,r);hair(h,dict(len=.34,front=31,wild=.5,vol=.8),w,r);brows(h,w,r,1.5);cap(h,wool((.13,.12,.11)));collar(h,wool((.20,.09,.05)),.22,.42,-.46,-.74,fold=.08,rolls=1.5);cloth(h,LEATHER(),.07);shoot(h,'joss',WARM)
+    w=hm((.17,.08,.03));beard(h,dict(len=.21,wave=.6),w,r);hair(h,dict(len=.34,front=31,wild=.5,vol=.8),w,r);brows(h,w,r,1.0);cap(h,wool((.13,.12,.11)));collar(h,wool((.20,.09,.05)),.22,.42,-.46,-.74,fold=.08,rolls=1.5);cloth(h,LEATHER(),.07);shoot(h,'joss',WARM)
 def cap(h,m,off=.1,brim=26,seed=2,fold=.045,slump=.12):
     H=h.H;vs=[];fs=[];A=48;K=14
     for k in range(K+1):
@@ -87,7 +87,7 @@ def brynja(r):# the smith
     w=hm((.62,.15,.035));hair(h,dict(len=.85,front=33,wild=.45,fall=.5,vol=.8,curl=.18),w,r);brows(h,w,r,1.);pelt(h,FURB,r);cloth(h,LEATHER(),.05);shoot(h,'brynja',WARM)
 def sigge(r):# one eye, a long white beard
     h=base(r,RUDDY,BLUE,.6,old=.95,mods={**OLDM,'nose/nose-hump-incr':.8,'nose/nose-volume-incr':.4,'head/head-square':.4})
-    w=hm((.70,.69,.68),.5);hair(h,dict(len=.72,bald=1,front=44,vol=.9,wild=.5),w,r);beard(h,dict(len=.5,wild=.8,curl=.22),w,r);brows(h,w,r,1.7);patch(h);pelt(h,FURG,r);cloth(h,LEATHER(),.05);shoot(h,'sigge',COLD,dy=-.15)
+    w=hm((.70,.69,.68),.5);hair(h,dict(len=.72,bald=1,front=44,vol=.9,wild=.5),w,r);beard(h,dict(len=.54,wave=.6,part=.25),w,r);brows(h,w,r,1.7);patch(h);pelt(h,FURG,r);cloth(h,LEATHER(),.05);shoot(h,'sigge',COLD,dy=-.15)
 def patch(h):
     H=h.H;m=mat('patch',(.018,.014,.012),rough=.6);e=h.er if h.er.x<h.el.x else h.el;e=h.el if h.el.x>0 else h.er
     vs=[];fs=[];A=20
@@ -105,7 +105,7 @@ def patch(h):
     add('strap',vs,fs,m,sub=1,thick=H*.012)
 def hask(r):# the trapper
     h=base(r,TAN,BROWN,.55,old=.2,muscle='max',weight='max',mods={'head/head-square':.6,'nose/nose-hump-incr':.4,'nose/nose-scale-horiz-incr':.5,'eyebrows/eyebrows-angle-down':.4})
-    w=hm((.055,.032,.02));hair(h,dict(len=.5,front=28,wild=.5,vol=.7),w,r);beard(h,dict(len=.3,wild=.6,curl=.25),w,r);brows(h,w,r,1.8,1);furcap(h,hm(FURB,.35),r);pelt(h,FURB,r);cloth(h,LEATHER(),.05);shoot(h,'hask',COLD)
+    w=hm((.055,.032,.02));hair(h,dict(len=.5,front=28,wild=.5,vol=.7),w,r);beard(h,dict(len=.32,wave=.7),w,r);brows(h,w,r,1.15,1);furcap(h,hm(FURB,.35),r);pelt(h,FURB,r);cloth(h,LEATHER(),.05);shoot(h,'hask',COLD)
 def runa(r):# the bone-reader
     h=base(r,PALE,(.30,.38,.44),.2,sex='female',old=.75,mods={'*cheek/cheek-bones-incr':.8,'*cheek/cheek-inner-decr':.6,'nose/nose-hump-incr':.5,'nose/nose-point-down':.4})
     w=hm((.55,.54,.55),.45);hair(h,dict(len=.95,front=44,wild=.35,fall=.6,vol=.5),w,r);brows(h,w,r,.7);marks(h);c=wool((.17,.045,.05));hood(h,c,open_=56,off=.13,fold=.06,peak=.24,fwd=.14);antlers(h);collar(h,c,.24,.5,-.5,-.85,fold=.08,rolls=1.4);cloth(h,wool((.10,.03,.035)),.06);shoot(h,'runa',COLD,zoom=.86,dy=.06)
@@ -127,19 +127,19 @@ def antlers(h):
     c=strands('antler',L,m,H*.03);c.data.bevel_resolution=3
 def eyvind(r):# the northern watchman
     h=base(r,RUDDY,GREY,.6,old=.7,mods={**OLDM,'nose/nose-scale-vert-incr':.4,'head/head-rectangular':.4})
-    w=hm((.42,.40,.38),.45);beard(h,dict(len=.26,wild=.6,curl=.2),w,r);brows(h,w,r,1.6,1);helm(h);pelt(h,FURW,r);cloth(h,mail(),.05,fold=.02);shoot(h,'eyvind',COLD,dy=-.12)
+    w=hm((.42,.40,.38),.45);beard(h,dict(len=.30,wave=.5,part=.3),w,r);brows(h,w,r,1.6,1);helm(h);pelt(h,FURW,r);cloth(h,mail(),.05,fold=.02);shoot(h,'eyvind',COLD,dy=-.12)
 def inga(r):# a girl of ten
     h=base(r,PALE,BLUE,.9,sex='female',child=.85,mods={'mouth/mouth-angles-up':.7,'*cheek/cheek-volume-incr':.4,'nose/nose-point-up':.5})
     w=hm((.70,.50,.22),.5);hair(h,dict(len=.8,front=30,wild=.35,fall=.6,vol=.6),w,r);brows(h,w,r,.6);furcap(h,hm(FURW,.4),r,brim=30);pelt(h,FURW,r);cloth(h,wool((.10,.13,.2)),.05);shoot(h,'inga',COLD)
 def sexton(r):# Malgrim: a priest with the eyes of what he dug up
     h=base(r,(.33,.33,.27),(.10,.75,.50),.1,old=1.,weight='min',mods={**OLDM,'*cheek/cheek-inner-decr':1.2,'*cheek/cheek-bones-incr':1.,'nose/nose-hump-incr':.8,'nose/nose-scale-vert-incr':.5,'eyebrows/eyebrows-angle-down':.8,'mouth/mouth-angles-down':.8})
-    w=hm((.30,.30,.26),.35);hair(h,dict(len=.9,bald=1,front=44,vol=.3,fall=.7,wild=.4,n=2600),w,r);beard(h,dict(len=.4,wild=.4,n=1800),w,r);brows(h,w,r,.8,1);c=wool((.05,.042,.038));hood(h,c,open_=52,off=.14,fold=.07,peak=.34,fwd=.22);collar(h,wool((.10,.02,.022)),.24,.5,-.5,-.85,fold=.08);cloth(h,c,.06)
+    w=hm((.30,.30,.26),.35);hair(h,dict(len=.9,bald=1,front=44,vol=.3,fall=.7,wild=.4,n=2600),w,r);beard(h,dict(len=.44,wave=.35,hairs=22),w,r);brows(h,w,r,.8,1);c=wool((.05,.042,.038));hood(h,c,open_=52,off=.14,fold=.07,peak=.34,fwd=.22);collar(h,wool((.10,.02,.022)),.24,.5,-.5,-.85,fold=.08);cloth(h,c,.06)
     shoot(h,'sexton',[((1.2,-1.7,-1.1),26,(.35,1,.72),.6),((-1.9,.9,1.2),50,(.5,.62,1),1.1),((1.7,-1.3,.6),24,(1,.78,.55),.8)])
 PEOPLE=dict(elder=elder,guard=guard,elsbeth=elsbeth,wren=wren,odo=odo,joss=joss,tobin=tobin,sexton=sexton,brynja=brynja,sigge=sigge,hask=hask,runa=runa,eyvind=eyvind,inga=inga)
 def alch(r):# Doctor Quill
     h=base(r,PALE,GREEN,.5,old=.85,weight='min',mods={**OLDM,'nose/nose-point-up':.4,'nose/nose-scale-vert-incr':.5,'mouth/mouth-angles-up':.8,'eyebrows/eyebrows-angle-up':.7,'chin/chin-prominent-incr':.4})
-    w=hm((.72,.71,.68),.5);hair(h,dict(len=.36,front=40,wild=1.5,vol=1.6,lift=1.4,fall=.05,curl=.45,bald=1),w,r);hair(h,dict(len=.3,front=46,wild=1.6,vol=1.8,lift=1.6,fall=.02,curl=.5,n=1500),w,r);beard(h,dict(len=.14,wild=.7,curl=.3,n=2600),w,r);brows(h,w,r,1.5);specs(h);c=wool((.13,.05,.16));collar(h,wool((.08,.13,.05)),.23,.42,-.44,-.72,fold=.08,rolls=1.6);cloth(h,c,.07,fold=.08)
-    shoot(h,'alch',[((1.6,-1.5,-.7),34,(.45,1,.25),.6),((1.9,-1.2,.9),34,(1,.66,.4),.6),((-1.8,1.,1.1),70,(.6,.45,1),.9)])
+    w=hm((.72,.71,.68),.5);hair(h,dict(len=.40,front=42,wild=.75,vol=1.5,lift=1.1,fall=.12,curl=.12,bald=1,w=.0050),w,r);beard(h,dict(len=.17,wave=.3,width=.72,curl=.9),w,r);brows(h,w,r,1.5);specs(h);c=wool((.13,.05,.16));collar(h,wool((.08,.13,.05)),.23,.42,-.44,-.72,fold=.08,rolls=1.6);cloth(h,c,.07,fold=.08)
+    shoot(h,'alch',[((1.6,-1.5,-.7),13,(.45,1,.25),.6),((1.9,-1.2,.9),50,(1,.66,.4),.6),((-1.8,1.,1.1),70,(.6,.45,1),.9)])
 def specs(h):
     H=h.H;m=mat('rim',(.45,.30,.10),rough=.3,metal=1);L=[];y=h.nose.y+.02*H
     for e in(h.el,h.er):L.append(([Vector((e.x*1.06+math.cos(t)*.105*H,y+.03*H,e.z-.01*H+math.sin(t)*.10*H)) for t in np.linspace(0,6.283,33)],1))
@@ -147,6 +147,6 @@ def specs(h):
     c=strands('rim',L,m,H*.012);c.data.bevel_resolution=2
     for s in c.data.splines:
         for q in s.points:q.radius=1
-    g=bpy.data.materials.new('glass');g.use_nodes=True;b=g.node_tree.nodes['Principled BSDF'];b.inputs['Base Color'].default_value=(.5,1,.45,1);b.inputs['Alpha'].default_value=.22;b.inputs['Roughness'].default_value=.05
+    g=bpy.data.materials.new('glass');g.use_nodes=True;b=g.node_tree.nodes['Principled BSDF'];b.inputs['Base Color'].default_value=(.5,1,.45,1);b.inputs['Alpha'].default_value=.12;b.inputs['Roughness'].default_value=.05
     for e in(h.el,h.er):vs=[Vector((e.x*1.06+math.cos(t)*.10*H,y+.03*H,e.z-.01*H+math.sin(t)*.095*H)) for t in np.linspace(0,6.283,24,endpoint=False)];add('glass',vs,[list(range(24))],g)
 PEOPLE['alch']=alch;BG['alch']=(52,74,40)

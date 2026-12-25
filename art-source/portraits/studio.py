@@ -80,25 +80,71 @@ def hair(h,o,m,rnd):
         L.append((P,rnd.uniform(.6,1.2)))
     return strands('hair',L,m,H*o.get('w',.0042))
 def beard(h,o,m,rnd):
-    L=[];H=h.H;e=h.eye.z;mz=h.mouth;n=o.get('n',4200);tries=0
-    while len(L)<n and tries<n*9:
-        tries+=1;az=rnd.uniform(-82,82);el=rnd.uniform(-75,10);p,nn,d=h.ray(az,el)
-        if not p or nn.dot(d)<.02:continue
-        a=abs(az);z=(p.z-e)/H;top=np.interp(a,[0,9,16,30,50,70,82],[mz+.052,mz+.05,mz+.03,mz+.012,mz+.055,mz+.17,mz+.24])*1.
-        if z>top+rnd.uniform(-.012,.012) or z<mz-.40:continue
-        lip=(p.x/H/.085)**2+((z-mz+.004)/.030)**2
-        if lip<1.0:continue
-        if a<4.5 and z>mz+.0:continue
-        if p.z<e-H*.62:continue
-        mus=z>mz and a<34;ln=H*(o['len']*(1. if not mus else .42) if not mus else min(.085,o['len']*.6))*np.interp(a,[0,40,82],[1,.72,.3])*rnd.uniform(.65,1.1);sd=1 if p.x>0 else -1;v=(nn*.75+Vector((sd*(1.5 if mus else .1),-.15,-.62 if mus else -.9))).normalized();P=[p-nn*.02];q=P[0].copy();k=8;cl=MN.noise_vector(p*5/H+Vector((3,o.get('seed',0),0)))*o.get('wild',.4)
-        for i in range(k):
-            v=(v+Vector((-(p.x/H)*.25 if not mus else sd*.05,0,-.42))+cl*.5+Vector((math.sin(i*1.3+p.x*14/H*3),math.cos(i*1.1+p.z*9/H*3),0))*o.get('curl',.12)+Vector((rnd.gauss(0,1),rnd.gauss(0,1),rnd.gauss(0,1)))*.09);v.normalize();q=q+v*ln/k;f=h.bvh.find_nearest(q)
+    """combed, not fuzzy: a few dozen locks, each a bundle of hairs that starts wide and comes to one point, hanging the way
+    a beard hangs. The mouth shows, the cheeks are clean, and the moustache is swept to the sides.
+    o: len, wave, part (forked), width, n (locks), full (how far up the cheek)"""
+    L=[];H=h.H;e=h.eye.z;mz=h.mouth;ln0=o['len'];wave=o.get('wave',.5);full=o.get('full',0.);R=[]
+    def surf(x,z):
+        p,n,i,t=h.bvh.ray_cast(Vector((x,h.eye.y-H*1.4,z)),Vector((0,1,0)));return(p,n) if p else(None,None)
+    st=o.get('stubble',0)
+    def lock(p,n,dirs,ln,rad,hairs,lift,phase,flat=1.):
+        if st:return
+        """dirs: where it heads at the root, half way and at the tip"""
+        K=11;q=p-n*.01*H;P=[q.copy()];d0,d1,d2=[Vector(d).normalized() for d in dirs]
+        for i in range(K):
+            u=i/(K-1);v=(d0*(1-u)**2+d1*2*u*(1-u)+d2*u*u);v.normalize();sd=v.cross(n).normalized();v=v+sd*math.sin(phase+u*5.2)*wave*.34*(.3+u);v.normalize();q=q+v*ln/K;f=h.bvh.find_nearest(q)
             if f[0]:
-                off=(q-f[0]).dot(f[1]);need=H*(.01+.035*rnd.random())
+                off=(q-f[0]).dot(f[1]);need=H*lift*math.sin(min(1,u*1.8)*1.57)
                 if off<need:q=q+f[1]*(need-off)
             P.append(q.copy())
-        L.append((P,rnd.uniform(.6,1.15)))
-    return strands('beard',L,m,H*.0036)
+        ax=(P[4]-P[0]).normalized();sx=ax.cross(n).normalized();sy=n
+        for _ in range(hairs):
+            a=rnd.uniform(0,6.283);r=math.sqrt(rnd.random());ox,oy=math.cos(a)*r*rad,math.sin(a)*r*rad*.62*flat;tw=rnd.uniform(-.5,.5);cut=rnd.uniform(.80,1.);Q=[]
+            for i,c in enumerate(P):
+                u=i/K
+                if u>cut+.06:break
+                k=(1-.18*u)*(1-u**2.6*.92)*(.30+1.02*math.sin(min(1,u*2.0)*1.57));a2=tw*u;x_=ox*math.cos(a2)-oy*math.sin(a2);y_=ox*math.sin(a2)+oy*math.cos(a2);Q.append(c+(sx*x_+sy*(y_+rad*.35*u))*k*H)
+            if len(Q)>4:L.append((Q,rnd.uniform(.75,1.15)))
+    # rows of locks from the jaw up: the ones underneath first and longest
+    rows=[(-.150,.30,1.05,11),(-.105,.285,1.,11),(-.062,.27,.86,10),(-.030,.255,.66,10)]
+    for ri,(dz,wd,lk,n) in enumerate(rows):
+        for i in range(n):
+            t=(i+.5+(.5 if ri%2 else 0)-.25)/n*2-1;x=t*wd*H*o.get('width',1.);z=e+(mz+dz)*H+rnd.uniform(-.008,.008)*H+abs(t)**2.2*H*(.075 if dz<0 else .035)
+            if dz>-.028 and abs(x)<.125*H:continue                                              # lips and chin dimple stay clear
+            if abs(z-(e+mz*H))<.030*H and abs(x)<.105*H:continue
+            p,nn=surf(x,z)
+            if not p:continue
+            sd=t;ln=H*ln0*lk*(1-.55*abs(t)**1.6)*rnd.uniform(.9,1.08)+H*.045;fk=o.get('part',0)*(1 if x>0 else -1)
+            lock(p,nn,((nn.x*.55+sd*.10,nn.y*.75,-.75),(-sd*.22+fk*.25,-.16,-1),(-sd*.42+fk*.35,.10,-1)),ln,.031*(1.+.25*(ri<3)),o.get('hairs',34),.052 if ri<4 else .030,i*2.1+ri*1.3)
+    # up the jaw to the ears: shorter the higher they sit, and lying back along the bone
+    for s_ in(-1,1):
+        for ri,(off,k_) in enumerate(((-.030,1.),(.022,.80),(.070,.55))):
+            for i in range(8):
+                az=s_*(33+i*6.6+ri*2.2);a=abs(az);zz=np.interp(a,[30,50,66,80,90],[mz+.0,mz+.065,mz+.17,mz+.29,mz+.36])+off
+                if ri==2 and a<46:continue
+                p,nn,d=h.ray(az,math.degrees(math.atan2((e+zz*H)-h.c.z,h.H*.46)))
+                if not p or abs(p.x)<.13*H:continue
+                ln=H*np.interp(a,[30,50,70,90],[ln0*.70+.05,ln0*.46+.05,ln0*.18+.055,.055])*k_;lock(p,nn,((nn.x*.4,-.10,-.9),(-s_*.18,-.22,-1),(-s_*.30,-.05,-1)),ln,.027,o.get('hairs',34)*3//4,.026,i*1.7+ri)
+    # the short hair under all of it, so no lock starts out of bare skin
+    c=0
+    while c<(5200 if st else 1500):
+        c+=1;az=rnd.uniform(-88,88);p,nn,d=h.ray(az,rnd.uniform(-70,14))
+        if not p:continue
+        a=abs(az);z=(p.z-e)/H;top=np.interp(a,[0,8,20,33,50,66,80,90],[mz+.062,mz+.06,mz+.045,mz+.02,mz+.085,mz+.20,mz+.33,mz+.40])
+        if z>top-abs(rnd.gauss(0,.016)) or z<mz-.21 or ((p.x/H/.092)**2+((z-mz+.004)/.028)**2)<1:continue
+        v=(nn*.5+Vector((0,-.1,-1))).normalized();l_=H*rnd.uniform(.022,.040)*(1.25 if st else 1);L.append(([p-nn*.01*H,p+v*l_*.5+nn*.006*H,p+v*l_],.55))
+    # under the lip
+    p,nn=surf(0,e+(mz-.055)*H)
+    if p:
+        for k in(-.5,.5):lock(p+Vector((k*.03*H,0,0)),nn,((0,-.7,-.8),(0,-.1,-1),(0,.05,-1)),H*min(.12,.05+ln0*.3),.020,26,.03,k)
+    # the moustache: from under the nose, over the lip and away down each side
+    if o.get('mus',1):
+        for s_ in(-1,1):
+            for i in range(5):
+                x=s_*H*(.012+.021*i);z=e+(mz+.062-.0035*i)*H;p,nn=surf(x,z)
+                if not p:continue
+                lm=H*min(.215,.10+ln0*.42)*(1-.10*i);lock(p,nn,((s_*.85,-.75,-.12),(s_*.85,-.10,-.75),(s_*(.05+o.get('curl',0)),.02,-.9+1.7*o.get('curl',0))),lm,.0175,26,.030,i*.9+s_,1.2)
+    return strands('beard',L,m,H*.0042)
 def brows(h,m,rnd,thick=1.,drop=0.):
     L=[];H=h.H
     for s in(-1,1):
@@ -184,20 +230,20 @@ def clear():
     bpy.ops.wm.read_factory_settings(use_empty=True)
 WARM=[((1.9,-1.35,.75),58,(1,.60,.30),.55),((-1.8,1.0,1.1),70,(.42,.55,1),.9),((-1.2,-2.2,.1),2.6,(.6,.65,1),1.5)]
 COLD=[((1.8,-1.4,.8),46,(1,.66,.38),.55),((-1.8,1.0,1.1),110,(.45,.68,1),.9),((-1.2,-2.2,.1),4,(.55,.72,1),1.5)]
-def finish(name,bg,px=112):
+def finish(name,bg,px=160):
     # brought down to coarse pixels: few colours, hard light, a dark line round the figure, and stone in the dark behind
     import cv2
     from PIL import Image
     a=np.array(Image.open(f'{OUT}/raw_{name}.png').convert('RGBA')).astype(np.float32)/255;al=a[...,3:];g=cv2.resize(a[...,:3]*al,(px,px),interpolation=cv2.INTER_AREA);q=cv2.resize(al,(px,px),interpolation=cv2.INTER_AREA);c=g/np.maximum(q,1e-3)[...,None]
-    c=np.clip(c,0,1);lum=c@np.array([.3,.59,.11],np.float32);t=np.clip((lum-.03)/.78,0,1);t=(t*t*(3-2*t)*.6+t*.4)*.97;c=c*(t/np.maximum(lum,1e-3))[...,None];c=np.clip(c,0,1);bl=cv2.GaussianBlur(c*(q>.5)[...,None],(0,0),1.1)/np.maximum(cv2.GaussianBlur((q>.5).astype(np.float32),(0,0),1.1),1e-3)[...,None];c=np.clip(c+(c-bl)*.9,0,1)
+    c=np.clip(c,0,1);lum=c@np.array([.3,.59,.11],np.float32);t=np.clip((lum-.03)/.78,0,1);t=(t*t*(3-2*t)*.6+t*.4)*.97;c=c*(t/np.maximum(lum,1e-3))[...,None];c=np.clip(c,0,1);bl=cv2.GaussianBlur(c*(q>.5)[...,None],(0,0),1.2)/np.maximum(cv2.GaussianBlur((q>.5).astype(np.float32),(0,0),1.1),1e-3)[...,None];c=np.clip(c+(c-bl)*.9,0,1)
     r=np.random.default_rng(sum(map(ord,name)));y,x=np.mgrid[0:px,0:px].astype(np.float32);B=np.zeros((px,px,3),np.float32);b=np.array(bg,np.float32)/255
-    for j in range(0,px,9):
-        o=int(r.integers(0,8));i=-o
+    for j in range(0,px,13):
+        o=int(r.integers(0,12));i=-o
         while i<px:
-            w=int(r.integers(10,18));k=r.uniform(.55,1.05);B[j:j+8,max(0,i):max(0,i+w-1)]=b*k;B[j:j+1,max(0,i):max(0,i+w-1)]*=1.35;i+=w
+            w=int(r.integers(14,26));k=r.uniform(.55,1.05);B[j:j+12,max(0,i):max(0,i+w-1)]=b*k;B[j:j+1,max(0,i):max(0,i+w-1)]*=1.35;i+=w
     B*=(np.clip(1.25-np.hypot((x-px*.72)/px,(y-px*.36)/px)*1.5,.1,1)+r.normal(0,.05,(px,px)))[...,None]
     m=q>.5;o=np.where(m[...,None],c,B);d=cv2.dilate(m.astype(np.uint8),np.ones((3,3),np.uint8)).astype(bool)&~m;o[d]*=.12;e=m&~cv2.erode(m.astype(np.uint8),np.ones((3,3),np.uint8),borderValue=1).astype(bool);o[e]*=.55
-    by=np.array([[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]],np.float32)/16-.5;o=o*255+np.tile(by,(px//4+1,px//4+1))[:px,:px,None]*5;im=Image.fromarray(o.clip(0,255).astype(np.uint8)).quantize(56,dither=0).convert('RGB').resize((px*2,px*2),Image.NEAREST);im.save(f'{OUT}/face_{name}.png');im.save(f'{DEST}/face_{name}.webp',lossless=True)
+    by=np.array([[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]],np.float32)/16-.5;o=o*255+np.tile(by,(px//4+1,px//4+1))[:px,:px,None]*5;im=Image.fromarray(o.clip(0,255).astype(np.uint8)).quantize(72,dither=0).convert('RGB').resize((px*2,px*2),Image.NEAREST);im.save(f'{OUT}/face_{name}.png');im.save(f'{DEST}/face_{name}.webp',lossless=True)
 DEST=os.environ.get('DEST',OUT)
 exec(open(os.path.dirname(os.path.abspath(__file__))+'/people.py').read())
 if __name__=='__main__':

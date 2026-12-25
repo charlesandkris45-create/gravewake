@@ -3,8 +3,12 @@ import os,json,base64
 import subprocess,re
 import os
 R=os.path.dirname(os.path.abspath(__file__))+'/../../';f=R+'app/src/main/assets/index.html';s=open(f).read()
+# three big sheets live in sheets.js so the page itself stays small; they are put back in here while it is being worked on
+XJ=R+'app/src/main/assets/sheets.js'
+if os.path.exists(XJ):
+    for k,v in json.loads(open(XJ).read()[8:-1]).items():s=s.replace("FGI."+k+"=new Image();","FGI."+k+"=IM('"+v+"');")
 import re as _q
-s=_q.sub(r'\n*/\*B(48|49|50|51|52|53|54|55|56|57|58|59|60)START\*/.*?/\*B\1END\*/\n*','\n',s,flags=_q.S)
+s=_q.sub(r'\n*/\*B(48|49|50|51|52|53|54|55|56|57|58|59|60|61)START\*/.*?/\*B\1END\*/\n*','\n',s,flags=_q.S)
 A='\n/*B48START*/\n';Z='\n/*B48END*/\n'
 if A in s:s=s[:s.index(A)]+s[s.index(Z)+len(Z):]
 d=subprocess.check_output(['python3',R+'art-source/world/b48data.py']).decode();e='</script></body></html>';i=s.rindex(e)
@@ -93,7 +97,7 @@ rs("x.drawImage(TOWN,0,0,TWN,1024)","x.drawImage(townPic(),0,0,TWN,1024)")
 rs("UI[k]||QFACE[{elder","UI[k]||QFACE[k]||QFACE[{elder")
 rs("add('Act One boss: '","add('Act Two boss: '+NAMES.hroth,()=>a2Need(()=>{TESTB='hroth';try{enter(76,true)}finally{TESTB=''}}));add('Act One boss: '")
 A='\n/*B51START*/\n';Z='\n/*B51END*/\n';i=s.rindex(e)
-s=s[:i].rstrip('\n')+A+open(R+'art-source/world/b51.js').read()+Z+'\n/*B52START*/\n'+open(R+'art-source/world/b52.js').read()+'\n/*B52END*/\n/*B53START*/\n'+open(R+'art-source/world/b53.js').read()+'\n/*B53END*/\n/*B54START*/\n'+open(R+'art-source/world/b54.js').read()+'\n/*B54END*/\n/*B55START*/\n'+open(R+'art-source/world/b55.js').read()+'\n/*B55END*/\n/*B56START*/\n'+open(R+'art-source/world/b56.js').read()+'\n/*B56END*/\n/*B57START*/\n'+open(R+'art-source/world/b57.js').read()+'\n/*B57END*/\n/*B58START*/\n'+open(R+'art-source/world/b58.js').read()+'\n/*B58END*/\n/*B59START*/\n'+open(R+'art-source/world/b59.js').read()+'\n/*B59END*/\n/*B60START*/\n'+open(R+'art-source/world/b60.js').read()+open(R+'art-source/world/boot.js').read()+'\n/*B60END*/\n'+s[i:]
+s=s[:i].rstrip('\n')+A+open(R+'art-source/world/b51.js').read()+Z+'\n/*B52START*/\n'+open(R+'art-source/world/b52.js').read()+'\n/*B52END*/\n/*B53START*/\n'+open(R+'art-source/world/b53.js').read()+'\n/*B53END*/\n/*B54START*/\n'+open(R+'art-source/world/b54.js').read()+'\n/*B54END*/\n/*B55START*/\n'+open(R+'art-source/world/b55.js').read()+'\n/*B55END*/\n/*B56START*/\n'+open(R+'art-source/world/b56.js').read()+'\n/*B56END*/\n/*B57START*/\n'+open(R+'art-source/world/b57.js').read()+'\n/*B57END*/\n/*B58START*/\n'+open(R+'art-source/world/b58.js').read()+'\n/*B58END*/\n/*B59START*/\n'+open(R+'art-source/world/b59.js').read()+'\n/*B59END*/\n/*B60START*/\n'+open(R+'art-source/world/b60.js').read()+'\n/*B60END*/\n/*B61START*/\n'+open(R+'art-source/world/b61.js').read()+open(R+'art-source/world/boot.js').read()+'\n/*B61END*/\n'+s[i:]
 s=s.replace("const BUILD='50 (APK 43)'","const BUILD='51 (APK 44)'")
 s=s.replace("const BUILD='51 (APK 44)'","const BUILD='52 (APK 45)'")
 def r3(a,b):
@@ -196,7 +200,10 @@ r4("n?n+' monsters left':'All clear'","''")
 s=s.replace("const BUILD='56 (APK 49)'","const BUILD='57 (APK 50)'")
 s=_q.sub(r"(?:MSET\?MTH\[MSET\]\.c:)*e\.type=='cimp'\?MOBN\?'#8ad8ff'","MSET?MTH[MSET].c:e.type=='cimp'?MOBN?'#8ad8ff'",s)
 s=s.replace("const BUILD='57 (APK 50)'","const BUILD='58 (APK 51)'")
-s=s.replace("const BUILD='58 (APK 51)'","const BUILD='59 (APK 52)'");s=s.replace("const BUILD='59 (APK 52)'","const BUILD='60 (APK 53)'")
+s=s.replace("const BUILD='58 (APK 51)'","const BUILD='59 (APK 52)'");s=s.replace("const BUILD='59 (APK 52)'","const BUILD='60 (APK 53)'");s=s.replace("const BUILD='60 (APK 53)'","const BUILD='61 (APK 54)'")
+for k in('hulk','golem','imp','scorp','yeti','watcher','ram'):
+    g=R+'art-source/world/fig/bst_'+k
+    if os.path.exists(g+'.webp'):open(R+'app/src/main/assets/bst_'+k+'.js','w').write("BSTSET('"+k+"',"+json.dumps({'p':'data:image/webp;base64,'+base64.b64encode(open(g+'.webp','rb').read()).decode(),'m':json.load(open(g+'.json'))},separators=(',',':'))+')')
 for k in('crys','burn','void','hell'):
     g=R+'art-source/world/fig/mob_'+k
     if os.path.exists(g+'.webp'):open(R+'app/src/main/assets/mob_'+k+'.js','w').write("MOBSET('"+k+"',"+json.dumps({'p':'data:image/webp;base64,'+base64.b64encode(open(g+'.webp','rb').read()).decode(),'m':json.load(open(g+'.json'))},separators=(',',':'))+')')
@@ -215,4 +222,9 @@ for a,b in((",a=t?Math.atan2(t.y-p.y,t.x-p.x):p.face||0,aim=t?{x:t.x,y:t.y}:{x:p
     assert (s.count(a)==1)!=(s.count(b)>=1),(s.count(a),s.count(b),a);s=s.replace(a,b)
 s=s.replace('let mouseLive','let mouseLive')
 if 'var DRAGAT=' not in s:s=s.replace("const mouseLive=()=>","var DRAGAT=null;const mouseLive=()=>",1)
+if 'window.SHEETS2=' not in s:s=s.replace("s.src='grit.js';document.head.append(s)},700);","s.src='grit.js';document.head.append(s)},700);\nwindow.SHEETS2=d=>{for(const k in d)FGI[k].src=d[k]};setTimeout(()=>{const s=document.createElement('script');s.src='sheets.js';document.head.append(s)},350);",1)
+_x={}
+for k in('hyd','sum','mini'):
+    m=re.search("FGI\\."+k+"=IM\\('(data:image/webp;base64,[A-Za-z0-9+/=]+)'\\);",s);_x[k]=m[1];s=s[:m.start()]+"FGI."+k+"=new Image();"+s[m.end():]
+open(XJ,'w').write('SHEETS2('+json.dumps(_x)+')')
 open(f,'w').write(s);print('b52',len(s)/1e6)
