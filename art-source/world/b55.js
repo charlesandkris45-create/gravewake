@@ -38,8 +38,6 @@ setInterval(()=>{if(!p||inTown||wave!=28&&wave!=36&&wave!=27)return;for(let i=0;
 /* ---- where one weather ends and the other begins ---- */
 {const m0=motes;motes=function(){m0();if(!OPT.motes||inTown||!RM?.grid||!WORLD)return;if(wave==20||wave==29){const u=Math.min(1,Math.max(0,1.15-Math.hypot(p.x-RM.back.x,p.y-RM.back.y)/1300));if(u>.05)snowFall(Math.round(80*u),2,u)}
 if(wave==59||wave==58){const u=wave==59?.35+.65*Math.max(0,1-p.y/RM.h):.35*Math.max(0,1-p.y/RM.h),t=performance.now();if(u<.05)return;x.save();for(let i=0;i<26*u;i++){const v=(t/(3400+i%5*600)+i*.618)%1;x.globalAlpha=Math.sin(v*3.14)*.8;x.fillStyle=i%3?'#ff8a3a':'#ffd08a';x.fillRect(p.x+((i*197.3+t*.012)%900)-450,p.y+300-v*620,2,3)}x.restore()}}}
-/* and the door you came in by belongs to the snow you came from */
-for(const[f,k]of[[20,'n_gfr'],[29,'n_gfr']]){const A=areaOf(f),o=A.front;Object.defineProperty(A,'front',{get:()=>A2.ok?[k,11]:o})}
 
 /* ---- the barbarian's blade: it leaves his hands and ends well past where it used to, and what stands beside his target is cut too ---- */
 function barbSwing(a,t){const s=p.bsw=p.bsw==1?-1:1;anim('barbx',{a,s,r:128,d:.28});if(!t)return;hit(t,power()*1.2);spark({x:t.x,y:t.y-t.ht*.4},'burst',36);

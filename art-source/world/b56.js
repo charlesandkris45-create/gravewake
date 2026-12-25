@@ -3,8 +3,8 @@
    BUILD 56: the Sorcerer's fire, storm, sparks and ice made real, and the
    Paladin hits with the shield he is holding (pictures: art-source/world/skillfx)
    ===================================================================== */
-let SKX=0,SFL=null,SCL=null;
-function skillArt(d){const f=IM(d.f),k=IM(d.k),b=IM(d.p);FG.palb={bash:d.pm};FGI.palb=b;Promise.all([f.decode(),k.decode(),b.decode()]).then(()=>{SFL=f;SCL=k;SKX=1}).catch(()=>0)}
+let SKX=0,SFL=null,SCL=null,SBL=null;
+function skillArt(d){const f=IM(d.f),k=IM(d.k),b=IM(d.p),q=IM(d.x);q.decode().then(()=>SBL=q).catch(()=>0);FG.palb={bash:d.pm};FGI.palb=b;Promise.all([f.decode(),k.decode(),b.decode()]).then(()=>{SFL=f;SCL=k;SKX=1}).catch(()=>0)}
 const bashOn=()=>SKX&&cls=='Paladin'&&p.sk===4,bashIx=q=>p.chg?1:q<.3?0:q<.76?1:2;
 
 /* ---- fire. Three different fires of twenty frames, each running into itself ---- */

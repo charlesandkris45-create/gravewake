@@ -27,6 +27,9 @@ fw,fh,n=80,126,20;S=np.zeros((fh*3,fw*n,4),np.uint8)
 for j in range(3):
     for i,T in enumerate(flames(j*7+3)):S[j*fh:j*fh+fh,i*fw:i*fw+fw]=paint(T,fw,fh)
 Image.fromarray(S).save(OUT+'flame.png')
+# ---- the big blast: the burst from ../../gates/blast.py, half as large again and only of fire
+h=os.path.dirname(os.path.abspath(__file__));t=open(h+'/../../gates/blast.py').read().replace("N=132;F=12","N=216;F=15").replace("fbm(40,","fbm(58,").replace("fbm(17,","fbm(25,").replace("fbm(8,","fbm(11,").replace("rng.uniform(1.5,4.5)","rng.uniform(1.,3.4)").replace("range(46 if wet else 26)","range(64)").replace("/blast.png","/mblast.png").replace("im=C[(v*len(C)).astype(int)]","d2=at(e4,x+f*2,y+f*3);v=np.clip(v*1.04+.075*d2*(v>.12)+.05*w3,0,.999);q_=np.floor(v*30)/30*(len(C)-1);k_=q_.astype(int);im=(C[k_]*(1-(q_-k_)[...,None])+C[np.minimum(k_+1,len(C)-1)]*(q_-k_)[...,None])").replace("im[e]=im[e]*.55","im[e]=im[e]*.9").replace("wet=name in","e4=fbm(5,j*3+9,3);wet=name in").replace("sheet=np.zeros","RAMP={'fire':rgb('#120d0c','#231815','#44241a','#7e3514','#b9541a','#e2852c','#f8c060','#ffecb0')};sheet=np.zeros")
+exec(compile(t,'blast','exec'),{'__name__':'b'})
 # ---- cloud
 def vol(seed,sh):
     r=np.random.default_rng(seed);t=np.zeros(sh,np.float32);a=1

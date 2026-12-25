@@ -261,3 +261,51 @@ def p_web():
 PR=dict(rib=(p_rib,W_),skl=(p_skull,W_),ice=(p_ice,C_),magma=(p_magma,((1,.7,.5),3.6,(.8,.3,.2),1.2)),glob=(p_glob,W_),eye=(p_eye,W_),web=(p_web,C_))
 if sys.argv[1]=='shots':
     for n in sys.argv[2:] or PR:R.seed(4);clear();PR[n][0]();lights(*PR[n][1]);shoot('p_'+n,120,80,.5,12)
+
+# ---- the heroes' skills: broken ground, falling stones, the frozen orb
+def turned(fn,q):
+    """build once, then turn the whole thing"""
+    fn();T=Matrix.Rotation(q*.9,4,'X')@Matrix.Rotation(q,4,Vector((.35,.2,1)).normalized())
+    for o in list(bpy.context.scene.objects):
+        if o.type=='MESH':o.matrix_world=T@o.matrix_world
+EARTH=lambda:mat('earth',(.30,.225,.165),rough=.92,bump=1.1,scale=7,dark=.30)
+def crag(sd):
+    m=EARTH();d=mat('soil',(.115,.078,.052),rough=1,bump=1,scale=12);r=random.Random(sd)
+    n=[1,2,3,2][sd%4]
+    for i in range(n):
+        h=[1.35,1.15,.95][i]*(.92+r.random()*.2);x=[0,.26,-.27][i] if n>1 else 0;le=(x*1.3+r.uniform(-.10,.10));w=.36-.06*i;y=-.05*i;dy=r.uniform(-.05,.12)
+        # a slab, wide at the foot, snapped off at a slant
+        a=r.uniform(.2,.75);V=[(-w,-.17,-.1),(w,-.15,-.1),(w*.92,.17,-.1),(-w*.9,.16,-.1),(-w*.80+le*.45,-.15,h*.55),(w*.74+le*.45,-.13,h*.52),(w*.66+le*.45,.12,h*.5),(-w*.72+le*.45,.13,h*.56),(-w*.50+le,-.07,h*(.80 if a>.5 else 1.0)),(w*.34+le,-.06,h*(1.0 if a>.5 else .74)),(w*.28+le,.06,h*(.96 if a>.5 else .72)),(-w*.44+le,.07,h*(.78 if a>.5 else .97))]
+        V=[(X+r.uniform(-.045,.045)+x,Y+r.uniform(-.03,.03)+y+dy*Z,Z) for X,Y,Z in V];F=[(0,3,2,1),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7),(4,5,9,8),(5,6,10,9),(6,7,11,10),(7,4,8,11),(8,9,10,11)]
+        mesh(V,F,m,0,bev=.018,sub=3,disp=.075,dsc=4.5)
+        for k in range(2):s=r.uniform(.10,.17);rock(m,(x+le*.5+r.uniform(-w,w)*.8,-.16,h*r.uniform(.2,.6)),(s*1.5,s,s*1.2),sd*7+k+i,(r.random()*3,r.random()*3,0))
+    for i in range(13):a=i*.483+r.random()*.3;s=r.uniform(.09,.24);rock(d if i%3 else m,(math.cos(a)*r.uniform(.30,.56),math.sin(a)*.24-.04,s*.12),(s,s*.8,s*.8),sd*20+i,(r.random()*3,r.random()*3,r.random()*3))
+def stone(sd):r=random.Random(sd);rock(EARTH(),(0,0,0),(.27+r.random()*.08,.22,.20+r.random()*.09),sd*5+1,(sd,sd*2,sd*3))
+def meteor():
+    m=mat('met',(.13,.085,.065),rough=.8,bump=1.2,scale=6,crack=(1,.20,.015,5.5,2.9,.062));rock(m,(0,0,0),(1.02,.92,.88),11)
+    for i in range(9):a=i*2.4;z=1-2*(i+.5)/9;q=math.sqrt(1-z*z);rock(m,(math.cos(a)*q*.43,math.sin(a)*q*.40,z*.40),(.34,.30,.30),30+i,(i,i*2,i*3))
+def orbs():
+    c=mat('orbc',(.30,.55,.82),rough=.05,bump=.4,coat=1,scale=3,emit=(.12,.45,1,1.1));s_=mat('orbs',(.55,.82,1.),rough=.05,bump=.25,coat=1,emit=(.18,.55,1,.42))
+    rock(c,(0,0,0),(.56,.56,.56),4)
+    for i in range(26):
+        z=1-2*(i+.5)/26;a=i*2.39996;q=math.sqrt(1-z*z);d=Vector((math.cos(a)*q,math.sin(a)*q,z));l=.42+.16*((i*7)%5)/4*(1 if i%3 else 1.7);spike(s_,d*.18,d*l,.085 if i%3 else .10,6,i,0)
+def kite(q):
+    """a shield of light: gold rim, pale face, a cross. q: the way it faces"""
+    g=mat('kg',(.95,.62,.18),rough=.25,bump=.2,scale=3,dark=.75,metal=.3,coat=.6,emit=(1,.58,.10,.7));w=mat('kw',(.95,.88,.66),rough=.3,bump=.15,scale=2,dark=.8,coat=.8,emit=(1,.78,.36,.45));O=[(0,-.60),(.20,-.40),(.33,-.10),(.37,.22),(.35,.46),(.18,.53),(0,.56),(-.18,.53),(-.35,.46),(-.37,.22),(-.33,-.10),(-.20,-.40)]
+    f=lambda X,Z,k,y:(X*k,y+X*X*.9,Z*k);n=len(O);V=[f(X,Z,1,0) for X,Z in O]+[f(X,Z,.84,-.05) for X,Z in O]+[f(X,Z,1,.08) for X,Z in O];F=[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)]+[(i,2*n+i,2*n+(i+1)%n,(i+1)%n) for i in range(n)]+[tuple(2*n+i for i in range(n))];mesh(V,F,g,0,bev=.012)
+    c=[f(X,Z,.84,-.035) for X,Z in O]+[(0,-.075,.0)];mesh(c,[(i,(i+1)%n,n) for i in range(n)],w,0);box(g,(0,-.13,.02),(.085,.07,.86),bev=.012,rough=0);box(g,(0,-.115,.17),(.56,.08,.085),bev=.012,rough=0)
+    M=Matrix.Rotation(q,4,'Z')
+    for o in list(bpy.context.scene.objects):
+        if o.type=='MESH':o.matrix_world=M@o.matrix_world
+FIR=((1,.84,.68),5.2,(1,.42,.16),2.4,[((.9,-1.2,.9),40,(1,.36,.08),.4)]);ICE_=((.94,.97,1),4.2,(.35,.62,1),2.6,None)
+if sys.argv[1]=='skills':
+  if len(sys.argv)<3:
+    for i in range(4):R.seed(i);clear();crag(i);lights((1,.88,.74),5.4,(.35,.45,.75),1.2,None);shoot(f'w_crag{i}',170,190,.17,28)
+    for i in range(4):R.seed(i);clear();stone(i);lights((1,.88,.74),5.6,(.35,.45,.75),1.2,None);shoot(f'p_rk{i}',60,60,.5,28)
+    for i in range(8):R.seed(1);clear();turned(meteor,i*math.pi/4);lights(*FIR);shoot(f'p_met{i}',150,150,.5,20)
+    for i in range(8):R.seed(1);clear();turned(orbs,i*math.pi/4);lights(*ICE_);shoot(f'p_orb{i}',150,150,.5,20)
+  R.seed(1);clear();turned(meteor,.8)
+  for o in list(bpy.context.scene.objects):
+      if o.type=='MESH':o.matrix_world=Matrix.Scale(2.7,4)@o.matrix_world
+  lights((1,.84,.68),5.2,(1,.42,.16),2.4,[((2.4,-3.2,2.4),290,(1,.36,.08),1.)]);shoot('p_metb',400,400,.5,20)
+  for i in range(16):R.seed(1);clear();kite(i*math.pi/8);lights((1,.94,.80),4.4,(1,.62,.22),2.6,None);shoot(f'p_kt{i:02d}',90,130,.5,18)

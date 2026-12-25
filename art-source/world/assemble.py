@@ -3,7 +3,7 @@ import subprocess,re
 import os
 R=os.path.dirname(os.path.abspath(__file__))+'/../../';f=R+'app/src/main/assets/index.html';s=open(f).read()
 import re as _q
-s=_q.sub(r'\n*/\*B(48|49|50|51|52|53|54|55|56)START\*/.*?/\*B\1END\*/\n*','\n',s,flags=_q.S)
+s=_q.sub(r'\n*/\*B(48|49|50|51|52|53|54|55|56|57)START\*/.*?/\*B\1END\*/\n*','\n',s,flags=_q.S)
 A='\n/*B48START*/\n';Z='\n/*B48END*/\n'
 if A in s:s=s[:s.index(A)]+s[s.index(Z)+len(Z):]
 d=subprocess.check_output(['python3',R+'art-source/world/b48data.py']).decode();e='</script></body></html>';i=s.rindex(e)
@@ -92,7 +92,7 @@ rs("x.drawImage(TOWN,0,0,TWN,1024)","x.drawImage(townPic(),0,0,TWN,1024)")
 rs("UI[k]||QFACE[{elder","UI[k]||QFACE[k]||QFACE[{elder")
 rs("add('Act One boss: '","add('Act Two boss: '+NAMES.hroth,()=>a2Need(()=>{TESTB='hroth';try{enter(76,true)}finally{TESTB=''}}));add('Act One boss: '")
 A='\n/*B51START*/\n';Z='\n/*B51END*/\n';i=s.rindex(e)
-s=s[:i].rstrip('\n')+A+open(R+'art-source/world/b51.js').read()+Z+'\n/*B52START*/\n'+open(R+'art-source/world/b52.js').read()+'\n/*B52END*/\n/*B53START*/\n'+open(R+'art-source/world/b53.js').read()+'\n/*B53END*/\n/*B54START*/\n'+open(R+'art-source/world/b54.js').read()+'\n/*B54END*/\n/*B55START*/\n'+open(R+'art-source/world/b55.js').read()+'\n/*B55END*/\n/*B56START*/\n'+open(R+'art-source/world/b56.js').read()+open(R+'art-source/world/boot.js').read()+'\n/*B56END*/\n'+s[i:]
+s=s[:i].rstrip('\n')+A+open(R+'art-source/world/b51.js').read()+Z+'\n/*B52START*/\n'+open(R+'art-source/world/b52.js').read()+'\n/*B52END*/\n/*B53START*/\n'+open(R+'art-source/world/b53.js').read()+'\n/*B53END*/\n/*B54START*/\n'+open(R+'art-source/world/b54.js').read()+'\n/*B54END*/\n/*B55START*/\n'+open(R+'art-source/world/b55.js').read()+'\n/*B55END*/\n/*B56START*/\n'+open(R+'art-source/world/b56.js').read()+'\n/*B56END*/\n/*B57START*/\n'+open(R+'art-source/world/b57.js').read()+open(R+'art-source/world/boot.js').read()+'\n/*B57END*/\n'+s[i:]
 s=s.replace("const BUILD='50 (APK 43)'","const BUILD='51 (APK 44)'")
 s=s.replace("const BUILD='51 (APK 44)'","const BUILD='52 (APK 45)'")
 def r3(a,b):
@@ -109,9 +109,11 @@ r3("!e.idle)&&!inTown?.45:1)","!e.idle)&&!inTown?.2:1)")
 s,n=_r.subn(r"FGI\.mini\s*=\s*IM\('data:image/webp;base64,[A-Za-z0-9+/=]+'\)",lambda m:"FGI.mini=IM('data:image/webp;base64,"+_b.b64encode(open(R+'art-source/world/fig/mini.webp','rb').read()).decode()+"')",s,count=1);assert n==1
 s=s.replace("const BUILD='54 (APK 47)'","const BUILD='55 (APK 48)'")
 # ---- build 55: the road is a list of places in four acts, not a count from 1 to 60
+RD=["boom({x:p.x,y:p.y-24},'fire',300+120*u);","if(!s.earth)fx.push("]
+RD=[q[:40] for q in RD]+["for(const s of sh)if(!s.earth)fx.push("[:40]]
 def r4(a,b,n=1):
     global s
-    if a not in s and b in s:return
+    if a not in s and(b in s or a[:40] in RD):return
     assert s.count(a)==n,(s.count(a),a);s=s.replace(a,b)
 _road="""/* the road, act by act. The numbers are only names for places now: what comes after what is this list. Places that are not in it were filler and are skipped */
 const ACTR=[[1,2,3,5,6,7,8,10,11,12,14,15,17,18,19,48],[49,50,51,52,29,30,32,33,35,53,54,55,56,57,58,59,60],[20,21,22,23,24,25,26,27,28],[36,37,39,40,42,43,44,45,47,61]],ROAD=ACTR.flat(),ORDX={};ROAD.forEach((w,i)=>ORDX[w]=i+1);
@@ -177,7 +179,18 @@ r4("gap=Math.max(.05,.5/n);p.castT=0","gap=Math.max(.12,.8/n);p.castT=0")
 r4("const c=inReach(p,98).sort((x1,y1)=>D(p,x1)-D(p,y1)),e=c[0];p.atkT=.34;p.swT=-1;if(!e){anim('slash3',{x:p.x+Math.cos(a)*48,y:p.y-26+Math.sin(a)*30,a:a+(k%2?1:-1)*.9,d:.2});return}anim('slash3',{x:e.x,y:e.y-e.ht*.42,a:Math.atan2(e.y-p.y,e.x-p.x)+(k%2?1:-1)*1.1,d:.22})","const c=inReach(p,146).sort((x1,y1)=>D(p,x1)-D(p,y1)),e=c[0];if(k%2==0){p.atkT=.38;p.swT=-1}anim('barbx',{a:e?Math.atan2(e.y-p.y,e.x-p.x):a,s:k%2?1:-1,r:142,d:.32,gold:1});if(!e)return;spark({x:e.x,y:e.y-e.ht*.4},'star',34)")
 s,n=_r.subn(r"FGI\.hyd\s*=\s*IM\('data:image/webp;base64,[A-Za-z0-9+/=]+'\)",lambda m:"FGI.hyd=IM('data:image/webp;base64,"+_b.b64encode(open(R+'art-source/world/fig/hyd.webp','rb').read()).decode()+"')",s,count=1);assert n==1
 i=s.index('\nFG.hyd=')+8;import json as _j;_,j=_j.JSONDecoder().raw_decode(s[i:]);s=s[:i]+open(R+'art-source/world/fig/hyd.json').read()+s[i+j:]
-r4("s=.94,h=128;glowAt(m.x,m.y-24,64,","s=.98,h=150;glowAt(m.x,m.y-24,64,");r4("Math.floor(t/150+m.x)%F[n+'_idle'].length","Math.floor(t/170+m.x)%F[n+'_idle'].length")
+s=s.replace("s=.98,h=150;glowAt(m.x","s=.94,h=128;glowAt(m.x");r4("s=.94,h=128;glowAt(m.x,m.y-24,64,","s=.88,h=135;glowAt(m.x,m.y-22,58,");r4("Math.floor(t/150+m.x)%F[n+'_idle'].length","Math.floor(t/170+m.x)%F[n+'_idle'].length")
 for k in('fhydra','ihydra','lhydra'):s,n=_r.subn('("'+k+r'": ?)"data:image/webp;base64,[^"]+"',lambda m:m[1]+'"data:image/webp;base64,'+_b.b64encode(open(R+'art-source/world/fig/ic_'+k+'.webp','rb').read()).decode()+'"',s,count=1);assert n==1
-r4("o={x:m.x+Math.cos(m.dir)*22,y:m.y-14+Math.sin(m.dir)*12};vLater(.1,","o={x:m.x+Math.cos(m.dir)*64,y:m.y-44+Math.sin(m.dir)*40};vLater(.1,")
+s=s.replace("Math.cos(m.dir)*64,y:m.y-44+Math.sin(m.dir)*40","Math.cos(m.dir)*22,y:m.y-14+Math.sin(m.dir)*12");r4("o={x:m.x+Math.cos(m.dir)*22,y:m.y-14+Math.sin(m.dir)*12};vLater(.1,","o={x:m.x+Math.cos(m.dir)*58,y:m.y-40+Math.sin(m.dir)*36};vLater(.1,")
+# Berserk: half a bar at least, all of it gone, and a smaller fire
+r4("zerk:{n:'Berserk',cost:30,","zerk:{n:'Berserk',cost:50,");r4("The more you have, the harder it hits.'","The more you have, the harder it hits. It takes at least half a bar and leaves you with none.'")
+r4("boom({x:p.x,y:p.y-24},'fire',300+120*u);for(let i=0;i<2+2*u;i++)anim('shock',{x:p.x,y:p.y+10,r:q*(.8+i*.3),c:i%2?'#ffb060':'#ff3a1a',dust:1,wait:i*.07,d:.5});for(let i=0;i<12;i++)spike(p.x+Math.cos(i*.524)*q*.6,p.y+12+Math.sin(i*.524)*q*.42,30+R()*22);vShake(.3+.4*u)","boom({x:p.x,y:p.y-14},'fire',150+60*u);anim('shock',{x:p.x,y:p.y+10,r:q*.95,c:'#8a7a64',dust:1,d:.5});for(let i=0;i<9;i++)spike(p.x+Math.cos(i*.698)*q*.62,p.y+12+Math.sin(i*.698)*q*.44,30+R()*20);vShake(.22+.2*u)")
+r4("p.zerkT>0)glowAt(p.x,p.y-H*.4,H*.9,'#ff2a10',.28+","p.zerkT>0)glowAt(p.x,p.y-H*.4,H*.8,'#ff2a10',.16+")
+r4("const boom=(o,pal,w,wait=0,d=.48)=>anim('boom',","const boom=(o,pal,w,wait=0,d=.48)=>zanim('boom',")
+r4("anim('hexring',{x:o.x,y:o.y+8,r:q,d:.6});anim('shock',{x:o.x,y:o.y+8,r:q*1.05,c,d:.5});let n=0","curseArt(o,q,c);let n=0")
+r4("t:'Two skeletons rise and fight for you until they fall.","t:'Two skeletons rise and fight for you until they fall. Fourteen of your dead can stand at once, of every kind together.")
+r4("if(!s.earth&&s.kind!='spark')fx.push(","if(!s.earth&&!['spark','shard','icebolt','fire'].includes(s.kind))fx.push(")
+s=s.replace("'fire',150+60*u);anim('shock'","'fire',185+60*u);anim('shock'").replace("c:'#8a7a64',dust:1,d:.5});for(let i=0;i<9;i++)spike","c:'#ff8a3a',dust:1,d:.5});for(let i=0;i<9;i++)spike")
+r4("n?n+' monsters left':'All clear'","''")
+s=s.replace("const BUILD='56 (APK 49)'","const BUILD='57 (APK 50)'")
 open(f,'w').write(s);print('b52',len(s)/1e6)
