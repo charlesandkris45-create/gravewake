@@ -30,6 +30,7 @@ def outline(P):
     return np.array(o)
 T=np.arange(720)*pi/360
 SK=[[0,-1],[.45,-.95],[.8,-.72],[.97,-.35],[.95,.02],[.8,.22],[.84,.4],[.56,.5],[.52,.92],[.2,.98],[-.2,.98],[-.52,.92],[-.56,.5],[-.84,.4],[-.8,.22],[-.95,.02],[-.97,-.35],[-.8,-.72],[-.45,-.95]]
+CO=[[-.44,-.98],[.44,-.98],[.86,-.46],[.8,-.3],[.52,1],[-.52,1],[-.8,-.3],[-.86,-.46]]
 def eye():
     o=[]
     for a in T:
@@ -41,7 +42,7 @@ def eye():
         o.append(max(.4,lo))
     return np.array(o)
 SH=dict(varkhul=outline(SK),silith=.74+.26*np.abs(mod1(T+.3927+1.5708+.3927,8)*2-1)**1.7,ignar=.84+.09*np.sin(T*3+.8)+.05*np.sin(T*7+2)+.035*np.sin(T*13),
- morveth=.66+.34*(1-np.abs(mod1(T+1.5708+.5236,6)*2-1))**1.15,maw=eye(),bile=.8+.1*np.sin(T*5+.6)+.08*np.sin(T*3+2)+.02*np.sin(T*11))
+ morveth=.66+.34*(1-np.abs(mod1(T+1.5708+.5236,6)*2-1))**1.15,maw=eye(),sexton=outline(CO),bile=.8+.1*np.sin(T*5+.6)+.08*np.sin(T*3+2)+.02*np.sin(T*11))
 def rch(k,a):q=np.mod(a,2*pi)/(2*pi)*720;return np.interp(q,np.arange(721),np.append(SH[k],SH[k][0]))*R
 def img(n):return cv2.cvtColor(cv2.imread(f'{here}/tiles/{n}.png',-1),cv2.COLOR_BGRA2RGBA)
 F=[img('f%d'%i) for i in(1,2,3)]
@@ -251,6 +252,33 @@ def bile():
         s=r2.uniform(2,7);q=np.hypot(xx[max(0,y0-9):y0+9,max(0,x0-9):x0+9]-X,yy[max(0,y0-9):y0+9,max(0,x0-9):x0+9]-Y)/s;P=O[max(0,y0-9):y0+9,max(0,x0-9):x0+9];b=np.exp(-((q-.85)/.2)**2);P*=(1-.5*b)[...,None];P+=(np.exp(-(((xx[max(0,y0-9):y0+9,max(0,x0-9):x0+9]-X+s*.3)**2+(yy[max(0,y0-9):y0+9,max(0,x0-9):x0+9]-Y+s*.35)**2)/(s*.3)**2)))[...,None]*rgb('#c4c890')*.45
     O=blood(O,k,6,118,'#2a0f08');bones(O,k,30,119,.15,.92,.55);O=finish_(k,O,e,hall,'#050603','#474a30',121);B=lairbits(k,[(89,5,64),(80,3,74),(82,2,52)]);ring(k,44,lambda X,Y,a,q:put_(O,B[80][q.integers(6)],X,Y+20,q.uniform(.7,1.2),.5),(46,84),3)
     ring(k,46,lambda X,Y,a,q:put_(O,B[82][q.integers(4)] if q.random()<.22 else B[89][q.integers(10)],X,Y+14,q.uniform(.55,1.1),.72),(8,42),5);return O
+def sexton():
+    # the bottom of the last grave: a coffin lid as big as a chapel, half dug out of black earth
+    k='sexton';r,e,hall,ins=base(k,0,0);n1,n2,n3=noise(130,6,131),noise(30,5,132),noise(8,3,133);rr=np.random.default_rng(6);W=n1*2.2
+    pw=78.;pi_=np.floor((dx+W+pw/2)/pw);fx_=((dx+W+pw/2)/pw-pi_)*2-1;jr=np.random.default_rng(3).random(40);ton=jr[(pi_.astype(int)+20)%40]
+    # planks run the length of the lid; each is split somewhere
+    cut=((dy+jr[(pi_.astype(int)+7)%40]*620+900)%620);jo=np.exp(-((cut-310)/2.6)**2);gapx=np.exp(-((1-np.abs(fx_))*pw/2/2.4)**2)
+    gr=noise(26,5,134,.09);gr2=noise(7,3,135,.07);h=np.zeros((N,N),np.float32)-gapx*16-jo*12+(1-fx_**2)*5+gr*2.6+gr2*1.0+n1*4
+    band=np.zeros((N,N),np.float32)
+    for y0 in(-.72,-.3,.18,.7):band=np.maximum(band,1-ss(.036,.044,np.abs(V-y0+n1*.003)))
+    crx=np.maximum(np.abs(U)/.055,np.abs(V-.02)/.6);cry=np.maximum(np.abs(U)/.34,np.abs(V+.27)/.05);cross=np.maximum(1-ss(.93,1.05,crx+n2*.02),1-ss(.93,1.05,cry+n2*.02));rivet=np.zeros((N,N),np.float32)
+    for y0 in(-.72,-.3,.18,.7):
+        for i in range(-7,8):
+            q=np.hypot(dx-i*78,dy-y0*R)/8;rivet=np.maximum(rivet,np.sqrt(cl(1-q*q)))
+    iron=np.maximum(band,cross*(1-band)*1.);h+=gf(band,1.2)*15+gf(cross,1.4)*22+rivet*9*band+iron*n3*1.6
+    soil=ss(-.05,.75,noise(120,6,136)*.55+ss(.62,1.02,rad/r)*1.5-.45+n2*.14);h+=soil*(12+n2*6+n3*2);L,nn=light(gf(h,.9),.42)
+    wood=mix(rgb('#3a2717')*np.ones((N,N,3),np.float32),rgb('#5e4128')*np.ones((N,N,3),np.float32),cl(ton*.7+.18*gr+.15));wood*=(.9+.12*gr+.1*gr2+.05*n3)[...,None];O=wood*L[...,None]
+    O=mix(O,rgb('#3b3936')*(.85+.16*n2+.14*n3)[...,None]*L[...,None],band);rust=ss(.2,1.3,n2+n1*.5);O=mix(O,rgb('#4d2c18')*L[...,None],band*rust*.6)
+    O=mix(O,rgb('#6d5a34')*(.8+.18*n2+.1*n3)[...,None]*L[...,None],cross);O*=(1-.75*np.maximum(gapx,jo)*(1-iron))[...,None]
+    # light under the lid, between the boards near the middle
+    seep=np.maximum(gapx,jo)*(1-iron)*(1-soil)*ss(.95,.1,rad/R+n1*.12)*(.6+.4*ss(-.5,.8,n2));O+=seep[...,None]*rgb('#3fae86')*.9;O+=(gf(seep,9)*.8)[...,None]*rgb('#1c6a4e')*(.4+.6*L[...,None])
+    O=mix(O,rgb('#2d2219')*(.8+.24*n2+.16*n3)[...,None]*L[...,None],soil);O=blood(O,k,5,137);bones(O,k,12,138,.4,.93,.6);O=finish_(k,O,e,hall,'#050403','#33271c',141)
+    B=lairbits(k,[(82,3,54),(80,2,66)]);T_=[cv2.resize(img('tomb'),None,fx=z,fy=z,interpolation=cv2.INTER_NEAREST) for z in(1.,)]
+    def tomb_(X,Y,a,q):
+        t=T_[0];h_,w_=t.shape[:2];b=np.zeros((int(h_/.9)+2,w_,4),np.uint8);b[:h_]=t;b[...,3]=(b[...,3]>128)*255
+        if q.random()<.5:b=b[:,::-1]
+        put_(O,b,X,Y+20,q.uniform(.62,.95)*96/w_,.62)
+    ring(k,34,tomb_,(16,64),4);ring(k,30,lambda X,Y,a,q:put_(O,(B[82] if q.random()<.6 else B[80])[q.integers(4)],X,Y+16,q.uniform(.6,1.),.7),(8,30),9);return O
 if __name__=='__main__':
     # the room is painted twice: closed all round, and with the passage. The passage is kept as a strip that is laid
     # over the closed room (turned to face any side), so one picture serves every doorway.

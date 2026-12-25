@@ -4,8 +4,10 @@ import android.app.Activity;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
+import android.webkit.WebViewClient;
 import android.widget.Toast;
 
 public class MainActivity extends Activity {
@@ -24,12 +26,24 @@ public class MainActivity extends Activity {
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setTextZoom(100);
         web.setBackgroundColor(0xFF000000);
-        web.loadUrl("file:///android_asset/index.html");
+        web.setWebViewClient(new WebViewClient() {
+            // the phone may take the page's memory while the game is out of sight: start it again where he was, instead of crashing
+            @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
+                recreate();
+                return true;
+            }
+        });
+        // A saved state means Android closed the game by itself, so the hero goes back to where he stood.
+        // None means the player closed it (back twice, or swiped away), so he starts in town.
+        web.loadUrl("file:///android_asset/index.html" + (state != null ? "#resume" : ""));
         setContentView(web);
         hideBars();
         updater = new Updater(this, web);
         updater.start();
     }
+
+    // tells onCreate that this was not a goodbye
+    @Override protected void onSaveInstanceState(Bundle out) { super.onSaveInstanceState(out); out.putBoolean("playing", true); }
 
     @Override protected void onDestroy() { updater.close(); super.onDestroy(); }
 

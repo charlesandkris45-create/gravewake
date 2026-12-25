@@ -8,7 +8,7 @@
 const ZS=new Map(),WPW=[5,10,14,19,24,28,35,42,47],OLDWP=[10,20,25,30,38,45,60,69,75],LASTW=48,bossBefore=w=>BOSSW.filter(b=>b<=w&&b<48).pop()||0;
 const wd=()=>p.world||(p.world={seed:Math.random()*4294967296>>>0,wps:[],deep:0});
 const seeded=n=>{let a=n>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
-const placeName=w=>w>=LASTW?'The Gate of Hell':(w<=WOODS?ACTS[5]:areaOf(w)?ACTS[areaOf(w).act]:ACTS[6]).n;
+const placeName=w=>w>=LASTW?'The Last Grave':(w<=WOODS?ACTS[5]:areaOf(w)?ACTS[areaOf(w).act]:ACTS[6]).n;
 const areaTitle=w=>w>=25&&w<=28?'The Buried Forge':w>=43&&w<LASTW?'Hell':placeName(w).replace(/^(?!The )/,'The ');
 const bossWave=w=>bossKind(w)>0;
 let TRAVEL=false,moving=false;
@@ -78,13 +78,13 @@ if(inTown)return;
 if(!WORLD||p.dying>0||p.hp<=0)return;
 const boss=bossWave(wave)&&en.find(e=>e.b&&!e.lair&&!e.sum),n=leftToKill();pass=!boss||FASTX()>1;open=pass;RM.lock=!pass&&RM.seamN?RM.top:0;
 if(RM.seamN&&pass&&p.y<-24&&RM.nb.n)return cross(RM.nb.n);if(RM.seamS&&p.y>RM.h+24&&RM.nb.s)return cross(RM.nb.s);if(!pass&&RM.seamN&&Math.hypot(p.x-RM.gate.x,p.y-RM.gate.y)<80&&msgT<=0)say('Defeat '+NAMES[boss.type]+' to pass');
-if(bossWave(wave)&&!boss&&!RM.bossDone){RM.bossDone=1;p.best=Math.max(p.best,Math.min(wave,47));p.hp=Math.min(maxHp(),p.hp+maxHp()*.25);if(!RM.qdone){RM.qdone=1;questEvent('clear')}say(wave==LASTW?'It is over. Walk out, the town is safe':'The way on is open');save()}
+if(bossWave(wave)&&!boss&&!RM.bossDone){RM.bossDone=1;p.best=Math.max(p.best,Math.min(wave,47));p.hp=Math.min(maxHp(),p.hp+maxHp()*.25);if(!RM.qdone){RM.qdone=1;questEvent('clear')}say(wave==LASTW?'The digging has stopped':'The way on is open');save()}
 if(!RM.qdone&&RM.total&&n<=doorAt()){RM.qdone=1;p.hp=Math.min(maxHp(),p.hp+maxHp()*.25);questEvent('clear')}
 const dn=RM.grid?Math.hypot(p.x-RM.door.x,p.y-RM.door.y):p.y<90&&Math.abs(p.x-RM.w/2)<50?0:999,db=Math.hypot(p.x-RM.back.x,p.y-RM.back.y);
 if(db>43.5)RM.arm=1;
 if(RM.wp){const w=RM.wp,d=Math.hypot(p.x-w.x,p.y-w.y);if(d<64&&!wd().wps.includes(wave)){wd().wps.push(wave);bank(1);sfx('legend');anim('flash2',{x:w.x,y:w.y-10,r:150,c:'#4aa0ff',d:.7});say('Waypoint found. You can come back here from town')}
 if(wpGo&&d<60){wpGo=0;return wpMenu()}if(wpGo&&!WAY)wpGo=0}
-if(dn<46&&!RM.seamN){if(open)return wave>=LASTW?walkHome('The town is safe. For now.'):goZone(wave+1);if(msgT<=0)say('Defeat '+NAMES[boss.type]+' to pass')}
+if(dn<46&&!RM.seamN){if(open)return wave>=LASTW?walkHome('Malgrim is dead. Father Aldous is waiting.'):goZone(wave+1);if(msgT<=0)say('Defeat '+NAMES[boss.type]+' to pass')}
 const past=RM.back.south&&p.y>RM.back.y-34&&Math.abs(p.x-RM.back.x)<110;if((RM.arm&&db<42||past)&&!RM.seamS)return wave==1?walkHome('Home again.',[1322,724]):goZone(wave-1,'back')}}
 /* dying in the world: the place keeps what is left in it */
 {const e0=enter;enter=function(w,test){WORLD=TRAVEL;if(!TRAVEL)TPR=null;e0(w,test)};const f0=enterFloor;enterFloor=function(...a){WORLD=false;f0(...a)};const t0=town;town=function(n){if(HOLD&&inTown&&!n)return t0(n);WORLD=false;areaCard.className='';t0(n)};
