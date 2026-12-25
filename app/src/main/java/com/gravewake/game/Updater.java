@@ -12,6 +12,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.provider.Settings;
 import android.webkit.WebView;
 import android.widget.Toast;
@@ -48,7 +49,10 @@ class Updater {
     private final WebView web;
     private final Handler ui = new Handler(Looper.getMainLooper());
     private File waiting;          // sent to the settings page for permission; install when back
-    private boolean closed, busy;
+    private volatile boolean closed, offered;
+    private boolean busy;
+    private int tries;
+    private long checked;           // when it last looked
 
     Updater(Activity act, WebView web) {
         this.act = act;
@@ -56,6 +60,7 @@ class Updater {
     }
 
     void start() {
+        checked = SystemClock.elapsedRealtime();
         new Thread(() -> {
             // one at a time: Android may rebuild the screen while the last one is still downloading
             synchronized (Updater.class) { if (closed) return; try {
@@ -66,15 +71,21 @@ class Updater {
                 if (good(f, o)) whenCalm(() -> offer(f, o));
                 else if (metered()) whenCalm(() -> askDownload(f, o));
                 else fetch(f, o);
-            } catch (Exception e) { /* no network, or GitHub is busy: try again next time */ } }
+            } catch (Exception e) {
+                // no network yet, or GitHub is busy: two more tries, then not until the game is opened again
+                if (++tries < 3) ui.postDelayed(() -> { if (!closed && !offered) start(); }, 20000);
+            } }
         }, "updater").start();
     }
 
     void close() { closed = true; ui.removeCallbacksAndMessages(null); }
 
-    /** Back from the settings page: carry on if installing is allowed now. */
+    /** Back from the settings page: carry on if installing is allowed now. Back after an hour or more: look again. */
     void resume() {
-        if (waiting == null) return;
+        if (waiting == null) {
+            if (!offered && SystemClock.elapsedRealtime() - checked > 3600_000) { tries = 0; start(); }
+            return;
+        }
         File f = waiting;
         waiting = null;
         if (act.getPackageManager().canRequestPackageInstalls()) install(f);
@@ -193,6 +204,7 @@ class Updater {
      * A build whose game does not even start still gets its update, so a broken one can be put right.
      */
     private void whenCalm(Runnable then) {
+        offered = true;
         boolean[] done = {false};
         ui.post(new Runnable() {
             @Override public void run() {
