@@ -309,3 +309,28 @@ if sys.argv[1]=='skills':
       if o.type=='MESH':o.matrix_world=Matrix.Scale(2.7,4)@o.matrix_world
   lights((1,.84,.68),5.2,(1,.42,.16),2.4,[((2.4,-3.2,2.4),290,(1,.36,.08),1.)]);shoot('p_metb',400,400,.5,20)
   for i in range(16):R.seed(1);clear();kite(i*math.pi/8);lights((1,.94,.80),4.4,(1,.62,.22),2.6,None);shoot(f'p_kt{i:02d}',90,130,.5,18)
+def gauntlet():
+    """the hand of heaven, coming down knuckles first"""
+    s=mat('gs',(.80,.80,.84),rough=.34,metal=.30,bump=.35,scale=4,dark=.6,coat=.3);g=mat('gg',(.95,.60,.17),rough=.25,bump=.25,scale=3,dark=.7,metal=.45,coat=.5,emit=(1,.55,.10,.35));h=mat('gh',(.5,.2,.03),bump=0,emit=(1,.50,.09,1.5));d=mat('gd',(.07,.065,.07),rough=.6)
+    box(d,(0,.02,.98),(1.36,.74,.86),bev=.16);box(s,(0,.18,1.02),(1.50,.72,.98),bev=.2,rough=.015)
+    for i in range(4):
+        x=(i-1.5)*.375;k=1-.07*abs(i-1.3);P=[Vector((x,.10,.30)),Vector((x,-.34,.16)),Vector((x,-.64,.34)),Vector((x,-.68,.66*k+.02)),Vector((x,-.46,.90*k)),Vector((x,-.2,.92*k))];tube(d,P,.155,seg=16)
+        for a,b,r in((0,1,.205),(2,3,.20),(3,4,.182)):
+            A,B=P[a],P[b];q=(B-A);tube(s,[A+q*.02,A+q*.12,A+q*.5,A+q*.9,A+q*1.02],[r*.9,r,r*1.03,r*.97,r*.86],seg=18,disp=.008)
+        A,B=P[1],P[2];q=B-A;tube(g,[A+q*.05,A+q*.3,A+q*.7,A+q*.95],[.195,.222,.222,.195],seg=18);spike(g,A+q*.5+Vector((0,-.10,-.10)),A+q*.5+Vector((0,-.34,-.34)),.10,4,i,0)
+        A,B=P[3],P[4];tube(g,[A+(B-A)*-.10,A+(B-A)*.10],[.208,.208],seg=18)
+    T=[Vector((-.60,-.06,1.44)),Vector((-.72,-.46,1.26)),Vector((-.56,-.80,1.06)),Vector((-.20,-.96,.92)),Vector((.10,-.93,.88))];tube(d,T,.16,seg=16)
+    for a,b,r in((0,1,.23),(1,2,.215),(2,3,.205)):A,B=T[a],T[b];q=B-A;tube(s,[A+q*.05,A+q*.2,A+q*.5,A+q*.85,A+q*1.0],[r*.88,r,r*1.03,r,r*.88],seg=18,disp=.008)
+    A,B=T[3],T[4];tube(s,[A,A+(B-A)*.5,B,B+(B-A)*.18],[.20,.195,.16,.06],seg=18);tube(g,[A+(B-A)*-.1,A+(B-A)*.12],[.222,.222],seg=18)
+    # the wrist and the flared cuff
+    tube(d,[(0,.1,1.3),(0,.1,1.8)],.60,seg=32,flat=.72)
+    for i,(z,r) in enumerate(((1.46,.70),(1.62,.665),(1.78,.65))):tube(s,[(0,.1,z-.07),(0,.1,z),(0,.1,z+.10)],[r*.95,r,r*.93],seg=36,flat=.74)
+    tube(g,[(0,.1,1.84),(0,.1,1.90),(0,.1,1.98)],[.67,.71,.68],seg=36,flat=.76);tube(s,[(0,.1,1.94),(0,.1,2.2),(0,.1,2.6),(0,.1,2.95)],[.64,.72,.88,1.02],seg=40,flat=.80,disp=.012);tube(g,[(0,.1,2.88),(0,.1,2.95),(0,.1,3.04),(0,.1,3.08)],[1.02,1.07,1.07,1.02],seg=40,flat=.80);tube(h,[(0,.1,3.07),(0,.1,3.10)],[.93,.93],seg=40,flat=.80)
+    for i in range(9):
+        a=math.pi*(1.06+.11*i);f=lambda z,r:(math.cos(a)*r,.1+math.sin(a)*r*.80,z)
+        if i!=4:tube(g,[f(1.98,.67),f(2.2,.74),f(2.6,.895),f(2.92,1.03)],.026,seg=8)
+        rock(g,f(2.98,1.07),(.09,.09,.09),i)
+    # the cross on it, burning
+    f=lambda x,z,r:(x,.1-.80*math.sqrt(max(0,r*r-x*x))-.03,z)
+    box(g,(0,-.62,2.46),(.20,.12,.80),(-.22,0,0),bev=.03,rough=0);box(g,(0,-.64,2.58),(.60,.12,.20),(-.22,0,0),bev=.03,rough=0);box(h,(0,-.69,2.46),(.09,.10,.68),(-.22,0,0),bev=.02,rough=0);box(h,(0,-.71,2.58),(.48,.10,.09),(-.22,0,0),bev=.02,rough=0)
+if sys.argv[1]=='fist':clear();gauntlet();lights((1,.94,.82),4.6,(1,.62,.22),2.2,[((-1.6,-2.2,.2),60,(1,.6,.2),.6)]);shoot('w_fist',250,400,.14,14)
