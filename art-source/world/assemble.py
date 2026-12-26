@@ -8,7 +8,7 @@ XJ=R+'app/src/main/assets/sheets.js'
 if os.path.exists(XJ):
     for k,v in json.loads(open(XJ).read()[8:-1]).items():s=s.replace("FGI."+k+"=new Image();","FGI."+k+"=IM('"+v+"');")
 import re as _q
-s=_q.sub(r'\n*/\*B(48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68)START\*/.*?/\*B\1END\*/\n*','\n',s,flags=_q.S)
+s=_q.sub(r'\n*/\*B(48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69)START\*/.*?/\*B\1END\*/\n*','\n',s,flags=_q.S)
 A='\n/*B48START*/\n';Z='\n/*B48END*/\n'
 if A in s:s=s[:s.index(A)]+s[s.index(Z)+len(Z):]
 d=subprocess.check_output(['python3',R+'art-source/world/b48data.py']).decode();e='</script></body></html>';i=s.rindex(e)
@@ -97,7 +97,7 @@ rs("x.drawImage(TOWN,0,0,TWN,1024)","x.drawImage(townPic(),0,0,TWN,1024)")
 rs("UI[k]||QFACE[{elder","UI[k]||QFACE[k]||QFACE[{elder")
 rs("add('Act One boss: '","add('Act Two boss: '+NAMES.hroth,()=>a2Need(()=>{TESTB='hroth';try{enter(76,true)}finally{TESTB=''}}));add('Act One boss: '")
 A='\n/*B51START*/\n';Z='\n/*B51END*/\n';i=s.rindex(e)
-s=s[:i].rstrip('\n')+A+open(R+'art-source/world/b51.js').read()+Z+'\n/*B52START*/\n'+open(R+'art-source/world/b52.js').read()+'\n/*B52END*/\n/*B53START*/\n'+open(R+'art-source/world/b53.js').read()+'\n/*B53END*/\n/*B54START*/\n'+open(R+'art-source/world/b54.js').read()+'\n/*B54END*/\n/*B55START*/\n'+open(R+'art-source/world/b55.js').read()+'\n/*B55END*/\n/*B56START*/\n'+open(R+'art-source/world/b56.js').read()+'\n/*B56END*/\n/*B57START*/\n'+open(R+'art-source/world/b57.js').read()+'\n/*B57END*/\n/*B58START*/\n'+open(R+'art-source/world/b58.js').read()+'\n/*B58END*/\n/*B59START*/\n'+open(R+'art-source/world/b59.js').read()+'\n/*B59END*/\n/*B60START*/\n'+open(R+'art-source/world/b60.js').read()+'\n/*B60END*/\n/*B61START*/\n'+open(R+'art-source/world/b61.js').read()+'\n/*B61END*/\n/*B62START*/\n'+open(R+'art-source/world/b62.js').read()+'\n/*B62END*/\n/*B63START*/\n'+open(R+'art-source/world/b63.js').read()+'\n/*B63END*/\n/*B64START*/\n'+open(R+'art-source/world/b64.js').read()+'\n/*B64END*/\n/*B65START*/\n'+open(R+'art-source/world/b65.js').read()+'\n/*B65END*/\n/*B66START*/\n'+open(R+'art-source/world/b66.js').read()+'\n/*B66END*/\n/*B67START*/\n'+open(R+'art-source/world/b67.js').read()+'\n/*B67END*/\n/*B68START*/\n'+open(R+'art-source/world/b68.js').read()+open(R+'art-source/world/boot.js').read()+'\n/*B68END*/\n'+s[i:]
+s=s[:i].rstrip('\n')+A+open(R+'art-source/world/b51.js').read()+Z+'\n/*B52START*/\n'+open(R+'art-source/world/b52.js').read()+'\n/*B52END*/\n/*B53START*/\n'+open(R+'art-source/world/b53.js').read()+'\n/*B53END*/\n/*B54START*/\n'+open(R+'art-source/world/b54.js').read()+'\n/*B54END*/\n/*B55START*/\n'+open(R+'art-source/world/b55.js').read()+'\n/*B55END*/\n/*B56START*/\n'+open(R+'art-source/world/b56.js').read()+'\n/*B56END*/\n/*B57START*/\n'+open(R+'art-source/world/b57.js').read()+'\n/*B57END*/\n/*B58START*/\n'+open(R+'art-source/world/b58.js').read()+'\n/*B58END*/\n/*B59START*/\n'+open(R+'art-source/world/b59.js').read()+'\n/*B59END*/\n/*B60START*/\n'+open(R+'art-source/world/b60.js').read()+'\n/*B60END*/\n/*B61START*/\n'+open(R+'art-source/world/b61.js').read()+'\n/*B61END*/\n/*B62START*/\n'+open(R+'art-source/world/b62.js').read()+'\n/*B62END*/\n/*B63START*/\n'+open(R+'art-source/world/b63.js').read()+'\n/*B63END*/\n/*B64START*/\n'+open(R+'art-source/world/b64.js').read()+'\n/*B64END*/\n/*B65START*/\n'+open(R+'art-source/world/b65.js').read()+'\n/*B65END*/\n/*B66START*/\n'+open(R+'art-source/world/b66.js').read()+'\n/*B66END*/\n/*B67START*/\n'+open(R+'art-source/world/b67.js').read()+'\n/*B67END*/\n/*B68START*/\n'+open(R+'art-source/world/b68.js').read()+'\n/*B68END*/\n/*B69START*/\n'+open(R+'art-source/world/b69.js').read()+open(R+'art-source/world/boot.js').read()+'\n/*B69END*/\n'+s[i:]
 s=s.replace("const BUILD='50 (APK 43)'","const BUILD='51 (APK 44)'")
 s=s.replace("const BUILD='51 (APK 44)'","const BUILD='52 (APK 45)'")
 def r3(a,b):
@@ -215,6 +215,10 @@ for a,b in(("sprOf(k),W=w*WZ*z,H=h*WZ*z;if(!im.width)return;x.globalAlpha=al;","
  ("const W=w*WZ*o.z,H=h*WZ*o.z,T=o.y-H;let to=1;","const W=w*WZ*o.z*(im.zk||1),H=h*WZ*o.z*(im.zk||1),T=o.y-H;let to=1;"),
  ("const c=propShade(o.k);if(!c)continue;const W=c.width*WZ*o.z,H=c.height*WZ*o.z;","const c=propShade(o.k);if(!c)continue;const zk=SCN[o.k]?SCI.zk:1,W=c.width*WZ*o.z*zk,H=c.height*WZ*o.z*zk;")):
     assert (s.count(a)==1)!=(s.count(b)==1),(s.count(a),s.count(b),a);s=s.replace(a,b)
+s=s.replace("const BUILD='70 (APK 63)'","const BUILD='71 (APK 64)'")
+for a,b in(("if(al=='bw'){if(A2<=0)return;","if(al=='bw'){if(A2<=0)return;if(m.rk)return ragged(m,A2);"),("m.t=0;bones(m.x,m.y,4,0,.7);chips(m.x,m.y-14,8,","m.t=0;if(m.rk)throwRocks(m.x,m.y,7,null,170);else bones(m.x,m.y,4,0,.7);chips(m.x,m.y-14,m.rk?0:8,")):
+    if b not in s:
+        assert s.count(a)==1,a;s=s.replace(a,b)
 s=s.replace('B=1e8;e.hp=a+B','B=1e14;e.hp=a+B')# one-hit kills must not kill him between two of his bodies
 # some edits above find their own work again on a second run; this folds the copies back into one
 for u in(");else if(cls=='Barbarian')barbSwing(Math.atan2(t.y-p.y,t.x-p.x),t","'':LAB?LABSET||","':wave==61?'It is quiet","if(cls=='Barbarian')barbSwing(a);else ",". Fourteen of your dead can stand at once, of every kind together","SKX?anim('sbolt',{x:p.x+Math.max(-70,Math.min(70,(e.x-p.x)*.4)),y:p.y-150,x2:e.x,y2:e.y-6,seed:Math.random()*999|0,d:.36}):"):
