@@ -31,7 +31,7 @@ x.fillStyle='#fff';x.beginPath();x.arc(X,Y,3.6,0,7);x.fill();return true}}
 
 /* ---- the storm over his head ---- */
 let STF=0,STN=0;
-{const h0=hero;hero=function(H){h0(H);if(!SKX||inTown||!p?.st||p.dying>0||!(p.tst>0))return;const t=performance.now(),g=Math.min(1,p.tst*1.5,(14+(p.tstR||1)-p.tst)*2+.05),f=Math.floor(t/210)%8,u=t/210%1,X=p.x+Math.sin(t/1700)*7,Y=p.y-H*2.02+Math.sin(t/1100)*4,W=236*1.14,h=96*1.14;
+{const h0=hero;hero=function(H){h0(H);if(!SKX||inTown||!p?.st||p.dying>0||!(p.tst>0))return;const t=performance.now(),g=Math.min(1,p.tst*1.5,Math.max(0,Math.max(14+(p.tstR||1),p.tstM||0)-p.tst)*2+.05),f=Math.floor(t/210)%8,u=t/210%1,X=p.x+Math.sin(t/1700)*7,Y=p.y-H*2.02+Math.sin(t/1100)*4,W=236*1.14,h=96*1.14;
 x.save();x.globalAlpha=.26*g;x.fillStyle='#05060e';x.beginPath();x.ellipse(p.x,p.y+12,92,34,0,0,7);x.fill();
 x.strokeStyle='#a8b8e0';x.lineWidth=1.4;for(let i=0;i<18;i++){const v=(t/520+i*.618)%1,X1=X-86+(i*53%172)-v*14,Y1=Y+20+v*(p.y+16-Y-20);x.globalAlpha=.34*g*(1-v*.5);x.beginPath();x.moveTo(X1,Y1);x.lineTo(X1-3,Y1+13);x.stroke()}
 if(t>STN){STN=t+380+Math.random()*900;STF=t}const fl=Math.max(p.tstK>.6?1-(.75-p.tstK)/.15:0,(1-(t-STF)/150)*.75);
