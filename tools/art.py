@@ -89,6 +89,9 @@ def rows(v):
     if isinstance(v[0],(int,float)):return[[v]]
     if isinstance(v[0][0],(int,float)):return[[r] for r in v]
     return v
+def views(v):
+    """the sides that really differ: some characters look the same from several, and are drawn only once for those"""
+    V=rows(v);n=len(V[0]);key=[json.dumps([F[j][:6] for F in V]) for j in range(n)];first=[key.index(k) for k in key];return sorted(set(first)),first
 def cell(v):
     R=[r for f in rows(v) for r in f];L=max(r[4] for r in R)+PAD;T=max(r[5] for r in R)+PAD;return L,T,L+max(r[2]-r[4] for r in R)+PAD,T+max(r[3]-r[5] for r in R)+PAD
 def owner(P,k):
@@ -118,7 +121,7 @@ def export(out):
         else:u,T,_=x
         im=img(u)
         for k,(w,a) in M.items():
-            V=rows(T[k]);L,Tp,W,H=cell(T[k]);S=Image.new('RGBA',(W*len(V),H*len(V[0])),(0,0,0,0))
+            J,_=views(T[k]);V=[[F[j] for j in J] for F in rows(T[k])];L,Tp,W,H=cell(T[k]);S=Image.new('RGBA',(W*len(V),H*len(V[0])),(0,0,0,0))
             for i,F in enumerate(V):
                 for j,r in enumerate(F):S.paste(im.crop((r[0],r[1],r[0]+r[2],r[1]+r[3])),(i*W+L-r[4],j*H+Tp-r[5]))
             p=f'{w}/{a}.png';os.makedirs(f'{out}/{w}',exist_ok=True);S.save(f'{out}/{p}');man['moves'][p]=dict(columns=len(V),rows=len(V[0]),cell=[W,H],feet=[L,Tp],sha=sha(open(f'{out}/{p}','rb').read()));n+=1
@@ -152,13 +155,13 @@ def apply(d,dry=False):
     for f,name,M,x in moves(g):
         if f.startswith('big_'):k0=next(iter(M));u=x[2]['p'];T={k0:x[2]['m']};put=lambda u,T,x=x,k0=k0:(x[2].__setitem__('p',u),x[2].__setitem__('m',T[k0]),x.append(1))
         else:u,T,put=x
-        new={};sets={}
+        new={};sets={};same=[]
         for k,(w,a) in M.items():
             q=settings(w)
             if q!=SET:sets[k]=q
             p=get(f'{w}/{a}.png')
             if p:
-                used.add(p);V=rows(T[k]);L,Tp,W,H=cell(T[k]);S=fit(Image.open(ART+p).convert('RGBA'),W*len(V),H*len(V[0]),p,warn)
+                used.add(p);J,first=views(T[k]);V=[[F[j] for j in J] for F in rows(T[k])];same.append((rows(T[k]),first));L,Tp,W,H=cell(T[k]);S=fit(Image.open(ART+p).convert('RGBA'),W*len(V),H*len(V[0]),p,warn)
                 if S:new[k]=(S,V,L,Tp,W,H)
         if not new and not sets:continue
         if new:
@@ -183,6 +186,9 @@ def apply(d,dry=False):
                 if Y+rowh>8000:raise SystemExit(f'{f} {name}: the new pictures do not fit on one sheet; draw them no bigger than the old ones')
                 big=Image.new('RGBA',(im.width,Y+rowh),(0,0,0,0));big.paste(im,(0,0));im=big
                 for c,X_,Y_ in add:im.paste(c,(X_,Y_))
+            for V,first in same:
+                for F in V:
+                    for j,i in enumerate(first):F[j][:6]=F[i][:6]
             u=uri(im)
         for k,q in sets.items():
             v=T[k];z=int(q['attack'])

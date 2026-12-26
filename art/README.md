@@ -15,7 +15,7 @@ To go back to the old look, delete the file from this folder.
 ## Character sheets
 
 - One file for each move: `idle`, `walk`, `atk` (attack), `die` and so on.
-- Each **row** is one side he is seen from. Each **column** is one moment of the move.
+- Each **row** is one side he is seen from (most have 8 or 16, the Gravewaker has 3). Each **column** is one moment of the move.
 - Every picture stands in its own box, and his feet are at the same spot in every box. Keep them there.
 - Keep the whole sheet the same size, and keep the background see-through (PNG).
 - There is free room round him in every box, so a bigger hat or sword is fine. He must not touch the next box.

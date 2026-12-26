@@ -219,6 +219,7 @@ s=s.replace("const BUILD='70 (APK 63)'","const BUILD='71 (APK 64)'")
 s=s.replace("const BUILD='71 (APK 64)'","const BUILD='72 (APK 65)'")
 s=s.replace("const BUILD='72 (APK 65)'","const BUILD='73 (APK 66)'")
 s=s.replace("const BUILD='73 (APK 66)'","const BUILD='74 (APK 67)'")
+s=s.replace("const BUILD='74 (APK 67)'","const BUILD='75 (APK 68)'")
 for a,b in(("if(al=='bw'){if(A2<=0)return;","if(al=='bw'){if(A2<=0)return;if(m.rk)return ragged(m,A2);"),("m.t=0;bones(m.x,m.y,4,0,.7);chips(m.x,m.y-14,8,","m.t=0;if(m.rk)throwRocks(m.x,m.y,7,null,170);else bones(m.x,m.y,4,0,.7);chips(m.x,m.y-14,m.rk?0:8,")):
     if b not in s:
         assert s.count(a)==1,a;s=s.replace(a,b)
