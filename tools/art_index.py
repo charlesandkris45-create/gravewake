@@ -5,7 +5,7 @@ import subprocess,json,re,os,tempfile,sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from art import*
 tmp=tempfile.mktemp();subprocess.run(['node',ROOT+'/tools/art_scan.js',ASSETS+'index.html',tmp],check=True);L=json.load(open(tmp));os.remove(tmp)
 g=Game(ASSETS);figs=set()
-for f,n,M,x in moves(g):figs.add(sha(x[2]['p'] if f=='big_ignar.js' else x[0]))
+for f,n,M,x in moves(g):figs.add(sha(x[2]['p'] if f.startswith('big_') else x[0]))
 TOWNN={'smith':'smith','trainer':'trainer','merchant':'merchant'};LOW=lambda s:re.sub(r'[^a-z0-9]+','_',s.lower()).strip('_')
 H={'Sorcerer':'sorcerer','Barbarian':'barbarian','Necromancer':'necromancer','Paladin':'paladin'}
 SPOTN={'pal':'','x':''}
@@ -61,10 +61,4 @@ d=g.doc('grit.js')[0][2]
 for k,n in dict(a='effects/rocks_swords_and_meteors',b='effects/bursts',x='effects/lightning',f='effects/flames',k='effects/storm_clouds').items():put(n,'grit.js',d[k])
 d=g.doc('scene.js')[0][2]
 for k,n in dict(p='scenery/act3_and_4_stones',lava='scenery/lava',grime='scenery/ground_wear').items():put(n,'scene.js',d[k])
-d=g.doc('pup.js')[0][2]
-for f_,P in d.items():
-    for k,o in P.items():
-        n=300
-        while g.text('pup.js').count(o['a'][:n])>1 and n<len(o['a']):n*=2
-        put(f'bosses/gravewaker/form_{f_}/{k}','pup.js',o['c'],alpha=o['a'][:n])
 json.dump(OUT,open(ROOT+'/tools/art_index.json','w'),indent=0);print(len(OUT),'plain pictures;',len(miss),'left out:',miss[:20])

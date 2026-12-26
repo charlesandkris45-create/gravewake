@@ -28,6 +28,7 @@ FIG=[('index.html','pal',{'':'heroes/paladin'}),('index.html','sor',{'':'heroes/
 for k,a,n in(('crys','act3',['crystal_husk','shard_reaper','glass_imp','geode_spider','prism_wraith']),('burn','act3',['cinder_walker','ashbone_reaper','ember_imp','magma_spider','smoke_stalker']),('hell','act4',['hell_walker','hell_reaper','hell_imp','hell_spider','hell_stalker']),('void','act4',['void_walker','void_reaper','void_imp','void_spider','void_stalker'])):FIG.append((f'mob_{k}.js',k,MOB(a,n)))
 for k,v in dict(hulk='gravebound_hulk',golem='lava_golem',imp='cinder_imp',scorp='shardback',yeti='rime_troll',watcher='watcher',ash='ashbone_knight',hound='cinder_hound',ram='hell_ram').items():FIG.append((f'bst_{k}.js',k,{k:'monsters/great_beasts/'+v}))
 FIG.append(('big_ignar.js','ignar',{'':'bosses/ignar'}))
+for i,n in((1,'king'),(2,'winged'),(3,'risen')):FIG.append((f'big_waker{i}.js',f'waker{i}',{'':f'bosses/gravewaker_{i}_{n}'}))
 for f,t in(('town2.js','quenchwell'),('town3.js','lastlight')):FIG.append((f,t,{'':'townsfolk/'+t}))
 
 class Game:
@@ -98,7 +99,7 @@ def owner(P,k):
     return(P[''],k) if '' in P else(None,None)
 def moves(g):
     for f,n,P in FIG:
-        if f=='big_ignar.js':
+        if f.startswith('big_'):
             for i,x in enumerate(g.doc(f)):
                 a=re.findall(r"'(\w+)'",x[3])[1];yield f,(n,i),{a+'':(P[''],a)},x
             continue
@@ -113,7 +114,7 @@ def singles():return json.load(open(ROOT+'/tools/art_index.json'))
 def export(out):
     g=Game(ASSETS);man={'moves':{},'pictures':{}};n=0;os.makedirs(out,exist_ok=True)
     for f,name,M,x in moves(g):
-        if f=='big_ignar.js':u=x[2]['p'];T={next(iter(M)):x[2]['m']}
+        if f.startswith('big_'):u=x[2]['p'];T={next(iter(M)):x[2]['m']}
         else:u,T,_=x
         im=img(u)
         for k,(w,a) in M.items():
@@ -149,7 +150,7 @@ def apply(d,dry=False):
         except Exception as e:warn.append(f'{p}: cannot be read ({e}). NOT USED');return dict(SET)
         q['size']=min(4,max(.25,q['size']));return q
     for f,name,M,x in moves(g):
-        if f=='big_ignar.js':k0=next(iter(M));u=x[2]['p'];T={k0:x[2]['m']};put=lambda u,T,x=x,k0=k0:(x[2].__setitem__('p',u),x[2].__setitem__('m',T[k0]),x.append(1))
+        if f.startswith('big_'):k0=next(iter(M));u=x[2]['p'];T={k0:x[2]['m']};put=lambda u,T,x=x,k0=k0:(x[2].__setitem__('p',u),x[2].__setitem__('m',T[k0]),x.append(1))
         else:u,T,put=x
         new={};sets={}
         for k,(w,a) in M.items():

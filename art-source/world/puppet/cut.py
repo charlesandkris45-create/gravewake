@@ -63,4 +63,4 @@ for n,P,A in(('wingl',WG,AL),('wingr',mir(WG),AM)):put(3,n,a,al*pm(P,s)*(1-A),fr
 put(3,'arml',a,al*AL*(1-BS*.6),fr*.7);put(3,'armr',a,al*AM*(1-BS*.6),fr*.7);put(3,'head',a,airy(a,al,fr)*HD,fr,1.1);put(3,'base',a,al*BS,fr,.7)
 rest=(1-np.maximum(pm(WG,s),pm(mir(WG),s)))*(1-HD*(1-pm([(470,300),(610,300),(620,400),(460,400)],s)));b,bl=fill(a,al,np.clip(BS*(Y>740),0,1),0,150);bl=bl*np.clip((980-Y)/90,0,1)*np.where(Y>640,np.clip((345-np.abs(X-540))/50,0,1),1)
 b,bl=fill(b,bl,np.maximum(AL,AM)*(np.abs(X-540)<350),0,-40);bl=bl*np.where(np.abs(X-540)<350,1,1-np.maximum(AL,AM));m=pm(EL(540,336,38,52),s,3);b=b*(1-m[...,None])+np.float32([8,8,46])*m[...,None];put(3,'body',b,bl*rest,fr,.9,bump(s,540,500,140,130,.22))
-o=h+'/../../../app/src/main/assets/pup.js';open(o,'w').write('PUPSET('+json.dumps(OUT,separators=(',',':'))+')');print(os.path.getsize(o)//1024,'KB',{k:list(v) for k,v in OUT.items()})
+o=h+'/pup.js';open(o,'w').write('PUPSET('+json.dumps(OUT,separators=(',',':'))+')');print(os.path.getsize(o)//1024,'KB',{k:list(v) for k,v in OUT.items()})

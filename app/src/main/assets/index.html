@@ -201,7 +201,7 @@ const maxHp=()=>Math.round((C.hp+p.lv*10+(eq(1)?.v||0)*4+(eq(2)?.v||0)*3+(eq(6)?
 const power=()=>(10+p.lv*2+(eq(0)?.v||0)*1.5+(eq(5)?.v||0)*.5)*dmgMul(p.eq);
 const leg=i=>p.eq.some(e=>e&&e.leg===i&&e.cl==cls);
 function screen(h){run=0;joy=null;keys={};const m=$('menu');m.className='screen';m.style.display='block';m.innerHTML=h;m.scrollTop=0;return(t,f,off)=>{const b=document.createElement('button');b.innerHTML=t;b.onclick=f;if(off){b.disabled=true;b.style.opacity=.45}m.append(b)}}
-const BUILD='73 (APK 66)';
+const BUILD='74 (APK 67)';
 let pick=null;
 const SPOT={Sorcerer:{box:[160,330,270,355],x:322,y:592,tip:305},Barbarian:{box:[430,195,260,340],x:570,y:460,tip:178},Necromancer:{box:[870,135,265,400],x:1002,y:460,tip:122},Paladin:{box:[1150,320,190,365],x:1243,y:592,tip:302}};
 function menu(){screen('');const m=$('menu');m.className='screen camp';let last;try{last=localStorage.getItem('gw_last')}catch(e){}
@@ -5575,7 +5575,26 @@ for(const e of m.querySelectorAll('.skn')){const id=SKT[cls][e.b]?.[2][e.i];if(i
 /* ---- the settings of a redrawn character (art/<character>/settings.json) travel with his pictures: r[6]=[size, up, side] ---- */
 {const f0=figure;figure=function(n,r,X,Y,s,al,shade){const q=r&&r[6];return q?f0(n,r,X+q[2],Y-q[1],s*q[0],al,shade):f0(n,r,X,Y,s,al,shade)};const b0=b3Draw;b3Draw=function(n,r,X,Y,s,o){const q=r&&r[6];return q?b0(n,r,X+q[2],Y-q[1],s*q[0],o):b0(n,r,X,Y,s,o)}}
 
-/*BOOT*/hereBoot();
 
 /*B72END*/
+/*B73START*/
+
+/* =====================================================================
+   BUILD 74: the Gravewaker is sheets of pictures like everybody else, so
+   anybody can redraw him. They are recordings of the moving painting of
+   b68.js (art-source/world/puppet/record.js and pack.py), which is no
+   longer played live
+   ===================================================================== */
+PUP.ok=-1;
+Object.assign(BIGB.waker1,{z:.992,act:{idle:[12,3.7],walk:[12,0],slash:[22,.60,.55],plunge:[22,.61,.85],cast:[16,.52,.6]}});
+Object.assign(BIGB.waker2,{z:1.0393,act:{idle:[12,3.7],dive:[22,.60,.6],cast:[16,.54,.6],storm:[16,.55,.7]}});
+Object.assign(BIGB.waker3,{z:1.1139,act:{idle:[12,3.9],slam:[22,.61,.85],roar:[14,.52,.7],die:[14,2.2]}});
+/* a blow has most of its pictures where it is fast (S in record.js), and one picture never fades into the next: two swords would be seen */
+const WKU=[0,.05,.10,.15,.20,.25,.30,.35,.42,.50,.52,.54,.56,.58,.60,.62,.68,.74,.80,.86,.91,.96];
+/* the second of him flies: he hangs above his own shadow */
+{const b0=bigDraw;bigDraw=function(k,a,f,hd,X,Y,ht,o={}){if(k[0]!='w')return b0(k,a,f,hd,X,Y,ht,o);if(BIGB[k].act[a].length>2||a=='die'){const N=BIGB[k].act[a][0],u=Math.max(0,Math.min(1,f/(N-1)));if(N==22){let i=0;for(let j=1;j<22;j++)if(Math.abs(WKU[j]-u)<Math.abs(WKU[i]-u))i=j;f=i}else f=Math.round(u*(N-1))}const fl=k=='waker2'?ht*.10:0,H=ht*.98;x.save();x.globalAlpha=(fl?.42:.55)*(o.al??1);x.translate(X,Y);x.scale(1,.32);const q=x.createRadialGradient(0,0,0,0,0,H*.36);q.addColorStop(0,'#000');q.addColorStop(.55,'#000b');q.addColorStop(1,'#0000');x.fillStyle=q;x.beginPath();x.arc(0,0,H*.36,0,7);x.fill();x.restore();b0(k,a,f,hd,X,Y-fl,ht,{...o,shade:0})}}
+
+/*BOOT*/hereBoot();
+
+/*B73END*/
 </script></body></html>
