@@ -5,7 +5,7 @@
    ===================================================================== */
 const northOpen=()=>!!p&&(!!p.tale?.p?.last||!!p.still);
 /* does this place lie on the road that starts in Stillbone */
-const cold60=w=>w>=49&&w<=60,nTown=w=>cold60(w)?1:ORD(w)>ORD(48)&&northOpen()?Math.max(1,actW(w)-1):0;
+const cold60=w=>w>=49&&w<=60,nTown=w=>cold60(w)?1:/* whoever stands past the first act lives past it, however he got there: his pictures have to be fetched too */ORD(w)>ORD(48)?Math.max(1,actW(w)-1):0;
 /* four acts, four towns */
 const TNAMES=['Hollowmere','Stillbone','Quenchwell','Lastlight'],TSAY=['Hollowmere. It smells of rain.','Stillbone. Mind the bones.','Quenchwell. Keep to the water.','Lastlight. Somebody has kept the lamp lit.'],TKEEP=[null,{smith:'brynja',trainer:'sigge',merchant:'hask',alch:'runa'},{smith:'marga',trainer:'voss',merchant:'pim',alch:'senna'},{smith:'nails',trainer:'oswin',merchant:'penny',alch:'lull'}];
 const townOpen=n=>!n||n==1&&northOpen()||n>1&&northOpen()&&!!(p.tale?.b?.[n==2?60:28]||ORD(p.best||0)>ORD(n==2?60:28)||p.north==n);

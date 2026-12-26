@@ -201,7 +201,7 @@ const maxHp=()=>Math.round((C.hp+p.lv*10+(eq(1)?.v||0)*4+(eq(2)?.v||0)*3+(eq(6)?
 const power=()=>(10+p.lv*2+(eq(0)?.v||0)*1.5+(eq(5)?.v||0)*.5)*dmgMul(p.eq);
 const leg=i=>p.eq.some(e=>e&&e.leg===i&&e.cl==cls);
 function screen(h){run=0;joy=null;keys={};const m=$('menu');m.className='screen';m.style.display='block';m.innerHTML=h;m.scrollTop=0;return(t,f,off)=>{const b=document.createElement('button');b.innerHTML=t;b.onclick=f;if(off){b.disabled=true;b.style.opacity=.45}m.append(b)}}
-const BUILD='67 (APK 60)';
+const BUILD='68 (APK 61)';
 let pick=null;
 const SPOT={Sorcerer:{box:[160,330,270,355],x:322,y:592,tip:305},Barbarian:{box:[430,195,260,340],x:570,y:460,tip:178},Necromancer:{box:[870,135,265,400],x:1002,y:460,tip:122},Paladin:{box:[1150,320,190,365],x:1243,y:592,tip:302}};
 function menu(){screen('');const m=$('menu');m.className='screen camp';let last;try{last=localStorage.getItem('gw_last')}catch(e){}
@@ -4103,7 +4103,7 @@ function zoneN(w){return ZNAME[w-1]||areaTitle(Math.max(1,Math.min(LASTW,w)))}
    ===================================================================== */
 const northOpen=()=>!!p&&(!!p.tale?.p?.last||!!p.still);
 /* does this place lie on the road that starts in Stillbone */
-const cold60=w=>w>=49&&w<=60,nTown=w=>cold60(w)?1:ORD(w)>ORD(48)&&northOpen()?Math.max(1,actW(w)-1):0;
+const cold60=w=>w>=49&&w<=60,nTown=w=>cold60(w)?1:/* whoever stands past the first act lives past it, however he got there: his pictures have to be fetched too */ORD(w)>ORD(48)?Math.max(1,actW(w)-1):0;
 /* four acts, four towns */
 const TNAMES=['Hollowmere','Stillbone','Quenchwell','Lastlight'],TSAY=['Hollowmere. It smells of rain.','Stillbone. Mind the bones.','Quenchwell. Keep to the water.','Lastlight. Somebody has kept the lamp lit.'],TKEEP=[null,{smith:'brynja',trainer:'sigge',merchant:'hask',alch:'runa'},{smith:'marga',trainer:'voss',merchant:'pim',alch:'senna'},{smith:'nails',trainer:'oswin',merchant:'penny',alch:'lull'}];
 const townOpen=n=>!n||n==1&&northOpen()||n>1&&northOpen()&&!!(p.tale?.b?.[n==2?60:28]||ORD(p.best||0)>ORD(n==2?60:28)||p.north==n);
