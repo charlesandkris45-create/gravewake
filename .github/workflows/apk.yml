@@ -17,10 +17,18 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Pack all the pictures of the game
+        run: |
+          pip install --quiet "pillow==11.3.0" "numpy==2.2.6"
+          python3 tools/art.py export art-pack
+          cp -r art/. art-pack/
+          (cd art-pack && zip -q -0 -r ../gravewake-art.zip .)
+      - name: Put the new art in
+        run: python3 tools/art.py apply
       - run: gradle assembleDebug --no-daemon
       - name: Put the APK on the Releases page
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp app/build/outputs/apk/debug/app-debug.apk gravewake.apk
-          gh release create "build-$GITHUB_RUN_NUMBER" gravewake.apk --title "Gravewake build $GITHUB_RUN_NUMBER" --notes "Tap gravewake.apk on your phone to install." --latest
+          gh release create "build-$GITHUB_RUN_NUMBER" gravewake.apk gravewake-art.zip --title "Gravewake build $GITHUB_RUN_NUMBER" --notes "Tap gravewake.apk on your phone to install. gravewake-art.zip has every picture in the game; art/README.md says how to change them." --latest
