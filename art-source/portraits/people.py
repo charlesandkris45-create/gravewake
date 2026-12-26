@@ -156,3 +156,35 @@ def specs(h):
     g=bpy.data.materials.new('glass');g.use_nodes=True;b=g.node_tree.nodes['Principled BSDF'];b.inputs['Base Color'].default_value=(.5,1,.45,1);b.inputs['Alpha'].default_value=.12;b.inputs['Roughness'].default_value=.05
     for e in(h.el,h.er):vs=[Vector((e.x*1.06+math.cos(t)*.10*H,y+.03*H,e.z-.01*H+math.sin(t)*.095*H)) for t in np.linspace(0,6.283,24,endpoint=False)];add('glass',vs,[list(range(24))],g)
 PEOPLE['alch']=alch;BG['alch']=(52,74,40)
+
+# ---- Quenchwell and Lastlight
+EMBER=[((1.9,-1.35,.55),64,(1,.44,.16),.55),((-1.8,1.0,1.1),60,(1,.50,.30),.9),((-1.2,-2.2,.1),7.,(.62,.68,1),1.5)]
+VOID_=[((1.8,-1.4,.8),44,(1,.70,.42),.55),((-1.8,1.0,1.1),120,(.58,.36,1),.9),((-1.2,-2.2,.1),8.,(.62,.62,1),1.5)]
+def marga(r):# Edric's daughter, who keeps his fire
+    h=base(r,RUDDY,GREEN,.6,sex='female',old=.18,cut=dict(frown=.35,soft=.2,old=.3),mods={**WOM,'chin/chin-width-incr':.5,'chin/chin-prominent-incr':.35,'nose/nose-hump-incr':.3})
+    w=hm((.34,.105,.030),.5);hair(h,dict(len=.42,front=36,wild=.5,fall=.35,vol=.7,curl=.12),w,r);brows(h,w,r,1.);collar(h,LEATHER((.13,.07,.04)),.21,.42,-.46,-.76,fold=.06);cloth(h,wool((.075,.10,.13)),.05);shoot(h,'marga',EMBER)
+def voss(r):# the last captain of a burnt city
+    h=base(r,TAN,GREY,.4,old=.8,cut=dict(frown=.8,old=1.),mods=man(m={**OLDM,'chin/chin-width-incr':.6,'nose/nose-hump-incr':.7,'head/head-square':.4}))
+    w=hm((.36,.35,.33),.45);hair(h,dict(len=.22,front=40,fall=.3,vol=.4,wild=.4),w,r);beard(h,dict(len=.22,wave=.4),w,r);brows(h,w,r,1.4,1);cloth(h,STEEL(),.09,fold=.02);collar(h,wool((.13,.025,.02)),.25,.46,-.44,-.74,fold=.08,rolls=1.4);shoot(h,'voss',EMBER)
+def pim(r):# he sells what the fire left
+    h=base(r,TAN,BROWN,.6,old=.9,weight='min',mods=man(m={**OLDM,'nose/nose-point-down':.4,'nose/nose-scale-vert-incr':.8,'mouth/mouth-angles-up':.7,'eyebrows/eyebrows-angle-up':.5}))
+    w=hm((.42,.38,.32),.45);beard(h,dict(len=.20,wave=.6,curl=.2),w,r);brows(h,w,r,1.7);cap(h,wool((.13,.09,.05)));collar(h,wool((.24,.09,.05)),.22,.44,-.46,-.78,fold=.09,rolls=1.6);cloth(h,wool((.17,.12,.065)),.07,fold=.08);shoot(h,'pim',EMBER)
+def senna(r):# blind, and the best hands in the city
+    h=base(r,(.27,.135,.075),(.55,.58,.60),.2,sex='female',old=.3,cut=dict(frown=.1,soft=.2,old=.35),mods={**WOM,'*cheek/cheek-bones-incr':.8,'mouth/mouth-angles-up':.3})
+    w=hm((.022,.017,.015),.6);hair(h,dict(len=.85,front=33,wild=.3,fall=.8,vol=.7,curl=.05),w,r);brows(h,w,r,.8);collar(h,wool((.26,.20,.11)),.21,.44,-.46,-.76,fold=.08,rolls=1.4);cloth(h,wool((.075,.13,.09)),.06);shoot(h,'senna',EMBER)
+def tolly(r):# she carries the water
+    h=base(r,FAIR,BLUE,.8,sex='female',child=.7,cut=KID,mods={'mouth/mouth-angles-up':.4,'nose/nose-point-up':.4})
+    w=hm((.40,.24,.09),.5);hair(h,dict(len=.7,front=32,wild=.55,fall=.55,vol=.6),w,r);brows(h,w,r,.6);cloth(h,wool((.22,.16,.09)),.05);collar(h,wool((.14,.10,.06)),.2,.38,-.46,-.70,fold=.07);shoot(h,'tolly',EMBER)
+def ysolde(r):# the lamp-keeper
+    h=base(r,(.52,.40,.37),(.42,.36,.62),.15,sex='female',old=.55,cut=dict(frown=.15,soft=.15,old=.6),mods={**WOM,'*cheek/cheek-bones-incr':.8,'*cheek/cheek-inner-decr':.6})
+    w=hm((.70,.68,.70),.6);hair(h,dict(len=1.0,front=34,wild=.15,fall=.85,vol=.6),w,r);brows(h,w,r,.7);collar(h,wool((.22,.18,.32)),.22,.45,-.46,-.78,fold=.08,rolls=1.4);cloth(h,wool((.45,.42,.47)),.06);shoot(h,'ysolde',VOID_)
+def oswin(r):# a knight who died well and has not been told he may sit down
+    h=base(r,(.33,.40,.52),(.55,.85,1.),.0,old=.6,cut=dict(frown=.5,old=.8),mods=man(m={**OLDM,'head/head-rectangular':.4,'nose/nose-scale-vert-incr':.6}))
+    w=hm((.40,.47,.58),.5);hair(h,dict(len=.6,front=40,fall=.6,vol=.5,wild=.25),w,r);beard(h,dict(len=.26,wave=.35),w,r);brows(h,w,r,1.3,1);cloth(h,STEEL(),.09,fold=.02);collar(h,wool((.10,.15,.28)),.25,.46,-.44,-.74,fold=.08,rolls=1.3)
+    shoot(h,'oswin',[((1.8,-1.4,.6),34,(.45,.75,1),.6),((-1.8,1.,1.1),120,(.50,.55,1),.9),((-1.2,-2.2,.1),9.,(.6,.8,1),1.5)])
+def penny(r):# everything anybody was ever buried with
+    h=base(r,(.50,.42,.43),(.10,.05,.16),.2,sex='female',old=.5,weight='max',cut=dict(frown=.05,soft=.3,old=.5),mods={**WOM,'*cheek/cheek-volume-incr':.6,'mouth/mouth-angles-up':.8})
+    w=hm((.03,.02,.035),.5);hair(h,dict(len=.4,front=36,wild=.2,fall=.6,vol=.5),w,r);brows(h,w,r,.9);c=wool((.075,.03,.11));hood(h,c,open_=62,off=.13,fold=.06,peak=.16,fwd=.10);collar(h,mat('gold',(.62,.40,.12),rough=.3,metal=1,bump=(9,.4)),.23,.40,-.50,-.62,fold=.03,rolls=1.2);cloth(h,c,.07,fold=.08);shoot(h,'penny',VOID_)
+PEOPLE.update(marga=marga,voss=voss,pim=pim,senna=senna,tolly=tolly,ysolde=ysolde,oswin=oswin,penny=penny)
+BG.update(marga=(96,46,24),voss=(82,42,28),pim=(90,56,30),senna=(76,50,30),tolly=(92,60,36),ysolde=(54,42,86),oswin=(40,48,84),penny=(52,34,74))
+BG.update(nails=(60,40,70),lull=(44,40,66))

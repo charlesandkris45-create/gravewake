@@ -79,8 +79,10 @@ def keys(t,K_):
         if t<=b:u=(t-a)/(b-a);u=u*u*(3-2*u);return {k:A.get(k,0)*(1-u)+B.get(k,0)*u for k in set(A)|set(B)}
     return dict(K_[-1][1])
 ANIM={}
-exec(open(here+'/bodies.py').read());exec(open(here+'/bosses.py').read())
+exec(open(here+'/bodies.py').read());exec(open(here+'/bosses.py').read());exec(open(here+'/folk.py').read())
 KEY,FILL,PT,PX,W,H,foot=LIGHT[WHO];HANG=None
+FACE=os.environ.get('FACE')# only the head, large, for the picture beside what he says
+if FACE:PX,W,H,foot=float(FACE.split(',')[0]),426,426,-float(FACE.split(',')[1]);KEY,FILL=((1,.72,.45),4.6),((.52,.40,1),4.2)
 def scene():
     s=bpy.context.scene
     def sun(rot,e,c,a):l=bpy.data.lights.new('s','SUN');l.energy=e;l.color=c;l.angle=a;o=bpy.data.objects.new('s',l);o.rotation_euler=rot;bpy.context.collection.objects.link(o)
@@ -107,6 +109,7 @@ def TESTJ():
 from PIL import Image
 exec(_h[_h.index('def finish('):_h.index("J=[(0,0)")])
 s=scene();N=sum(n for _,n in ANIM[WHO]) if WHO in ANIM else 15
+if FACE:build(0,pi+.32);s.render.filepath=OUT+'raw_'+WHO[2:]+'.png';bpy.ops.render.render(write_still=True);sys.exit()
 J=[(0,0),(0,1),(0,2),(0,4),(4,1),(6,2),(7,7),(10,1),(11,0),(11,1),(13,1),(14,1)] if TEST and WHO not in ANIM else TESTJ() if TEST else [(f,d) for f in range(N) for d in range(5 if WHO in('waker2','waker3') else 8)]# the last two are the same on both sides: the other three are these, turned over
 P=os.environ.get('PART')
 if P:a,b=map(int,P.split('/'));J=J[a::b]

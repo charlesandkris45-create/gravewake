@@ -201,7 +201,7 @@ const maxHp=()=>Math.round((C.hp+p.lv*10+(eq(1)?.v||0)*4+(eq(2)?.v||0)*3+(eq(6)?
 const power=()=>(10+p.lv*2+(eq(0)?.v||0)*1.5+(eq(5)?.v||0)*.5)*dmgMul(p.eq);
 const leg=i=>p.eq.some(e=>e&&e.leg===i&&e.cl==cls);
 function screen(h){run=0;joy=null;keys={};const m=$('menu');m.className='screen';m.style.display='block';m.innerHTML=h;m.scrollTop=0;return(t,f,off)=>{const b=document.createElement('button');b.innerHTML=t;b.onclick=f;if(off){b.disabled=true;b.style.opacity=.45}m.append(b)}}
-const BUILD='66 (APK 59)';
+const BUILD='67 (APK 60)';
 let pick=null;
 const SPOT={Sorcerer:{box:[160,330,270,355],x:322,y:592,tip:305},Barbarian:{box:[430,195,260,340],x:570,y:460,tip:178},Necromancer:{box:[870,135,265,400],x:1002,y:460,tip:122},Paladin:{box:[1150,320,190,365],x:1243,y:592,tip:302}};
 function menu(){screen('');const m=$('menu');m.className='screen camp';let last;try{last=localStorage.getItem('gw_last')}catch(e){}
@@ -3997,7 +3997,7 @@ C.sort((a,b)=>b[0]-a[0]);const c=C[0]||[0,(L[0]||RM.rooms[0]).i*TS+TS/2,(L[0]||R
 {const u0=update;update=function(dt){u0(dt);if(!p||inTown||!run||!RM||practice||!WORLD)return;const T=tale();
 if(RM.finds&&p.hp>0)for(const f of RM.finds)if(f.kind=='relic'){f.done=!!T.it[f.k];if(!f.done&&Math.hypot(p.x-f.x,p.y-f.y)<64){f.done=1;if(f.k=='tobin'){f.at=performance.now();T.it.tobin=1;sfx('portal');qCard('tobin','Tobin','You\u2019re not one of them! I counted the dead ones and hid. Is the wood that way? I can run it. I\u2019m fast.');news()}else{f.at=performance.now();relicGot(f.k)}}}
 if(bossWave(wave)&&RM.bossDone&&!T.b[wave]){T.b[wave]=1;const q=Q1.find(q=>q.boss==wave);if(wave==48)setTimeout(()=>{if(p)qCard('sexton','Malgrim','You\u2019re too late. I only had to dig. He is already awake.')},900);if(wave==28)setTimeout(()=>{if(p)qCard('','The fire goes out','Behind the throne the air has torn open. There is no wall on the other side of it, and no floor.')},900);if(wave==61)setTimeout(()=>{if(p)qCard('elder','Father Aldous','Far away, in Hollowmere, an old man has started to say the words. The ground is listening.')},900);if(wave==60)setTimeout(()=>{if(p)qCard('','The wind stops','There are other tracks here. Big ones, from the north. The ice is melted in every one of them.')},900);if(q){news();if(![28,48,60,61].includes(wave)&&qDone(q))setTimeout(()=>{if(p&&!inTown)say(WHO1[q.who][1]+' in town will want to know')},3600)}else save()}}}
-const relPic=(k,i,X,Y,z=1)=>{if(k=='psalter')k='ledger';const M=RELM[k]?RELM:A2.rel,I=RELM[k]?RELI:A2.relI,r=M?.[k]?.[i]?.[0];if(r&&I?.width)x.drawImage(I,r[0],r[1],r[2],r[3],X-r[4]*z,Y-r[5]*z,r[2]*z,r[3]*z)};
+let relPic=(k,i,X,Y,z=1)=>{if(k=='psalter')k='ledger';const M=RELM[k]?RELM:A2.rel,I=RELM[k]?RELI:A2.relI,r=M?.[k]?.[i]?.[0];if(r&&I?.width)x.drawImage(I,r[0],r[1],r[2],r[3],X-r[4]*z,Y-r[5]*z,r[2]*z,r[3]*z)};
 {const d0=drawFinds;drawFinds=function(){const F=RM.finds||[],t=performance.now();d0();for(const f of F){if(f.kind!='relic'||Math.abs(f.x-p.x)>900||Math.abs(f.y-p.y)>640)continue;const X=f.x,Y=f.y,b=.5+.5*Math.sin(t/420);x.fillStyle='#0007';x.beginPath();x.ellipse(X+4,Y+10,46,15,0,0,7);x.fill();
 if(!f.done)glowAt(X,Y-34,110,f.k=='shard'?'#5ab8ff':f.k=='tobin'?'#ffd98a':'#ffc86a',.26+.12*b);
 if(f.k=='tobin'||f.k=='butter'){const B=f.k=='butter',K=B?'dog':'man',S=B?'folk':'town1',u=f.at?(t-f.at)/1500:0;if(f.done&&(!f.at||u>1))continue;const W=FG[S][K+'_idle'],r=u>0?FG[S][K+'_walk'][Math.floor(t/90)%8][4]:W[Math.floor(t/430)%4][0];x.save();x.globalAlpha=1-Math.max(0,u);figure(S,r,X,Y-u*130,B?1:.6,1-Math.max(0,u),.3);x.restore();continue}
@@ -4041,10 +4041,10 @@ let hailAt=0,hailed='';{const t0=town;town=function(n){t0(n);hailAt=performance.
 {const m0=mod;mod=function(k){return m0(k)+(p?.gift?.[k]&&k!='dmg'&&k!='ven'?p.gift[k]:0)};const d0=dmgMul;dmgMul=function(E){return d0(E)+(p?.gift?.dmg||0)/100}}
 
 /* ---- the journal: a second page in the bag ---- */
-let jPage=0;{const i0=inv;inv=function(){i0();const m=$('menu');if(view!='bag'){const v2=TNOW&&{smith:'brynja',trainer:'sigge',merchant:'hask',alch:'runa'}[view]||view,t=m.querySelector('.wtitle b'),k=t&&WHO1[v2];if(k)t.textContent=k[0];if(v2!=view){const i=m.querySelector('img.face');if(i)i.src=FACEOF(v2)}return}const T=tale(),d=document.createElement('div');d.className='jtabs';for(const[i,n]of[[0,'Bag'],[1,'Journal']]){const b=document.createElement('button');b.textContent=n;b.className=(jPage==i?'on':'')+(i&&T.news?' news':'');b.onclick=()=>{jPage=i;sel=null;inv()};d.append(b)}m.append(d);if(!jPage)return;T.news=0;d.lastChild.classList.remove('news');save();
+let jPage=0;{const i0=inv;inv=function(){i0();const m=$('menu');if(view!='bag'){const v2=TNOW&&TKEEP[TNOW][view]||view,t=m.querySelector('.wtitle b'),k=t&&WHO1[v2];if(k)t.textContent=k[0];if(v2!=view){const i=m.querySelector('img.face');if(i)i.src=FACEOF(v2)}return}const T=tale(),d=document.createElement('div');d.className='jtabs';for(const[i,n]of[[0,'Bag'],[1,'Journal']]){const b=document.createElement('button');b.textContent=n;b.className=(jPage==i?'on':'')+(i&&T.news?' news':'');b.onclick=()=>{jPage=i;sel=null;inv()};d.append(b)}m.append(d);if(!jPage)return;T.news=0;d.lastChild.classList.remove('news');save();
 m.querySelector('.wtitle b').textContent='Journal';m.querySelectorAll('.info.card').forEach(c=>c.remove());const B=m.querySelector('.wbody');B.innerHTML='';const J=document.createElement('div');J.className='jr';const near=w=>{const W=WPW.filter(v=>ORD(v)<=ORD(w)&&wd().wps.includes(v)).pop();return W?`Nearest waypoint you have: ${zoneN(W)}.`:'Walk there from the town gate.'};
 const ent=q=>{const k=qMark(q),N=WHO1[q.who];let s;if(k==2)s=`Go and see <i>${N[0]}</i> in ${homeOf(q.who)}.`;else if(k==1)s=qHas(q)?`You found something out there. <i>${N[0]}</i> in ${homeOf(q.who)} may know what it means.`:`<i>${N[0]}</i> wants a word with you in ${homeOf(q.who)}.`;else{const P=[];if(q.it)P.push([tale().it[q.it],RELIC[q.it][1],RELIC[q.it][0]]);if(q.id=='last')for(const l of LOCKS)P.push([tale().it[l],RELIC[l][1],RELIC[l][0]]);if(q.boss)P.push([tale().b[q.boss],NAMES[BOSSAT(q.boss)].split(',')[0],q.boss]);const nx=P.find(a=>!a[0]);s=q.goal+'.<br>'+P.map(a=>`${a[0]?'\u2713':'\u25cb'} ${a[1]}, <i>${zoneN(a[2])}, ${areaTitle(a[2])}</i>`).join('<br>')+(nx?'<br>'+near(nx[2]):'')}return`<div class="e${k==2?' rdy':''}"><b>${k==1&&!q.main?'Someone needs help':q.n}</b><p>${s}</p></div>`};
-const M=mains.filter(q=>qOpen(q)),O=Q1.filter(q=>!q.main&&qOpen(q)),D=Q1.filter(q=>T.p[q.id]);J.innerHTML=`<div><h2>${(a=>`Act ${NUM[a]}: ${ACTN[a]}`)(mains.find(q=>!T.p[q.id])?.act||4)}</h2>${M.map(ent).join('')||'<p class="old">The Gravewaker is asleep, and so is everybody he woke. The road is yours now, all of it.</p>'}</div><div><h2>Around ${TNOW?'Stillbone':TOWNNM}</h2>${O.map(ent).join('')||'<p class="old">Nobody else is asking for you right now.</p>'}${D.length?`<h2>Finished</h2><p class="old">${D.map(q=>q.n).join('<br>')}</p>`:''}</div>`;B.append(J)};
+const M=mains.filter(q=>qOpen(q)),O=Q1.filter(q=>!q.main&&qOpen(q)),D=Q1.filter(q=>T.p[q.id]);J.innerHTML=`<div><h2>${(a=>`Act ${NUM[a]}: ${ACTN[a]}`)(mains.find(q=>!T.p[q.id])?.act||4)}</h2>${M.map(ent).join('')||'<p class="old">The Gravewaker is asleep, and so is everybody he woke. The road is yours now, all of it.</p>'}</div><div><h2>Around ${TNAMES[TNOW]}</h2>${O.map(ent).join('')||'<p class="old">Nobody else is asking for you right now.</p>'}${D.length?`<h2>Finished</h2><p class="old">${D.map(q=>q.n).join('<br>')}</p>`:''}</div>`;B.append(J)};
 const b0=$('bagBtn');b0.addEventListener('click',()=>{if(p&&tale().news&&view=='bag'&&!jPage)return;},true);const o0=openInv;openInv=function(v,t){if(v=='bag')jPage=0;o0(v,t)};const h0=hud;hud=function(){h0();if(p)$('bagBtn').classList.toggle('news',!!p.tale?.news)}}
 
 /* ---- your place is kept while the game is only out of sight. The app says so with #resume (Android closed it, not you);
@@ -4103,7 +4103,10 @@ function zoneN(w){return ZNAME[w-1]||areaTitle(Math.max(1,Math.min(LASTW,w)))}
    ===================================================================== */
 const northOpen=()=>!!p&&(!!p.tale?.p?.last||!!p.still);
 /* does this place lie on the road that starts in Stillbone */
-const cold60=w=>w>=49&&w<=60,nTown=w=>cold60(w)||ORD(w)>ORD(48)&&northOpen()?1:0;
+const cold60=w=>w>=49&&w<=60,nTown=w=>cold60(w)?1:ORD(w)>ORD(48)&&northOpen()?Math.max(1,actW(w)-1):0;
+/* four acts, four towns */
+const TNAMES=['Hollowmere','Stillbone','Quenchwell','Lastlight'],TSAY=['Hollowmere. It smells of rain.','Stillbone. Mind the bones.','Quenchwell. Keep to the water.','Lastlight. Somebody has kept the lamp lit.'],TKEEP=[null,{smith:'brynja',trainer:'sigge',merchant:'hask',alch:'runa'},{smith:'marga',trainer:'voss',merchant:'pim',alch:'senna'},{smith:'nails',trainer:'oswin',merchant:'penny',alch:'lull'}];
+const townOpen=n=>!n||n==1&&northOpen()||n>1&&northOpen()&&!!(p.tale?.b?.[n==2?60:28]||ORD(p.best||0)>ORD(n==2?60:28)||p.north==n);
 const A2={ok:0,wait:[],on:0};
 /* act2.js calls this with everything in it */
 window.ACT2=function(d){const im=k=>IM(d.pic[k]);addSheet('north',d.pic.north,d.map.north);
@@ -4151,13 +4154,13 @@ function setTown(n){n=n&&A2.ok?1:0;if(n==TNOW)return;tpDrop();const A=n?T0:T1,B=
 /* you always come home beside the waypoint, and in Stillbone it lies somewhere else */
 const homeAt=()=>{if(TNOW&&Math.abs(tpos.x-757)<4&&Math.abs(tpos.y-602)<6)tpos={x:985,y:726}};
 const walkable2=o=>{const w=inTown;inTown=true;try{return walkable(o.x,o.y)}finally{inTown=w}};
-const townPic=()=>TNOW?A2.town:TOWN;
+const townPic=()=>TNOW>1?twPic():TNOW?A2.town:TOWN;
 {const t0=town;town=function(n){if(p&&!TRIAL)setTown(p.north);homeAt();t0(n)};const l0=tpLeave;tpLeave=function(){if(p)setTown(TRIAL?nTown(wave):p.north);l0()}}
 {const a0=arrive;arrive=function(w,how){if(p){p.north=nTown(w);if(p.north)p.still=1}a0(w,how)};const g0=goZone;goZone=function(w,how){if(nTown(w)&&!A2.ok)return a2Need(()=>goZone(w,how));return g0(w,how)};const e0=enter;enter=function(w,test){if(!test&&nTown(w)&&!A2.ok)return a2Need(()=>enter(w,test));return e0(w,test)}}
 {const s0=start;start=function(n){s0(n);if(!p)return;if((p.tale?.b?.[48]||p.tale?.p?.last)&&ORD(p.best||0)<ORD(48))p.best=48;if(p.north&&!A2.ok){setTown(0);a2Need(()=>{setTown(p.north);if(inTown){tpos={x:757,y:602};homeAt();p.x=tpos.x;p.y=tpos.y;p.gx=null}})}else setTown(p.north);if(northOpen()||p.tale?.b?.[19])setTimeout(()=>a2Load(),2500)}}
 {const h0=hereBack;hereBack=function(h){let N=cold60(h.w);try{N=N||!!JSON.parse(localStorage.getItem(h.k)).p.north}catch(e){}if(N&&!A2.ok){a2Need(()=>{try{h0(h)}catch(e){oops(e);BACKTO=null;title()}});return true}return h0(h)}}
 /* between the towns */
-function ride(n){const m=$('menu');wpShut();m.style.display='none';a2Need(()=>fade(()=>{tpDrop();for(const k of[...LIVE.keys()])dropZone(k);p.north=n;if(n)p.still=1;setTown(n);tpos=n?{x:760,y:890}:{x:757,y:640};reset0();town(n?'Stillbone. Mind the bones.':'Hollowmere. It smells of rain.');save()}))}
+function ride(n){const m=$('menu');wpShut();m.style.display='none';a2Need(()=>fade(()=>{tpDrop();for(const k of[...LIVE.keys()])dropZone(k);p.north=n;if(n)p.still=1;setTown(n);tpos=n>1?{x:985,y:726}:n?{x:760,y:890}:{x:757,y:640};reset0();town(TSAY[n]);save()}))}
 let hush=0;Object.defineProperty(SHOPS,'joss',{get:()=>hush?undefined:TNOW?()=>ride(0):northOpen()?()=>ride(1):undefined});Object.defineProperty(SHOPN,'joss',{get:()=>TNOW?'Ride back to Hollowmere':'Ride north to Stillbone'});
 /* he talks before he drives */
 {const q0=qTalk;qTalk=function(w){const go=w=='joss'&&!qFor(w)&&SHOPS.joss;if(!go)return q0(w);hush=1;try{q0(w)}finally{hush=0}const t=$('menu').querySelector('.t');if(t){const b=document.createElement('button');b.innerHTML='<b>'+SHOPN.joss+'</b>';b.onclick=go;t.prepend(b)}}}
@@ -4177,8 +4180,8 @@ A2.F.forEach(([X,Y,k,r],i)=>{if(townSees(X,Y,r))glowAt(X,Y,r*.8,'#ff9a3a',k*(.17
 if(townSees(757,538,160)){flame(x,743,552,17);flame(x,773,556,15);flame(x,757,542,21);for(let i=0;i<9;i++){const u=(t/3100+i/9)%1;x.globalAlpha=(1-u)*.8;x.fillStyle=i%3?'#ff9a4a':'#ffe0a0';x.fillRect(757+Math.sin(i*4+t/600)*(8+u*26),528-u*130,2,2)}x.globalAlpha=1}
 if(townSees(1392,340,120)){const u=(t/1400)%1;for(let i=0;i<3;i++){const v=(u+i/3)%1,Y=430-v*230;x.globalAlpha=Math.sin(v*3.14)*.75;x.strokeStyle='#ffd98a';x.lineWidth=5;x.lineCap='round';x.beginPath();x.moveTo(1376,Y+11);x.lineTo(1392,Y);x.lineTo(1408,Y+11);x.stroke()}x.globalAlpha=1;sayAt('North to the Winterwood',1392,452)}
 if(townSees(800,980,60))sayAt('Joss drives you south to Hollowmere',806,1012);if(HOLD)drawTP(TPT[0],TPT[1]);ribDraw(false)};
-const g0=folk;folk=function(front){g0(front);if(TNOW&&front){ribDraw(true);snowFall(90,1,.9)}}}
-{const u0=update;update=function(dt){const n=TNOW;u0(dt);if(n&&p&&inTown&&run&&!moving&&p.y<172&&p.x>1330&&p.x<1450)goZone(49)}}
+const g0=folk;folk=function(front){g0(front);if(TNOW==1&&front){ribDraw(true);snowFall(90,1,.9)}}}
+{const u0=update;update=function(dt){const n=TNOW;u0(dt);if(n==1&&p&&inTown&&run&&!moving&&p.y<172&&p.x>1330&&p.x<1450)goZone(49)}}
 
 /* ---- it is cold out there ---- */
 const coldAt=()=>!inTown&&(RM?.area?.cold||(RM?.arena=='hroth'?4:0));
@@ -4215,7 +4218,7 @@ const COLDB={mother:1,abbot:1,hroth:1};
 {const a0=arenaRoom;arenaRoom=function(){a0();if(RM.arena!='hroth')return;const c=ARS/2,t=performance.now();/* what walked in from the north still smoulders */for(let i=0;i<6;i++){const Y=c-ARR*(.74-.105*i),X=c+(i%2?26:-26);if(Math.abs(X-p.x)>700||Math.abs(Y-p.y)>480)continue;glowAt(X,Y,40,'#e8641a',.2+.07*Math.sin(t/500+i));for(let k=0;k<3;k++){const u=(t/3400+k/3+i*.2)%1;x.globalAlpha=(1-u)*.2;x.fillStyle='#d8dce8';x.beginPath();x.arc(X+Math.sin(k*3+t/900)*8,Y-u*50,5+u*12,0,7);x.fill()}x.globalAlpha=1}}}
 /* sound: wind, and what lives in it */
 Object.assign(PLACE,{still:[()=>{aBed('white','bandpass',340,1.6,.05,.8,.07,170);aBed('brown','lowpass',420,.4,.04,.4,.06)},[['crackle',.9,2.6],['howl',26,60],['dog',18,44],['gust',9,20]]],snow:[()=>{aBed('white','bandpass',360,1.8,.075,.85,.08,190);aBed('white','bandpass',1500,3,.008,.9,.12,600)},[['howl',10,26],['twig',7,18],['gust',6,14],['crow',20,44]]],abbey:[()=>{aBed('brown','lowpass',240,.5,.08,.4,.05);aBed('white','bandpass',520,4,.026,.85,.06,180);aHum(196,'sine',.006,.06)},[['chant',14,30],['drip',3,9],['crackice',8,18],['gust',14,30],['bell',30,60]]],waste:[()=>{aBed('white','bandpass',300,2.2,.11,.9,.11,170);aBed('white','bandpass',900,5,.02,.95,.16,340)},[['gust',4,9],['crackice',9,22],['howl',20,44],['whisper',22,48]]]});
-{const k0=placeKey;placeKey=()=>!p||DEATH||practice?k0():inTown?(TNOW?'still':k0()):!cold60(wave)?k0():wave>=57?'waste':wave>=53?'abbey':wave>=49?'snow':k0()}
+{const k0=placeKey;placeKey=()=>!p||DEATH||practice?k0():inTown?(TNOW>1?TNOW==2?'forge':'abyss':TNOW?'still':k0()):!cold60(wave)?k0():wave>=57?'waste':wave>=53?'abbey':wave>=49?'snow':k0()}
 
 /* ---- the quests of the north ---- */
 Object.assign(RELIC,{psalter:[54,'The Abbot\u2019s Psalter','The last prayer in it is written over and over, smaller every time'],spear:[58,'Sigge\u2019s Spear','A boar spear, frozen into a skull. S. S. is burned into the shaft'],traps:[51,'Hask\u2019s Traps','Every one has been sprung. Nothing is in them'],butter:[50,'Butter','A yellow dog with a rope in her teeth. She licks your hand and bolts for Stillbone'],iron:[57,'Star Iron','It fell out of the sky and it is still warm']});
@@ -4241,7 +4244,7 @@ Q1.push(
 for(const q of Q1)QBY[q.id]=q;Q1.push({id:'foot',act:3,main:1,n:'The Footprints',who:'eyvind',home:1,boss:24,goal:'Follow the melted footprints past the White Waste and kill the Herald',hail:'The tracks. The melted ones. I followed them as far as I dared.',
  say:['They go on past the place where Hroth stood. The snow stops, just like that, at a black line. Then it is ash, and behind the ash a city is burning. It has been burning for three hundred years.','Something is standing on the steps there and calling out a name. Find out whose, and then make it stop.'],
  seen:'There is ash in your hair. You have crossed the black line.',end:'It was announcing him? Like a servant at a door? Then he is not running, and he is not hiding. He wants us to know he is coming home.',rw:{pt:1}});
-for(const q of Q1)q.act=q.act||2;mains.splice(0,mains.length,...['graves','ledger','bell','last','tracks','shard','psalter','spear','hroth','foot','hammer','eye','waker'].map(i=>Q1.find(q=>q.id==i)));const homeOf=w=>N_TF.some(f=>f.who==w&&w!='joss')?'Stillbone':TOWNNM;
+for(const q of Q1)q.act=q.act||2;mains.splice(0,mains.length,...['graves','ledger','bell','last','tracks','shard','psalter','spear','hroth','foot','hammer','eye','waker'].map(i=>Q1.find(q=>q.id==i)));const homeOf=w=>{if(w!='joss')for(let i=1;i<4;i++)if((i==1?N_TF:TWF[i]).some(f=>f.who==w))return TNAMES[i];return TOWNNM};const TWF={2:[],3:[]};
 
 /*B51END*/
 
@@ -4276,7 +4279,7 @@ function tmOpen(){if(TRIAL||practice)leaveTest();wpShut();qc.className='';tmNote
 /* walk into a place made new, so its monsters and its master are back */
 function tmGo(w,boss){if(!tmCopy())return;tmShut();a2Need1(w,()=>fade(()=>{keepHere();if(!inTown)bank(1);tpDrop();for(const k of[...LIVE.keys()])dropZone(k);ZS.clear();arrive(w,'wp');if(boss){const e=en.find(e=>e.b&&!e.lair);if(e&&RM.grid){let at=null;for(const r of[330,280,380,230,430])for(let i=0;i<16&&!at;i++){const a=1.57+(i%2?1:-1)*(i>>1)*.42,q={x:e.x+Math.cos(a)*r,y:e.y+Math.sin(a)*r};if(!blocked(q)&&stands(q.x,q.y,16))at=q}if(at){p.x=at.x;p.y=at.y;p.gx=null;fix(p,14);for(const m of mins){m.x=p.x;m.y=p.y;m.gx=null}firstLook({})}}}}))}
 const a2Need1=(w,f)=>nTown(w)?a2Need(f):f();
-function tmTown(n){if(n&&!northOpen()&&!tmCopy())return;tmShut();if(inTown&&TNOW==n)return;if(inTown)return ride(n);a2Need1(n?49:1,()=>fade(()=>{keepHere();bank(1);p.north=n;if(n)p.still=1;setTown(n);tpos={x:757,y:602};reset0();town(n?'Stillbone.':'Hollowmere.')}))}
+function tmTown(n){if(!townOpen(n)&&!tmCopy())return;tmShut();if(inTown&&TNOW==n)return;if(inTown)return ride(n);a2Need1(n?49:1,()=>fade(()=>{keepHere();bank(1);p.north=n;if(n>1&&testing())tale().b[n==2?60:28]=1;if(n)p.still=1;setTown(n);tpos={x:757,y:602};reset0();town(TNAMES[n]+'.')}))}
 /* where the story stands */
 const TMS=[['The very beginning','Nothing done, no waypoints'],['Act One, before Malgrim','All his quests but the last'],['Act One finished','Joss is ready to take you north'],['Act Two, before Hroth','All northern quests but the last'],['Act Two finished','The footprints lead on into the ash'],['Act Three, before Ignar','The forge is waiting'],['Act Three finished','The rift is open'],['Act Four, before the Gravewaker','Only the First Grave is left'],['Everything finished','All four acts, all rewards']];
 function tmStory(k){if(!tmCopy())return;const T=p.tale={it:{},b:{},t:{},p:{},news:0},a=(k+1)>>1,done=!(k&1),END=[0,48,60,28,61][a],o=ORD(END)-(done?0:.5);p.gift={};p.bonus=0;p.still=a>1||k>2?1:0;
@@ -4291,7 +4294,7 @@ function tmDraw(){tmLook();const G=tmTab=='gear'?tmGear():null,old=tmUp?$('menu'
 const hd=E(m,'div','hd');E(hd,'h1','','Test menu');E(hd,'p',tmIs?'on':'',tmNote||(tmIs?'You are playing a copy. Your real hero is put away safe.':'The moment you try something, your real hero is put away safe and you play a copy.'));if(tmIs)E(hd,'button','end','End the test',tmEnd);E(hd,'button','x','\u2715',tmShut).setAttribute('aria-label','Close');
 const tb=E(m,'div','tb'),bd=E(m,'div','bd');for(const[k,n]of[['go','Go to'],['boss','Bosses'],['skill','All skills'],['hero','My hero'],['gear','Gear'],['story','Story']])E(tb,'button',tmTab==k?'on':'',n,()=>{tmTab=k;tmNote='';tmKeep=0;tmDraw()});
 const H=(t,c)=>{E(bd,'h2','',t);return E(bd,'div','g'+(c?' '+c:''))},B=(g,h,s,f,c)=>E(g,'button',c||'',`<b>${h}</b>${s?`<small>${s}</small>`:''}`,()=>{tmKeep=bd.scrollTop;f()}),does=(f,t)=>()=>{if(!tmCopy())return;f();if(p.hp>0)p.hp=maxHp();save();tmNote=t;tmDraw()};
-if(tmTab=='go'){let g=H('Towns');B(g,'Hollowmere','The first town',()=>tmTown(0),inTown&&!TNOW?'me':'');B(g,'Stillbone','The town in the ribs',()=>tmTown(1),inTown&&TNOW?'me':'');let last='';for(const w of ROAD){const t=areaTitle(w);if(t!=last){g=H((ACTR.some(a=>a[0]==w)?'Act '+NUM[actW(w)]+': ':'')+t);last=t}const b=BOSSAT(w);B(g,zoneN(w),b?NAMES[b].split(',')[0]:'',()=>tmGo(w),!inTown&&w==wave?'me':b?'bs':'')}}
+if(tmTab=='go'){let g=H('Towns');B(g,'Hollowmere','The first town',()=>tmTown(0),inTown&&!TNOW?'me':'');B(g,'Stillbone','The town in the ribs',()=>tmTown(1),inTown&&TNOW==1?'me':'');B(g,'Quenchwell','The well the fire went round',()=>tmTown(2),inTown&&TNOW==2?'me':'');B(g,'Lastlight','A lamp at the edge of the Abyss',()=>tmTown(3),inTown&&TNOW==3?'me':'');let last='';for(const w of ROAD){const t=areaTitle(w);if(t!=last){g=H((ACTR.some(a=>a[0]==w)?'Act '+NUM[actW(w)]+': ':'')+t);last=t}const b=BOSSAT(w);B(g,zoneN(w),b?NAMES[b].split(',')[0]:'',()=>tmGo(w),!inTown&&w==wave?'me':b?'bs':'')}}
 if(tmTab=='boss'){for(const A of ACTR){const g=H('Act '+NUM[actW(A[0])]+': '+ACTN[actW(A[0])]);for(const w of A)if(bossKind(w))B(g,NAMES[BOSSAT(w)].split(',')[0],(bossKind(w)==2?'Great boss, ':'Mini boss, ')+zoneN(w),()=>tmGo(w,1),bossKind(w)==2?'bs':'')}}
 if(tmTab=='skill'){const g=H('Pick a hero and every skill goes on the screen');for(const[c,s]of[['Barbarian','Whirls, leaps and shouts'],['Sorcerer','Fire, ice and lightning'],['Necromancer','Bone, curses and the dead'],['Paladin','Hammers, zeal and auras']])B(g,c,LAB&&cls==c?'On now':s,()=>labStart(c),LAB&&cls==c?'me':'');E(bd,'p','','All skills are at rank 10, cost nothing and are always ready. You cannot be hurt. The attack button is put away while you test, and your own hero is safe.').style.cssText='margin:12px 2px;color:#b8a888;font-size:14px;line-height:1.4;text-align:left';if(LAB)B(H('Done?'),'Back to my own hero','',labEnd)}
 if(tmTab=='hero'){let g=H('Cheats');const S=(k,h,s)=>B(g,h,(TM[k]?'On. ':'Off. ')+s,()=>{if(!tmCopy())return;TM[k]=TM[k]?0:1;tmNote='';tmDraw()},'sw'+(TM[k]?' on':''));S('god','Cannot be hurt','Nothing takes your health');S('one','One hit kills','Every hit is the last one');S('free','Skills cost nothing','No waiting and no mana');S('fast','Run fast','Half as fast again');
@@ -4309,7 +4312,7 @@ let tmKeep=0;
 /* reachable from anywhere: the gear in the corner, and a sign in Stillbone */
 {const o0=optDraw;optDraw=function(){o0();const L=optBox.querySelector('.otabs');if(!L||!p||titleOn)return;const b=document.createElement('button');b.textContent='Test menu';b.style.color='#8fd8a0';b.onclick=()=>{optClose();tmOpen()};L.insertBefore(b,L.querySelector('.oreset'))}}
 T1.S.push([985,872,'Open the test menu',()=>tmOpen()]);T1.N.push([985,830]);T1.B.push([962,836,1008,856]);
-{const f0=townFx;townFx=function(){f0();if(!TNOW||!townSees(985,840,100))return;x.fillStyle='#0006';x.beginPath();x.ellipse(988,854,30,9,0,0,7);x.fill();spr(x,'n_sgn',954,786,1.05);if(Math.hypot(p.x-985,p.y-850)<120)sayAt('Test menu',985,776)}}
+{const f0=townFx;townFx=function(){f0();if(TNOW!=1||!townSees(985,840,100))return;x.fillStyle='#0006';x.beginPath();x.ellipse(988,854,30,9,0,0,7);x.fill();spr(x,'n_sgn',954,786,1.05);if(Math.hypot(p.x-985,p.y-850)<120)sayAt('Test menu',985,776)}}
 
 /*B52END*/
 /*B53START*/
@@ -4338,7 +4341,7 @@ const NUM=['','One','Two','Three','Four'],ACTN=['','The Digging','The Frozen Roa
 /* an act has a page once you have set foot in it */
 const wpActs=()=>[1,2,3,4].filter(a=>a==1||a==2&&northOpen()||wd().wps.some(w=>actW(w)==a)||!inTown&&WORLD&&actW(wave)==a);
 /* ---- waypoints by act: you see the act you are in, the other is one tap away ---- */
-let wpAct=0,wpMenuAgain=wpMenu;{const m0=wpMenu;wpMenu=function(){const A=wpActs();wpAct=inTown&&!HOLD?TNOW?Math.max(2,...A):1:actW(wave);if(!A.includes(wpAct))wpAct=A[A.length-1];m0()}}
+let wpAct=0,wpMenuAgain=wpMenu;{const m0=wpMenu;wpMenu=function(){const A=wpActs();wpAct=inTown&&!HOLD?TNOW==1?2:TNOW+1:actW(wave);if(!A.includes(wpAct))wpAct=A[A.length-1];m0()}}
 document.head.insertAdjacentHTML('beforeend',`<style>#menu.wpm .ac{display:flex;gap:7px;margin:10px 0 2px}#menu.wpm .ac button{flex:1;margin:0;width:auto;min-height:46px;border-image:none;border:1px solid #5a4a36;border-radius:7px;background:#17131d;color:#b8a888;font:600 18px/1.1 'Grenze Gotisch',serif;text-align:center;padding:4px 2px}#menu.wpm .ac button.on{background:#4a1418;border-color:#b98a3a;color:#ffe2a0}</style>`);
 
 /*B53END*/
@@ -4973,10 +4976,10 @@ const bigPose=(e,a,w,hold=0)=>{e.ps={a,w,hold,t:0}};
 function bigDraw(k,a,f,hd,X,Y,ht,o={}){const F=FG['B_'+k+'_'+a],n='B_'+k+'_'+a,d8=sideOf(hd,8),half=F[0].length<8||!F[0][5],d=half&&d8>4?8-d8:d8,N=F.length,i=Math.floor(f),u=f-i,s=ht*BIGB[k].z/FG['B_'+k+'_idle'][0][0][3],L=BIGB[k].act[a].length<3,r=F[L?(i%N+N)%N:Math.min(N-1,i)][d];if(d!=d8)o={...o,sx:-(o.sx||1)};b3Draw(n,r,X,Y,s,o);if(u>.04&&(L||i<N-1))b3Draw(n,F[L?((i+1)%N+N)%N:i+1][d],X,Y,s,{...o,shade:0,blink:0,al:(o.al??1)*u})}
 {const m0=monB;monB=function(e,X,Y,ht,left,o){let k=bigK(e),B=BIGB[k];if(!B||!bigOk(k))return m0(e,X,Y,ht,left,o);const t=performance.now(),still=e.frz>0;
 if(e.lx==null){e.lx=e.x;e.ly=e.y;e.gone=0;e.vx1=e.vy1=0;e.mt=0}if(t-(e.lt||0)>12){const dx=e.x-e.lx,dy=e.y-e.ly,d=Math.hypot(dx,dy);if(d<90){e.gone+=d;e.vx1+=(dx-e.vx1)*.16;e.vy1+=(dy-e.vy1)*.16;if(d>.1)e.mt=t}e.lx=e.x;e.ly=e.y;e.lt=t}
-const m=e.ps;if(e.dir==null||!m||m.t<m.w*.8&&!m.lock)e.dir=aim(e);if(m?.turn!=null)e.dir=m.turn;if(!still)easeTo(e,'hd',e.dir,m?4:3);const hd=e.hd??1.57;
+const m=e.ps&&B.act[e.ps.a]?e.ps:null;if(e.dir==null||!m||m.t<m.w*.8&&!m.lock)e.dir=aim(e);if(m?.turn!=null)e.dir=m.turn;if(!still)easeTo(e,'hd',e.dir,m?4:3);const hd=e.hd??1.57;
 let a='idle',f=0,push=0,sx=1,sy=o.sy||1;const wq=e.type=='waker'&&e.wchg?(t-e.wchg)/1700:2;const go=t-e.mt<160&&!m;e.wk=(e.wk||0)+((go?1:0)-(e.wk||0))*.2;
 if(m){a=m.a;const[N,hit1,rec]=B.act[a],T=m.t;let u=T<m.w?hit1*Math.pow(T/m.w,a!='roar'&&a!='cast'?1.25:1):T<m.w+m.hold?hit1+(.10+.08*Math.sin(T*9)):hit1+(m.hold?.14:0)+(1-hit1-(m.hold?.14:0))*Math.min(1,(T-m.w-m.hold)/rec);f=u*(N-1);push=a=='slam'&&T>m.w*.8?ht*.05*Math.max(0,1-Math.abs(T-m.w)/.4):0}
-else if(e.wk>.35){a='walk';f=e.gone/(ht*B.step)*B.act.walk[0]}else f=t/1000/B.act.idle[1]*B.act.idle[0]+(e.seed||0);
+else if(e.wk>.35&&B.act.walk){a='walk';f=e.gone/(ht*B.step)*B.act.walk[0]}else f=t/1000/B.act.idle[1]*B.act.idle[0]+(e.seed||0);
 if(still)f=Math.floor(f);if(e.hurt>0&&!m&&!still)X+=Math.sin(t/18)*1.2;let heat0=0;if(wq<1){/* one of him comes apart, and the next one stands up out of it */const K0='waker'+((e.wph||2)-1);if(wq<.5){if(bigOk(K0)){k=K0;a=e.wph==2?'cast':'storm'}else a='idle';const N=BIGB[k].act[a][0];f=Math.min(.62,wq*1.5)*(N-1);X+=Math.sin(t/16)*7*wq*2;heat0=wq*2}else{a=e.wph==2?'storm':'roar';const N=BIGB[k].act[a][0],v=(wq-.5)*2;f=(.30+.70*v)*(N-1);const g=1-Math.pow(1-Math.min(1,v*1.7),3);sy*=.35+.65*g;sx=1.25-.25*g;heat0=1-v}}
 const heat=Math.max(heat0,m?Math.min(1,m.t/m.w)*(m.t>m.w+m.hold?Math.max(0,1-(m.t-m.w-m.hold)*2):1):0);glowAt(X,Y-ht*.6,ht*(.72+.2*heat),TH[e.type].g,.14+.04*Math.sin(t/130)+.30*heat);
 let blink=0;if(e.hurt>.07&&!(e.flAt&&t-e.flAt>90&&t-e.flAt<420)){if(!e.flAt||t-e.flAt>420)e.flAt=t;blink=.22}
@@ -5052,7 +5055,78 @@ const PS={slash:'slam',plunge:'slam',cast:'call',dive:'rush',storm:'call',slam:'
 MOVES.waker=[0,1,2,3].map(i=>e=>{if(e.sum||!SKR())return old[i%old.length](e);const m=P[e.wph||1][i],o=BM;BM='waker'+(5+i%4);e.mv={pose:PS[m[0]],w:m[1],t:0};try{m[2](e)}finally{BM=o}})}
 /* when one of him ends, whatever that one had begun ends with it */
 {const n0=wkNext;wkNext=function(e){n0(e);e.ps=null;hz=hz.filter(h=>h.pool);e.move=0}}
-/*BOOT*/hereBoot();
 
 /*B65END*/
+/*B66START*/
+
+/* =====================================================================
+   BUILD 67: a home for every act. Quenchwell under the burning city, and
+   Lastlight at the edge of the Abyss. The pictures are modelled
+   (art-source/world/towns) and come in a file of their own
+   ===================================================================== */
+const TWP={},TWASK={},twBlank=document.createElement('canvas');twBlank.width=64;twBlank.height=32;{const g=twBlank.getContext('2d');g.fillStyle='#0b080c';g.fillRect(0,0,64,32)}
+function twPic(){if(!TWP[TNOW])twLoad(TNOW);return TWP[TNOW]||twBlank}
+window.TWNSET=(n,d)=>{const i=IM(d.pic),f=IM(d.folk);Promise.all([i.decode(),f.decode()]).then(()=>{TWP[n]=i;for(const k in d.map){FG['T_'+k]=d.map[k];FGI['T_'+k]=f}}).catch(()=>{delete TWASK[n]});for(const k in d.face)QFACE[k]=d.face[k]};
+function twLoad(n){if(n<2||TWASK[n])return;TWASK[n]=1;const s=document.createElement('script');s.src='town'+n+'.js';s.onload=()=>s.remove();s.onerror=()=>{s.remove();setTimeout(()=>delete TWASK[n],5000)};document.head.append(s)}
+/* the faces are needed out on the road as well, for the cards */
+setInterval(()=>{if(!p||titleOn)return;const n=inTown&&!HOLD?TNOW:nTown(wave);if(n>1)twLoad(n);else if(ORD(p.best||0)>ORD(58)&&p.still)twLoad(ORD(p.best)>=ORD(27)?3:2)},2500);
+
+/* ---- where everything stands ---- */
+const twRing=(L,k)=>L.map(([X,Y])=>[1024+(X-1024)*k,600+(Y-600)*k]),twBox=(X,Y,w=17,h=12)=>[X-w,Y-h,X+w,Y+h];
+const TWN2={2:{exit:[1310,1490,20],to:'Into the burning city',at:[1400,176],glow:'#ff6a1a',fires:[[345,700,190,'#ff7a2a'],[757,556,170,'#ff9a3a'],[1190,596,90,'#ff9a3a'],[560,516,90,'#ff9a3a'],[1640,596,90,'#ff9a3a'],[1250,206,90,'#ff9a3a'],[1552,218,90,'#ff9a3a'],[1010,372,90,'#ffc87a'],[1400,60,190,'#ff5a1a']],
+W:twRing([[150,600],[300,440],[470,360],[720,318],[960,300],[1210,300],[1300,235],[1310,60],[1490,60],[1500,250],[1700,330],[1890,480],[1920,700],[1760,850],[1420,930],[1000,960],[620,945],[330,880],[170,760]],.955),
+B:[[826,424,1196,588],[868,394,1152,614],[826,398,884,432],[200,470,478,690],[1570,396,1812,520],[512,330,736,446],[1664,634,1886,770],[1462,690,1656,834],[1410,560,1532,606],[1532,552,1630,612],[312,772,474,902],[1132,806,1292,944],[508,812,704,900],[848,880,1152,948],[700,512,816,590],[1382,358,1498,396],[532,704,606,774],[1392,790,1478,848],[1668,846,1738,884],[924,326,1100,378],[1232,150,1326,216],[1474,150,1570,216],[196,730,276,790],...[[1190,640],[560,560],[1640,640],[1250,250],[1552,262],[1240,378],[1318,420]].map(q=>twBox(...q))],
+F:[['marga',448,730],['voss',1276,476],['pim',1434,728],['senna',1486,648],['tolly',1120,694]]},
+3:{exit:[1350,1450,36],to:'Down the stair, into the Abyss',at:[1400,250],glow:'#b46aff',fires:[[372,690,170,'#ff7a2a'],[757,556,150,'#ffc87a'],[985,130,230,'#ffb45a'],[1298,170,90,'#a86aff'],[1506,170,90,'#a86aff'],[1130,540,90,'#a86aff'],[1590,560,120,'#a08aff'],[560,460,70,'#ffc87a'],[880,490,60,'#ffc87a'],[1110,460,60,'#ffc87a'],[1130,630,60,'#ffc87a'],[640,790,70,'#ffc87a'],[980,870,70,'#ffc87a'],[1400,730,60,'#ffc87a'],[1740,680,70,'#ffc87a']],
+W:twRing([[170,560],[330,430],[520,350],[760,320],[1010,310],[1240,320],[1348,250],[1356,60],[1444,60],[1452,260],[1660,350],[1850,470],[1900,640],[1760,800],[1520,880],[1240,930],[960,968],[640,930],[380,840],[210,710]],.95),
+B:[[908,340,1062,444],[238,536,486,694],[1444,732,1676,838],[1482,488,1718,592],[1094,538,1166,582],[688,512,828,602],[612,588,718,652],[798,594,904,652],[636,478,748,518],[698,858,1124,922],[1202,348,1338,458],[1128,858,1352,916],[388,808,532,882],[1796,538,1872,644],[482,704,568,768],[1392,812,1452,852],[1668,782,1734,822],[196,700,276,760],[1262,220,1334,276],[1470,220,1544,276],...[[560,470],[880,500],[1110,470],[1130,640],[640,800],[1400,740],[1740,690],[1500,430],[1392,470],[1210,500]].map(q=>twBox(...q,20,13))],
+F:[['ysolde',1072,494],['nails',462,742],['oswin',1300,520],['penny',1434,772],['lull',1592,634]]}};
+const TWLIST={0:T0,1:T1};
+for(const n of[2,3]){const Q=TWN2[n],F=Q.F.map(([k,X,Y],i)=>({k,who:k,x:X,y:Y,hx:X,hy:Y,post:1,a:1.57,t:1+i*1.3,ph:i,mode:'idle',i:50+n*10+i})),S=[[470,506,'Open the Stash',()=>stash()],[757,624,'Rest at the fire and switch character',()=>{save();heroes()}],[985,688,'Use the waypoint',()=>wpMenu()]],N=[[470,468],[757,530],[985,654]];for(const f of F){S.push([f.x,f.y+24,'Talk to ',()=>qTalk(f.who),f.who]);N.push([f.x,f.y-45])}TWF[n]=F;Q.B.push([438,440,502,488]);TWLIST[n]={S,N,W:Q.W,B:Q.B,K:[],T:F}}
+setTown=function(n){n=n&&A2.ok?n:0;if(n==TNOW)return;tpDrop();const A=TWLIST[TNOW],B=TWLIST[n],put=(a,b)=>a.splice(0,a.length,...b);A.S=[...SPOTS];A.N=[...NPC];A.T=TF.filter(f=>f!=TOB);put(SPOTS,B.S);put(NPC,B.N);put(WALK,B.W);put(BLOCK,B.B);put(FOLK,B.K);put(TF,B.T);TNOW=n;if(n>1)twLoad(n);if(!walkable2(tpos))tpos={x:757,y:602}};
+
+/* ---- who they are ---- */
+Object.assign(WHO1,{marga:['Marga Edricsdotter','Marga','the smith'],voss:['Captain Voss','Voss','last of the city guard'],pim:['Old Pim','Pim','who sells what the fire left'],senna:['Senna Ash-eye','Senna','the healer'],tolly:['Tolly','Tolly','who carries the water'],ysolde:['Sister Ysolde','Ysolde','who keeps the lamp'],nails:['Nails','Nails','the smith, once'],oswin:['Ser Oswin','Oswin','who died well'],penny:['Mother Penny','Penny','the seller'],lull:['Lull','Lull','the physician']});
+for(const n of[2,3])for(const s of TWLIST[n].S)if(s[4]){s[2]='Talk to '+WHO1[s[4]][1];s.length=4}
+for(const[a,b,t]of[['smith',['marga','nails'],'Use the forge'],['trainer',['voss','oswin'],'Train'],['merchant',['pim','penny'],'Trade'],['alch',['senna','lull'],'See the bench']])for(const k of b){SHOPS[k]={smith:()=>smith(),trainer:()=>trainer(),merchant:()=>merchant(),alch:()=>alch()}[a];SHOPN[k]=t}
+Object.assign(CHAT,{marga:['The furnace went cold the week my father stopped writing. I only light the corner of it.','Quench it in the pool. Nothing else here is wet.'],voss:['I had two hundred men on that wall. I have a girl with two buckets.','Swing at the post. The post has never complained.'],pim:['Slightly burnt. Very slightly. You hold it by the other end.'],senna:['I do not need my eyes. Burns have a sound.','Sit down, you are dripping on my floor. No, that is not water.'],tolly:['Forty buckets a day. I counted. Then I stopped counting.','The fire is scared of the water. I told it so.','Captain Voss says I am his whole army.'],
+ysolde:['Ships used to steer by a lamp like this one. Now it is just the dead, and you.','If the lamp goes out, do not come back this way.'],nails:['I had a name. Somebody hammered it flat.','No lungs. The bellows do it for me.'],oswin:['I keep the watch. Nobody has told me it is over.','Mind your left side. That is how they got me.'],penny:['They put coins on your eyes, dear. Where did you think the coins went?','Everything here was somebody\u2019s favourite.'],lull:['I have never lost a patient here. They arrive that way.']});
+
+/* ---- what they want ---- */
+Object.assign(RELIC,{firebell:[23,'The Fire Bell','The clapper has been tied up with a rope. The knot is a good one'],oswin:[44,'Oswin\u2019s Spear','It stands upright in the red mud, with a glove still on it']});
+{const r0=relPic,m={firebell:'bell',oswin:'spear'};relPic=(k,...a)=>r0(m[k]||k,...a)}
+Object.assign(QBY.hammer,{who:'marga',hail:'You came through the ash? Then you have seen the forge. It\u2019s about my father.',n:'My Father\u2019s Hammer',
+say:['My father is Edric. He came here to work the great forge under the burning mountain, and I came after him. A priest from the south paid him for spades. Hundreds of spades. Then he stopped coming home.','The forge is still burning, and he is not the one lighting it. Bring me his hammer, and put out whatever is wearing his fire.'],
+end:'This is his. I cut that notch when I was six, and he never sanded it out. So my father made the spades, Malgrim dug, and the thing they dug for walked straight through his fire. I will write to my aunt Brynja. Hold out your weapon. I will do for you what he taught me.'});
+Object.assign(QBY.eye,{who:'ysolde',hail:'Come into the light, quickly. It has seen you already.',
+say:['You came through the hole that Ignar left. He was not guarding a forge. He was guarding that. Everybody who falls through it washes up here, sooner or later, if the lamp is lit.','Down the stair there is an Eye, and it never closes. While it watches, the Gravewaker will always know you are coming. Shut it.'],
+seen:'You looked at it, and it looked at you, and you are still standing. I felt the dark blink.',end:'Then he is blind, and my lamp is the brightest thing down here. Go home to Hollowmere before you go on. The old priest has been asking for you, and he does not have long left.'});
+Q1.push({id:'firebell',act:3,n:'The Bell Nobody Rang',who:'voss',home:1,at:60,it:'firebell',goal:'Find the fire bell in Ashfall Square',hail:'You there. You have been outside the wall. Stand still and report.',
+say:['There was a bell in Ashfall Square. One pull and the whole city wakes and runs for the water. The night of the fire it did not ring. I have been asking why for longer than I like.','Find it. I do not need it back. I need to know.'],seen:'That is the bell. I would know it anywhere. Why is there a rope on it?',end:'Tied. From the inside, with a gravedigger\u2019s knot. So nobody slept through it. Somebody made sure they would. I can put my men down now. Take this, it was the captain\u2019s, and I was only ever the last one.',rw:{armor:15,gold:2400}},
+{id:'spearo',act:4,n:'The Man Who Stood',who:'oswin',home:1,at:42,it:'oswin',goal:'Find Oswin\u2019s spear in the Field of Hooks',hail:'Hold. Friend? Good. I have one thing left to ask of the living.',
+say:['We were forty at the Field of Hooks and I was the last on my feet. I put my spear in the ground so that they would know where the line was. I have been wondering ever since if it is still up.'],seen:'You carry it upright. You did not have to do that.',end:'Still standing, you say. Then so was the line. I believe that is the end of my watch. I will stay for yours, if you will have me.',rw:{dmg:5}},
+{id:'coins',act:4,n:'What the Bile King Swallowed',who:'penny',home:1,at:28,boss:39,goal:'Kill the Bile King in the Abyss',hail:'Hungry, dear? No? Something down there is.',
+say:['There is a great wet fellow by the Bile Pit who eats what is buried. Not the people. The people he spits out. The rings, the cups, the coins off their eyes. He is ruining me.','Open him up. You keep what you can carry, and I keep the rest.'],seen:'You have been standing in him. I can smell the silver.',end:'Look at that. Look at all of that. Some of these were kings, dear, and they still paid with the same two coins as everybody else. Here is your half. It is not half.',rw:{gold:5200,rare:1}});
+for(const q of Q1)QBY[q.id]=q;
+
+/* ---- how it looks when you stand in it ---- */
+{const f0=folkFig;folkFig=folkDraw=function(f){const F=TNOW>1&&FG['T_'+f.k];if(!F)return TNOW>1&&TWF[TNOW].includes(f)?0:f0(f);if(!townSees(f.x,f.y-40,90))return;const t=performance.now(),d=Math.hypot(p.x-f.x,p.y-f.y),a=d<150?Math.atan2(p.y-f.y,p.x-f.x):1.57,q=(t/330+f.ph*1.7)%F.length,i=Math.floor(q),k=sideOf(a,8),s=.60;x.fillStyle='#0006';x.beginPath();x.ellipse(f.x,f.y+1,17,6,0,0,7);x.fill();b3Draw('T_'+f.k,F[i][k],f.x,f.y,s,{shade:.3});b3Draw('T_'+f.k,F[(i+1)%F.length][k],f.x,f.y,s,{shade:0,al:q-i})}}
+{const f0=townFx;townFx=function(){if(TNOW<2)return f0();const t=performance.now(),Q=TWN2[TNOW],v=TNOW==3;
+wpSign(985,660);fnd('chest',470,482,.8);Q.fires.forEach(([X,Y,r,c],i)=>{if(townSees(X,Y,r))glowAt(X,Y,r,c,.15+.035*Math.sin(t/190+i*2)+.02*Math.sin(t/71+i))});
+if(!v){/* the pool: light on it, and the steam where the hot air comes down */
+if(townSees(1010,480,260)){x.save();x.globalCompositeOperation='lighter';for(let i=0;i<16;i++){const u=(t/(2600+i%4*500)+i*.377)%1,X=1010+Math.cos(i*2.4)*130*((i*.31)%1+.2),Y=502+Math.sin(i*2.4)*70*((i*.31)%1+.2);x.globalAlpha=Math.sin(u*3.14)*.30;x.strokeStyle='#8ad0e8';x.lineWidth=1.4;x.beginPath();x.ellipse(X,Y,5+u*22,2.5+u*10,0,0,7);x.stroke()}x.restore();for(let i=0;i<10;i++){const u=(t/6200+i*.29)%1;zwisp(1010+Math.cos(i*2.1)*120+u*34,500+Math.sin(i*1.7)*52-u*92,34+u*46,'#c8dce4',.085*Math.sin(u*3.14))}}
+if(townSees(757,540,140)&&SKR())for(let i=0;i<3;i++)flamePic(757+(i-1)*13,560+(i==1?5:0),46-9*Math.abs(i-1),i*2.7,.95);if(townSees(335,690,160)&&SKR())for(let i=0;i<3;i++)flamePic(338+(i-1)*20,684,40,i*3.1+2,.6)}
+else{/* the lamp turns */
+const a=t/2600;for(const s of[0,Math.PI]){const b=a+s,X=985,Y=112;x.save();x.globalCompositeOperation='lighter';const g=x.createRadialGradient(X,Y,10,X,Y,760);g.addColorStop(0,'#ffd08a66');g.addColorStop(1,'#ffd08a00');x.fillStyle=g;x.beginPath();x.moveTo(X,Y);x.lineTo(X+Math.cos(b-.11)*800,Y+Math.sin(b-.11)*420+90);x.lineTo(X+Math.cos(b+.11)*800,Y+Math.sin(b+.11)*420+90);x.fill();x.restore()}
+for(let i=0;i<34;i++){const u=(t/(7000+i%5*1300)+i*.618)%1,X=(i*397)%2048+Math.sin(t/1500+i)*20,Y=1010-u*1000;if(!townSees(X,Y,20))continue;x.globalAlpha=Math.sin(u*3.14)*.6;x.fillStyle=i%3?'#a07aff':'#ffe0a0';x.fillRect(X,Y,2,2)}x.globalAlpha=1}
+/* the way on */const[X,Y]=Q.at;if(townSees(X,Y,140)){const u=(t/1400)%1;for(let i=0;i<3;i++){const w=(u+i/3)%1,V=Y+60-w*150;x.globalAlpha=Math.sin(w*3.14)*.75;x.strokeStyle=v?'#d8b8ff':'#ffd98a';x.lineWidth=5;x.lineCap='round';x.beginPath();x.moveTo(X-16,V+11);x.lineTo(X,V);x.lineTo(X+16,V+11);x.stroke()}x.globalAlpha=1;if(Math.hypot(p.x-X,p.y-Y)<230)sayAt(Q.to,X,Y+86)}
+if(HOLD)drawTP(TPT[0],TPT[1])}}
+function zwisp(X,Y,r,c,al){const g=x.createRadialGradient(X,Y,1,X,Y,r);g.addColorStop(0,c);g.addColorStop(1,c+'00');x.globalAlpha=al;x.fillStyle=g;x.beginPath();x.arc(X,Y,r,0,7);x.fill();x.globalAlpha=1}
+{const u0=update;update=function(dt){const n=TNOW;u0(dt);if(n<2||n!=TNOW||!p||!inTown||!run||moving)return;const[a,b,w]=TWN2[n].exit;if(p.y<136&&p.x>a-20&&p.x<b+20)goZone(w)}}
+{const t0=town;town=function(n){if(p&&p.north>1&&tpos.y<300&&!(HOLD&&inTown&&!n))tpos={x:757,y:602};t0(n)}}
+/* the waypoint in any town knows the way to every other */
+{const fix2=()=>{const m=$('menu');if(!inTown||!p.still||!m.classList.contains('wpm'))return;const t=[...m.querySelectorAll('.t')].find(e=>/Hollowmere|Stillbone/.test(e.textContent));if(!t)return;t.innerHTML='';t.style.flexWrap='wrap';for(let n=0;n<4;n++)if(n!=TNOW&&townOpen(n)){const b=document.createElement('button');b.innerHTML='<b>'+TNAMES[n]+'</b>';b.onclick=()=>{wpShut();run=1;joy=null;keys={};ride(n)};t.append(b)}},w0=wpMenu,a0=wpMenuAgain;wpMenu=function(){w0();fix2()};wpMenuAgain=function(){a0();fix2()}}
+/*BOOT*/hereBoot();
+
+/*B66END*/
 </script></body></html>

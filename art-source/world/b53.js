@@ -23,5 +23,5 @@ const NUM=['','One','Two','Three','Four'],ACTN=['','The Digging','The Frozen Roa
 /* an act has a page once you have set foot in it */
 const wpActs=()=>[1,2,3,4].filter(a=>a==1||a==2&&northOpen()||wd().wps.some(w=>actW(w)==a)||!inTown&&WORLD&&actW(wave)==a);
 /* ---- waypoints by act: you see the act you are in, the other is one tap away ---- */
-let wpAct=0,wpMenuAgain=wpMenu;{const m0=wpMenu;wpMenu=function(){const A=wpActs();wpAct=inTown&&!HOLD?TNOW?Math.max(2,...A):1:actW(wave);if(!A.includes(wpAct))wpAct=A[A.length-1];m0()}}
+let wpAct=0,wpMenuAgain=wpMenu;{const m0=wpMenu;wpMenu=function(){const A=wpActs();wpAct=inTown&&!HOLD?TNOW==1?2:TNOW+1:actW(wave);if(!A.includes(wpAct))wpAct=A[A.length-1];m0()}}
 document.head.insertAdjacentHTML('beforeend',`<style>#menu.wpm .ac{display:flex;gap:7px;margin:10px 0 2px}#menu.wpm .ac button{flex:1;margin:0;width:auto;min-height:46px;border-image:none;border:1px solid #5a4a36;border-radius:7px;background:#17131d;color:#b8a888;font:600 18px/1.1 'Grenze Gotisch',serif;text-align:center;padding:4px 2px}#menu.wpm .ac button.on{background:#4a1418;border-color:#b98a3a;color:#ffe2a0}</style>`);

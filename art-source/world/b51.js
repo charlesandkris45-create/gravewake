@@ -5,7 +5,10 @@
    ===================================================================== */
 const northOpen=()=>!!p&&(!!p.tale?.p?.last||!!p.still);
 /* does this place lie on the road that starts in Stillbone */
-const cold60=w=>w>=49&&w<=60,nTown=w=>cold60(w)||ORD(w)>ORD(48)&&northOpen()?1:0;
+const cold60=w=>w>=49&&w<=60,nTown=w=>cold60(w)?1:ORD(w)>ORD(48)&&northOpen()?Math.max(1,actW(w)-1):0;
+/* four acts, four towns */
+const TNAMES=['Hollowmere','Stillbone','Quenchwell','Lastlight'],TSAY=['Hollowmere. It smells of rain.','Stillbone. Mind the bones.','Quenchwell. Keep to the water.','Lastlight. Somebody has kept the lamp lit.'],TKEEP=[null,{smith:'brynja',trainer:'sigge',merchant:'hask',alch:'runa'},{smith:'marga',trainer:'voss',merchant:'pim',alch:'senna'},{smith:'nails',trainer:'oswin',merchant:'penny',alch:'lull'}];
+const townOpen=n=>!n||n==1&&northOpen()||n>1&&northOpen()&&!!(p.tale?.b?.[n==2?60:28]||ORD(p.best||0)>ORD(n==2?60:28)||p.north==n);
 const A2={ok:0,wait:[],on:0};
 /* act2.js calls this with everything in it */
 window.ACT2=function(d){const im=k=>IM(d.pic[k]);addSheet('north',d.pic.north,d.map.north);
@@ -53,13 +56,13 @@ function setTown(n){n=n&&A2.ok?1:0;if(n==TNOW)return;tpDrop();const A=n?T0:T1,B=
 /* you always come home beside the waypoint, and in Stillbone it lies somewhere else */
 const homeAt=()=>{if(TNOW&&Math.abs(tpos.x-757)<4&&Math.abs(tpos.y-602)<6)tpos={x:985,y:726}};
 const walkable2=o=>{const w=inTown;inTown=true;try{return walkable(o.x,o.y)}finally{inTown=w}};
-const townPic=()=>TNOW?A2.town:TOWN;
+const townPic=()=>TNOW>1?twPic():TNOW?A2.town:TOWN;
 {const t0=town;town=function(n){if(p&&!TRIAL)setTown(p.north);homeAt();t0(n)};const l0=tpLeave;tpLeave=function(){if(p)setTown(TRIAL?nTown(wave):p.north);l0()}}
 {const a0=arrive;arrive=function(w,how){if(p){p.north=nTown(w);if(p.north)p.still=1}a0(w,how)};const g0=goZone;goZone=function(w,how){if(nTown(w)&&!A2.ok)return a2Need(()=>goZone(w,how));return g0(w,how)};const e0=enter;enter=function(w,test){if(!test&&nTown(w)&&!A2.ok)return a2Need(()=>enter(w,test));return e0(w,test)}}
 {const s0=start;start=function(n){s0(n);if(!p)return;if((p.tale?.b?.[48]||p.tale?.p?.last)&&ORD(p.best||0)<ORD(48))p.best=48;if(p.north&&!A2.ok){setTown(0);a2Need(()=>{setTown(p.north);if(inTown){tpos={x:757,y:602};homeAt();p.x=tpos.x;p.y=tpos.y;p.gx=null}})}else setTown(p.north);if(northOpen()||p.tale?.b?.[19])setTimeout(()=>a2Load(),2500)}}
 {const h0=hereBack;hereBack=function(h){let N=cold60(h.w);try{N=N||!!JSON.parse(localStorage.getItem(h.k)).p.north}catch(e){}if(N&&!A2.ok){a2Need(()=>{try{h0(h)}catch(e){oops(e);BACKTO=null;title()}});return true}return h0(h)}}
 /* between the towns */
-function ride(n){const m=$('menu');wpShut();m.style.display='none';a2Need(()=>fade(()=>{tpDrop();for(const k of[...LIVE.keys()])dropZone(k);p.north=n;if(n)p.still=1;setTown(n);tpos=n?{x:760,y:890}:{x:757,y:640};reset0();town(n?'Stillbone. Mind the bones.':'Hollowmere. It smells of rain.');save()}))}
+function ride(n){const m=$('menu');wpShut();m.style.display='none';a2Need(()=>fade(()=>{tpDrop();for(const k of[...LIVE.keys()])dropZone(k);p.north=n;if(n)p.still=1;setTown(n);tpos=n>1?{x:985,y:726}:n?{x:760,y:890}:{x:757,y:640};reset0();town(TSAY[n]);save()}))}
 let hush=0;Object.defineProperty(SHOPS,'joss',{get:()=>hush?undefined:TNOW?()=>ride(0):northOpen()?()=>ride(1):undefined});Object.defineProperty(SHOPN,'joss',{get:()=>TNOW?'Ride back to Hollowmere':'Ride north to Stillbone'});
 /* he talks before he drives */
 {const q0=qTalk;qTalk=function(w){const go=w=='joss'&&!qFor(w)&&SHOPS.joss;if(!go)return q0(w);hush=1;try{q0(w)}finally{hush=0}const t=$('menu').querySelector('.t');if(t){const b=document.createElement('button');b.innerHTML='<b>'+SHOPN.joss+'</b>';b.onclick=go;t.prepend(b)}}}
@@ -79,8 +82,8 @@ A2.F.forEach(([X,Y,k,r],i)=>{if(townSees(X,Y,r))glowAt(X,Y,r*.8,'#ff9a3a',k*(.17
 if(townSees(757,538,160)){flame(x,743,552,17);flame(x,773,556,15);flame(x,757,542,21);for(let i=0;i<9;i++){const u=(t/3100+i/9)%1;x.globalAlpha=(1-u)*.8;x.fillStyle=i%3?'#ff9a4a':'#ffe0a0';x.fillRect(757+Math.sin(i*4+t/600)*(8+u*26),528-u*130,2,2)}x.globalAlpha=1}
 if(townSees(1392,340,120)){const u=(t/1400)%1;for(let i=0;i<3;i++){const v=(u+i/3)%1,Y=430-v*230;x.globalAlpha=Math.sin(v*3.14)*.75;x.strokeStyle='#ffd98a';x.lineWidth=5;x.lineCap='round';x.beginPath();x.moveTo(1376,Y+11);x.lineTo(1392,Y);x.lineTo(1408,Y+11);x.stroke()}x.globalAlpha=1;sayAt('North to the Winterwood',1392,452)}
 if(townSees(800,980,60))sayAt('Joss drives you south to Hollowmere',806,1012);if(HOLD)drawTP(TPT[0],TPT[1]);ribDraw(false)};
-const g0=folk;folk=function(front){g0(front);if(TNOW&&front){ribDraw(true);snowFall(90,1,.9)}}}
-{const u0=update;update=function(dt){const n=TNOW;u0(dt);if(n&&p&&inTown&&run&&!moving&&p.y<172&&p.x>1330&&p.x<1450)goZone(49)}}
+const g0=folk;folk=function(front){g0(front);if(TNOW==1&&front){ribDraw(true);snowFall(90,1,.9)}}}
+{const u0=update;update=function(dt){const n=TNOW;u0(dt);if(n==1&&p&&inTown&&run&&!moving&&p.y<172&&p.x>1330&&p.x<1450)goZone(49)}}
 
 /* ---- it is cold out there ---- */
 const coldAt=()=>!inTown&&(RM?.area?.cold||(RM?.arena=='hroth'?4:0));
@@ -117,7 +120,7 @@ const COLDB={mother:1,abbot:1,hroth:1};
 {const a0=arenaRoom;arenaRoom=function(){a0();if(RM.arena!='hroth')return;const c=ARS/2,t=performance.now();/* what walked in from the north still smoulders */for(let i=0;i<6;i++){const Y=c-ARR*(.74-.105*i),X=c+(i%2?26:-26);if(Math.abs(X-p.x)>700||Math.abs(Y-p.y)>480)continue;glowAt(X,Y,40,'#e8641a',.2+.07*Math.sin(t/500+i));for(let k=0;k<3;k++){const u=(t/3400+k/3+i*.2)%1;x.globalAlpha=(1-u)*.2;x.fillStyle='#d8dce8';x.beginPath();x.arc(X+Math.sin(k*3+t/900)*8,Y-u*50,5+u*12,0,7);x.fill()}x.globalAlpha=1}}}
 /* sound: wind, and what lives in it */
 Object.assign(PLACE,{still:[()=>{aBed('white','bandpass',340,1.6,.05,.8,.07,170);aBed('brown','lowpass',420,.4,.04,.4,.06)},[['crackle',.9,2.6],['howl',26,60],['dog',18,44],['gust',9,20]]],snow:[()=>{aBed('white','bandpass',360,1.8,.075,.85,.08,190);aBed('white','bandpass',1500,3,.008,.9,.12,600)},[['howl',10,26],['twig',7,18],['gust',6,14],['crow',20,44]]],abbey:[()=>{aBed('brown','lowpass',240,.5,.08,.4,.05);aBed('white','bandpass',520,4,.026,.85,.06,180);aHum(196,'sine',.006,.06)},[['chant',14,30],['drip',3,9],['crackice',8,18],['gust',14,30],['bell',30,60]]],waste:[()=>{aBed('white','bandpass',300,2.2,.11,.9,.11,170);aBed('white','bandpass',900,5,.02,.95,.16,340)},[['gust',4,9],['crackice',9,22],['howl',20,44],['whisper',22,48]]]});
-{const k0=placeKey;placeKey=()=>!p||DEATH||practice?k0():inTown?(TNOW?'still':k0()):!cold60(wave)?k0():wave>=57?'waste':wave>=53?'abbey':wave>=49?'snow':k0()}
+{const k0=placeKey;placeKey=()=>!p||DEATH||practice?k0():inTown?(TNOW>1?TNOW==2?'forge':'abyss':TNOW?'still':k0()):!cold60(wave)?k0():wave>=57?'waste':wave>=53?'abbey':wave>=49?'snow':k0()}
 
 /* ---- the quests of the north ---- */
 Object.assign(RELIC,{psalter:[54,'The Abbot\u2019s Psalter','The last prayer in it is written over and over, smaller every time'],spear:[58,'Sigge\u2019s Spear','A boar spear, frozen into a skull. S. S. is burned into the shaft'],traps:[51,'Hask\u2019s Traps','Every one has been sprung. Nothing is in them'],butter:[50,'Butter','A yellow dog with a rope in her teeth. She licks your hand and bolts for Stillbone'],iron:[57,'Star Iron','It fell out of the sky and it is still warm']});
@@ -143,4 +146,4 @@ Q1.push(
 for(const q of Q1)QBY[q.id]=q;Q1.push({id:'foot',act:3,main:1,n:'The Footprints',who:'eyvind',home:1,boss:24,goal:'Follow the melted footprints past the White Waste and kill the Herald',hail:'The tracks. The melted ones. I followed them as far as I dared.',
  say:['They go on past the place where Hroth stood. The snow stops, just like that, at a black line. Then it is ash, and behind the ash a city is burning. It has been burning for three hundred years.','Something is standing on the steps there and calling out a name. Find out whose, and then make it stop.'],
  seen:'There is ash in your hair. You have crossed the black line.',end:'It was announcing him? Like a servant at a door? Then he is not running, and he is not hiding. He wants us to know he is coming home.',rw:{pt:1}});
-for(const q of Q1)q.act=q.act||2;mains.splice(0,mains.length,...['graves','ledger','bell','last','tracks','shard','psalter','spear','hroth','foot','hammer','eye','waker'].map(i=>Q1.find(q=>q.id==i)));const homeOf=w=>N_TF.some(f=>f.who==w&&w!='joss')?'Stillbone':TOWNNM;
+for(const q of Q1)q.act=q.act||2;mains.splice(0,mains.length,...['graves','ledger','bell','last','tracks','shard','psalter','spear','hroth','foot','hammer','eye','waker'].map(i=>Q1.find(q=>q.id==i)));const homeOf=w=>{if(w!='joss')for(let i=1;i<4;i++)if((i==1?N_TF:TWF[i]).some(f=>f.who==w))return TNAMES[i];return TOWNNM};const TWF={2:[],3:[]};
