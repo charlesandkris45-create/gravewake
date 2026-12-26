@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
 import android.webkit.RenderProcessGoneDetail;
+import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -27,6 +28,12 @@ public class MainActivity extends Activity {
         s.setTextZoom(100);
         web.setBackgroundColor(0xFF000000);
         web.setWebViewClient(new WebViewClient() {
+            // "Check for updates" in the settings
+            @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest q) {
+                if (!"gravewake".equals(q.getUrl().getScheme())) return false;
+                if (updater != null) updater.ask();
+                return true;
+            }
             // the phone may take the page's memory while the game is out of sight: start it again where he was, instead of crashing
             @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
                 recreate();
