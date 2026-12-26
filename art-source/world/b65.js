@@ -22,7 +22,7 @@ let a='idle',f=0,push=0,sx=1,sy=o.sy||1;const wq=e.type=='waker'&&e.wchg?(t-e.wc
 if(m){a=m.a;const[N,hit1,rec]=B.act[a],T=m.t;let u=T<m.w?hit1*Math.pow(T/m.w,a!='roar'&&a!='cast'?1.25:1):T<m.w+m.hold?hit1+(.10+.08*Math.sin(T*9)):hit1+(m.hold?.14:0)+(1-hit1-(m.hold?.14:0))*Math.min(1,(T-m.w-m.hold)/rec);f=u*(N-1);push=a=='slam'&&T>m.w*.8?ht*.05*Math.max(0,1-Math.abs(T-m.w)/.4):0}
 else if(e.wk>.35&&B.act.walk){a='walk';f=e.gone/(ht*B.step)*B.act.walk[0]}else f=t/1000/B.act.idle[1]*B.act.idle[0]+(e.seed||0);
 if(still)f=Math.floor(f);if(e.hurt>0&&!m&&!still)X+=Math.sin(t/18)*1.2;let heat0=0;if(wq<1){/* one of him comes apart, and the next one stands up out of it */const K0='waker'+((e.wph||2)-1);if(wq<.5){if(bigOk(K0)){k=K0;a=e.wph==2?'cast':'storm'}else a='idle';const N=BIGB[k].act[a][0];f=Math.min(.62,wq*1.5)*(N-1);X+=Math.sin(t/16)*7*wq*2;heat0=wq*2}else{a=e.wph==2?'storm':'roar';const N=BIGB[k].act[a][0],v=(wq-.5)*2;f=(.30+.70*v)*(N-1);const g=1-Math.pow(1-Math.min(1,v*1.7),3);sy*=.35+.65*g;sx=1.25-.25*g;heat0=1-v}}
-const heat=Math.max(heat0,m?Math.min(1,m.t/m.w)*(m.t>m.w+m.hold?Math.max(0,1-(m.t-m.w-m.hold)*2):1):0);glowAt(X,Y-ht*.6,ht*(.72+.2*heat),TH[e.type].g,.14+.04*Math.sin(t/130)+.30*heat);
+const heat=Math.max(heat0,m?Math.min(1,m.t/m.w)*(m.t>m.w+m.hold?Math.max(0,1-(m.t-m.w-m.hold)*2):1):0);glowAt(X,Y-ht*.6,ht*(.72+.2*heat),TH[e.type].g,(.14+.04*Math.sin(t/130)+.30*heat)*(k[0]=='w'?.35:1));
 let blink=0;if(e.hurt>.07&&!(e.flAt&&t-e.flAt>90&&t-e.flAt<420)){if(!e.flAt||t-e.flAt>420)e.flAt=t;blink=.22}
 bigDraw(k,a,f,hd,X+Math.cos(hd)*push,Y+Math.sin(hd)*push*.6,ht,{blink,ice:still,sx,sy,al:o.al<1&&!blink?Math.max(.85,o.al):1});
 /* what comes off him: sparks, and heat from the back */
