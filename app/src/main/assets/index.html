@@ -201,7 +201,7 @@ const maxHp=()=>Math.round((C.hp+p.lv*10+(eq(1)?.v||0)*4+(eq(2)?.v||0)*3+(eq(6)?
 const power=()=>(10+p.lv*2+(eq(0)?.v||0)*1.5+(eq(5)?.v||0)*.5)*dmgMul(p.eq);
 const leg=i=>p.eq.some(e=>e&&e.leg===i&&e.cl==cls);
 function screen(h){run=0;joy=null;keys={};const m=$('menu');m.className='screen';m.style.display='block';m.innerHTML=h;m.scrollTop=0;return(t,f,off)=>{const b=document.createElement('button');b.innerHTML=t;b.onclick=f;if(off){b.disabled=true;b.style.opacity=.45}m.append(b)}}
-const BUILD='75 (APK 68)';
+const BUILD='76 (APK 69)';
 let pick=null;
 const SPOT={Sorcerer:{box:[160,330,270,355],x:322,y:592,tip:305},Barbarian:{box:[430,195,260,340],x:570,y:460,tip:178},Necromancer:{box:[870,135,265,400],x:1002,y:460,tip:122},Paladin:{box:[1150,320,190,365],x:1243,y:592,tip:302}};
 function menu(){screen('');const m=$('menu');m.className='screen camp';let last;try{last=localStorage.getItem('gw_last')}catch(e){}
@@ -427,7 +427,7 @@ function hit(e,d){if(e.hp<=0||e.inv>0)return;const crit=R()<.05+((eq(3)?.v||0)+(
 const fire=mod('fire')+(setE(p.eq,'Emberbrand')>=2?power()*.3:0)+(CUR?.burn?power()*.45:0);if(fire){e.burn=3;e.bdps=fire}if(CUR?.freeze)e.frz=Math.max(e.frz||0,CUR.freeze);
 const heal=mod('life')+(CUR?.leech||e.cur>0&&e.sap?maxHp()*.012:0);if(heal&&p.hp>0)p.hp=Math.min(maxHp(),p.hp+heal);sfx('hit');
 if(e.shield>0){const a=Math.min(e.shield,d);e.shield-=a;e.hp-=d-a}else e.hp-=d;e.hurt=.15;burst(e,C.c,crit?10:4,120);if(crit)vShake(.1);{const kb=mod('kb');if(kb&&e.b!=2&&e.hp>0&&R()<kb/100){const a=Math.atan2(e.y-p.y,e.x-p.x),v=e.b?160:420;PUSHED.push({e,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:.16})}}
-fx.push({x:e.x+R()*16-8,y:e.y-e.s,txt:Math.round(d)+(crit?'!':''),c:crit?'#ffd34d':'#fff',big:crit?1:0,t:crit?.7:.5});if(e.hp<=0)die(e)}
+window.ARNHIT&&ARNHIT(e,d,crit);fx.push({x:e.x+R()*16-8,y:e.y-e.s,txt:Math.round(d)+(crit?'!':''),c:crit?'#ffd34d':'#fff',big:crit?1:0,t:crit?.7:.5});if(e.hp<=0)die(e)}
 function area(o,r,d,f){if(CUR?.wide)r*=CUR.wide==1?1.35:CUR.wide;burst(o,C.c,8,r*2);for(const e of en)if(D(o,e)<r+e.s){if(f)e.frz=f;hit(e,d)}}
 function die(e){corpses.push({x:e.x,y:e.y,t:12,type:e.type,s:e.s,ht:e.ht,left:p.x>e.x});if(cls=='Necromancer')p.r=Math.min(100,p.r+8);if(e.sum||practice)return;p.ux+=Math.round([5,60,200][e.b]*worth(e));p.ug+=Math.round([1,40,150][e.b]*worth(e));
 if(e.b||R()<.03)drops.push({x:e.x-22,y:e.y,pot:R()<.5?0:1});
@@ -1520,7 +1520,7 @@ setInterval(()=>kb.style.display=run&&matchMedia('(hover:hover) and (pointer:fin
 /* ===== skill options that change how a skill plays =====
    LT: things that happen a moment later. FLY: thrown axes, spears and hammers. ZN: patches left on the ground. CH: a second use waiting. */
 let vortAt=0,LT=[],FLY=[],ZN=[],CH={},VMAP=null;
-const vLater=(t,f,fn)=>LT.push({t,f,fn}),vUnder=(f,fn)=>{const o=CUR;CUR=f;try{fn()}finally{CUR=o}},clearV=()=>{LT=[];FLY=[];ZN=[];CH={};if(p)p.vort=p.fren=p.storm=0};
+const vLater=(t,f,fn)=>LT.push({t,f,fn,s:window.ARNS?.()}),vUnder=(f,fn)=>{const o=CUR;CUR=f;try{fn()}finally{CUR=o}},clearV=()=>{LT=[];FLY=[];ZN=[];CH={};if(p)p.vort=p.fren=p.storm=0};
 const vPow=i=>power()*(1+.2*p.rank[i]),optOf=i=>TREE[cls][i][p.tree[i]]?.f,inReach=(o,r)=>en.filter(e=>e.hp>0&&D(o,e)<r&&see(o,e)),vShake=v=>p.shake=Math.max(p.shake||0,v);
 const castV=cast;cast=function(i){/* pressing Vortex again lets go of it; a quick double tap does not */if(run&&!inTown&&cls=='Barbarian'&&i==0&&p.vort>0){if(performance.now()-vortAt>350){p.spin=p.vort=0;p.castT=0}return}if(!run||inTown||p.dying>0||cds[i]>0)return;const f=optOf(i),v=f?.v;if(!v)return castV(i);
 const from={x:p.x,y:p.y},t=near(p,450),aim=DRAGAT?{x:DRAGAT.x,y:DRAGAT.y}:t?{x:t.x,y:t.y}:{x:p.x+Math.cos(p.face||0)*150,y:p.y+Math.sin(p.face||0)*150},a=Math.atan2(aim.y-p.y,aim.x-p.x),d=vPow(i),L=leg(i),ns=sh.length,nz=zones.length,bodies=corpses.slice(0,4),r0=p.r,again=v=='twice'&&CH[i];
@@ -1572,7 +1572,7 @@ updateV(dt);if(!run||inTown||VMAP!==RM)return;
 if(hold){p.x=hold.x;p.y=hold.y;p.vort=p.spin;for(const e of inReach(p,300))if(e.b!=2){const d=D(p,e);if(d>e.s+30){const v=(e.b?60:190)*dt;e.x-=(e.x-p.x)/d*v;e.y-=(e.y-p.y)/d*v;fix(e,e.s)}}}else p.vort=0;
 if(p.fren>0){p.fren-=dt;p.atk-=dt}
 for(const i in CH)if((CH[i].t-=dt)<=0){cds[i]=Math.max(0,CH[i].cd-3);delete CH[i]}
-const due=LT.filter(q=>(q.t-=dt)<=0);LT=LT.filter(q=>q.t>0);for(const q of due)vUnder(q.f,q.fn);
+const due=LT.filter(q=>(q.t-=dt)<=0);LT=LT.filter(q=>q.t>0);for(const q of due)vUnder(q.f,q.s?()=>ARNS(q.s,q.fn):q.fn);
 if(p.storm>0){p.storm-=dt;p.stormT=(p.stormT||0)-dt;if(p.stormT<=0){p.stormT=.28;const c=inReach(p,320),e=c[R()*c.length|0];if(e){anim('zap',{x:e.x+R()*50-25,y:e.y-280,x2:e.x,y2:e.y-14,d:.3});vUnder(optOf(2),()=>hit(e,vPow(2)*.9))}}}
 for(const s of S){if(s.erupt&&s.t<=0){s.erupt=0;const o={x:s.x,y:s.y};vUnder(s.fx,()=>area(o,120,s.d*.8,.8));boom({x:o.x,y:o.y-14},'fire',230);anim('shock',{x:o.x,y:o.y+8,r:140,c:'#ffb060',dust:1,d:.45});for(let k=0;k<8;k++)spike(o.x+Math.cos(k*.785)*48,o.y+8+Math.sin(k*.785)*32,40+R()*22);throwRocks(o.x,o.y,12,null,200);vShake(.45);sfx('boom')}
 if(s.splinter&&s.seen.size){s.splinter=0;const c=Math.atan2(s.vy,s.vx);for(const q of[-2,-.9,-.3,.3,.9,2])sh.push({x:s.x,y:s.y,vx:Math.cos(c+q)*430,vy:Math.sin(c+q)*430,d:s.d*.5,t:.6,seen:new Set(s.seen),kind:'bone',pierce:1,fx:s.fx})}}
@@ -4292,11 +4292,11 @@ function tmOpenAt(t){tmTab=t;tmOpen()}
 function tmGear(){const m=$('menu');tmHarvest=true;try{testChest('')}finally{tmHarvest=false}return[...m.querySelectorAll('button')].filter(b=>b.className!='x').map(b=>{const s=b.querySelector('small'),h=b.querySelector('b');return[(h||b).textContent.trim(),s?s.textContent:'',b.onclick]}).filter(q=>!/Boost this hero/.test(q[0]))}
 function tmDraw(){tmLook();const G=tmTab=='gear'?tmGear():null,old=tmUp?$('menu').querySelector('.bd'):null,y=tmKeep;screen('');tmUp=true;const m=$('menu');m.classList.add('tmn');const E=(q,t,c,h,f)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;if(f)e.onclick=f;q.append(e);return e};
 const hd=E(m,'div','hd');E(hd,'h1','','Test menu');E(hd,'p',tmIs?'on':'',tmNote||(tmIs?'You are playing a copy. Your real hero is put away safe.':'The moment you try something, your real hero is put away safe and you play a copy.'));if(tmIs)E(hd,'button','end','End the test',tmEnd);E(hd,'button','x','\u2715',tmShut).setAttribute('aria-label','Close');
-const tb=E(m,'div','tb'),bd=E(m,'div','bd');for(const[k,n]of[['go','Go to'],['boss','Bosses'],['skill','All skills'],['hero','My hero'],['gear','Gear'],['story','Story']])E(tb,'button',tmTab==k?'on':'',n,()=>{tmTab=k;tmNote='';tmKeep=0;tmDraw()});
+const tb=E(m,'div','tb'),bd=E(m,'div','bd');for(const[k,n]of[['go','Go to'],['boss','Bosses'],['skill','All skills'],['arena','Test room'],['hero','My hero'],['gear','Gear'],['story','Story']])E(tb,'button',tmTab==k?'on':'',n,()=>{tmTab=k;tmNote='';tmKeep=0;tmDraw()});
 const H=(t,c)=>{E(bd,'h2','',t);return E(bd,'div','g'+(c?' '+c:''))},B=(g,h,s,f,c)=>E(g,'button',c||'',`<b>${h}</b>${s?`<small>${s}</small>`:''}`,()=>{tmKeep=bd.scrollTop;f()}),does=(f,t)=>()=>{if(!tmCopy())return;f();if(p.hp>0)p.hp=maxHp();save();tmNote=t;tmDraw()};
 if(tmTab=='go'){let g=H('Towns');B(g,'Hollowmere','The first town',()=>tmTown(0),inTown&&!TNOW?'me':'');B(g,'Stillbone','The town in the ribs',()=>tmTown(1),inTown&&TNOW==1?'me':'');B(g,'Quenchwell','The well the fire went round',()=>tmTown(2),inTown&&TNOW==2?'me':'');B(g,'Lastlight','A lamp at the edge of the Abyss',()=>tmTown(3),inTown&&TNOW==3?'me':'');let last='';for(const w of ROAD){const t=areaTitle(w);if(t!=last){g=H((ACTR.some(a=>a[0]==w)?'Act '+NUM[actW(w)]+': ':'')+t);last=t}const b=BOSSAT(w);B(g,zoneN(w),b?NAMES[b].split(',')[0]:'',()=>tmGo(w),!inTown&&w==wave?'me':b?'bs':'')}}
 if(tmTab=='boss'){for(const A of ACTR){const g=H('Act '+NUM[actW(A[0])]+': '+ACTN[actW(A[0])]);for(const w of A)if(bossKind(w))B(g,NAMES[BOSSAT(w)].split(',')[0],(bossKind(w)==2?'Great boss, ':'Mini boss, ')+zoneN(w),()=>tmGo(w,1),bossKind(w)==2?'bs':'')}}
-if(tmTab=='skill'){const g=H('Pick a hero and every skill goes on the screen');for(const[c,s]of[['Barbarian','Whirls, leaps and shouts'],['Sorcerer','Fire, ice and lightning'],['Necromancer','Bone, curses and the dead'],['Paladin','Hammers, zeal and auras']])B(g,c,LAB&&cls==c?'On now':s,()=>labStart(c),LAB&&cls==c?'me':'');E(bd,'p','','All skills are at rank 10, cost nothing and are always ready. You cannot be hurt. The attack button is put away while you test, and your own hero is safe.').style.cssText='margin:12px 2px;color:#b8a888;font-size:14px;line-height:1.4;text-align:left';if(LAB)B(H('Done?'),'Back to my own hero','',labEnd)}
+if(tmTab=='arena')ARNTAB(H,B,E,bd);if(tmTab=='skill'){const g=H('Pick a hero and every skill goes on the screen');for(const[c,s]of[['Barbarian','Whirls, leaps and shouts'],['Sorcerer','Fire, ice and lightning'],['Necromancer','Bone, curses and the dead'],['Paladin','Hammers, zeal and auras']])B(g,c,LAB&&cls==c?'On now':s,()=>labStart(c),LAB&&cls==c?'me':'');E(bd,'p','','All skills are at rank 10, cost nothing and are always ready. You cannot be hurt. The attack button is put away while you test, and your own hero is safe.').style.cssText='margin:12px 2px;color:#b8a888;font-size:14px;line-height:1.4;text-align:left';if(LAB)B(H('Done?'),'Back to my own hero','',labEnd)}
 if(tmTab=='hero'){let g=H('Cheats');const S=(k,h,s)=>B(g,h,(TM[k]?'On. ':'Off. ')+s,()=>{if(!tmCopy())return;TM[k]=TM[k]?0:1;tmNote='';tmDraw()},'sw'+(TM[k]?' on':''));S('god','Cannot be hurt','Nothing takes your health');S('one','One hit kills','Every hit is the last one');S('free','Skills cost nothing','No waiting and no mana');S('fast','Run fast','Half as fast again');
 g=H('Level, now '+p.lv,'n');for(const n of[1,10,20,30,40,50,60,70,80,99])E(g,'button',p.lv==n?'me':'',n,does(()=>{p.lv=n;p.xp=0;if(p.st&&skPoints()<0){p.st={r:{},bar:[null,null,null,null],aura:null};skBar()}},'You are level '+n+'.'));
 g=H('Skills and supplies');B(g,'Learn every skill','All of them at rank 10',does(()=>{if(!p.st)return;for(const k of SKALL())p.st.r[k]=10;p.bonus=Math.max(p.bonus||0,skSpent()-p.lv);const A=SKALL().filter(k=>!SKD[k].pas&&!SKD[k].aura&&!p.st.bar.includes(k));p.st.bar=p.st.bar.map(b=>b||A.pop()||null);skBar()},'Every skill is learned. Put the ones you want on your bar in the skill tree.'));B(g,'Forget all skills','Every point comes back',does(()=>{if(p.st){p.st={r:{},bar:[null,null,null,null],aura:null};skBar()}},'All your points are back.'));B(g,'Open the skill tree','',()=>{tmUp=false;treeScreen(()=>tmDraw())});B(g,'50,000 gold','',does(()=>p.gold+=50000,'You have '+(p.gold+50000)+' gold.'));B(g,'Potions and portals','Both filled up',does(()=>{p.pots=[2,2];Object.assign(tpOf(),{b:1,c:TPMAX})},'Potions and portals are full.'));B(g,'Frames a second','Shows how smooth it runs',()=>{OPT.count=OPT.count?0:1;optSave();optApply();tmNote=OPT.count?'The number is in the corner.':'The number is hidden.';tmDraw()},'sw'+(OPT.count?' on':''))}
@@ -4695,7 +4695,7 @@ const MTH={crys:{w:[29,35],c:'#7ad8ff',n:{walker:'a Crystal Husk',scrapper:'a Sh
 let MSET='';const MGOT={},mthOf=w=>Object.keys(MTH).find(k=>w>=MTH[k].w[0]&&w<=MTH[k].w[1])||(w==61?'hell':'');
 window.MOBSET=(k,d)=>{const i=IM(d.p);i.decode().then(()=>{MGOT[k]={m:d.m,i,ok:1}}).catch(()=>{delete MGOT[k]})};
 function mthLoad(k){if(!k||MGOT[k])return;MGOT[k]={ok:0};const s=document.createElement('script');s.src='mob_'+k+'.js';s.onload=()=>s.remove();s.onerror=()=>{s.remove();delete MGOT[k]};document.head.append(s)}
-setInterval(()=>{if(!p||titleOn)return;const w=inTown&&!HOLD?0:wave,A=mthOf(w),B=mthOf(NX(w)),C=mthOf(PV(w));if(w){mthLoad(A);if(!A||MGOT[A]?.ok)mthLoad(B||mthOf(NX(NX(w))))}for(const k in MGOT)if(MGOT[k].ok&&k!=MSET&&w&&![A,B,C,mthOf(NX(NX(w)))].includes(k))delete MGOT[k]},900);
+setInterval(()=>{if(!p||titleOn)return;const w=inTown&&!HOLD?0:window.ARNW||wave,A=mthOf(w),B=mthOf(NX(w)),C=mthOf(PV(w));if(w){mthLoad(A);if(!A||MGOT[A]?.ok)mthLoad(B||mthOf(NX(NX(w))))}for(const k in MGOT)if(MGOT[k].ok&&k!=MSET&&w&&![A,B,C,mthOf(NX(NX(w)))].includes(k))delete MGOT[k]},900);
 {const m0=mobSkin;mobSkin=function(){const k=inTown||practice||cold60(wave)?'':mthOf(wave),want=k&&MGOT[k]?.ok?k:'';if(want!=MSET){MSET=want;MOBN=-1}if(!want)return m0();if(MOBN==want)return;MOBN=want;const g=MGOT[want];FG.mob=g.m;FGI.mob=g.i;for(const q in MOBPX)delete MOBPX[q];/* spikes and horns do not make him a smaller man */for(const q of MOBS)MOBPX[q]=MOB1[q+'_idle'][0][1][3];MOBSTEP.crawler=.1;delete FGD.mob;Object.assign(FOE,MTH[want].n);Object.assign(BITE,BITE1)}}
 /* what burns, burns; what is glass, breaks */
 {const f0=foes;foes=function(){f0();if(!MSET||!SKR())return;const t=performance.now();if(MSET=='burn')for(const e of en){if(e.b||e.nu||e.type=='crawler'||!(e.hp>0)||e.idle||e.inv>0||e.wait2>0||Math.abs(e.x-p.x)>620||Math.abs(e.y-p.y)>420)continue;const s=e.seed*9||1,Y=e.y+e.s*.8-e.ht*(e.type=='crawler'?.62:.84);flamePic(e.x-Math.cos(e.hd||0)*4,Y+7,e.ht*.40+3*Math.sin(t/80+s),s,.85)}}}
@@ -4816,7 +4816,7 @@ const BST={hulk:{n:'a Gravebound Hulk',ht:126,hp:4.6,dm:1.55,v:.62,s:26,step:.16
 const bstOf=w=>w>=20&&w<=28?['golem','imp','ash','hound']:w>=29&&w<=35?['scorp']:w>=36&&w<=42?['watcher']:w>=43&&w<=47||w==61?['ram','imp','ash','hound']:w>=49&&w<=60?['yeti']:w>=3&&w<=19||w==48?['hulk']:[],BGOT={};
 window.BSTSET=(k,d)=>{const i=IM(d.p);i.decode().then(()=>{FG['b_'+k]=d.m;FGI['b_'+k]=i;delete FGD['b_'+k];setTimeout(()=>{try{shadeSheet('b_'+k)}catch(e){}setTimeout(()=>{try{const c=whiteOf(i);x.save();x.globalAlpha=.004;x.drawImage(i,0,0,2,2,0,0,1,1);x.drawImage(c,0,0,2,2,0,0,1,1);x.restore()}catch(e){}BGOT[k]=2},160)},120)}).catch(()=>{delete BGOT[k]})};
 function bstLoad(k){if(BGOT[k])return;BGOT[k]=1;const s=document.createElement('script');s.src='bst_'+k+'.js';s.onload=()=>s.remove();s.onerror=()=>{s.remove();delete BGOT[k]};document.head.append(s)}
-setInterval(()=>{if(!p||titleOn)return;const w=inTown&&!HOLD?0:wave;if(!w)return;const now=bstOf(w),near2=[...new Set([NX(w),PV(w),NX(NX(w))].flatMap(bstOf))];now.forEach(bstLoad);if(now.every(k=>BGOT[k]==2))near2.forEach(bstLoad);for(const k in BGOT)if(BGOT[k]==2&&!now.includes(k)&&!near2.includes(k)&&!en.some(e=>e.nu==k)&&!corpses.some(c=>c.nu==k)){delete BGOT[k];delete FG['b_'+k];delete FGI['b_'+k];delete FGD['b_'+k]}},900);
+setInterval(()=>{if(!p||titleOn)return;const w=inTown&&!HOLD?0:window.ARNW||wave;if(!w)return;const now=bstOf(w),near2=[...new Set([NX(w),PV(w),NX(NX(w))].flatMap(bstOf))];now.forEach(bstLoad);if(now.every(k=>BGOT[k]==2))near2.forEach(bstLoad);for(const k in BGOT)if(BGOT[k]==2&&!now.includes(k)&&!near2.includes(k)&&!en.some(e=>e.nu==k)&&!corpses.some(c=>c.nu==k)){delete BGOT[k];delete FG['b_'+k];delete FGI['b_'+k];delete FGD['b_'+k]}},900);
 /* one of the pack becomes one of these; in the burning lands whole packs are imps. Its own dice, so nothing else in the land moves */
 function bstTurn(e,k){if(e.b0)Object.assign(e,e.b0);else e.b0={max:e.max,hp:e.hp,dmg:e.dmg,v:e.v,type:e.type};const B=BST[k],K0=KIND[e.type],n=B.base||'walker',K1=KIND[n];e.hp=e.max=e.max/K0[0]*K1[0]*B.hp*(B.small?1:.8);e.dmg*=K1[2]/K0[2]*B.dm*.85;e.v*=K1[1]/K0[1]*B.v;e.type=n;e.nu=k;e.ht=B.ht;e.s=B.s;e.fly=0;e.wolf=0;return e}
 /* in the burning lands and in hell there is hardly anybody left of the old kind, and that goes for whoever is called up later too */
@@ -4969,7 +4969,7 @@ waker1:{w:[47,61],z:1.02,step:.55,act:{idle:[8,2.8],walk:[10,0],slash:[11,.60,.5
 window.GREATSET=(k,a,d)=>{const i=IM(d.p);i.decode().then(()=>{const n='B_'+k+'_'+a;FG[n]=d.m;FGI[n]=i;(BGOTS[k]||(BGOTS[k]={}))[a]=1;setTimeout(()=>{try{x.save();x.globalAlpha=.004;x.drawImage(i,0,0,2,2,0,0,1,1);x.restore()}catch(e){}},60)}).catch(()=>0)};
 const bigOk=k=>BIGB[k]&&BGOTS[k]&&Object.keys(BIGB[k].act).every(a=>BGOTS[k][a]),bigAsk={};
 function bigLoad(k){if(bigAsk[k])return;bigAsk[k]=1;const s=document.createElement('script');s.src='big_'+k+'.js';s.onload=()=>s.remove();s.onerror=()=>{s.remove();setTimeout(()=>delete bigAsk[k],9000)};document.head.append(s)}
-setInterval(()=>{if(!p||titleOn)return;const w=inTown&&!HOLD?0:wave;for(const k in BIGB){const W1=en.find(e=>e.type=='waker'&&!e.sum),n=k.startsWith('waker')?+k[5]:0,here=en.some(e=>bigK(e)==k)||corpses.some(c=>bigC(c)==k),near3=BIGB[k].w.includes(w)&&!(n&&W1&&n<(W1.wph||1)-(performance.now()-(W1.wchg||0)<3000?1:0));if(here||near3)bigLoad(k);else if(bigOk(k)){for(const a in BIGB[k].act){delete FG['B_'+k+'_'+a];delete FGI['B_'+k+'_'+a]}delete BGOTS[k];delete bigAsk[k]}}},700);
+setInterval(()=>{if(!p||titleOn)return;const w=inTown&&!HOLD?0:window.ARNW||wave;for(const k in BIGB){const W1=en.find(e=>e.type=='waker'&&!e.sum),n=k.startsWith('waker')?+k[5]:0,here=en.some(e=>bigK(e)==k)||corpses.some(c=>bigC(c)==k),near3=BIGB[k].w.includes(w)&&!(n&&W1&&n<(W1.wph||1)-(performance.now()-(W1.wchg||0)<3000?1:0));if(here||near3)bigLoad(k);else if(bigOk(k)){for(const a in BIGB[k].act){delete FG['B_'+k+'_'+a];delete FGI['B_'+k+'_'+a]}delete BGOTS[k];delete bigAsk[k]}}},700);
 /* what he is doing: a move in time. Between two pictures the next one is already coming through, so nothing jumps */
 const bigPose=(e,a,w,hold=0)=>{e.ps={a,w,hold,t:0}};
 {const h0=hazards;hazards=function(dt){h0(dt);for(const e of en)if(e.ps){const A=BIGB[bigK(e)]?.act[e.ps.a];if(!(e.frz>0))e.ps.t+=dt;if(!A||e.ps.t>e.ps.w+e.ps.hold+A[2])e.ps=null}}}
@@ -5594,7 +5594,89 @@ const WKU=[0,.05,.10,.15,.20,.25,.30,.35,.42,.50,.52,.54,.56,.58,.60,.62,.68,.74
 /* the second of him flies: he hangs above his own shadow */
 {const b0=bigDraw;bigDraw=function(k,a,f,hd,X,Y,ht,o={}){if(k[0]!='w')return b0(k,a,f,hd,X,Y,ht,o);if(BIGB[k].act[a].length>2||a=='die'){const N=BIGB[k].act[a][0],u=Math.max(0,Math.min(1,f/(N-1)));if(N==22){let i=0;for(let j=1;j<22;j++)if(Math.abs(WKU[j]-u)<Math.abs(WKU[i]-u))i=j;f=i}else f=Math.round(u*(N-1))}const fl=k=='waker2'?ht*.10:0,H=ht*.98;x.save();x.globalAlpha=(fl?.42:.55)*(o.al??1);x.translate(X,Y);x.scale(1,.32);const q=x.createRadialGradient(0,0,0,0,0,H*.36);q.addColorStop(0,'#000');q.addColorStop(.55,'#000b');q.addColorStop(1,'#0000');x.fillStyle=q;x.beginPath();x.arc(0,0,H*.36,0,7);x.fill();x.restore();b0(k,a,f,hd,X,Y-fl,ht,{...o,shade:0})}}
 
-/*BOOT*/hereBoot();
 
 /*B73END*/
+/*B74START*/
+/* ---- the test room: a bare floor with a grid, any monster on demand, and a board that keeps the numbers ---- */
+{
+let want=0,src='A normal attack',cur=null,bk=[],bkT=0,shown='',last=null,boss=null,wait=0;
+const O={still:0,imm:0},on=()=>!!LAB&&!inTown&&RM?.arena=='test',HOME=10;window.ARNW=null;
+const fresh=()=>({hit:0,by:'',crit:0,dps:0,dby:'',tot:0,kills:0,sk:{},boss:{}});let R_=fresh();
+const key=()=>'gw_arena_'+cls,keep=()=>{try{localStorage.setItem(key(),JSON.stringify(R_))}catch(e){}},fetchR=()=>{R_=fresh();try{Object.assign(R_,JSON.parse(localStorage.getItem(key())||'{}'))}catch(e){}bk=[];cur=null};
+const num=n=>n<1e6?Math.round(n).toLocaleString('en-US'):n<1e9?(n/1e6).toFixed(2)+' million':n<1e12?(n/1e9).toFixed(2)+' billion':(n/1e12).toFixed(2)+' trillion',secs=t=>t<60?t.toFixed(1)+' s':Math.floor(t/60)+' m '+Math.round(t%60)+' s';
+const nm=k=>NAMES[k].split(',')[0];
+/* ---- every hit and every tick of fire, rot and blood comes through here ---- */
+const count=(d,crit)=>{if(!(d>0))return;R_.tot+=d;bk[0]=(bk[0]||0)+d;const S=R_.sk[src]||(R_.sk[src]={b:0,t:0});S.t+=d;if(d>S.b)S.b=d;if(crit&&d>R_.crit)R_.crit=d;if(d>R_.hit){R_.hit=d;R_.by=src}if(!cur||cur.n!=src)cur={n:src,b:0,t:0};cur.t+=d;if(d>cur.b)cur.b=d};
+/* a blow that lands later still belongs to the skill that threw it */
+let inU=0,inL=0;window.ARNS=(s,fn)=>{if(!fn)return on()?src:'';const o=src;src=s;inL++;try{fn()}finally{src=o;inL--}};
+const deals=id=>{try{const k=ds(1).replace(/[\d.,]+/g,'').trim();return SKD[id].v(10).some(t=>k&&String(t).includes(k))}catch(e){return true}};
+window.ARNHIT=(e,d,crit)=>{if(!on()||e.sum)return;const o=src,A=inU&&!inL&&!CUR&&p.auT===.5&&auraOn();if(A)src=SKD[A].n;count(d,crit);src=o;if(e==boss?.e&&!boss.t0)boss.t0=performance.now()};
+const DOT={'#ff9a30':1,'#c080ff':1,'#ff5a4a':1};
+{const h0=hit;hit=function(e,d){if(!O.imm||!on()||!(e.hp>0))return h0(e,d);const h=e.hp;e.hp=1e14;h0(e,d);e.hp=h}}
+{const d0=die;die=function(e){if(!on()||e.type=='waker'&&e.b&&!e.sum&&(e.wph||1)<3)return d0(e);const n=drops.length;practice=true;try{d0(e)}finally{practice=false}drops.length=Math.min(drops.length,n);if(e.sum||e.arnD)return;e.arnD=1;R_.kills++;if(e==boss?.e){const t=(performance.now()-(boss.t0||performance.now()))/1000;boss.dead=t;const o=R_.boss[e.type];if(!o||t<o)R_.boss[e.type]=t;say(nm(e.type)+' fell in '+secs(t))}keep()}}
+{const t0=think;think=function(e,dt){if(!on())return t0(e,dt);if(O.still&&!e.sum){if(e.ps)e.ps=null;return}if(!e.aw)return t0(e,dt);const w=wave;wave=e.aw;try{t0(e,dt)}finally{wave=w}}}
+{const a0=allyTick;allyTick=function(m,dt){if(!on())return a0(m,dt);const s=src;src='Your minions';try{a0(m,dt)}finally{src=s}}}
+{const u0=update;update=function(dt){if(!on())return u0(dt);if(O.imm)for(const e of en)if(!e.sum&&e.hp>0)e.hp=e.max;const a=fx.slice(-1)[0],run0=run;inU=1;try{u0(dt)}finally{inU=0}if(!on())return;if(run0){for(const f of fx)if(!f.arn){f.arn=1;if(f.txt!=null&&DOT[f.c]&&+f.txt>0)count(+f.txt,0)}
+bkT+=dt;if(bkT>=.5){bkT%=.5;const v=bk.reduce((s,q)=>s+(q||0),0)/5;if(v>R_.dps){R_.dps=v;R_.dby=src}bk.unshift(0);bk.length=Math.min(bk.length,10)}}}}
+{const l0=labCast;labCast=function(id){if(on()&&run){if(!SKD[id].aura&&deals(id))src=SKD[id].n}l0(id)}}
+{const l0=labSet;labSet=function(k){if(on()&&run)src=k?BTNSET[k]:SETPOW[cls][0];l0(k)}}
+{const c0=cast;cast=function(i){if(DEATH&&on())src=RMOVE[i]?.[0]||src;return c0(i)}}
+/* ---- the room itself ---- */
+const S_=590,C_=ARS/2,shape=a=>S_/Math.max(Math.abs(Math.cos(a)),Math.abs(Math.sin(a)));
+function floorPic(){const c=document.createElement('canvas');c.width=c.height=ARS;const g=c.getContext('2d'),A=C_-S_,B=S_*2;g.fillStyle='#15171c';g.fillRect(0,0,ARS,ARS);g.fillStyle='#3a3f48';g.fillRect(A-14,A-14,B+28,B+28);g.fillStyle='#565d69';g.fillRect(A-14,A-14,B+28,4);g.fillStyle='#2b2f37';g.fillRect(A,A,B,B);const n=20,s=B/n;
+for(let j=0;j<n;j++)for(let i=0;i<n;i++)if(i+j&1){g.fillStyle='#30343d';g.fillRect(A+i*s,A+j*s,s,s)}
+for(let i=0;i<=n;i++){const m=i%5==0;g.fillStyle=m?'#6a7484':'#414854';const w=m?2:1;g.fillRect(A+i*s-w/2,A,w,B);g.fillRect(A,A+i*s-w/2,B,w)}
+g.strokeStyle='#7d8798';g.lineWidth=2;for(const r of[118,295]){g.globalAlpha=.55;g.beginPath();g.arc(C_,C_,r,0,7);g.stroke()}g.globalAlpha=1;g.fillStyle='#9aa6ba';g.fillRect(C_-13,C_-1,26,2);g.fillRect(C_-1,C_-13,2,26);return c}
+let FLOOR=null;
+{const r0=room;room=function(){if(!on())return r0();x.fillStyle='#15171c';x.fillRect(-900,-700,ARS+1800,ARS+1400);x.drawImage(FLOOR||(FLOOR=floorPic()),0,0)}}
+{const w0=wayOut;wayOut=function(c){if(!on())w0(c)}}
+{const t0=tend;tend=function(dt){if(!on())t0(dt)}}
+{const m0=mobSkin;mobSkin=function(){if(!on()||!ARNW)return m0();const w=wave;wave=ARNW;try{m0()}finally{wave=w}}}
+{const a0=arrive;arrive=function(w,how){const Z=LIVE.get(HOME);if(Z?.RM.arena=='test'){LIVE.delete(HOME);ZS.delete(HOME)}if(!want){ARNW=null;return a0(w,how)}want=0;LIVE.delete(HOME);ZS.delete(HOME);a0(HOME,'wp');en=[];drops=[];corpses=[];mins=[];const q=LIVE.get(HOME);if(q){q.en=en;q.drops=drops;q.corpses=corpses;q.CHEST=null}CHEST=null;
+Object.assign(RM,{arena:'test',w:ARS,h:ARS,necks:[],reach:Array.from({length:360},(_,i)=>shape(i*Math.PI/180)),back:{x:-9999,y:-9999},wp:null,bossDone:1,qdone:1,nb:{},finds:[]});tale().b[HOME]=1;p.x=C_;p.y=C_+150;p.gx=null;p.root=p.slow=0;areaCard.className='';boss=null;ARNW=null;src='A normal attack';fetchR();say('Test room. Tap Monsters to pick one');shown='';
+setTimeout(()=>{if(last&&on()&&last.auto){last.auto=0;last.f()}},60)}}
+{const l0=labStart;labStart=function(c){if(on()&&!tmUp)want=1;l0(c)}}
+const goIn=c=>{want=1;labStart(c)};
+/* ---- putting things in it ---- */
+const wipe=()=>{for(const e of en)e.hp=0;en=[];eb=[];hz=[];corpses=[];drops=[];boss=null;if(p)p.deb={}};
+const at=(w,f)=>{const o=wave;wave=w;try{return f()}finally{wave=o}};
+/* ask for its pictures, and wait until they are here */
+function bring(w,ready,f){const my=++wait;ARNW=w;const t0=performance.now(),go=()=>{if(my!=wait||!on())return;if(ready()||performance.now()-t0>15000){f();return}if(msgT<=0)say('Getting it ready\u2026');setTimeout(go,60)};nTown(w)?a2Need(go):go()}
+const add1=(e,w)=>{e.aw=w;e.idle=0;fix(e,e.s);if(!en.includes(e))en.push(e);anim('shock',{x:e.x,y:e.y+e.s*.6,r:e.s*1.6,c:'#9ab4ff',d:.4});return e};
+const spotAt=(i,n)=>{const a=-Math.PI/2+(n>1?(i/(n-1)-.5)*2.2:0)+R()*.2,d=250+R()*110;return[Math.max(160,Math.min(ARS-160,p.x+Math.cos(a)*d)),Math.max(160,Math.min(ARS-160,p.y+Math.sin(a)*d))]};
+const NOTE={};
+function pick(name,f){last={name,f:()=>{wipe();f()},auto:0};if(!on()){last.auto=1;want=1;const c=cls;tmShut();labStart(c);return}tmShut();last.f()}
+const homeOf=k=>ROAD.filter(w=>BOSSAT(w)==k).pop();
+const putBoss=k=>pick(nm(k),()=>{const w=homeOf(k),big=k=='waker'?'waker1':k;bring(w,()=>!BIGB[big]||bigOk(big),()=>{const e=at(w,()=>foe(k,bossKind(w),C_,C_-190));if(p.y<C_+20)Object.assign(p,{x:C_,y:C_+150,gx:null});add1(e,w);boss={e,t0:0};sfx('boom');say(NAMES[k])})});
+const PACK=[['Skeletons and walkers','Gloomwood',8,''],['The frozen dead','The north',52,''],['Cinder dead','The ash',22,'burn'],['Crystal dead','The far side',31,'crys'],['The hollow','The deep',38,'void'],['The damned','Hell',45,'hell']];
+const putPack=(P,n)=>pick(P[0],()=>bring(P[2],()=>!P[3]||MGOT[P[3]]?.ok,()=>{const T=['walker','scrapper','cimp','crawler','stalker'];for(let i=0;i<n;i++)add1(at(P[2],()=>foe(T[i%5],0,...spotAt(i,n))),P[2])}));
+const BW={hulk:11,golem:22,imp:22,ash:25,hound:25,scorp:31,watcher:38,ram:45,yeti:52};
+const putBeast=k=>pick(BST[k].n,()=>bring(BW[k],()=>BGOT[k]==2,()=>{const e=at(BW[k],()=>foe('walker',0,...spotAt(0,1)));add1(bstTurn(e,k),BW[k])}));
+const putElite=t=>pick(t+' elite',()=>bring(8,()=>1,()=>{const e=at(8,()=>foe('walker',0,...spotAt(0,1)));let q=null;for(let i=0;i<400&&!q;i++){const c=Object.assign({},e);elite(c,1);if(c.elite==t)q=c}add1(q||e,8)}));
+/* ---- the page in the test menu ---- */
+window.ARNTAB=(H,B,E,bd)=>{const here=on();let g=H(here?'You are in the test room as the '+cls:'Pick a hero, and the test room opens');for(const c of Object.keys(CL))B(g,c,here&&cls==c?'In the room now':'Every skill at rank 10',()=>{if(here&&cls==c)return tmShut();last=null;goIn(c)},here&&cls==c?'me':'');
+g=H('Fight a boss');for(const k of[...new Set(ROAD.map(BOSSAT).filter(Boolean))])B(g,nm(k),R_.boss[k]!=null&&here?'Fastest: '+secs(R_.boss[k]):bossKind(homeOf(k))==2?'Great boss':'Mini boss',()=>putBoss(k),bossKind(homeOf(k))==2?'bs':'');
+g=H('A pack of ten');for(const P of PACK)B(g,P[0],P[1],()=>putPack(P,10));B(g,'A crowd of thirty','Skeletons and walkers',()=>putPack(PACK[0],30));
+g=H('One elite');for(const t in TRAITS)B(g,t,'',()=>putElite(t));
+g=H('One great beast');for(const k in BST)B(g,BST[k].n.replace(/^an? /,''),'',()=>putBeast(k));
+g=H('Rules');const T=(n,s,v,f)=>B(g,n,(v?'On. ':'Off. ')+s,()=>{f();tmDraw()},'sw'+(v?' on':''));T('Monsters stand still','They do not move or attack',O.still,()=>O.still^=1);T('Monsters never die','Hit one for as long as you like',O.imm,()=>O.imm^=1);T('You can be hurt','You lose life when they hit you',here&&!TM.god,()=>{if(on())TM.god^=1;else tmNote='Go into the test room first.'});
+if(here){const L=Object.entries(R_.sk).sort((a,b)=>b[1].b-a[1].b);if(L.length){H('What each skill did');E(bd,'div','arnT',L.map(([n,s])=>`<span>${n}</span><span>best hit ${num(s.b)}</span><span>${num(s.t)} in all</span>`).join(''))}B(H('Done?'),'Back to my own hero','',labEnd)}};
+/* ---- the board on the screen ---- */
+document.head.insertAdjacentHTML('beforeend',`<style>#arn{position:fixed;display:none;left:calc(70px + env(safe-area-inset-left));top:calc(74px + env(safe-area-inset-top));z-index:2;width:224px;pointer-events:none}body.arn:not(.front):not(.wpo) #arn{display:block}
+#arn .b{display:flex;gap:4px;margin-bottom:5px}#arn .b button{pointer-events:auto;flex:1;height:34px;margin:0;padding:0 4px;border:1px solid #5a6474;border-radius:6px;background:#181b22ee;color:#e4e9f2;font:600 12.5px/1 system-ui}#arn .b button:active{background:#33405a}
+#arn .t{background:#101218c8;border:1px solid #3c4450;border-radius:7px;padding:6px 9px;font:12.5px/1.35 system-ui;color:#aeb6c4;font-variant-numeric:tabular-nums}#arn .t div{display:flex;justify-content:space-between;gap:8px;white-space:nowrap}#arn .t b{color:#fff;font-weight:600}#arn .t .h b{color:#ffd34d;font-size:18px;line-height:1.2}#arn .t i{font-style:normal;display:block;color:#8a93a4;font-size:11.5px;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#arn .t .l{border-top:1px solid #3c4450;margin-top:4px;padding-top:4px}
+#menu.tmn .arnT{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:5px 12px;color:#d8ccb8;font:14px/1.3 system-ui;text-align:left}#menu.tmn .tb{gap:3px}#menu.tmn .tb button{min-height:38px;padding:4px 11px}</style>`);
+const box=document.createElement('div');box.id='arn';box.innerHTML='<div class="b"><button>Monsters</button><button>Again</button><button>Clear</button><button>Reset</button></div><div class="t"></div>';document.body.append(box);
+[()=>tmOpenAt('arena'),()=>last?last.f():tmOpenAt('arena'),()=>{wait++;wipe()},()=>{R_=fresh();bk=[];cur=null;keep();say('Numbers cleared')}].forEach((f,i)=>{const b=box.querySelectorAll('button')[i];b.onpointerdown=e=>{e.stopPropagation()};b.onclick=e=>{e.stopPropagation();if(run)f()}});
+let hT=0;{const h0=hud;hud=function(){h0();const o=on();document.body.classList.toggle('arn',o&&!!run);if(!o)return;$('left').textContent='';{const i=$('info');if(i.textContent!='Test room')i.textContent='Test room'}const t=performance.now();if(t-hT<200)return;hT=t;const now5=bk.reduce((s,q)=>s+(q||0),0)/5,row=(a,b,c)=>`<div class="${c||''}"><span>${a}</span><b>${b}</b></div>`;
+let H=row('Biggest hit',num(R_.hit),'h')+(R_.by?`<i>${R_.by}</i>`:'')+row('Damage a second',num(now5))+row('Best damage a second',num(R_.dps))+row('All damage',num(R_.tot))+row('Kills',num(R_.kills));
+if(cur)H+=row(cur.n,'','l')+row('Best hit',num(cur.b))+row('In all',num(cur.t));
+if(boss){const e=boss.e,s=boss.dead!=null?boss.dead:boss.t0?(t-boss.t0)/1000:0;H+=row(nm(e.type),boss.dead!=null?'dead':Math.max(0,Math.ceil(e.hp/e.max*100))+'%','l')+row('Time',secs(s))+(boss.dead==null?row('Life left',num(Math.max(0,e.hp))):'')}
+if(H!=shown){shown=H;box.lastChild.innerHTML=H}}}
+setInterval(()=>{if(on())keep()},4000);setInterval(()=>{if(!run||!on())document.body.classList.remove('arn')},100);{const d0=tmDraw;tmDraw=function(){document.body.classList.remove('arn');return d0()}}
+window.ARN={O,on,putBoss,putPack,putBeast,putElite,PACK,rec:()=>R_,boss:()=>boss,wipe};
+}
+/*BOOT*/hereBoot();
+
+/*B74END*/
 </script></body></html>
