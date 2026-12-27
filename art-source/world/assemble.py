@@ -223,6 +223,7 @@ s=s.replace("const BUILD='74 (APK 67)'","const BUILD='75 (APK 68)'")
 s=s.replace("const BUILD='75 (APK 68)'","const BUILD='76 (APK 69)'")
 s=s.replace("const BUILD='76 (APK 69)'","const BUILD='77 (APK 70)'")
 s=s.replace("const BUILD='77 (APK 70)'","const BUILD='78 (APK 71)'")
+s=s.replace("const BUILD='78 (APK 71)'","const BUILD='79 (APK 72)'")
 # the beginner's guide: its trail takes the place of the small arrow, and the test menu can start it again
 for a,b in(("if(open){const a=Math.atan2(door.y-p.y,door.x-p.x)","if(open&&!window.GDTRAIL){const a=Math.atan2(door.y-p.y,door.x-p.x)"),("put('left',(cx+(L?i*(w+g):0)-z/2).toFixed(1)+'px');put('top',(y0+(L?0:i*(w+g))-z/2)","put('left',(cx+(L?i*(w+g):i%2*(w+g+5*u))-z/2).toFixed(1)+'px');put('top',(y0+(L?0:(i>>1)*(w+g))-z/2)"),("if(cls=='Necromancer')p.r=Math.min(100,p.r+8)","if(cls=='Necromancer')p.r=Math.min(100,p.r+4)"),("Necromancer:'Also 8 for each enemy that dies'","Necromancer:'Also 4 for each enemy that dies, and 2 for each plain hit'"),("x.globalAlpha=.42;x.drawImage(whiteOf(FGI.mob)","x.globalAlpha=.62;x.drawImage(whiteOf(FGI.mob)"),("Math.round(CROWD(lvOf(wave))*(boss?.8:1))","Math.round(CROWD(lvOf(wave))*(window.THICK?THICK(wave):1)*(boss?.8:1))"),("const worth=e=>practice","const worth=e=>e.b||!RM?.thin?worth0(e):RM.thin*worth0(e),worth0=e=>practice"),("const o=H('Shortcuts');B(o,'Open every","const o=H('Shortcuts');B(o,'The first few minutes','A brand new hero, with the tips on',()=>{if(!tmCopy())return;tmShut();GUIDE.fresh()});B(o,'Open every")):
     if b not in s:
