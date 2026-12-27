@@ -229,6 +229,7 @@ s=s.replace("const BUILD='80 (APK 73)'","const BUILD='81 (APK 74)'")
 s=s.replace("const BUILD='81 (APK 74)'","const BUILD='82 (APK 75)'")
 s=s.replace("const BUILD='82 (APK 75)'","const BUILD='83 (APK 76)'")
 s=s.replace("const BUILD='83 (APK 76)'","const BUILD='84 (APK 77)'")
+s=s.replace("const BUILD='84 (APK 77)'","const BUILD='85 (APK 78)'")
 # where the new looks of the spells take over from the old
 for a,b in(("function auraFx(A,front){","function auraFx(A,front){if(window.AURA2&&AURA2(A,front,auL,auraPic))return;"),("boom(at,'soul',58,0,.3);bones(","chips(s.x,s.y-12,8,['#efe6c8','#a59a7c','#6a6048'],.8,4);bones("),("if(b?.scream>0){const q=1-b.scream/.75","if(b?.scream>0&&window.SCRSK&&SCRSK(1-b.scream/.75));else if(b?.scream>0){const q=1-b.scream/.75"),(":m.ht/F[pre+'_idle'][0][1][3],r=",":m.ht/F[pre+'_idle'][0][1][3]*({gb:1.25,sm:1.55,hd:1.3}[pre]||1),r="),("Bone is toughest, blood heals you","Mud is toughest, blood heals you"),("if(s.kind=='spear'){x.save()","if(s.kind=='spear'){if(window.BSPEAR&&BSPEAR(X,Y,a))return true;x.save()"),("else if(b.kind=='spear'){glowAt(","else if(b.kind=='spear'&&window.BSPEAR&&BSPEAR(b.x,Y,b.a));else if(b.kind=='spear'){glowAt("),("if(m.rk)return ragged(m,A2);","if(m.rk)return ragged(m,A2);if(window.BWALL&&BWALL(m,A2))return;"),("if(a.st=='spin'){x.save();x.globalCompositeOperation='lighter';x.translate(a.x,a.y-16)","if(a.st=='spin'&&window.TORN&&TORN(a.x,a.y+20,.80,1,.95));else if(a.st=='spin'){x.save();x.globalCompositeOperation='lighter';x.translate(a.x,a.y-16)"),("x.globalAlpha=(1-k/17)*.85;x.strokeStyle=k<3?'#fff':c;x.lineWidth=13*(1-k/20)","x.globalAlpha=(1-k/17)*.5;x.strokeStyle=k<3?'#fff2dc':c;x.lineWidth=7*(1-k/20)")):
     if b not in s:
@@ -259,6 +260,12 @@ for a,b in(("bMark(e,e.x,e.y,78,.6,1.4,'morveth2')}if(e.under<=0){e.under=0;zpuf
  ("hit(e){bAll('morveth0',()=>{const a=aim(e);for(let i=-2;i<3;i++)bolt({x:e.x,y:e.y-6,dmg:e.dmg},a+i*.17,","hit(e){bAll('scorp0',()=>{const a=aim(e);for(let i=-2;i<3;i++)bolt({x:e.x,y:e.y-6,dmg:e.dmg},a+i*.17,")):
     if b not in s:
         assert s.count(a)==1,(s.count(a),a);s=s.replace(a,b)
+# the angel is light: you see through her
+s=s.replace("[['source-over',.9],['lighter',.34]]","[['source-over',.52],['lighter',.40]]")
+# no thin rings round him while he shouts
+_a="if(a=='cast'){x.globalAlpha=.8;x.strokeStyle=col;";_b="if(a=='cast'&&!(performance.now()<(window.NOCR||0))){x.globalAlpha=.8;x.strokeStyle=col;"
+if _b not in s:
+    assert s.count(_a)==1;s=s.replace(_a,_b)
 # a fireball bursts into flame: no burnt crater, that is the meteor's
 _a="boom(at,'fire',(s.fx?.wide?1.35:1)*(s.boom*2.1));anim('scorch',{x:s.x,y:s.y+4,r:34,hot:'#ff8a1e',d:1.2});"
 _b="if(!(window.FBHIT&&FBHIT(s,(s.fx?.wide?1.35:1)*(s.boom*2.1)))){"+_a+"}"

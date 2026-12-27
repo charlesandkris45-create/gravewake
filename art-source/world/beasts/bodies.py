@@ -1,14 +1,19 @@
 # who they are. Facing +y, up is z. f: 0-3 idle, 4-9 walk, 10-12 attack (draw back, strike, recover), 13-14 fallen
 FR=((1,.86,.72),4.6);LIGHT={}
 MAKE={}
-def pick(f,idle,walk,atk,die):return idle(f) if f<4 else walk(f-4) if f<10 else atk[f-10] if f<13 else die[f-13]
+def between(L,t):# a pose part of the way from one to the next
+    i=int(t);u=t-i
+    if u<1e-6 or i+1>=len(L):return L[min(i,len(L)-1)]
+    A,B=L[i],L[i+1];return {k:A.get(k,(D0:=dict(hipz=B.get('hipz',0))).get(k,0))*(1-u)+B.get(k,A['hipz'] if k=='hipz' and 'hipz' in A else 0)*u for k in set(A)|set(B)}
+def pick(f,idle,walk,atk,die):return idle(f) if f<4 else walk(f-4) if f<10 else between(atk,f-10) if f<13 else between(die,f-13)
+def lunge(f):return 0 if f<10 or f>=13 else (-1+2*(f-10) if f<=11 else 1-.6*(f-11))
 # ================= the lava golem: slabs of cooled rock riding on what is still molten
 if WHO=='golem':
-    RK=mat('_rk',((.040,.034,.032),(.185,.145,.125)),rough=.85,crack=(1,.20,.015,4.6,3.2,.045),scale=6,bump=1.);RD=mat('_rd',((.030,.026,.026),(.12,.095,.085)),rough=.7,scale=7,bump=1.);LV=molten('lv',1.05,7);EY=mat('ey',((1,.7,.2),(1,.8,.3)),emit=(1,.62,.12,8),bump=0)
+    RK=mat('_rk',((.040,.034,.032),(.150,.112,.094)),rough=.85,crack=(1,.20,.015,4.6,3.2,.045),scale=6,bump=2.1);RD=mat('_rd',((.030,.026,.026),(.090,.068,.058)),rough=.7,scale=7,bump=2.);LV=molten('lv',1.05,7);EY=mat('ey',((1,.7,.2),(1,.8,.3)),emit=(1,.62,.12,8),bump=0)
 LIGHT['golem']=(FR,((1,.36,.12),2.4),((1,.30,.05),30,(0,.7,.5)),84,264,264,.24)
 def golem(f):
     D=dict(neck=.60,ny=.24,shw=.52,shz=.46,ua=.40,fa=.42,abd=22,elb=26,hw=.22,th=.26,sh=.28,spr=9,hf=10,kn=18,lean=16,ank=.09)
-    q=pick(f,IDLE,lambda i:gait(i,st=24,arm=16,kn=30,bob=.03,tw=11,sway=7),[dict(arr=150,arl=150,elr=30,ell=30,lean=-20,abr=-8,abl=-8,nod=-16),dict(arr=62,arl=62,elr=-16,ell=-16,lean=34,abr=-14,abl=-14,bob=-.12,hlr=12,hll=12,knr=20,knl=20),dict(arr=48,arl=48,elr=-6,ell=-6,lean=26,abr=-10,abl=-10,bob=-.08,hlr=8,hll=8,knr=14,knl=14)],[dict(root=34,lean=26,arr=40,arl=30,hipz=.42,hlr=50,hll=40,knr=80,knl=70),dict(root=70,lean=20,hipz=.16,arr=80,arl=70,elr=-20,ell=-20,hlr=10,hll=0,knr=0,knl=10,abr=30,abl=24)])
+    q=pick(f,IDLE,lambda i:gait(i,st=24,arm=16,kn=30,bob=.03,tw=11,sway=7),[dict(arr=150,arl=150,elr=30,ell=30,lean=-20,abr=-8,abl=-8,nod=-16),dict(arr=62,arl=62,elr=-16,ell=-16,lean=34,abr=-14,abl=-14,bob=-.12,hlr=12,hll=12,knr=20,knl=20),dict(arr=48,arl=48,elr=-6,ell=-6,lean=26,abr=-10,abl=-10,bob=-.08,hlr=8,hll=8,knr=14,knl=14)],[dict(root=34,lean=26,arr=40,arl=30,hipz=.42,hlr=50,hll=40,knr=80,knl=70),dict(root=80,lean=8,hipz=.24,arr=168,arl=16,elr=-14,ell=-14,hlr=10,hll=0,knr=0,knl=10,abr=30,abl=24)])
     B=rig(q,D);S=B['tor']
     blob(S,LV,(0,.02,.30),(.34,.27,.36),1);blob(B['hip'],LV,(0,0,.02),(.26,.20,.18),2)
     rock(S,RK,(0,.13,.44),(.72,.42,.50),1);rock(S,RK,(-.26,-.06,.52),(.52,.52,.46),2);rock(S,RK,(.27,-.08,.50),(.50,.54,.50),3);rock(S,RK,(0,.12,.12),(.46,.38,.30),4);rock(S,RD,(0,-.22,.34),(.62,.30,.56),5);rock(B['hip'],RK,(0,.02,-.04),(.50,.40,.28),6)
@@ -50,12 +55,12 @@ if WHO=='scorp':
     SK=mat('sk',((.035,.055,.075),(.16,.24,.30)),rough=.35,coat=.6,scale=8,cell=7,bump=.9);CR=mat('_cr',((.10,.42,.62),(.55,.88,1.)),rough=.05,coat=1,bump=.25,emit=(.15,.65,1,.22));CV=mat('_cv',((.30,.10,.52),(.78,.45,1.)),rough=.05,coat=1,bump=.25,emit=(.62,.20,1,.25));BL=mat('bl',((.10,.15,.19),(.30,.40,.45)),rough=.5);EY=mat('ey',((1,1,1),(1,1,1)),emit=(.45,.95,1,8),bump=0);DK=mat('dk',((.02,.03,.045),(.08,.11,.15)),rough=.3,coat=.5)
 LIGHT['scorp']=(((.92,.96,1),4.8),((.40,.45,1),2.4),((.3,.75,1),14,(0,-.2,1.2)),88,272,250,.26)
 def scorp(f):
-    st=0 if f<10 else(-1 if f==10 else 1 if f==11 else .45 if f==12 else 0);w=f-4 if 4<=f<10 else None;dead=f>=13;z0=.30-(.02*math.sin(f*pi/2) if f<4 else 0)-(.06 if st else 0);M=T(0,.10*st,z0)@RX(-4*st)
-    if dead:M=T(0,0,.16 if f==13 else .24)@RY(40 if f==13 else 168)
+    st=lunge(f);w=f-4 if 4<=f<10 else None;dead=f>=13;z0=.30-(.02*math.sin(f*pi/2) if f<4 else 0)-(.06 if st else 0);M=T(0,.10*st,z0)@RX(-4*st)
+    if dead:M=T(0,0,.16+(.24-.16)*(f-13))@RY(40+(168-40)*(f-13))
     # shell plates, front to back
     for i,(y,wx,h) in enumerate(((.30,.25,.155),(.13,.31,.19),(-.05,.32,.20),(-.22,.28,.18),(-.37,.21,.145))):blob(M,SK,(0,y,.02),(wx,.145,h),i,s=20);blob(M,BL,(0,y,-.05),(wx*.85,.12,h*.7),i+5)
     for s_ in(-1,1):
-        blob(M,EY,(s_*.075,.42,.075),(.032,.022,.026),1);blob(M,EY,(s_*.135,.39,.055),(.020,.016,.016),1);horn(M,DK,(s_*.05,.42,-.04),(s_*.02,.53,-.09),.035,2,bend=.2*s_,s=6,n=5)
+        blob(M,DK,(s_*.10,.415,.075),(.090,.050,.060),1);blob(M,EY,(s_*.085,.452,.082),(.046,.026,.034),1);blob(M,EY,(s_*.160,.425,.060),(.028,.020,.024),1);blob(M,EY,(s_*.045,.462,.030),(.020,.016,.018),1);limb(M,SK,[(s_*.015,.45,.115),(s_*.09,.46,.135),(s_*.19,.41,.110)],[.024,.034,.022],1,s=8);horn(M,DK,(s_*.085,.43,-.05),(s_*.025,.62,-.10),.055,2,bend=.3*s_,s=7,n=6);horn(M,DK,(s_*.13,.40,-.02),(s_*.10,.55,-.03),.032,2,bend=.2*s_,s=6,n=5)
         # claws
         op=(.35+.10*math.sin(f*1.57+s_)) if st<=0 else .12;c=M@T(s_*.24,.30,.0)@RZ(-s_*(38-34*st*(st>0)+10*(st<0)))@RX(14+16*st);limb(c,SK,[(0,0,0),(s_*.05,.16,.05),(0,.33,.02)],[.065,.060,.075],3,s=10);p=c@T(0,.36,.02)@RZ(s_*30);blob(p,SK,(0,.09,0),(.115,.155,.095),4);horn(p,DK,(-s_*.045,.16,.0),(-s_*.05,.47,.0),.065,5,bend=.22,side=(0,0,-s_),s=8,n=8);horn(p@RZ(-s_*math.degrees(op)*.8),DK,(s_*.060,.15,.0),(s_*.045,.42,.0),.050,6,bend=.22,side=(0,0,s_),s=8,n=8)
         for j,(x,y,L) in enumerate(((-.05,.05,.24),(.03,.08,.17))):horn(p,CR if j else CV,(x,y,.06),(x+s_*.05,y-.06,.06+L),.040,j,s=6,n=4)
@@ -89,7 +94,7 @@ def fur(M,c,r,n,L,sd,m=None,down=(0,-.15,-1),lo=-1.,hi=1.,wid=.050,front=1):
         b=c+v*r*.90;t=b+v*r*.16+dn*L*g.uniform(.7,1.25)+v*L*.34;horn(M,m or(FU if g.random()<.75 else FD),b,t,wid*g.uniform(.8,1.2),i%9,bend=.14,side=(v[1],-v[0],.1),s=5,n=4)
 def yeti(f):
     D=dict(neck=.50,ny=.24,shw=.42,shz=.48,ua=.40,fa=.42,abd=16,elb=20,hw=.18,th=.27,sh=.28,spr=8,hf=16,kn=28,lean=24,ank=.06)
-    q=pick(f,IDLE,lambda i:gait(i,st=28,arm=26,kn=34,bob=.05,tw=12,sway=6),[dict(arr=165,arl=165,elr=24,ell=24,abr=-6,abl=-6,lean=-24,nod=-14),dict(arr=78,arl=78,elr=-14,ell=-14,lean=22,abr=-10,abl=-10,hlr=20,hll=-14,bob=-.04),dict(arr=40,arl=40,lean=14,hlr=12,hll=-8)],[dict(root=36,lean=20,hipz=.42,arr=40,arl=30,hlr=46,hll=30,knr=70,knl=60),dict(root=74,lean=12,hipz=.18,arr=100,arl=60,abr=30,abl=30,hlr=6,hll=-6,knr=-10,knl=0)])
+    q=pick(f,IDLE,lambda i:gait(i,st=28,arm=26,kn=34,bob=.05,tw=12,sway=6),[dict(arr=165,arl=165,elr=24,ell=24,abr=-6,abl=-6,lean=-24,nod=-14),dict(arr=78,arl=78,elr=-14,ell=-14,lean=22,abr=-10,abl=-10,hlr=20,hll=-14,bob=-.04),dict(arr=40,arl=40,lean=14,hlr=12,hll=-8)],[dict(root=36,lean=20,hipz=.42,arr=40,arl=30,hlr=46,hll=30,knr=70,knl=60),dict(root=82,lean=6,hipz=.22,arr=166,arl=14,abr=30,abl=30,hlr=6,hll=-6,knr=-10,knl=0)])
     B=rig(q,D);S=B['tor'];blob(B['hip'],FD,(0,0,.02),(.27,.23,.20),1);limb(S,FD,[(0,0,0),(0,.02,.26),(0,0,.50),(0,.10,.60)],[.26,.32,.34,.16],2,flat=.80);blob(S,SK,(0,.19,.38),(.22,.10,.17),3,lump=.1)
     fur(S,(0,-.02,.42),(.38,.29,.30),170,.19,3,front=0,wid=.036);fur(S,(0,.0,.14),(.31,.26,.24),110,.17,5,wid=.036);fur(B['hip'],(0,0,.0),(.28,.24,.18),56,.17,7)
     M=B['head'];blob(M,SK,(0,.05,.06),(.165,.165,.165),4,lump=.08);blob(M,SK,(0,.17,.0),(.13,.09,.085),5);blob(M,DK,(0,.235,-.045),(.085,.03,.028+(.035 if f in(10,11) else 0)),6);blob(M,SK,(0,.245,.045),(.045,.030,.028),7)
@@ -108,9 +113,9 @@ if WHO=='watcher':
     SK=mat('sk',((.022,.007,.028),(.17,.055,.165)),rough=.34,coat=.45,scale=11,bump=1.3,sss=.06);SL=mat('sl',((.055,.018,.055),(.27,.105,.22)),rough=.30,coat=.55,scale=13,bump=1.1);WH=mat('wh',((.55,.42,.34),(.80,.70,.58)),rough=.12,coat=1,scale=14,bump=.15);IR=molten('ir',.95,13,((.10,.03,.0),(.42,.20,.01),(.80,.52,.04),(1,.86,.30)));DK=mat('dk',((.004,.002,.006),(.01,.004,.012)),bump=0,rough=.1,coat=1);TT=mat('tt',((.42,.34,.30),(.75,.66,.55)),rough=.35,bump=.2);VN=mat('vn',((.45,.06,.10),(.65,.10,.14)),rough=.3,coat=.6);GL=mat('gl',((.8,.4,1),(1,.7,1)),emit=(.70,.20,1,4),bump=0)
 LIGHT['watcher']=(((.92,.88,1),4.6),((.62,.25,1),2.6),((.7,.3,1),16,(0,-.6,.5)),92,256,248,.10)
 def watcher(f):
-    w=f if f<10 else 0;b=.05*math.sin(w*pi/2 if f<4 else (f-4)*pi/3);st=-1 if f==10 else 1 if f==11 else .4 if f==12 else 0;dead=f>=13;z=.98+b+(.08 if st<0 else 0);M=T(0,.10*st*(st>0)-.08*(st<0),z)@RX((14 if st<0 else -10*st)+(4*math.sin((f-4)*pi/3) if 4<=f<10 else 0))@RY(5*math.sin(w*1.2))
+    w=f if f<10 else 0;b=.05*math.sin(w*pi/2 if f<4 else (f-4)*pi/3);st=lunge(f);dead=f>=13;z=.98+b+(.08 if st<0 else 0);M=T(0,.10*st*(st>0)-.08*(st<0),z)@RX((14 if st<0 else -10*st)+(4*math.sin((f-4)*pi/3) if 4<=f<10 else 0))@RY(5*math.sin(w*1.2))
     if 4<=f<10:M=M@RX(-9)
-    if dead:M=T(0,0,.62 if f==13 else .36)@RX(-34 if f==13 else -62)@RY(24 if f==13 else 40)
+    if dead:M=T(0,0,.62+(.36-.62)*(f-13))@RX(-34+(-62+34)*(f-13))@RY(24+(40-24)*(f-13))
     ph=f*1.3
     blob(M,SK,(0,-.06,0),(.46,.44,.44),1,lump=.10,n=17,s=28)
     # the eye, sunk in heavy lids
@@ -141,7 +146,7 @@ if WHO=='hulk':
 LIGHT['hulk']=(((1,.90,.76),5.0),((.36,.46,.66),1.7),None,84,280,264,.25)
 def hulk(f):
     D=dict(neck=.60,ny=.24,shw=.42,shz=.50,ua=.36,fa=.36,abd=20,elb=28,hw=.20,th=.26,sh=.27,spr=9,hf=10,kn=18,lean=18,ank=.06)
-    q=pick(f,IDLE,lambda i:gait(i,st=24,arm=16,kn=28,bob=.03,tw=10,sway=9),[dict(arr=165,elr=30,abr=6,arl=30,lean=-14,twist=-24,nod=-8),dict(arr=58,elr=-20,abr=-6,arl=-20,lean=26,twist=26,hlr=16,hll=-12,bob=-.05),dict(arr=30,elr=-10,arl=-8,lean=18,twist=14,hlr=8,hll=-8)],[dict(root=30,lean=20,hipz=.40,arr=50,arl=20,hlr=46,hll=36,knr=80,knl=66),dict(root=72,lean=14,hipz=.20,arr=90,arl=50,abr=30,abl=20,hlr=4,hll=0,knr=0,knl=4)])
+    q=pick(f,IDLE,lambda i:gait(i,st=24,arm=16,kn=28,bob=.03,tw=10,sway=9),[dict(arr=165,elr=30,abr=6,arl=30,lean=-14,twist=-24,nod=-8),dict(arr=58,elr=-20,abr=-6,arl=-20,lean=26,twist=26,hlr=16,hll=-12,bob=-.05),dict(arr=30,elr=-10,arl=-8,lean=18,twist=14,hlr=8,hll=-8)],[dict(root=30,lean=20,hipz=.40,arr=50,arl=20,hlr=46,hll=36,knr=80,knl=66),dict(root=80,lean=6,hipz=.24,arr=170,arl=14,abr=30,abl=20,hlr=4,hll=0,knr=0,knl=4)])
     B=rig(q,D);S=B['tor'];blob(B['hip'],CL,(0,0,.02),(.31,.27,.21),1);blob(S,SK,(0,.10,.18),(.40,.37,.33),2,lump=.12,n=15,s=24);limb(S,S3,[(0,-.02,.10),(0,-.03,.42),(0,.06,.62)],[.32,.33,.17],3,flat=.82);blob(S,S2,(-.19,.13,.44),(.21,.17,.16),4,lump=.12);blob(S,SK,(.19,.14,.43),(.21,.17,.16),5,lump=.12)
     # opened side: ribs, and seams with thick thread
     blob(S,DK,(.27,.27,.17),(.12,.11,.14),6)
@@ -188,7 +193,7 @@ if WHO=='ram':
 LIGHT['ram']=(((1,.88,.78),4.6),((1,.30,.14),2.2),((1,.34,.08),14,(0,.8,.7)),86,264,268,.29)
 def ram(f):
     D=dict(neck=.56,ny=.22,shw=.38,shz=.46,ua=.34,fa=.35,abd=18,elb=34,hw=.17,th=.32,sh=.34,spr=8,hf=30,kn=52,lean=26,ank=.08)
-    q=pick(f,IDLE,lambda i:gait(i,st=32,arm=26,kn=32,bob=.05,tw=10,sway=4),[dict(lean=-16,nod=-24,arr=-20,arl=-20,abr=20,abl=20,hlr=-10,hll=10),dict(lean=34,nod=44,arr=-46,arl=-46,elr=-10,ell=-10,hlr=26,hll=-30,bob=-.10),dict(lean=22,nod=24,arr=-20,arl=-20,hlr=14,hll=-14,bob=-.05)],[dict(root=34,lean=16,hipz=.44,arr=40,arl=20,hlr=30,hll=16,knr=40,knl=40),dict(root=74,lean=10,hipz=.18,arr=90,arl=60,abr=30,abl=30,hlr=-20,hll=-26,knr=-30,knl=-20)])
+    q=pick(f,IDLE,lambda i:gait(i,st=32,arm=26,kn=32,bob=.05,tw=10,sway=4),[dict(lean=-16,nod=-24,arr=-20,arl=-20,abr=20,abl=20,hlr=-10,hll=10),dict(lean=34,nod=44,arr=-46,arl=-46,elr=-10,ell=-10,hlr=26,hll=-30,bob=-.10),dict(lean=22,nod=24,arr=-20,arl=-20,hlr=14,hll=-14,bob=-.05)],[dict(root=34,lean=16,hipz=.44,arr=40,arl=20,hlr=30,hll=16,knr=40,knl=40),dict(root=82,lean=6,hipz=.22,arr=164,arl=14,abr=30,abl=30,hlr=-20,hll=-26,knr=-30,knl=-20)])
     B=rig(q,D);S=B['tor'];blob(B['hip'],DR,(0,0,.0),(.21,.19,.17),1);limb(S,SK,[(0,0,0),(0,.03,.20),(0,.01,.42),(0,.06,.58)],[.19,.225,.29,.16],2,flat=.80)
     for s_ in(-1,1):blob(S,SK,(s_*.135,.165,.42),(.150,.095,.115),3,lump=.06);[blob(S,SK,(s_*.060,.175,.24-.085*i),(.060,.040,.043),4+i) for i in range(3)];limb(S,IR,[(s_*.30,.02,.60),(s_*.16,.23,.40),(-s_*.20,.20,.10)],[.034,.034,.034],8,s=7,flat=.6)
     blob(S,EM,(0,.255,.37),(.050,.026,.050),9);limb(S,IR,[(math.cos(a)*.080,.235,.37+math.sin(a)*.080) for a in np.linspace(0,2*pi,10)],[.022]*10,9,s=6,n=2)
@@ -243,7 +248,7 @@ def ash(f):
         if s_<0:claws(h@T(0,.01,-.06),BN,BN,s_,4,.075,.015,.045,30)
         for j in range(3 if s_>0 else 1):blob(a,IR,(s_*(.03+.012*j),0,.04-.062*j),(.100-.008*j,.105-.008*j,.050),31+j)
         horn(a,IR,(s_*.08,0,.06),(s_*.20,-.02,.22),.034,34,s=5,n=4);limb(b,IR,[(0,0,-.10),(0,0,-.18),(0,0,-.27)],[.060,.054,.046],35,s=9)
-        t,n,ft=B['th'+k],B['sh'+k],B['ft'+k];limb(t,BN,[(0,0,0),(0,.0,-.05),(0,0,-.30),(0,0,-.36)],[.052,.034,.030,.048],36,s=8);limb(n,BN,[(0,0,0),(0,0,-.18),(0,0,-.37)],[.040,.026,.028],37,s=8);limb(n,RU,[(0,.012,-.04),(0,.016,-.18),(0,.010,-.33)],[.058,.054,.040],38,s=9);limb(ft,IR,[(0,-.05,.01),(0,.05,.0),(0,.15,-.02)],[.040,.044,.022],39,s=8)
+        t,n,ft=B['th'+k],B['sh'+k],B['ft'+k];limb(t,BN,[(0,0,0),(0,.0,-.05),(0,0,-.30),(0,0,-.36)],[.074,.058,.054,.066],36,s=8);limb(n,BN,[(0,0,0),(0,0,-.18),(0,0,-.37)],[.060,.046,.044],37,s=8);limb(n,RU,[(0,.012,-.04),(0,.016,-.18),(0,.010,-.33)],[.066,.062,.056],38,s=9);limb(n,IR,[(0,.012,-.06),(0,.022,-.16),(0,.012,-.32)],[.088,.080,.066],50,s=10);blob(n,IR,(0,.045,.01),(.082,.070,.080),51,lump=.1);horn(n,IR,(0,.09,.03),(0,.17,.09),.032,52,s=5,n=4);limb(t,IR,[(0,.030,-.05),(0,.040,-.17),(0,.026,-.29)],[.098,.090,.074],53,s=10,flat=.8);limb(t,RU,[(-.10,.0,-.21),(0,.075,-.21),(.10,.0,-.21)],[.018]*3,54,s=6);limb(ft,IR,[(0,-.05,.01),(0,.05,.0),(0,.15,-.02)],[.066,.072,.038],39,s=8)
         if s_>0:
             W_=h@T(0,.025,-.05)@RX(98);limb(W_,CL,[(0,0,-.13),(0,0,.08)],[.020,.020],40,s=7);blob(W_,IR,(0,0,-.15),(.032,.032,.032),41);limb(W_,IR,[(-.13,0,.09),(0,0,.07),(.13,0,.09)],[.020,.030,.020],42,s=7);V=[];pr=[(-.038,.09),(.038,.09),(.046,.50),(.034,.72),(.0,.92),(-.030,.74),(-.044,.46)]
             for y in(-.012,.012):V+=[(x,y,z) for x,z in pr]
@@ -254,13 +259,13 @@ if WHO=='hound':
     SK=mat('sk',((.022,.017,.016),(.135,.095,.080)),rough=.75,scale=12,bump=1.2,crack=(1,.20,.015,4.5,2.6,.042));RD=mat('_rd',((.025,.021,.021),(.12,.095,.085)),rough=.7,scale=10,bump=1.);LV=molten('lv',1.1,11);TT=mat('tt',((.42,.34,.24),(.75,.65,.48)),rough=.35,bump=.2);EY=mat('ey',((1,.7,.2),(1,.8,.3)),emit=(1,.62,.12,8),bump=0);DK=mat('dk',((.012,.006,.005),(.03,.012,.01)))
 LIGHT['hound']=(FR,((1,.38,.14),2.4),((1,.32,.06),14,(0,.5,.4)),96,280,224,.27)
 def hound(f):
-    w=f-4 if 4<=f<10 else None;st=-1 if f==10 else 1 if f==11 else .4 if f==12 else 0;dead=f>=13;z0=.66+(.012*math.sin(f*pi/2) if f<4 else 0)
+    w=f-4 if 4<=f<10 else None;st=lunge(f);dead=f>=13;z0=.66+(.012*math.sin(f*pi/2) if f<4 else 0)
     if w is not None:p=2*pi*w/6;z0+=.05*math.sin(p);tilt=9*math.sin(p+.8)
     else:tilt=-12 if st<0 else 16 if st>=1 else 4 if st else 0
     if st<0:z0-=.12
     if st>=1:z0+=.10
     M=T(0,.10*st,z0)@RX(tilt)
-    if dead:M=T(0,0,.40 if f==13 else .20)@RY(38 if f==13 else 84)
+    if dead:M=T(0,0,.40+(.20-.40)*(f-13))@RY(38+(84-38)*(f-13))
     limb(M,SK,[(0,-.46,.02),(0,-.28,.05),(0,.0,.0),(0,.26,.05),(0,.42,.12)],[.125,.150,.155,.215,.150],1,s=16);blob(M,LV,(0,.0,-.045),(.135,.30,.115),2,lump=.15)
     for i in range(6):
         y=.30-.095*i

@@ -3,13 +3,13 @@ import os,sys,json
 from PIL import Image
 here=os.path.dirname(os.path.abspath(__file__));src=open(here+'/bodies.py').read()
 import re
-A=[('idle',0,4),('walk',4,10),('atk',10,13),('die',13,15)]
+A=[('idle',0,4),('walk',4,16),('atk',16,21),('die',21,25)]
 for w in sys.argv[1:]:
     W,H,foot=[float(v) for v in re.search(r"LIGHT\['%s'\]=.*?,(\d+),(\d+),(\.\d+)\)\n"%w,src).groups()];F=[]
     for a,i0,i1 in A:
         for f in range(i0,i1):
             for d in range(8):im=Image.open(f"{os.environ['OUT']}/{w}_{f:02d}_{d}.png");b=im.getbbox();F.append((a,f-i0,d,im.crop(b),b))
-    SW=1600;x=y=r=0;pl=[]
+    SW=2048;x=y=r=0;pl=[]
     for q in sorted(F,key=lambda q:-q[3].height):
         if x+q[3].width+1>SW:x=0;y+=r+1;r=0
         pl.append((q,x,y));x+=q[3].width+1;r=max(r,q[3].height)

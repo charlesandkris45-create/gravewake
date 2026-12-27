@@ -110,13 +110,15 @@ from PIL import Image
 exec(_h[_h.index('def finish('):_h.index("J=[(0,0)")])
 s=scene();N=sum(n for _,n in ANIM[WHO]) if WHO in ANIM else 15
 if FACE:build(0,pi+.32);s.render.filepath=OUT+'raw_'+WHO[2:]+'.png';bpy.ops.render.render(write_still=True);sys.exit()
-J=[(0,0),(0,1),(0,2),(0,4),(4,1),(6,2),(7,7),(10,1),(11,0),(11,1),(13,1),(14,1)] if TEST and WHO not in ANIM else TESTJ() if TEST else [(f,d) for f in range(N) for d in range(1 if WHO in('x_bits','x_ice','x_iron','x_wall','x_gib','x_frost') else 5 if WHO in('waker2','waker3') else 8)]# the last two are the same on both sides: the other three are these, turned over
+J=[(0,0),(0,1),(0,2),(0,4),(4,1),(6,2),(7,7),(10,1),(11,0),(11,1),(13,1),(14,1)] if TEST and WHO not in ANIM else TESTJ() if TEST else [(f,d) for f in range(N) for d in range(1 if WHO in('x_bits','x_ice','x_iron','x_wall','x_gib','x_frost','x_tent') else 5 if WHO in('waker2','waker3') else 8)]# the last two are the same on both sides: the other three are these, turned over
+MORE=[0,1,2,3]+[4+.5*j for j in range(12)]+[10,10.5,11,11.5,12]+[13,13.35,13.7,14] if WHO in('golem','imp','scorp','yeti','watcher','hulk','ram','ash','hound') else None# twice the steps, and what lies between the poses
+if MORE:J=[(4,1),(5,1),(6,2),(9,1),(17,1),(18,1),(19,2),(21,1),(22,1),(24,1),(0,0),(0,2)] if TEST else [(f,d) for f in range(len(MORE)) for d in range(8)]
 P=os.environ.get('PART')
 if P:a,b=map(int,P.split('/'));J=J[a::b]
 for f,k in J:
     n=f'{OUT}{WHO}_{f:02d}_{k}.png'
     if os.path.exists(n) and not TEST:continue
-    build(f,pi+k*pi/4);s.render.filepath=n[:-4]+'_r.png';bpy.ops.render.render(write_still=True);finish(n[:-4]+'_r.png',n);os.remove(n[:-4]+'_r.png')
+    build(MORE[f] if MORE else f,pi+k*pi/4);s.render.filepath=n[:-4]+'_r.png';bpy.ops.render.render(write_still=True);finish(n[:-4]+'_r.png',n);os.remove(n[:-4]+'_r.png')
 if TEST:
     o=Image.new('RGB',(W*6,H*2),(62,58,56))
     for j,(f,k) in enumerate(J):im=Image.open(f'{OUT}{WHO}_{f:02d}_{k}.png');o.paste(im,(j%6*W,j//6*H),im)

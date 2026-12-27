@@ -17,7 +17,10 @@ for i,n in enumerate(('ice','icel','hail1','hail2','hail3')):im,ax,ay=cut(f'{O}/
 for i in range(4):im,ax,ay=cut(f'{O}/x_iron_{i:02d}_0.png',180,300*.76,.62);F[f'iron{i+1}']=(im,im.width/2,im.height)
 for i in range(7):im,ax,ay=cut(f'{O}/x_wall_{i:02d}_0.png',180,300*.76,.62);F[f'wall{i+1}']=(im,im.width/2,im.height-7);im,ax,ay=cut(f'{O}/x_gib_{i:02d}_0.png',180,180,.42);F[f'gib{i+1}']=(im,im.width/2,im.height/2)
 for i in range(5):im,ax,ay=cut(f'{O}/x_frost_{i:02d}_0.png',180,360*.78,.72);F[f'frost{i+1}']=(im,im.width/2,im.height-9)
-W=700;x=y=r=0;P={}
+for d in range(8):im,ax,ay=cut(f'{O}/x_eye_00_{d}.png',150,150,.36);F[f'eye{d}']=(im,ax,ay)
+for i in range(5):im,ax,ay=cut(f'{O}/x_tent_{i:02d}_0.png',150,420*.88,.62);F[f'tent{i+1}']=(im,ax,ay)
+for i in(5,6):im,ax,ay=cut(f'{O}/x_tent_{i:02d}_0.png',150,150,.62);F[f'molten{i-4}']=(im,im.width/2,im.height/2)
+W=900;x=y=r=0;P={}
 for k in sorted(F,key=lambda k:-F[k][0].height):
     im=F[k][0]
     if x+im.width+2>W:x=0;y+=r+2;r=0

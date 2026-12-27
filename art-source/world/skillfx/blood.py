@@ -5,7 +5,7 @@ W,H,N=240,200,14;S=2;g=np.random.default_rng(11)
 def shade(F,A0=1.):# a field of drops run together: what is over the edge is wet, thick and lit from the upper left
     h=np.sqrt(np.clip(F-.5,0,3.2));h=cv2.GaussianBlur(h,(0,0),1.5);gy,gx=np.gradient(h*7);n=1/np.sqrt(gx*gx+gy*gy+1);nx,ny=-gx*n,-gy*n
     d=np.clip(nx*-.48+ny*-.62+n*.62,0,1);hv=np.clip(nx*-.30+ny*-.42+n*.86,0,1);sp=hv**42;t=np.clip(h/1.25,0,1)[...,None]
-    c=(np.array([128,12,10.])*(1-t)+np.array([74,5,6.])*t)*(.34+.95*d[...,None])+np.array([255,196,180.])*sp[...,None]*.62;a=np.clip((F-.42)/.16,0,1)*A0
+    c=(np.array([82,7,6.])*(1-t)+np.array([44,3,4.])*t)*(.34+.95*d[...,None])+np.array([220,150,140.])*sp[...,None]*.50;a=np.clip((F-.42)/.16,0,1)*A0
     return np.dstack([np.clip(c,0,255),a*255])
 def spot(F,x,y,r,q=1.,an=0.):
     R=int(r*3*max(q,1))+2;x0,y0=int(x)-R,int(y)-R;xa,ya,xb,yb=max(x0,0),max(y0,0),min(x0+2*R,F.shape[1]),min(y0+2*R,F.shape[0])

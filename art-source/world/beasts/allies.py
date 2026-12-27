@@ -242,3 +242,56 @@ def x_frost(f):
     for i,(x,y,h,r,l) in enumerate(J):crystal(M,[FI,FI,FD,FW,FI][i%5],(x,y,-.10),(x+l*h,y-.03,h),r,i*3+f,s=6+(i%2),neck=.08);crystal(M,FW,(x-r*.5,y-r*.7,-.06),(x-r*.4+l*h*.35,y-r*.85,h*.42),r*.36,i*7+f+1,s=5)
     for j in range(16):a=g.uniform(0,6.28);d=g.uniform(.12,.44);rock(M,FW if j%3 else FI,(math.cos(a)*d,math.sin(a)*d*.55-.03,.0),(g.uniform(.10,.20),g.uniform(.09,.15),g.uniform(.05,.12)),j+f)
 MAKE['x_frost']=x_frost
+# ================= the eyes a Watcher sends out: torn from something, lids and all, seen from eight sides
+ANIM['x_eye']=[('idle',1)];LIGHT['x_eye']=(((1,.92,.86),5.0),((.62,.34,1),3.4),None,150,300,300,.5)
+if WHO=='x_eye':
+    SC=mat('_sc',((.34,.10,.09),(.80,.70,.60)),rough=.12,scale=5,bump=.25,coat=1);LD=mat('_ld',((.030,.010,.022),(.17,.060,.10)),rough=.42,scale=9,bump=1.8,coat=.35);VN=mat('_vn',((.22,.004,.01),(.42,.02,.03)),rough=.25,coat=.8);IRS=mat('_ir',((.20,.02,.42),(.62,.22,1)),emit=(.50,.10,1,3.2),bump=.4,scale=16);PU=mat('_pu',((.001,.001,.001),(.004,.002,.006)),rough=.05,coat=1)
+def x_eye(f):
+    M=np.eye(4);g=random.Random(3);blob(M,SC,(0,0,0),(.36,.36,.36),1,n=15,s=24);blob(M,IRS,(0,.245,.0),(.19,.135,.19),2,n=11,s=20);blob(M,PU,(0,.335,.0),(.040,.060,.155),3)
+    for j in range(15):
+        a=j*.419+g.uniform(-.1,.1);P=[]
+        for k in range(5):t=.62+.42*k;b=a+.16*math.sin(k*1.7+j);P.append((math.cos(b)*math.sin(t)*.362,math.cos(t)*.362,math.sin(b)*math.sin(t)*.362))
+        limb(M,VN,P,[.004,.008,.011,.013,.015],j,s=5,n=3)
+    # the lids: heavy, wet, ragged, drawn back over it above and below
+    for s_,op in((1,.30),(-1,.44)):
+        V=[];n,k=9,21
+        for a in range(n):
+            u=a/(n-1)
+            for b in range(k):
+                w=(b/(k-1)-.5)*2.9;el=(op+(1.62-op)*u)+.05*math.sin(b*2.3+s_)*(1-u);r=.405+.045*math.sin(w*5+u*4)*.5+.03*(u==0);V.append((math.sin(w)*math.cos(el)*r,math.cos(w)*math.cos(el)*r,s_*math.sin(el)*r))
+        cloth(M,LD,V,n,k,5+s_);limb(M,LD,[(math.sin((b/10-.5)*2.6)*math.cos(op)*.42,math.cos((b/10-.5)*2.6)*math.cos(op)*.42,s_*math.sin(op)*.42) for b in range(11)],[.02,.034,.042,.046,.05,.05,.05,.046,.042,.034,.02],9+s_,s=8,n=3)
+        for j in range(7):w=(j/6-.5)*2.3;c=(math.sin(w)*math.cos(op)*.43,math.cos(w)*math.cos(op)*.43,s_*math.sin(op)*.43);horn(M,LD,c,(c[0]*1.42,c[1]*1.24,c[2]+s_*(.17+.05*(j%2))),.026,j,s=5,n=5)
+    blob(M,LD,(0,-.20,.0),(.38,.27,.38),12,lump=.45,n=11,s=16)
+    for j in range(6):a=j*1.047+.3;horn(M,LD,(math.cos(a)*.24,-.30,math.sin(a)*.24),(math.cos(a)*.44,-.52,math.sin(a)*.44),.055,j+20,bend=.1,s=6,n=6)
+MAKE['x_eye']=x_eye
+# ================= what reaches up out of the Maw's floor: five arms, no two alike, round and heavy, with suckers; and a stone on fire (5, 6)
+ANIM['x_tent']=[('idle',7)];LIGHT['x_tent']=(((1,.90,.86),5.0),((.55,.30,1),3.8),None,150,300,420,.12)
+if WHO=='x_tent':
+    TS_=mat('_ts',((.020,.006,.026),(.155,.050,.130)),rough=.24,scale=6,bump=1.1,coat=.9);TU=mat('_tu',((.10,.04,.06),(.42,.22,.24)),rough=.28,scale=9,bump=.6,coat=.7);TC=mat('_tc',((.16,.09,.09),(.62,.46,.42)),rough=.3,coat=.6);MR=mat('_mr',((.018,.014,.013),(.10,.075,.062)),rough=.9,scale=5,bump=2.4);ML=molten('_ml',1.15,6)
+def x_tent(f):
+    M=np.eye(4)
+    if f>4:
+        blob(M,ML,(0,0,.9),(.40,.40,.40),1,lump=.2,n=11,s=16);g=random.Random(f)
+        for j in range(34):b=g.uniform(-1,1);w=g.uniform(0,6.28);c=math.sqrt(1-b*b);rock(M,MR,(math.cos(w)*c*.36,math.sin(w)*c*.36,.9+b*.36),(g.uniform(.20,.36),g.uniform(.20,.34),g.uniform(.18,.30)),j+f*40)
+        return
+    P,R,sk={0:([(0,0,-.1),(.04,0,.35),(-.10,0,.75),(-.04,0,1.12),(.22,.02,1.36),(.40,.04,1.26),(.36,.05,1.08)],[.26,.225,.185,.145,.105,.066,.026],1),
+      1:([(0,0,-.1),(-.10,0,.30),(-.26,0,.62),(-.24,0,.98),(-.02,0,1.20),(.14,0,1.42),(.10,0,1.64)],[.22,.20,.17,.135,.10,.062,.020],-1),
+      2:([(0,0,-.1),(.10,0,.24),(.30,.02,.44),(.52,.06,.42),(.66,.10,.22),(.80,.12,.12),(.95,.10,.18)],[.27,.245,.205,.165,.125,.080,.026],1),
+      3:([(0,0,-.1),(0,0,.36),(.05,0,.70),(.02,0,.98),(-.04,0,1.16),(-.05,0,1.24),(-.05,0,1.28)],[.24,.20,.165,.19,.235,.17,.05],1),
+      4:([(0,0,-.1),(.02,0,.30),(.14,0,.58),(.08,0,.84),(-.12,0,.94),(-.24,0,.82),(-.18,0,.70)],[.30,.275,.23,.18,.13,.080,.034],1)}[f]
+    # a smooth curve through the points
+    Q,W=[],[]
+    for i in range(len(P)-1):
+        p0,p1,p2,p3=[np.array(P[max(0,min(len(P)-1,k))],float) for k in(i-1,i,i+1,i+2)]
+        for s in range(6):t=s/6;Q.append(.5*((2*p1)+(p2-p0)*t+(2*p0-5*p1+4*p2-p3)*t*t+(3*p1-p0-3*p2+p3)*t**3));W.append((R[i]*(1-t)+R[i+1]*t)*(1+.035*math.sin((i*6+s)*1.25)))
+    Q.append(np.array(P[-1],float));W.append(R[-1]);limb(M,TS_,Q,W,f,s=22,n=2)
+    for i in range(2,len(Q)-2):
+        d=nrm(Q[i+1]-Q[i-1]);n1=nrm(np.cross(d,np.array([0,1.,0])))*sk;fr=np.array([0,1.,0]);r=W[i]
+        for s_ in(-1,1):
+            v=nrm(fr*.82+n1*.30*s_+n1*.38);c=Q[i]+v*r*.93;q=r*.25
+            if q>.012:blob(M,TU,c,(q,q*.72,q),i*3,n=7,s=11);blob(M,TC,c+v*q*.42,(q*.62,q*.40,q*.62),i,n=6,s=10);blob(M,DK,c+v*q*.72,(q*.28,q*.20,q*.28),i,n=5,s=8)
+    if f==3:# this one has a mouth at the end
+        for j in range(9):w=j*.698;horn(M,TT if 'TT' in globals() else BO,(-.05+math.cos(w)*.15,math.sin(w)*.15,1.20),(-.05+math.cos(w)*.10,math.sin(w)*.10,1.42),.032,j,s=5,n=5)
+        blob(M,DK,(-.05,0,1.24),(.13,.13,.05),3)
+    for j in range(11):w=j*.571;rock(M,MR,(math.cos(w)*.34,math.sin(w)*.24,-.02),(.20,.17,.13),j+f*11)
+MAKE['x_tent']=x_tent
