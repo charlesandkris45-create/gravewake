@@ -23,3 +23,6 @@ const a0=angelPic;angelPic=function(g,rays){if(!HX.ang)return a0(g,rays);rays('#
 {const w0=wingFig;wingFig=function(X,Y,H,al){return HX.wing?true:w0(X,Y,H,al)};
 const f0=figure;figure=function(n,r,X,Y,s,al,shade){if(!HX.wing||!HEAVEN||inTown||r?.h2!='pal')return f0(n,r,X,Y,s,al,shade);const F=HX.wing.fr,i=Math.floor(performance.now()/95)%6,k=Math.round(r.row/2)%8,Z=Y-85*s;x.save();x.globalCompositeOperation='source-over';x.globalAlpha=al??1;hxDraw(x,'wing',F.behind[i][k],X,Z,s);x.restore();const v=f0(n,r,X,Y,s,al,shade);x.save();x.globalCompositeOperation='source-over';x.globalAlpha=al??1;hxDraw(x,'wing',F.front[i][k],X,Z,s);x.restore();return v};
 const s0=setPic;setPic=function(on){s0(on);if(cls!='Paladin'||on!='Dawnbringer'||!HX.wing)return;const g=setBtn.firstChild.getContext('2d'),G=g.createRadialGradient(64,64,6,64,64,64);G.addColorStop(0,'#b07a1a');G.addColorStop(1,'#0a0714');g.globalAlpha=1;g.globalCompositeOperation='source-over';g.fillStyle=G;g.fillRect(0,0,128,128);hxDraw(g,'wing',HX.wing.fr.behind[0][0],64,84,.6)}}
+
+/* what counts as in view follows the camera when he walks in or out of the test room */
+{let k0=0;const h0=hud;hud=function(){h0();const k=camK(innerHeight);if(k!=k0){k0=k;vsize()}}}

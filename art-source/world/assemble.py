@@ -233,6 +233,7 @@ s=s.replace("const BUILD='84 (APK 77)'","const BUILD='85 (APK 78)'")
 s=s.replace("const BUILD='85 (APK 78)'","const BUILD='86 (APK 79)'")
 s=s.replace("const BUILD='86 (APK 79)'","const BUILD='87 (APK 80)'")
 s=s.replace("const BUILD='87 (APK 80)'","const BUILD='88 (APK 81)'")
+s=s.replace("const BUILD='88 (APK 81)'","const BUILD='89 (APK 82)'")
 # where the new looks of the spells take over from the old
 for a,b in(("function auraFx(A,front){","function auraFx(A,front){if(window.AURA2&&AURA2(A,front,auL,auraPic))return;"),("boom(at,'soul',58,0,.3);bones(","chips(s.x,s.y-12,8,['#efe6c8','#a59a7c','#6a6048'],.8,4);bones("),("if(b?.scream>0){const q=1-b.scream/.75","if(b?.scream>0&&window.SCRSK&&SCRSK(1-b.scream/.75));else if(b?.scream>0){const q=1-b.scream/.75"),(":m.ht/F[pre+'_idle'][0][1][3],r=",":m.ht/F[pre+'_idle'][0][1][3]*({gb:1.25,sm:1.55,hd:1.3}[pre]||1),r="),("Bone is toughest, blood heals you","Mud is toughest, blood heals you"),("if(s.kind=='spear'){x.save()","if(s.kind=='spear'){if(window.BSPEAR&&BSPEAR(X,Y,a))return true;x.save()"),("else if(b.kind=='spear'){glowAt(","else if(b.kind=='spear'&&window.BSPEAR&&BSPEAR(b.x,Y,b.a));else if(b.kind=='spear'){glowAt("),("if(m.rk)return ragged(m,A2);","if(m.rk)return ragged(m,A2);if(window.BWALL&&BWALL(m,A2))return;"),("if(a.st=='spin'){x.save();x.globalCompositeOperation='lighter';x.translate(a.x,a.y-16)","if(a.st=='spin'&&window.TORN&&TORN(a.x,a.y+20,.80,1,.95));else if(a.st=='spin'){x.save();x.globalCompositeOperation='lighter';x.translate(a.x,a.y-16)"),("x.globalAlpha=(1-k/17)*.85;x.strokeStyle=k<3?'#fff':c;x.lineWidth=13*(1-k/20)","x.globalAlpha=(1-k/17)*.5;x.strokeStyle=k<3?'#fff2dc':c;x.lineWidth=7*(1-k/20)")):
     if b not in s:
@@ -319,4 +320,9 @@ _x={}
 for k in('hyd','sum','mini'):
     m=re.search("FGI\\."+k+"=IM\\('(data:image/webp;base64,[A-Za-z0-9+/=]+)'\\);",s);_x[k]=m[1];s=s[:m.start()]+"FGI."+k+"=new Image();"+s[m.end():]
 open(XJ,'w').write('SHEETS2('+json.dumps(_x)+')')
+# one camera for all: pulled back 15% in the test room, and taps and aim follow it
+for a in('innerHeight','h'):s=s.replace(f'Math.max(.65,Math.min(1,{a}/520))',f'camK({a})')
+if 'function camK(' not in s:
+    a='const say=t=>{msg=t;msgT=2.5};';assert s.count(a)==1
+    s=s.replace(a,'function camK(h){return Math.min(1,Math.max(.65,h/520))*(window.ARN?.on()?.85:1)}\n'+a)
 open(f,'w').write(s);print('b52',len(s)/1e6)
