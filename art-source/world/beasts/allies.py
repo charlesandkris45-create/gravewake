@@ -124,3 +124,24 @@ def x_ghost(f):
     for x in(-1,1):
         P=[(x*.16,.02,-.04),(x*.27,.16,-.10-.03*f*x),(x*.20,.40,-.02+.06*(f-.5)*x)];E=np.eye(4)@T(0,.16,.10);limb(E,BO,P,[.036,.028,.026],7,s=7);limb(E,CL,[P[0],P[1]],[.080,.055],8,s=9);hand(E@T(*P[2])@RX(80),BO,x,.5,9,1.25)
 MAKE['x_bits']=x_bits;MAKE['x_ghost']=x_ghost
+# ================= ice for the Sorcerer: 0 the bolt, a spray of crystals grown along one point; 1 a splinter; 2-4 hailstones
+ANIM['x_ice']=[('idle',5)];LIGHT['x_ice']=(((1,1,1),4.6),((.35,.62,1),3.6),None,150,360,240,.5)
+if WHO=='x_ice':
+    ICE=mat('_ic',((.05,.20,.46),(.46,.76,1)),rough=.10,scale=5,bump=.5,coat=1,emit=(.10,.34,.62,.30));ICW=mat('_iw',((.50,.74,.92),(.95,.99,1)),rough=.25,scale=9,bump=.8,coat=.6,emit=(.35,.60,.85,.22));ICD=mat('_id',((.03,.12,.30),(.18,.46,.78)),rough=.12,scale=6,bump=.6,coat=1)
+def crystal(M,m,b,t,r,i=0,s=6,neck=.16):
+    """a column of ice with a cut point at the far end"""
+    b,t=np.array(b,float),np.array(t,float);d=t-b;L=np.linalg.norm(d);d=d/L;e=nrm(np.cross(d,np.array([.2,.3,1.])));u=np.cross(d,e);g=random.Random(i*17+5);J=[g.uniform(.72,1.22) for _ in range(s)];V=[]
+    for q,w in((0,.55),(neck,1.),(.62,.86),(.80,.60),(1,.02)):
+        for k in range(s):f=k*2*pi/s+i;V.append(b+d*L*(q+(.05*(J[k]-1) if .5<q<1 else 0))+(e*math.cos(f)+u*math.sin(f))*r*w*J[k])
+    add(M,m,V,caps(5,s),i)
+def x_ice(f):
+    M=np.eye(4) if f<2 else RZ(37*f)
+    if f==0:# flies to the right: +x is to the left of the picture
+        crystal(M,ICE,(.55,0,0),(-.98,0,.0),.135,1);crystal(M,ICW,(.45,-.04,.05),(-.52,-.09,.075),.070,2)
+        for j,(x,y,z,dx,dz,r,m) in enumerate(((.42,.02,.06,-.62,.26,.085,ICE),(.46,.0,-.06,-.58,-.25,.080,ICE),(.62,-.05,.03,-.34,.30,.060,ICW),(.60,-.05,-.04,-.36,-.28,.062,ICD),(.20,-.07,.06,-.46,.17,.055,ICW),(.16,-.07,-.05,-.44,-.16,.050,ICE))):crystal(M,m,(x,y,z),(x+dx,y,z+dz),r,j+3,s=5)
+        for j in range(5):rock(M,ICW,(.50-.05*j,-.05,.07*math.sin(j*2.4)),(.14,.14,.12),j)
+    elif f==1:crystal(M,ICE,(.40,0,0),(-.55,0,0),.085,1);crystal(M,ICW,(.36,-.03,.02),(-.10,-.05,.13),.045,2,s=5);crystal(M,ICD,(.36,-.03,-.02),(-.04,-.04,-.12),.045,3,s=5)
+    else:# frozen round and round in the cloud, lumpy, white over blue
+        blob(M,ICE,(0,0,0),(.30,.29,.28),f,lump=.42,n=9,s=11);g=random.Random(f)
+        for j in range(9):a,b=g.uniform(0,6.28),g.uniform(-1,1);c=math.sqrt(1-b*b);blob(M,ICW if j%3 else ICE,(math.cos(a)*c*.20,math.sin(a)*c*.20,b*.19),(g.uniform(.09,.15),)*3,f+j,lump=.35,n=7,s=9)
+MAKE['x_ice']=x_ice

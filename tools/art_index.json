@@ -3068,6 +3068,24 @@
 192
 ]
 },
+"effects/dust_whirl.png": {
+"file": "spells.js",
+"head": "data:image/webp;base64,UklGRkTMAQBXRUJQVlA4WAoAAAAQAAAAXwwAewEAQUxQSN0CAQARb2CmbdvYGMTbtYiIsSh0z3HctpEkyc4/a9c1M7v/iGDgtm2j7n3E5Rc8zz5AWsYFAcXg2WCzrI+ZfV39A5q/IsFlXdHZ0gpLviVrzBuIkqt5+83XLP4lu7UtAHvbNLNQY/CmaK7rZF0NxvGhlm8hn1Q7ZkWpU/Ad27bttrZtsXvw8AC9e4AODwB6QNADUh6I8kBjejA1PZjTheUdWi2lPlpplOacay1G9",
+"sha": "6889cda6a9128451",
+"size": [
+3168,
+380
+]
+},
+"effects/fireball.png": {
+"file": "spells.js",
+"head": "data:image/webp;base64,UklGRrDmAABXRUJQVlA4WAoAAAAQAAAA7woAcwAAQUxQSP1pAAAR/yIgSWFkRERsbMzM2IyZGRtjNmbGxsYMHq1tW9Ns27YdKRSnuLsXiru7u5PAPv/TQQghJNzjfu7rue+I/k8A/M////P///z/f4PVIed/Z/T1sTmLlQANkfgT0jnl/x3M38ellVNoMt26i4bcbFN/PM5sTPZIrNRI/msXy06i+qzM3UUrIAOxszzu+mmIDG7bp/OdqETgscgUCGr+WxcfafQ5pZ9UGRHx0",
+"sha": "6bd0b204cecf1261",
+"size": [
+2800,
+116
+]
+},
 "scenery/act3_and_4_stones.png": {
 "file": "scene.js",
 "head": "data:image/webp;base64,UklGRhZZAQBXRUJQVlA4WAoAAAAQAAAASwQAswIAQUxQSBYiAAABDzD/ERFyFLRtwyT8ae+PQERMAKgJwbSF35rm/3P9x04+Z1rWubaFenaWy7Ja5B2IdK9cVqkdHgBhx8rkHERWFSr1GRxEFjmDCE+AHezUw7hqLnFYZqYHB5HVwxhPi2n1Z3E6n/P7O7si+j8B1q//d9u2+V5eGIBPYALKhHJoEt27RTbd6JBQ9+7b3SL7XSx1Kqcs+aPpI8k9yt47f0L3bn1VZsfjbXevY",
