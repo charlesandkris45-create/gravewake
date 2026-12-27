@@ -307,8 +307,8 @@
 },
 "icons/items/gear_9.png": {
 "file": "index.html",
-"head": "data:image/webp;base64,UklGRsYPAABXRUJQVlA4WAoAAAAQAAAAfwAAfwAAQUxQSJcEAAABoITtnyFJ+gUysta20WPbaK51sm3btm3btm3bxmDHVZmB/2FUFfWP014iYgLwP21R36SobG4t562zuWUqlDEmwwIKLGBmciOZk1klw9xtx5904kmnnHfF5ZdfdfllV5x94kknnnxMfwAQudFsiSwXAFbdY9ddj/gi0ML7F/beY69tFgMgc82RzCQgh3Z13u5qLlBZFEVRFkVRFmUxT0veWXtK60Z9AKiMH",
-"sha": "a226ed6a17619392",
+"head": "data:image/webp;base64,UklGRkYTAABXRUJQVlA4WAoAAAAQAAAAfwAAfwAAQUxQSIgEAAABoEZrmyFJeiMjC8O1bdu2bdu2bdu2bdtjmzuetboyK/AuGlUZX6x+RcQE4P+dnXAZH0c1Xp1xw3e//vwMypEqVXGPoSFfRimJkEqBW0hDSz6KpBSbpKqwwSWkIeksbwA664goXQKwbW8ax7/6jBfPBpR0JBINYKZ1DhrFmmebv/KGjRYAdBIBBQCLLX4eScv25uSTiy8CQIkHdO2+8TTSWs/2O2M5pHtXC",
+"sha": "61fbe53945c4ebb9",
 "size": [
 128,
 128
@@ -1691,6 +1691,42 @@
 256
 ]
 },
+"other/campnew_sorcerer_i.png": {
+"file": "index.html",
+"head": "data:image/webp;base64,UklGRljpAABXRUJQVlA4WAoAAAAQAAAAogEAuwIAQUxQSC04AAAB/yckSPD/eGtEpO4TFGzbrts29/OSlEuX8x8wSOAB7AAi+j8BOPu+8UVJX6j6BFTf+Kcv3H+/YNvH2U6bOVaDHVtSj5+45scm+43VQ2ITa07PlBq88JvCDq7WFF7Q4jlphSwDXAJ+fZIUSIjWkj160iY2APZRqP9UIGxfK7Y3oKpIMvZRgEjaSznhxrLGbdJxdkfoDyRsXJFIY972vioqc25i1ZwonaEpr",
+"sha": "382bd64a26baaefc",
+"size": [
+419,
+700
+]
+},
+"other/campnew_barbarian_i.png": {
+"file": "index.html",
+"head": "data:image/webp;base64,UklGRsZhAQBXRUJQVlA4WAoAAAAQAAAAMAIAuwIAQUxQSKRCAAAB/yckSPD/eGtEpO4TlNxIkiRJunX3JNLy/w8OdwsPy8ScI/o/AZjr4jWn59j+NTo7xjsmP4LKF7mVX8Hka0rXHb/HvvEP33orv4LMNxR9gCQ47P3m8VFvPkHOKfPpIfUjbD9HDfCMDKgZGpAZlB7zkHquZgjPD+EASNIAnWKnvshV6niGTrin64A6YNuF5hTd+9jmp4NvsW2pY698SGO8k44oWTF36mX7H",
+"sha": "af00d553581b7e25",
+"size": [
+561,
+700
+]
+},
+"other/campnew_necromancer_i.png": {
+"file": "index.html",
+"head": "data:image/webp;base64,UklGRkY9AQBXRUJQVlA4WAoAAAAQAAAAzQEAuwIAQUxQSHM2AAAB/yckSPD/eGtEpO4TlNxIkiRJulihwxGW/3+we5hvgzlH9H8CcLpNktEfZueAV3jEwOHqR9T/CvZXOAdk/E1gn+0PRkwEi2tyImogng+sZYVTkEa5CFKBU28eRNWcvia/pELqCNsfEV+ZWbDXSdKIBUlACgC9I6JAld58gN8eRAwyqQpJkzSnJ6BVi6WaO9uViFhGRsUrAG2QvjxIACCGEdAR6aQUqCoCb",
+"sha": "13ede927f7437bf9",
+"size": [
+462,
+700
+]
+},
+"other/campnew_paladin_i.png": {
+"file": "index.html",
+"head": "data:image/webp;base64,UklGRpxgAQBXRUJQVlA4WAoAAAAQAAAAqwEAuwIAQUxQSLZQAAAB/yckSPD/eGtEpO4TsCRJCip19/BU1ub+BxYQxtj/iP5PANbHgU8yjqPkC0d8QPEsUrLaiRa52uBoue6R/wMMrEQymgcN960sbKM4yqUzB4MvdRzcZ3Nt2ROxjMemiGVlg3ewaF3dU5ZFdxm5rHwkdnlV3YXV6m5oq7wLq+uuBrQV9zbKrbwz9zGiFPCF+IyQNnRDU7V2zgScu3sGUrWZpnw/AHcmSQ/jc",
+"sha": "6c6f1e4690e6c108",
+"size": [
+428,
+700
+]
+},
 "scenery/act1_gloomwood.png": {
 "file": "index.html",
 "head": "data:image/webp;base64,UklGRpLAAABXRUJQVlA4WAoAAAAQAAAA/wEAqgEAQUxQSM0QAAABFyAmTUOstQ2MiGgUBW3bSDF/2rsXQURMQP86TOi1yrjoLqxMXbRsoW2Lfd+OJFeSbdvWTw51oPy9GlD+FeMy5ydwXOqdBdB+M3hxMiJa648R/Z8Az9K2N5Ls2taHsAJFtCgKFNWinnP6VXiOqbPlmYbPjeWtqaj8KmLqOXvSqVpetHRa+HebAH7APXPMOZsR/Z8ATaLMgKaNFOU6TWOqzn09fxDmkBT1N",
@@ -2818,8 +2854,8 @@
 },
 "other/shpic_blue.png": {
 "file": "index.html",
-"head": "data:image/webp;base64,UklGRpAPAABXRUJQVlA4WAoAAAAQAAAAfwAAfwAAQUxQSJcEAAABoITtnyFJ+gUysta20WPbaK51sm3btm3btm3bxmDHVZmB/2FUFfWP014iYgLwP21R36SobG4t562zuWUqlDEmwwIKLGBmciOZk1klw9xtx5904kmnnHfF5ZdfdfllV5x94kknnnxMfwAQudFsiSwXAFbdY9ddj/gi0ML7F/beY69tFgMgc82RzCQgh3Z13u5qLlBZFEVRFkVRFmUxT0veWXtK60Z9AKiMH",
-"sha": "735a0e26c6aa9ebc",
+"head": "data:image/webp;base64,UklGRvgSAABXRUJQVlA4WAoAAAAQAAAAfwAAfwAAQUxQSIgEAAABoEZrmyFJeiMjC8O1bdu2bdu2bdu2bdtjmzuetboyK/AuGlUZX6x+RcQE4P+dnXAZH0c1Xp1xw3e//vwMypEqVXGPoSFfRimJkEqBW0hDSz6KpBSbpKqwwSWkIeksbwA664goXQKwbW8ax7/6jBfPBpR0JBINYKZ1DhrFmmebv/KGjRYAdBIBBQCLLX4eScv25uSTiy8CQIkHdO2+8TTSWs/2O2M5pHtXC",
+"sha": "a6e79e4f39180fa0",
 "size": [
 128,
 128
@@ -2827,8 +2863,8 @@
 },
 "other/shpic_gold.png": {
 "file": "index.html",
-"head": "data:image/webp;base64,UklGRu4PAABXRUJQVlA4WAoAAAAQAAAAfwAAfwAAQUxQSJcEAAABoITtnyFJ+gUysta20WPbaK51sm3btm3btm3bxmDHVZmB/2FUFfWP014iYgLwP21R36SobG4t562zuWUqlDEmwwIKLGBmciOZk1klw9xtx5904kmnnHfF5ZdfdfllV5x94kknnnxMfwAQudFsiSwXAFbdY9ddj/gi0ML7F/beY69tFgMgc82RzCQgh3Z13u5qLlBZFEVRFkVRFmUxT0veWXtK60Z9AKiMH",
-"sha": "f17d5d1805921934",
+"head": "data:image/webp;base64,UklGRpgTAABXRUJQVlA4WAoAAAAQAAAAfwAAfwAAQUxQSIgEAAABoEZrmyFJeiMjC8O1bdu2bdu2bdu2bdtjmzuetboyK/AuGlUZX6x+RcQE4P+dnXAZH0c1Xp1xw3e//vwMypEqVXGPoSFfRimJkEqBW0hDSz6KpBSbpKqwwSWkIeksbwA664goXQKwbW8ax7/6jBfPBpR0JBINYKZ1DhrFmmebv/KGjRYAdBIBBQCLLX4eScv25uSTiy8CQIkHdO2+8TTSWs/2O2M5pHtXC",
+"sha": "2b16cae753836bbe",
 "size": [
 128,
 128
@@ -2836,8 +2872,8 @@
 },
 "other/shpic_ember.png": {
 "file": "index.html",
-"head": "data:image/webp;base64,UklGRhYOAABXRUJQVlA4WAoAAAAQAAAAfwAAfwAAQUxQSJcEAAABoITtnyFJ+gUysta20WPbaK51sm3btm3btm3bxmDHVZmB/2FUFfWP014iYgLwP21R36SobG4t562zuWUqlDEmwwIKLGBmciOZk1klw9xtx5904kmnnHfF5ZdfdfllV5x94kknnnxMfwAQudFsiSwXAFbdY9ddj/gi0ML7F/beY69tFgMgc82RzCQgh3Z13u5qLlBZFEVRFkVRFmUxT0veWXtK60Z9AKiMH",
-"sha": "96d4ebe341342fad",
+"head": "data:image/webp;base64,UklGRp4TAABXRUJQVlA4WAoAAAAQAAAAfwAAfwAAQUxQSIgEAAABoEZrmyFJeiMjC8O1bdu2bdu2bdu2bdtjmzuetboyK/AuGlUZX6x+RcQE4P+dnXAZH0c1Xp1xw3e//vwMypEqVXGPoSFfRimJkEqBW0hDSz6KpBSbpKqwwSWkIeksbwA664goXQKwbW8ax7/6jBfPBpR0JBINYKZ1DhrFmmebv/KGjRYAdBIBBQCLLX4eScv25uSTiy8CQIkHdO2+8TTSWs/2O2M5pHtXC",
+"sha": "dfab5d2ea46217b0",
 "size": [
 128,
 128

@@ -24,8 +24,18 @@ for a,(d,n,f) in A.items():
         fr[a].append(L)
 # metal: hue, how much colour, how bright the darks and lights are; cross: the colour of the shield's cross
 METAL=dict(steel=None,blue=((.60,.50,.80,1.08),(.58,.10,1.0)),gold=((.115,.66,.86,1.12),(.985,.80,.80)),ember=None)
+import numpy as np
+from PIL import ImageFilter
+# the new shield: red cloth field with a brass rim and cross. Told apart by hue, softly, so no colour ever comes out in patches
+SHC=dict(blue=(((8,14,34),(38,70,140),(96,146,214)),((26,32,46),(132,146,168),(236,242,250))),gold=(((38,4,8),(140,20,30),(214,60,54)),((58,34,6),(206,156,48),(255,236,156))),ember=(((8,5,8),(44,16,14),(112,34,14)),((40,12,6),(226,92,18),(255,216,110))))
+def shieldcol(m,k):
+    a=np.array(m).astype('float32');r,g,b=a[...,0],a[...,1],a[...,2];v=a[...,:3].max(-1);w=np.clip(((r-g)/np.maximum(r,1)-.30)/.22,0,1)
+    w=np.array(Image.fromarray((w*255).astype('uint8')).filter(ImageFilter.MedianFilter(3)).filter(ImageFilter.GaussianBlur(.7))).astype('float32')/255
+    F,T=SHC[k];lf=np.clip(v*1.5,0,255);lt=np.clip(v*1.12,0,255);f=np.stack([np.interp(lf,[0,120,255],[c[i] for c in F]) for i in range(3)],-1);t=np.stack([np.interp(lt,[0,130,235],[c[i] for c in T]) for i in range(3)],-1)
+    a[...,:3]=f*w[...,None]+t*(1-w[...,None]);return Image.fromarray(a.clip(0,255).astype('uint8'),'RGBA')
 def metal(m,k,front):
     if k=='steel':return m
+    if front:return shieldcol(m,k)
     o=m.copy();p=o.load()
     for y in range(m.height):
         for x in range(m.width):
