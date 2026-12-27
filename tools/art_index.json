@@ -3095,6 +3095,15 @@
 330
 ]
 },
+"effects/broken_ground.png": {
+"file": "spells.js",
+"head": "data:image/webp;base64,UklGRsSSBABXRUJQVlA4WAoAAAAQAAAAqw0AzwIAQUxQSOVcAwAREUuSJAlyI4l5BAoNhNX/H5yZ1ZwhMLvHiP5PAKv2m/7JJDyd/sfJf0Fg1HY9eH7tl+2pqijm0VDTnWPVNBX+A/gw26/N9Ml91N2kh4mdIzgTeTC2Q/9+KjPR0UVt4nyhizp0ZcluZpCZR45zz+wSepqZ3+52HQK9qGKAL00StbECrcAMo+P09GYyKppxYVBLmvndVNFCovrSmQmdarw7KpKk02pmZnTUN",
+"sha": "99ef7853821349f7",
+"size": [
+3500,
+720
+]
+},
 "scenery/act3_and_4_stones.png": {
 "file": "scene.js",
 "head": "data:image/webp;base64,UklGRhZZAQBXRUJQVlA4WAoAAAAQAAAASwQAswIAQUxQSBYiAAABDzD/ERFyFLRtwyT8ae+PQERMAKgJwbSF35rm/3P9x04+Z1rWubaFenaWy7Ja5B2IdK9cVqkdHgBhx8rkHERWFSr1GRxEFjmDCE+AHezUw7hqLnFYZqYHB5HVwxhPi2n1Z3E6n/P7O7si+j8B1q//d9u2+V5eGIBPYALKhHJoEt27RTbd6JBQ9+7b3SL7XSx1Kqcs+aPpI8k9yt47f0L3bn1VZsfjbXevY",

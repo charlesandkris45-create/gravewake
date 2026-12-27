@@ -60,7 +60,7 @@ for f,n in(('town2.js','places/town_3_quenchwell'),('town3.js','places/town_4_la
 d=g.doc('grit.js')[0][2]
 for k,n in dict(a='effects/rocks_swords_and_meteors',b='effects/bursts',x='effects/lightning',f='effects/flames',k='effects/storm_clouds').items():put(n,'grit.js',d[k])
 d=g.doc('spells.js')[0][2]
-for k,n in dict(dust='effects/dust_whirl',fire='effects/fireball',blood='effects/blood').items():put(n,'spells.js',d[k])
+for k,n in dict(dust='effects/dust_whirl',fire='effects/fireball',blood='effects/blood',earth='effects/broken_ground').items():put(n,'spells.js',d[k])
 d=g.doc('scene.js')[0][2]
 for k,n in dict(p='scenery/act3_and_4_stones',lava='scenery/lava',grime='scenery/ground_wear').items():put(n,'scene.js',d[k])
 json.dump(OUT,open(ROOT+'/tools/art_index.json','w'),indent=0);print(len(OUT),'plain pictures;',len(miss),'left out:',miss[:20])
