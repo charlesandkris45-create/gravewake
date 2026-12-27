@@ -201,7 +201,7 @@ const maxHp=()=>Math.round((C.hp+p.lv*10+(eq(1)?.v||0)*4+(eq(2)?.v||0)*3+(eq(6)?
 const power=()=>(10+p.lv*2+(eq(0)?.v||0)*1.5+(eq(5)?.v||0)*.5)*dmgMul(p.eq);
 const leg=i=>p.eq.some(e=>e&&e.leg===i&&e.cl==cls);
 function screen(h){run=0;joy=null;keys={};const m=$('menu');m.className='screen';m.style.display='block';m.innerHTML=h;m.scrollTop=0;return(t,f,off)=>{const b=document.createElement('button');b.innerHTML=t;b.onclick=f;if(off){b.disabled=true;b.style.opacity=.45}m.append(b)}}
-const BUILD='85 (APK 78)';
+const BUILD='86 (APK 79)';
 let pick=null;
 const SPOT={Sorcerer:{box:[160,330,270,355],x:322,y:592,tip:305},Barbarian:{box:[430,195,260,340],x:570,y:460,tip:178},Necromancer:{box:[870,135,265,400],x:1002,y:460,tip:122},Paladin:{box:[1150,320,190,365],x:1243,y:592,tip:302}};
 function menu(){screen('');const m=$('menu');m.className='screen camp';let last;try{last=localStorage.getItem('gw_last')}catch(e){}
@@ -1953,9 +1953,9 @@ const t=performance.now(),k=Math.min(1,b.age*4,b.t*5+.25),z=H*2.15/205*(.75+.25*
 x.fillStyle='#0008';x.beginPath();x.ellipse(p.x,p.y+16,34,10,0,0,7);x.fill();glowAt(p.x,p.y-H*.2,H*1.5,'#1fae78',.3+.06*Math.sin(t/200));
 if(WAY&&!WAY.hold&&WAY.mark){x.save();x.strokeStyle='#ffd98a';x.lineWidth=2.5;x.globalAlpha=.4;x.beginPath();x.ellipse(WAY.to.x,WAY.to.y+12,10,4.5,0,0,7);x.stroke();x.restore()}
 for(const n of[15,10,5]){const s=b.tr[n];if(s&&Math.hypot(s.x-p.x,s.y-p.y)>8)reapFig(s.x,s.y,H,k,bob,.1+.05*(15-n)/5)||put(s.x,s.y,s.l,.1+.05*(15-n)/5)}
-for(let i=0;i<9;i++){const u=(t/1300+i/9)%1,a=i*2.4;glowAt(p.x+Math.cos(a+t/900)*H*(.18+u*.5),p.y+12-u*16+Math.sin(a)*5,H*(.2+u*.3),i%3?'#2fe0a0':'#7a4ad0',(1-u)*.55)}
+for(let i=0;i<9;i++){const u=(t/1300+i/9)%1,a=i*2.4;glowAt(p.x+Math.cos(a+t/900)*H*(.18+u*.5),p.y+12-u*16+Math.sin(a)*5,H*(.2+u*.3),i%3?'#1fc474':'#12805a',(1-u)*.42)}
 const L=b.arc>0,fig3=reapFig(p.x,p.y,H,k,bob,.97*k);if(!fig3)put(p.x,p.y,p.left,.97*k);const f=p.left?-1:1;if(!fig3)for(const o of[-5,4])glowAt(p.x+f*(100-96+o)*z,p.y+14+bob+(57-226)*z,4.5,'#5affc8',.75);
-if(L){const q=1-b.arc/.36,e=q*q*(3-2*q),r=175,s0=b.a-1.9+e*2.7;x.save();x.globalCompositeOperation='lighter';x.translate(p.x,p.y-10);x.scale(1,.66);for(let i=0;i<16;i++){const u=i/16,a=s0+(1-u)*1.1*Math.min(1,q*3)-.2,al=(1-u)*(1-q*q)*.9;x.globalAlpha=al;x.strokeStyle=i<3?'#f0fff8':i%4==0?'#a86cff':'#3affb0';x.lineWidth=(1-u)*30+3;x.beginPath();x.arc(0,0,r-u*10-14,a-.09,a+.02);x.stroke()}x.restore()}
+if(L)RPARC(b);
 soulsDraw();x.globalAlpha=1};
 /* ===== the Reaper's own four moves, on the skill buttons while he lasts. They cost nothing ===== */
 const RMOVE=[['Scythe Spin',3],['Phantom Dash',2.5],['Soul Scream',6],['Grave Pull',5]];
@@ -2924,7 +2924,7 @@ if(a=='cast'){const q=E(p.castT,.55),swing=n=='pal'?p.sk===0:n=='bar'?p.sk!==2:p
 if(a=='hurt'){L=F.hurt;i=0}if(a=='die'){L=F.die;i=p.dying>.95?0:1}if(a=='spin'){L=F.atk;i=2;p.hd=t/60%6.28319}
 const s=H*1.1/FIGPX;figure(L===FG.palb?.bash?'palb':n,L[i][sideOf(p.hd,16)],0,-leap+3,s,al,a=='die'?.2:.42*(1-Math.min(.7,leap/H)));
 if(HEAVEN&&!inTown&&Math.sin(p.hd)<-.3)wingFig(0,-H*.05-leap,H,.95);
-if(a=='atk'&&C.range>100){const q=E(p.atkT,.4);if(q>.3&&q<.8)glowAt(Math.cos(p.swA)*H*.62,-H*.62+Math.sin(p.swA)*H*.4,H*.3,n=='nec'?'#54e08a':'#8a9cff',.8*Math.sin((q-.3)*6.28))}return true};
+if(a=='atk'&&C.range>100&&!H2[n]){const q=E(p.atkT,.4);if(q>.3&&q<.8)glowAt(Math.cos(p.swA)*H*.62,-H*.62+Math.sin(p.swA)*H*.4,H*.3,n=='nec'?'#54e08a':'#8a9cff',.8*Math.sin((q-.3)*6.28))}return true};
 /* the dodge roll tumbles the same figure */
 const ROLLC={};function figRoll(q){const n=HFIG[cls],im=FGI[n];if(!im?.width)return null;const k=n+(q<.93?'w':'i');if(ROLLC[k])return ROLLC[k];const r=q<.93?FG[n].walk[2][4]:FG[n].idle[0][4],z=SPR[cls].bh/FIGPX,c=document.createElement('canvas');c.width=Math.ceil(r[2]*z);c.height=Math.ceil(r[3]*z);c.getContext('2d').drawImage(im,r[0],r[1],r[2],r[3],0,0,c.width,c.height);c.ax=r[4]/r[2];return ROLLC[k]=c}
 
@@ -6027,6 +6027,47 @@ drawAngel=function(H,front){d1(H,front);const b=ANGEL;if(!b||!front)return;const
 /* ready before the first fight: colours and splashes */
 {const J=[()=>lip(),()=>acid(),...Object.values(HUE).map(c=>()=>{for(let i=0;i<3;i++)dip(c,i)}),()=>{for(let i=0;i<3;i++)dip('#ffe2b8',i)}];const w=setInterval(()=>{if(!p||!window.EAR||!window.BLOOD||!SKR())return;const f=J.shift();if(!f)return clearInterval(w);try{f()}catch(e){}},260)}
 }
+
+/* =====================================================================
+   THE TWO ROBED HEROES: new bodies in fine detail, and the staff in the
+   hand is the one he has equipped. The body, the staff and the fingers
+   are put together the first time a picture is needed
+   ===================================================================== */
+const H2={},H2F={nec:'hero_nec.js',sor:'hero_sor.js',rp:'hero_rp.js',pal:'hero_pal.js'},H2C=new Map();let H2T=null;
+window.HERO2=(n,d)=>{const im=new Image();im.onload=()=>{d.im=im;H2[n]=d;for(const a in d.fr)d.fr[a]=d.fr[a].map((L,k)=>L.map((b,r)=>{const q=[0,0,90,130,45,125];q.h2=n;q.b=b;return q}));for(const r of[...H2C.keys()])if(r.h2==n)H2C.delete(r);for(const k in ROLLC)if(k.startsWith(n))delete ROLLC[k];try{(im.decode?im.decode():0)?.catch?.(()=>{})}catch(e){}};im.src=d.img;d.img=0};
+/* only the hero who is played is fetched */
+const h2Need=n=>{if(!H2F[n])return;const f=H2F[n];H2F[n]=0;const s=document.createElement('script');s.src=f;s.onerror=()=>{H2F[n]=f};document.head.append(s)};
+/* which staff: some named weapons have one of their own, the rest go by how rare they are. Bare hands and common staffs show the hero's own */
+const STAFFSET={Gravecaller:'skull',Soulreaper:'crescent',Voidweaver:'crescent',Starfall:'crystal',Emberbrand:'crystal'},STAFFUNQ={tooth:'skull',rift:'crescent',cinder:'crystal'};
+window.staffOf=(n,i=p?.eq?.[0])=>{const own=n=='sor'?'sorceress':'skull';if(!i)return own;return STAFFUNQ[i.uniq]||STAFFSET[i.set]||[own,'crystal','crescent','skull'][i.rar||0]||own};
+/* the paladin's sword goes by his weapon, his shield by his armor: there are no shields to find in the game */
+const METSET={Dawnbringer:'gold',Sunforged:'gold',Emberbrand:'ember'},METUNQ={rift:'blue',cinder:'ember'};
+window.metalOf=i=>!i?'steel':METUNQ[i.uniq]||METSET[i.set]||['steel','blue','gold','ember'][i.rar||0]||'steel';
+const gearOf=n=>n=='rp'?'scythe':n=='pal'?metalOf(p?.eq?.[0])+'/'+metalOf(p?.eq?.[1]):staffOf(n);
+/* body, sword arm, sword and shield, laid in the order the frame asks for; the weapons are turned and stretched, never mirrored */
+function palCut(d,r,st){const b=r.b,[sm,hm]=st.split('/'),S=d.rec[d.item['sword_'+sm]],E=d.rec[d.item[(b[16]?'shield_back_':'shield_front_')+hm]],T=[[S,d.sg,b[8],b[9],b[10]*Math.PI/180,1,b[11]],[E,d.hg,b[12],b[13],b[14]*Math.PI/180,b[15],1]];let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const add=(X,Y)=>{x0=Math.min(x0,X);y0=Math.min(y0,Y);x1=Math.max(x1,X);y1=Math.max(y1,Y)};
+for(const o of[0,4])if(b[o]>=0){const B=d.rec[b[o]];add(b[o+2],b[o+3]);add(b[o+2]+B[2],b[o+3]+B[3])}for(const[G,g,X,Y,t,sx,sy]of T)for(const[u,v]of[[0,0],[G[2],0],[0,G[3]],[G[2],G[3]]]){const a=(u-g[0])*sx,c=(v-g[1])*sy;add(X+a*Math.cos(t)-c*Math.sin(t),Y+a*Math.sin(t)+c*Math.cos(t))}
+x0=Math.floor(x0)-1;y0=Math.floor(y0)-1;const w=Math.ceil(x1)+1-x0,h=Math.ceil(y1)+1-y0,q=document.createElement('canvas');q.width=w;q.height=h;const g=q.getContext('2d');g.imageSmoothingQuality='high';
+for(const k of b[17]){g.save();if(k=='b'||k=='a'){const o=k=='b'?0:4;if(b[o]>=0){const B=d.rec[b[o]];g.translate(b[o+2]-x0,b[o+3]-y0);if(b[o+1]){g.translate(B[2],0);g.scale(-1,1)}g.drawImage(d.im,B[0],B[1],B[2],B[3],0,0,B[2],B[3])}}else{const[G,c,X,Y,t,sx,sy]=T[k=='s'?0:1];g.translate(X-x0,Y-y0);g.rotate(t);g.scale(sx,sy);g.drawImage(d.im,G[0],G[1],G[2],G[3],-c[0],-c[1],G[2],G[3])}g.restore()}
+return{st,im:q,dark:halfDark(q),r:[0,0,w,h,-x0,-y0],tip:[0,0]}}
+function h2Cut(r){const n=r.h2,d=H2[n],st=gearOf(n);let c=H2C.get(r);if(c&&c.st==st)return c;H2C.delete(r);if(H2C.size>110)H2C.delete(H2C.keys().next().value);if(n=='pal'){H2C.set(r,c=palCut(d,r,st));return c}
+const b=r.b,B=d.rec[b[0]],G=d.rec[d.staff[st]??0],t=b[10]*Math.PI/180;/* room for the body and for the staff, whichever way it leans */
+let x0=b[2],y0=b[3],x1=x0+B[2],y1=y0+B[3];const g0=d.grip[0],gy=d.grip[1],gx=b[11]?G[2]-g0:g0;for(const[u,v]of[[0,0],[G[2],0],[0,G[3]],[G[2],G[3]]]){const X=b[8]+(u-gx)*Math.cos(t)-(v-gy)*Math.sin(t),Y=b[9]+(u-gx)*Math.sin(t)+(v-gy)*Math.cos(t);x0=Math.min(x0,X);y0=Math.min(y0,Y);x1=Math.max(x1,X);y1=Math.max(y1,Y)}
+x0=Math.floor(x0)-1;y0=Math.floor(y0)-1;const w=Math.ceil(x1)+1-x0,h=Math.ceil(y1)+1-y0,q=document.createElement('canvas');q.width=w;q.height=h;const g=q.getContext('2d'),part=(i,f,X,Y)=>{const R=d.rec[i];g.save();g.translate(X-x0,Y-y0);if(f){g.translate(R[2],0);g.scale(-1,1)}g.drawImage(d.im,R[0],R[1],R[2],R[3],0,0,R[2],R[3]);g.restore()},
+staff=()=>{g.save();g.translate(b[8]-x0,b[9]-y0);g.rotate(t);if(b[11])g.scale(-1,1);g.drawImage(d.im,G[0],G[1],G[2],G[3],-g0,-gy,G[2],G[3]);g.restore()};
+if(b[12])staff();part(b[0],b[1],b[2],b[3]);if(!b[12])staff();if(b[4]>=0)part(b[4],b[5],b[6],b[7]);
+const ty=16-gy;c={st,im:q,dark:halfDark(q),r:[0,0,w,h,-x0,-y0],tip:[b[8]-ty*Math.sin(t),b[9]+ty*Math.cos(t)]};H2C.set(r,c);return c}
+{const f0=figure;figure=function(n,r,X,Y,s,al,shade){if(!r?.h2||!H2[r.h2])return f0(n,r,X,Y,s,al,shade);const c=h2Cut(r),o=FGI[n],k=FGD[n];H2T=[X+c.tip[0]*s/2,Y+c.tip[1]*s/2];const q=x.imageSmoothingEnabled,u=x.imageSmoothingQuality;FGI[n]=c.im;FGD[n]=c.dark;x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';try{return f0(n,c.r,X,Y,s/2,al,shade)}finally{if(o)FGI[n]=o;else delete FGI[n];FGD[n]=k;x.imageSmoothingEnabled=q;x.imageSmoothingQuality=u}}}
+/* how far he goes on one picture of the walk: as far as the foot on the ground travels under him, so it stays where it was put */
+const H2STEP={nec:.1/.08,sor:.1/.08,pal:.125/.108};
+{const f0=figHero;figHero=function(a,H,...z){const n=HFIG[cls];if(n=='bar')return f0(a,H,...z);h2Need(n);const d=H2[n];if(!d)return f0(a,H,...z);if(n=='nec')h2Need('rp');const F=FG[n],s=p.stride,B=FG.palb;FG[n]=d.fr;if(B&&d.fr.bash)FG.palb={bash:d.fr.bash};if(a=='walk'&&s!=null)p.stride=s*H2STEP[n];try{const v=f0(a,H,...z);/* the light of a shot sits on the head of the staff */if(a=='atk'&&H2T&&C.range>100){const q=Math.max(0,Math.min(1,1-p.atkT/.4));if(q>.3&&q<.8)glowAt(H2T[0],H2T[1],H*.27,n=='nec'?'#54e08a':'#8a9cff',.8*Math.sin((q-.3)*6.28))}return v}finally{FG[n]=F;FG.palb=B;p.stride=s}}}
+{const r0=figRoll;figRoll=function(q){const n=HFIG[cls],d=H2[n];if(!d)return r0(q);const k=n+(q<.93?'w':'i')+gearOf(n);if(ROLLC[k])return ROLLC[k];const r=h2Cut(q<.93?d.fr.walk[2][4]:d.fr.idle[0][4]),z=SPR[cls].bh/FIGPX,c=document.createElement('canvas');c.width=Math.ceil(r.r[2]*z/2);c.height=Math.ceil(r.r[3]*z/2);const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(r.im,0,0,c.width,c.height);c.ax=r.r[4]/r.r[2];return ROLLC[k]=c}}
+/* the attack button shows him with that staff too */
+{const a0=atkPic;atkPic=function(){const n=HFIG[cls],d=H2[n];if(!d)return a0();const k=n+gearOf(n);if(atkBtn.h2==k&&atkBtn.cl==cls+true)return;const c=h2Cut(d.fr.atk[2][3]),F=FG[n],I=FGI[n],g=atkBtn.firstChild.getContext('2d'),D=g.drawImage;atkBtn.cl='';FG[n]={...F,atk:{2:{3:c.r}}};FGI[n]=c.im;g.drawImage=function(i,a,b,w,h){g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';D.call(g,i,a,b,w,h,78-c.r[4]*.81,166-c.r[5]*.81,w*.81,h*.81)};try{a0()}finally{FG[n]=F;FGI[n]=I;delete g.drawImage;atkBtn.h2=k}}}
+/* Become Death: he floats, so the idle plays while he moves. The eyes are in the picture; the game adds none of its own */
+{const r0=reapFig;reapFig=function(X,Y,H,k,bob,al){const d=H2.rp,b=DEATH;if(!d)return r0(X,Y,H,k,bob,al);const t=performance.now(),q=b.arc>0?1-b.arc/.36:-1,L=q>=0?d.fr.atk[q<.14?0:q<.42?1:q<.75?2:3]:d.fr.idle[Math.floor(t/170)%4];if(al>.5)easeTo(b,'hd',b.spin>0?t/50%6.28319:q>=0?b.a:p.face??1.2,q>=0?24:12);if(al>.5&&q>=0)RPARC(b,1);figure('rp',L[sideOf(b.hd??1.2,16)],X,Y+16+bob,H*2/118*(.8+.2*k),al,al>.5?.4:0);return true}}
+/* the cut of the scythe: one clean crescent that thins to nothing behind the blade */
+function RPARC(b,far){const q=1-b.arc/.36;if(q<.1)return;const e=q*q*(3-2*q),h=b.a-1.9+e*2.7,len=1.35*Math.min(1,(q-.06)*3),al=Math.min(1,(1-q)*2.2),N=26;x.save();x.globalCompositeOperation='lighter';x.beginPath();x.rect(p.x-260,far?p.y-270:p.y-10,520,260);x.clip();/* the far half goes behind him */x.translate(p.x,p.y-10);x.scale(1,.66);for(const[w,c,o,L]of[[38,'#0f9a5c',.34,1],[22,'#2be08a',.5,.86],[7,'#e4fff0',.85,.62]]){x.globalAlpha=al*o;x.fillStyle=c;x.beginPath();for(let i=0;i<=N;i++){const u=i/N,a=h-len*L*u;x.lineTo(Math.cos(a)*168,Math.sin(a)*168)}for(let i=N;i>=0;i--){const u=i/N,a=h-len*L*u,t=Math.pow(1-u,.8)*Math.min(1,u*9+.05)*w;x.lineTo(Math.cos(a)*(168-t),Math.sin(a)*(168-t))}x.fill()}x.restore();x.globalAlpha=1}
 /*BOOT*/hereBoot();
 
 /*B76END*/
