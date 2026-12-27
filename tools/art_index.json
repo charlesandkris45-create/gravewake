@@ -3086,6 +3086,15 @@
 116
 ]
 },
+"effects/blood.png": {
+"file": "spells.js",
+"head": "data:image/webp;base64,UklGRrCHAABXRUJQVlA4WAoAAAAQAAAAHw0ASQEAQUxQSI5HAAARfyUgSVEWEdFss232bNs8m2fbttlmj23PNs+2eebZ5nm2eeNts202m6O4bRtH2n/sJNfLNyImAPBRAVQAFUgoF2F6wrIJi1stvsXFTXdQUU3Uwl2DamYn/+2D+////5sR//9uYwxjjDH5mpRUkpIkJUlfJMkqydomSVJWklXWymolGSVJVklISWMMY8z1jzyO4358G/fj0e4+poj+TwDDtm0j7T97i+fOS",
+"sha": "922a251928e18dba",
+"size": [
+3360,
+330
+]
+},
 "scenery/act3_and_4_stones.png": {
 "file": "scene.js",
 "head": "data:image/webp;base64,UklGRhZZAQBXRUJQVlA4WAoAAAAQAAAASwQAswIAQUxQSBYiAAABDzD/ERFyFLRtwyT8ae+PQERMAKgJwbSF35rm/3P9x04+Z1rWubaFenaWy7Ja5B2IdK9cVqkdHgBhx8rkHERWFSr1GRxEFjmDCE+AHezUw7hqLnFYZqYHB5HVwxhPi2n1Z3E6n/P7O7si+j8B1q//d9u2+V5eGIBPYALKhHJoEt27RTbd6JBQ9+7b3SL7XSx1Kqcs+aPpI8k9yt47f0L3bn1VZsfjbXevY",

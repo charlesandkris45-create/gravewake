@@ -110,7 +110,7 @@ from PIL import Image
 exec(_h[_h.index('def finish('):_h.index("J=[(0,0)")])
 s=scene();N=sum(n for _,n in ANIM[WHO]) if WHO in ANIM else 15
 if FACE:build(0,pi+.32);s.render.filepath=OUT+'raw_'+WHO[2:]+'.png';bpy.ops.render.render(write_still=True);sys.exit()
-J=[(0,0),(0,1),(0,2),(0,4),(4,1),(6,2),(7,7),(10,1),(11,0),(11,1),(13,1),(14,1)] if TEST and WHO not in ANIM else TESTJ() if TEST else [(f,d) for f in range(N) for d in range(1 if WHO in('x_bits','x_ice') else 5 if WHO in('waker2','waker3') else 8)]# the last two are the same on both sides: the other three are these, turned over
+J=[(0,0),(0,1),(0,2),(0,4),(4,1),(6,2),(7,7),(10,1),(11,0),(11,1),(13,1),(14,1)] if TEST and WHO not in ANIM else TESTJ() if TEST else [(f,d) for f in range(N) for d in range(1 if WHO in('x_bits','x_ice','x_iron','x_wall','x_gib') else 5 if WHO in('waker2','waker3') else 8)]# the last two are the same on both sides: the other three are these, turned over
 P=os.environ.get('PART')
 if P:a,b=map(int,P.split('/'));J=J[a::b]
 for f,k in J:

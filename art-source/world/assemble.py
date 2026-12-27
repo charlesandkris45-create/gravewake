@@ -227,12 +227,28 @@ s=s.replace("const BUILD='78 (APK 71)'","const BUILD='79 (APK 72)'")
 s=s.replace("const BUILD='79 (APK 72)'","const BUILD='80 (APK 73)'")
 s=s.replace("const BUILD='80 (APK 73)'","const BUILD='81 (APK 74)'")
 s=s.replace("const BUILD='81 (APK 74)'","const BUILD='82 (APK 75)'")
+s=s.replace("const BUILD='82 (APK 75)'","const BUILD='83 (APK 76)'")
 # where the new looks of the spells take over from the old
 for a,b in(("function auraFx(A,front){","function auraFx(A,front){if(window.AURA2&&AURA2(A,front,auL,auraPic))return;"),("boom(at,'soul',58,0,.3);bones(","chips(s.x,s.y-12,8,['#efe6c8','#a59a7c','#6a6048'],.8,4);bones("),("if(b?.scream>0){const q=1-b.scream/.75","if(b?.scream>0&&window.SCRSK&&SCRSK(1-b.scream/.75));else if(b?.scream>0){const q=1-b.scream/.75"),(":m.ht/F[pre+'_idle'][0][1][3],r=",":m.ht/F[pre+'_idle'][0][1][3]*({gb:1.25,sm:1.55,hd:1.3}[pre]||1),r="),("Bone is toughest, blood heals you","Mud is toughest, blood heals you"),("if(s.kind=='spear'){x.save()","if(s.kind=='spear'){if(window.BSPEAR&&BSPEAR(X,Y,a))return true;x.save()"),("else if(b.kind=='spear'){glowAt(","else if(b.kind=='spear'&&window.BSPEAR&&BSPEAR(b.x,Y,b.a));else if(b.kind=='spear'){glowAt("),("if(m.rk)return ragged(m,A2);","if(m.rk)return ragged(m,A2);if(window.BWALL&&BWALL(m,A2))return;"),("if(a.st=='spin'){x.save();x.globalCompositeOperation='lighter';x.translate(a.x,a.y-16)","if(a.st=='spin'&&window.TORN&&TORN(a.x,a.y+20,.80,1,.95));else if(a.st=='spin'){x.save();x.globalCompositeOperation='lighter';x.translate(a.x,a.y-16)"),("x.globalAlpha=(1-k/17)*.85;x.strokeStyle=k<3?'#fff':c;x.lineWidth=13*(1-k/20)","x.globalAlpha=(1-k/17)*.5;x.strokeStyle=k<3?'#fff2dc':c;x.lineWidth=7*(1-k/20)")):
     if b not in s:
         assert s.count(a) in(1,3),(s.count(a),a);s=s.replace(a,b)
 import re as _r;_W="if(!(window.TORN&&TORN(p.x,p.y+22,.92,0))){";_O="x.globalAlpha=.5;img('twist',p.x,p.y-6,170,Math.floor(performance.now()/90)%2);x.globalAlpha=1"
 s=_r.sub("(?:"+_r.escape(_W)+")*"+_r.escape(_O)+"(\\}*)",lambda m:_W+_O+"}"+m[1][max(0,m[0].count(_W)):],s)
+# drag to aim works with the mouse too: the skill goes where the button is let go. A wall stands where it was asked to
+for a,b in(("box.addEventListener('pointerdown',e=>{if(e.pointerType=='mouse')return;const b=e.target","box.addEventListener('pointerdown',e=>{if(e.pointerType=='mouse'&&e.button)return;const b=e.target"),
+ ("DRG={b,id,n:e.pointerId,","DRG={b,id,ms:e.pointerType=='mouse',n:e.pointerId,"),("stopPropagation(){},pointerType:'touch',button:0})}","stopPropagation(){},pointerType:e.pointerType,button:0})}"),
+ ("function dragAt(){const g=DRG,R0=DRAGK[g.id],R1=Math.abs(R0),","function dragAt(){const g=DRG,R0=DRAGK[g.id],R1=Math.abs(R0);if(g.ms){const c=cursorAt(),a=Math.atan2(c.y-p.y,c.x-p.x),to=q=>({x:p.x+Math.cos(a)*q,y:p.y+Math.sin(a)*q,a,r:q});let r=R0<0?R1:Math.max(46,Math.min(R1,Math.hypot(c.x-p.x,c.y-p.y)));if(R0>0)while(r>40){const o=to(r);if(okAt(o.x,o.y))break;r-=12}return to(r)}const "),
+ ("const b=a+1.5708,k=Math.min(1,.62),c={","const b=a+1.5708,k=AIMAT?Math.min(1,320/Math.max(1,Math.hypot(aim.x-p.x,aim.y-p.y))):.62,c={"),):
+    if b not in s or a in s.replace(b,''):
+        assert s.count(a)==1,(s.count(a),a);s=s.replace(a,b)
+_a="anim('shock',{x:o.x+Math.cos(a)*46,y:o.y+12+Math.sin(a)*34,r:112,c:'#8a7a64',dust:1,d:.5});boom({x:o.x+Math.cos(a)*62,y:o.y-14+Math.sin(a)*44},'holy',70,0,.24);vShake(.3);"
+if "if(0){"+_a not in s:
+    assert s.count(_a)==1;s=s.replace(_a,"if(0){"+_a+"}vShake(.3);")
+# a fireball bursts into flame: no burnt crater, that is the meteor's
+_a="boom(at,'fire',(s.fx?.wide?1.35:1)*(s.boom*2.1));anim('scorch',{x:s.x,y:s.y+4,r:34,hot:'#ff8a1e',d:1.2});"
+_b="if(!(window.FBHIT&&FBHIT(s,(s.fx?.wide?1.35:1)*(s.boom*2.1)))){"+_a+"}"
+if _b not in s:
+    assert s.count(_a)==1;s=s.replace(_a,_b)
 # the beginner's guide: its trail takes the place of the small arrow, and the test menu can start it again
 for a,b in(("if(open){const a=Math.atan2(door.y-p.y,door.x-p.x)","if(open&&!window.GDTRAIL){const a=Math.atan2(door.y-p.y,door.x-p.x)"),("put('left',(cx+(L?i*(w+g):0)-z/2).toFixed(1)+'px');put('top',(y0+(L?0:i*(w+g))-z/2)","put('left',(cx+(L?i*(w+g):i%2*(w+g+5*u))-z/2).toFixed(1)+'px');put('top',(y0+(L?0:(i>>1)*(w+g))-z/2)"),("if(cls=='Necromancer')p.r=Math.min(100,p.r+8)","if(cls=='Necromancer')p.r=Math.min(100,p.r+4)"),("Necromancer:'Also 8 for each enemy that dies'","Necromancer:'Also 4 for each enemy that dies, and 2 for each plain hit'"),("x.globalAlpha=.42;x.drawImage(whiteOf(FGI.mob)","x.globalAlpha=.62;x.drawImage(whiteOf(FGI.mob)"),("Math.round(CROWD(lvOf(wave))*(boss?.8:1))","Math.round(CROWD(lvOf(wave))*(window.THICK?THICK(wave):1)*(boss?.8:1))"),("const worth=e=>practice","const worth=e=>e.b||!RM?.thin?worth0(e):RM.thin*worth0(e),worth0=e=>practice"),("const o=H('Shortcuts');B(o,'Open every","const o=H('Shortcuts');B(o,'The first few minutes','A brand new hero, with the tips on',()=>{if(!tmCopy())return;tmShut();GUIDE.fresh()});B(o,'Open every")):
     if b not in s:

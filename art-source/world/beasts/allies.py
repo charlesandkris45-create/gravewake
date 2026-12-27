@@ -5,12 +5,32 @@ if WHO.startswith('a_'):
     BO=mat('bo',((.085,.060,.040),(.50,.41,.29)),rough=.6,scale=11,bump=1.3);BD=mat('bd',((.030,.020,.014),(.22,.165,.11)),rough=.7,scale=10,bump=1.3);DK=mat('dk',((.004,.003,.003),(.012,.008,.007)))
     EY=mat('ey',((.3,1,.6),(.5,1,.7)),emit=(.16,1,.45,9),bump=0);HT=molten('ht',1.2,12,G4);FL=molten('fl',1.1,11,G4);LV=molten('lv',1.0,11,G4);IR=mat('ir',((.020,.018,.018),(.13,.115,.105)),rough=.5,metal=.6,scale=10,bump=1.2);TT=mat('tt',((.42,.34,.22),(.75,.66,.46)),rough=.35,bump=.2)
 if WHO=='a_hound':SK=mat('sk',((.012,.005,.005),(.105,.024,.020)),rough=.55,scale=9,bump=1.9,coat=.12);RD=BO
+if WHO=='a_hound':FUR=mat('_mn',((.003,.003,.004),(.040,.032,.030)),rough=.42,scale=14,bump=1.4,coat=.25)
 LIGHT['a_hound']=(((1,.90,.78),4.8),((.25,1,.55),1.9),((.15,1,.45),13,(0,.4,.35)),100,290,232,.27)
 _s=open(here+'/bodies.py').read();_s=_s[_s.index('def hound(f):'):_s.index("MAKE['hound']=hound")]
 # the cinder hound's bones, starved: a bare skull, a waist of nothing, a back full of spikes, and a tail of bone
 for _a,_b in(('def hound(','def _gh('),('blob(h,SK,','blob(h,BO,'),('limb(h,SK,','limb(h,BO,'),('limb(J,SK,','limb(J,BO,'),('[.125,.150,.155,.215,.150]','[.115,.095,.080,.185,.135]'),('(.40 if 1<i<5 else .33)','(.56 if 1<i<5 else .42)'),('.050-.002*i,i,s=5','.046-.002*i,i,s=5'),('op=.10+','op=.30+'),('limb(M,SK,P,[.055,.042,.032,.024]','limb(M,BO,P,[.040,.032,.024,.014]'),("blob(M,LV,P[-1],(.045,.050,.055),30);horn(M,LV,P[-1],(P[-1][0],P[-1][1]-.06,P[-1][2]+.18),.045,31,s=6)","[blob(M,BO,[(x+y)/2 for x,y in zip(P[j],P[j+1])],(.040,.034,.040),30+j) for j in range(3)];blob(M,LV,(0,.16,.02),(.13,.13,.13),34,lump=.3)"),("(s_*.13,-.20,.24),.044","(s_*.17,-.26,.34),.050"),("(s_*.19,-.16,.03),.034","(s_*.26,-.18,.10),.042"),("-.080-.034*(i==3)),.013","-.095-.055*(i==3)),.016"),(".050+.026*(i==3)),.011",".065+.045*(i==3)),.014")):
     assert _a in _s,_a;_s=_s.replace(_a,_b)
-exec(_s)
+# heavier in front than behind, the head low and too big for him, the jaw hanging, no horns standing up
+for _a,_b in((',(0,.0,.0),(0,.26,.05),(0,.42,.12)],[.115,.095,.080,.185,.135]',',(0,.0,.02),(0,.24,.09),(0,.42,.10)],[.105,.088,.082,.235,.185]'),('RX(-14+(26','RX(2+(26'),('[.155,.130,.105],12','[.190,.160,.120],12'),('T(0,.24,.18)@RX(-8)','T(0,.24,.15)@RX(9)@np.diag([1.36,1.30,1.34,1.])'),('op=.30+','op=.46+'),
+ ('(s_*.070,-.03,.09),(s_*.17,-.26,.34),.050','(s_*.070,-.03,.08),(s_*.135,-.27,.13),.040'),('(s_*.10,-.02,.0),(s_*.26,-.18,.10),.042','(s_*.095,-.01,-.01),(s_*.175,-.13,-.05),.030'),
+ ('-.095-.055*(i==3)),.016','-.098-.046*(i==3)),.017'),('.065+.045*(i==3)),.014','.066+.038*(i==3)),.015'),('[.098,.088,.052],22','[.158,.128,.076],22'),('[.050,.040,.036],23','[.082,.060,.056],23'),('[.118,.098,.052],25','[.140,.104,.056],25'),('(.050,.080,.036),28','((.082,.110,.046) if fr else (.058,.088,.038)),28'),
+ ('((j-1)*.028,.09,-.01),((j-1)*.036,.155,-.035),.014','((j-1)*(.046 if fr else .032),.10,.0),((j-1)*(.066 if fr else .042),(.235 if fr else .180),-.045),(.023 if fr else .016)'),('(.56 if 1<i<5 else .42)','(.36+.13*((i*5)%3)/2 if i>1 else .34)')):
+    assert _a in _s,_a;_s=_s.replace(_a,_b)
+exec(_s.replace('def _gh(','def _gh0('))
+def _gh(f):
+    _gh0(f)
+    if f>=13:return
+    # wet black fur, clotted into points, over the neck and shoulders, and hide hanging in strips under him
+    st=-1 if f==10 else 1 if f==11 else .4 if f==12 else 0;p=2*pi*(f-4)/6 if 4<=f<10 else None;z0=.66+(.012*math.sin(f*pi/2) if f<4 else 0)+(.05*math.sin(p) if p is not None else 0)+(-.12 if st<0 else .10 if st>=1 else 0);tl=9*math.sin(p+.8) if p is not None else -12 if st<0 else 16 if st>=1 else 4 if st else 0
+    M=T(0,.10*st,z0)@RX(tl);g=random.Random(5)
+    for r in range(6):
+        y=.52-.095*r;n=9 if r<4 else 7
+        for j in range(n):
+            t=(j/(n-1)*2-1)*1.95;R_=(.150,.185,.225,.230,.190,.130)[r];cz=(.16,.13,.10,.09,.06,.05)[r];a=t+g.uniform(-.12,.12);x,z=math.sin(a)*R_,cz+math.cos(a)*R_;L=g.uniform(.13,.24)*(1.15 if abs(t)<1 else .85)
+            horn(M,FUR,(x*.9,y,cz+(z-cz)*.9),(x*1.28+g.uniform(-.03,.03),y-L,cz+(z-cz)*1.12-.05*abs(t)),.040,r*9+j,s=5,n=4)
+    for j in range(7):
+        y=.22-.10*j;x=g.uniform(-.07,.07);horn(M,FUR if j%2 else SK,(x,y,-.10),(x+.03,y-.05,-.24-g.uniform(0,.10)),.035,70+j,s=5,n=4)
 def a_hound(f):
     _gh(f*2 if f<2 else 4+(f-2)*.75 if f<10 else f)
 if WHO=='a_mage':
@@ -145,3 +165,70 @@ def x_ice(f):
         blob(M,ICE,(0,0,0),(.30,.29,.28),f,lump=.42,n=9,s=11);g=random.Random(f)
         for j in range(9):a,b=g.uniform(0,6.28),g.uniform(-1,1);c=math.sqrt(1-b*b);blob(M,ICW if j%3 else ICE,(math.cos(a)*c*.20,math.sin(a)*c*.20,b*.19),(g.uniform(.09,.15),)*3,f+j,lump=.35,n=7,s=9)
 MAKE['x_ice']=x_ice
+# ================= Iron Shout: four beaten plates of iron, riveted, dented and torn along the edge
+ANIM['x_iron']=[('idle',4)];LIGHT['x_iron']=(((1,.95,.88),5.2),((.55,.70,1),3.2),None,150,360,240,.5)
+if WHO=='x_iron':
+    IP=mat('_ip',((.045,.046,.052),(.40,.40,.42)),rough=.36,metal=.85,scale=7,bump=1.5);IE=mat('_ie',((.10,.10,.11),(.62,.60,.58)),rough=.28,metal=.9,scale=12,bump=.8);IU=mat('_iu',((.05,.022,.012),(.26,.12,.06)),rough=.8,scale=9,bump=1.2)
+def x_iron(f):
+    M=RZ(180+(-14,10,-6,16)[f])@RY((-4,5,3,-6)[f]);g=random.Random(f*11+4);W=(.27,.23,.30,.25)[f];H=(.86,.98,.78,.90)[f];n,k=15,13;V=[]
+    top=[g.uniform(-.05,.05)+(.10-.16*abs(b/(k-1)*2-1) if f%2 else .05*math.sin(b*1.1)) for b in range(k)];side=[g.uniform(-.014,.014) for _ in range(n)]
+    for y,o in((0,0),(.05,1)):
+        for a in range(n):
+            u=a/(n-1)
+            for b in range(k):
+                v=b/(k-1)*2-1;w=W*(.80+.26*math.sin(u*2.6+.3))+side[a]*(abs(v)>.9);d=.12*v*v+.025*math.sin(u*7+b*.9+f)*.6
+                V.append((v*w,d+y-.03*math.sin(u*3.1),u*(H+top[b])))
+    F=grid(n,k);m=n*k;Q=[]
+    for a in range(n-1):
+        for b in range(k-1):p=a*k+b;Q+=[(p,p+1,p+k+1,p+k),(m+p,m+p+k,m+p+k+1,m+p+1)]
+    for a in range(n-1):
+        for b in(0,k-1):p=a*k+b;Q.append((p,p+k,m+p+k,m+p))
+    for b in range(k-1):p=(n-1)*k+b;Q.append((p,p+1,m+p+1,m+p))
+    add(M,IP,V,Q,f);P=lambda v,u,e=.0:(v*W*(.80+.26*math.sin(u*2.6+.3)),.12*v*v-.03*math.sin(u*3.1)-.012-e,u*H)
+    for u in(.16,.74):limb(M,IE,[P(v,u+.02*v*(f%3-1)) for v in(-.96,-.5,0,.5,.96)],[.036]*5,f,s=7,flat=.5)
+    for u in(.16,.74):
+        for v in(-.8,-.27,.27,.8):blob(M,IE,P(v,u+.02*v*(f%3-1),.026),(.028,.022,.028),3,n=6,s=9)
+    limb(M,IE,[P(0,u,.012) for u in(.24,.45,.66)],[.018,.034,.018],2,s=7,flat=.6)
+    for j in range(5):blob(M,IU,P(g.uniform(-.7,.7),g.uniform(.25,.65),-.004),(g.uniform(.03,.07),.012,g.uniform(.03,.08)),j,lump=.5,n=6,s=9)
+MAKE['x_iron']=x_iron
+# ================= the bone wall, seven ways to build it, and what flies out of a body
+ANIM['x_wall']=[('idle',7)];ANIM['x_gib']=[('idle',7)];LIGHT['x_wall']=(((1,.90,.78),5.4),((.55,.72,.82),1.8),None,150,360,300,.24);LIGHT['x_gib']=(((1,.92,.82),5.2),((.60,.75,.80),1.8),None,150,360,240,.4)
+if WHO in('x_wall','x_gib'):GO=mat('_go',((.055,.002,.002),(.30,.010,.008)),rough=.16,scale=7,bump=.9,coat=1);MT=mat('_mt',((.10,.012,.010),(.34,.060,.045)),rough=.3,scale=12,bump=1.4,coat=.7)
+def x_wall(f):
+    M=RZ(180);g=random.Random(f*7+3);foot=lambda:[rock(M,BD,(x,-.02+g.uniform(-.04,.05),.0),(.20,.15,.10),j+f*3) for j,x in enumerate((-.26,-.09,.09,.26))]
+    if f==0:# two great ribs that lean together over a spine
+        for s_ in(-1,1):horn(M,BO,(s_*.27,.0,-.05),(s_*.06,-.03,1.02),.085,3+s_,bend=.42*s_,s=9,n=12);horn(M,BO,(s_*.12,-.07,-.05),(s_*.04,-.10,.62),.055,6+s_,bend=.25*s_,s=8,n=9)
+    elif f==1:# thigh bones side by side, bound with sinew
+        for j,(x,h) in enumerate(((-.23,.78),(-.08,.96),(.08,.84),(.23,.70))):long_bone(M,(x,-.02*(j%2),-.05),(x*1.04,-.02,h),.062,j*4,.015)
+        for z in(.26,.52):limb(M,RT,[(-.32,-.05,z),(-.15,-.115,z+.02),(0,-.09,z-.01),(.15,-.115,z+.02),(.32,-.05,z)],[.020]*5,9,s=6)
+    elif f==2:# a horned skull on a post of spine
+        for j in range(9):blob(M,BO,(0,.02,.02+.072*j),(.085-.003*j,.075,.040),j,lump=.15);horn(M,BO,(0,-.03,.02+.072*j),(0,-.14,.0+.072*j),.026,j,s=5,n=4)
+        H=M@T(0,-.04,.66)@RZ(180);skullhead(H,.35,31,1.55)
+        for s_ in(-1,1):horn(H,BD,(s_*.13,0,.24),(s_*.38,-.02,.52),.050,40,bend=.45*s_,s=8,n=9,rings=.08);long_bone(M,(s_*.24,0,-.05),(s_*.19,0,.52),.052,20+s_,.02)
+    elif f==3:# a chest, standing, whole
+        ribs(M@T(0,0,.10)@RZ(180),.72,.25,.18,6,BO,31,hz=.105);limb(M,BO,[(0,.06,-.05),(0,.08,.4),(0,.05,.90)],[.050,.046,.040],3,s=8);skullhead(M@T(.02,-.02,.86)@RZ(168)@RY(8),.55,33,1.12)
+    elif f==4:# skulls, one on another
+        for x,z,r,k in((-.17,.0,14,1.25),(.16,.0,-12,1.30),(-.01,.27,6,1.32),(.0,.56,-8,1.18)):skullhead(M@T(x,-.05,z)@RZ(180+r)@RY(r*.5),.25,30+int(z*9),k)
+        for s_ in(-1,1):long_bone(M,(s_*.27,.05,-.05),(s_*.21,.04,.80),.050,8+s_,.02)
+    elif f==5:# split bones sharpened to stakes
+        for j,(x,h,l) in enumerate(((-.25,.72,-.05),(-.10,1.02,-.02),(.07,.88,.03),(.23,.66,.06))):P=[(x,-.02*(j%2),-.05),(x+l*.4,-.02,h*.5),(x+l,-.02,h)];limb(M,BO,P,[.078,.060,.006],j*3,s=9);blob(M,BO,(x,-.02,.05),(.095,.08,.07),j,lump=.2)
+    else:# hips and thighs of something big, crossed
+        long_bone(M,(-.30,-.02,-.05),(.18,-.06,.86),.066,2,.03);long_bone(M,(.30,.03,-.05),(-.18,.02,.90),.066,5,.03);skullhead(M@T(0,-.13,.34)@RZ(180),.45,31,1.35)
+    foot()
+def x_gib(f):
+    M=RZ(20)@RX(24);wet=lambda c,r,i=0:blob(M,GO,c,r,i,lump=.5,n=8,s=11)
+    if f==0:# half a thigh bone, snapped
+        long_bone(M,(-.40,0,0),(.42,0,0),.075,2,.02);limb(M,GO,[(.12,0,0),(.30,0,.01),(.47,.0,0)],[.060,.078,.070],3,s=9);[horn(M,BO,(.40,y,z),(.60,y*1.6,z*1.5),.030,j,s=5,n=4) for j,(y,z) in enumerate(((.03,.03),(-.03,.02),(.0,-.04)))];wet((.36,-.02,.03),(.11,.08,.08))
+    elif f==1:# joints of a back, still together
+        for j in range(4):blob(M,BO,(-.24+.16*j,0,.02*math.sin(j)),(.066,.095,.085),j,lump=.2);[horn(M,BO,(-.24+.16*j,.0,.05*k),(-.28+.16*j,.0+.03*k,.24*k),.030,j,s=5,n=4) for k in(-1,1)];limb(M,GO,[(-.17+.16*j,-.04,0),(-.10+.16*j,-.05,.01)],[.045,.045],j,s=7)
+    elif f==2:# a rib with meat along it
+        P=[(-.45,0,-.12),(-.25,0,.12),(.05,0,.20),(.32,0,.08),(.46,0,-.14)];limb(M,BO,P,[.040,.050,.048,.044,.026],2,s=8,flat=.6);limb(M,MT,[(-.30,-.02,.03),(-.05,-.03,.13),(.20,-.02,.08)],[.020,.055,.018],5,s=8);wet((-.42,0,-.10),(.07,.06,.07))
+    elif f==3:# a skull, broken open, wet
+        H=M@T(0,0,-.15)@RZ(150);skullhead(H,.7,4,1.55);blob(H,GO,(.05,-.05,.36),(.13,.12,.06),3,lump=.5);blob(H,GO,(-.08,.12,.10),(.06,.05,.09),5,lump=.5);limb(H,GO,[(.10,.05,.30),(.12,.12,.14),(.10,.12,.0)],[.022,.016,.020],6,s=7)
+    elif f==4:# a jaw
+        V=[(-.26,.18,.10),(-.24,.02,-.02),(-.12,-.16,-.05),(0,-.21,-.05),(.12,-.16,-.05),(.24,.02,-.02),(.26,.18,.10)];limb(M,BO,V,[.050,.052,.046,.048,.046,.052,.050],2,s=8);[horn(M,BO,(x,-.19+.9*x*x*2.2,-.01),(x,-.20+.9*x*x*2.2,.075),.022,j,s=5,n=3) for j,x in enumerate((-.17,-.10,-.04,.03,.09,.16))];wet((.25,.10,.05),(.075,.09,.07))
+    elif f==5:# meat
+        blob(M,MT,(0,0,0),(.22,.16,.12),3,lump=.6,n=9,s=13);blob(M,GO,(.10,-.05,.06),(.13,.10,.08),5,lump=.5);limb(M,BO,[(-.30,0,.02),(-.12,0,.0)],[.050,.040],7,s=8)
+    else:# splinters
+        for j,(a,b) in enumerate((((-.30,0,-.05),(.34,0,.06)),((-.14,-.03,.14),(.28,-.05,.20)))):limb(M,BO,[a,((a[0]+b[0])/2,a[1],(a[2]+b[2])/2+.03),b],[.012,.052,.008],j,s=6);wet(a,(.05,.04,.045),j)
+MAKE['x_wall']=x_wall;MAKE['x_gib']=x_gib
