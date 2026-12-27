@@ -23,10 +23,11 @@ FIG=[('index.html','pal',{'':'heroes/paladin'}),('index.html','sor',{'':'heroes/
 ('index.html','folk',{'guard':'townsfolk/hollowmere/guard','dog':'townsfolk/hollowmere/dog','cat':'townsfolk/hollowmere/cat'}),
 ('sheets.js','mini',{'captain':'bosses/captain_of_bones','brood':'bosses/broodmother','herald':'bosses/ashen_herald','warden':'bosses/grave_warden','bile':'bosses/bile_king'}),
 ('index.html','g_varkhul',{'varkhul':'bosses/varkhul'}),('index.html','g_silith',{'silith':'bosses/silith'}),('index.html','g_morveth',{'morveth':'bosses/morveth'}),('index.html','g_maw',{'maw':'bosses/abyssal_maw'}),('index.html','g_sexton',{'sexton':'bosses/malgrim'}),
-('sheets.js','sum',{'gb':'allies/bone_golem','gr':'allies/blood_golem','gs':'allies/iron_golem','hd':'allies/grave_hound','sm':'allies/skeleton_mage'}),('sheets.js','hyd',{'hf':'allies/fire_hydra','hi':'allies/ice_hydra','hl':'allies/lightning_hydra'}),
+('sheets.js','sum',{'gb':'allies/mud_golem','gr':'allies/blood_golem','gs':'allies/iron_golem','hd':'allies/grave_hound','sm':'allies/skeleton_mage'}),('sheets.js','hyd',{'hf':'allies/fire_hydra','hi':'allies/ice_hydra','hl':'allies/lightning_hydra'}),
 ('act2.js','mob2',MOB('act2',['frozen_walker','ice_scrapper','frost_imp','grave_wolf','snow_stalker'])),('act2.js','mini2',{'mother':'bosses/ashmaw','abbot':'bosses/frozen_abbot'}),('act2.js','g_hroth',{'hroth':'bosses/hroth'}),('act2.js','norse',{k:'townsfolk/stillbone/'+k for k in('brynja','sigge','hask','runa','eyvind','inga')})]
 for k,a,n in(('crys','act3',['crystal_husk','shard_reaper','glass_imp','geode_spider','prism_wraith']),('burn','act3',['cinder_walker','ashbone_reaper','ember_imp','magma_spider','smoke_stalker']),('hell','act4',['hell_walker','hell_reaper','hell_imp','hell_spider','hell_stalker']),('void','act4',['void_walker','void_reaper','void_imp','void_spider','void_stalker'])):FIG.append((f'mob_{k}.js',k,MOB(a,n)))
 for k,v in dict(hulk='gravebound_hulk',golem='lava_golem',imp='cinder_imp',scorp='shardback',yeti='rime_troll',watcher='watcher',ash='ashbone_knight',hound='cinder_hound',ram='hell_ram').items():FIG.append((f'bst_{k}.js',k,{k:'monsters/great_beasts/'+v}))
+FIG.append(('spells.js','spells',{'':'effects/spells'}))
 FIG.append(('big_ignar.js','ignar',{'':'bosses/ignar'}))
 for i,n in((1,'king'),(2,'winged'),(3,'risen')):FIG.append((f'big_waker{i}.js',f'waker{i}',{'':f'bosses/gravewaker_{i}_{n}'}))
 for f,t in(('town2.js','quenchwell'),('town3.js','lastlight')):FIG.append((f,t,{'':'townsfolk/'+t}))

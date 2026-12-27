@@ -1,0 +1,23 @@
+# lays the loose pieces (x_bits, x_ghost) and the whirl of dust in app/src/main/assets/spells.js     OUT=<folder beasts.py wrote to> python3 pack_spells.py
+import os,json,io,base64,subprocess
+from PIL import Image
+here=os.path.dirname(os.path.abspath(__file__));O=os.environ['OUT'];F={}
+N=['spear','wall1','wall2','wall3','wall4','long','skull','rib','blade']
+def cut(p,cx,cy,k):
+    im=Image.open(p).convert('RGBA');b=im.getbbox();c=im.crop(b);w,h=max(1,round(c.width*k)),max(1,round(c.height*k));return c.resize((w,h),Image.LANCZOS) if k!=1 else c,(cx-b[0])*k,(cy-b[1])*k
+for i,n in enumerate(N):
+    im,ax,ay=cut(f'{O}/x_bits_{i:02d}_0.png',180,300*.76,.8)
+    if not n.startswith('wall') and n!='blade':ax,ay=im.width/2,im.height/2# these turn round their middle
+    if n=='blade':ax,ay=im.width/2,im.height
+    F[n]=(im,ax,ay)
+for f in(0,1):
+    for d in range(8):im,ax,ay=cut(f'{O}/x_ghost_{f:02d}_{d}.png',130,150,.72);F[f'gh{f}_{d}']=(im,ax,ay)
+W=700;x=y=r=0;P={}
+for k in sorted(F,key=lambda k:-F[k][0].height):
+    im=F[k][0]
+    if x+im.width+2>W:x=0;y+=r+2;r=0
+    P[k]=(x,y);x+=im.width+2;r=max(r,im.height)
+S=Image.new('RGBA',(W,y+r));M={}
+for k,(X,Y) in P.items():im,ax,ay=F[k];S.paste(im,(X,Y));M[k]=[X,Y,im.width,im.height,round(ax),round(ay)]
+q=io.BytesIO();S.save(q,'WEBP',quality=84,alpha_quality=95,method=6);subprocess.run(['python3',here+'/../skillfx/dust.py','/tmp/dust.webp'],check=True);u=lambda b:'data:image/webp;base64,'+base64.b64encode(b).decode()
+t='SPELLS('+json.dumps(dict(p=u(q.getvalue()),dust=u(open('/tmp/dust.webp','rb').read()),m=M),separators=(',',':'))+')';open(here+'/../../../app/src/main/assets/spells.js','w').write(t);print(S.size,len(t))

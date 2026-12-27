@@ -15,8 +15,8 @@ def mix(*L):
     for o,d,g in L:i=int(d*FS);r[i:i+len(o)]+=o*g
     return r
 def thump(d=.22,f=62):t=np.arange(int(d*FS))/FS;return np.sin(2*np.pi*(f*t+14*(1-np.exp(-t*30))/30))*np.exp(-t*15)
-def finish(y,name,rms,wet=.16):
-    y=y/abs(y).max();y=np.tanh(1.7*y)/np.tanh(1.7)
+def finish(y,name,rms,wet=.16,drive=1.7):
+    y=y/abs(y).max();y=np.tanh(drive*y)/np.tanh(drive)
     m=int(FS*.7);ir=rng.standard_normal(m)*np.exp(-np.arange(m)/FS/.16);ir=sosfilt(butter(1,2400,'lp',fs=FS,output='sos'),ir);ir[:int(.018*FS)]=0;ir/=np.sqrt((ir**2).sum());w=fftconvolve(y,ir);r=np.concatenate([y,np.zeros(len(w)-len(y))])+w*wet
     e=np.flatnonzero(abs(r)>.012*abs(r).max())[-1];r=r[:e];k=int(.1*FS);r[-k:]*=np.linspace(1,0,k)
     L=np.sqrt(np.mean(r**2));r*=rms/L;p=abs(r).max()
@@ -24,9 +24,13 @@ def finish(y,name,rms,wet=.16):
     sf.write('/tmp/'+name+'.wav',r,FS);subprocess.run(['ffmpeg','-v','error','-y','-i','/tmp/'+name+'.wav','-ac','1','-b:a','56k',name+'.mp3'],check=True);print(name,round(len(r)/FS,2),'s rms',round(float(np.sqrt(np.mean(r**2))),3),os.path.getsize(name+'.mp3'))
 # Charles picked this one out of eight ("yell 1"): the war cry just as it was recorded. All four shouts are that same man;
 # only the length and a hair of pitch differ, so they do not sound like a machine repeating itself.
-def cry(name,semi,dur,fade,rms=.2):finish(eq(load('warcry',semi,0,dur,fade),75,10000,.25),name,rms,.09)
-cry('roar',0,1.5,.4)
-cry('howl',-.7,1.5,.4)
-cry('blood',.5,1.25,.35)
-cry('iron',-1.2,.85,.25)
+# Later he asked for the same tone, a little calmer and more of a man: a touch higher, hardly driven, no growl laid under it,
+# the hiss off the top, quieter, and falling away sooner.
+def man(y,hold):
+    y=sosfilt(butter(2,[150,6200],'bp',fs=FS,output='sos'),y);y=y+.45*sosfilt(butter(1,[600,1700],'bp',fs=FS,output='sos'),y);n=len(y);k=int(hold*n);e=np.ones(n);e[k:]=np.linspace(1,.28,n-k)**1.2;return y*e
+def cry(name,semi,dur,fade,rms=.145,hold=.45):finish(man(load('warcry',semi,0,dur,fade,.02),hold),name,rms,.05,.75)
+cry('roar',1.4,1.25,.45)
+cry('howl',.7,1.3,.5)
+cry('blood',2.0,1.05,.4)
+cry('iron',1.0,.75,.3)
 finish(eq(load('warhorn',-7,.35,1.9,.5,.03),70,6000,.8),'horn',.19,.24)

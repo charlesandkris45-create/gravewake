@@ -78,7 +78,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>#arn{position:fixed;display
 const box=document.createElement('div');box.id='arn';box.innerHTML='<div class="b"><button>Monsters</button><button>Again</button><button>Clear</button><button>Reset</button></div><div class="t"></div>';document.body.append(box);
 [()=>tmOpenAt('arena'),()=>last?last.f():tmOpenAt('arena'),()=>{wait++;wipe()},()=>{R_=fresh();bk=[];cur=null;keep();say('Numbers cleared')}].forEach((f,i)=>{const b=box.querySelectorAll('button')[i];b.onpointerdown=e=>{e.stopPropagation()};b.onclick=e=>{e.stopPropagation();if(run)f()}});
 let hT=0;{const h0=hud;hud=function(){h0();const o=on();document.body.classList.toggle('arn',o&&!!run);if(!o)return;$('left').textContent='';{const i=$('info');if(i.textContent!='Test room')i.textContent='Test room'}const t=performance.now();if(t-hT<200)return;hT=t;const now5=bk.reduce((s,q)=>s+(q||0),0)/5,row=(a,b,c)=>`<div class="${c||''}"><span>${a}</span><b>${b}</b></div>`;
-let H=row('Biggest hit',num(R_.hit),'h')+(R_.by?`<i>${R_.by}</i>`:'')+row('Damage a second',num(now5))+row('Best damage a second',num(R_.dps))+row('All damage',num(R_.tot))+row('Kills',num(R_.kills));
+let H=row('Biggest hit',num(R_.hit),'h')+(R_.by?`<i>${R_.by}</i>`:'')+row('Per second',num(now5))+row('Best per second',num(R_.dps))+row('All damage',num(R_.tot))+row('Kills',num(R_.kills));
 if(cur)H+=row(cur.n,'','l')+row('Best hit',num(cur.b))+row('In all',num(cur.t));
 if(boss){const e=boss.e,s=boss.dead!=null?boss.dead:boss.t0?(t-boss.t0)/1000:0;H+=row(nm(e.type),boss.dead!=null?'dead':Math.max(0,Math.ceil(e.hp/e.max*100))+'%','l')+row('Time',secs(s))+(boss.dead==null?row('Life left',num(Math.max(0,e.hp))):'')}
 if(H!=shown){shown=H;box.lastChild.innerHTML=H}}}
