@@ -115,9 +115,27 @@ def moves(g):
         yield f,n,M,(u,T,put)
 def singles():return json.load(open(ROOT+'/tools/art_index.json'))
 
+LAYERED={'pal':'paladin','nec':'necromancer','sor':'sorcerer','rp':'reaper_form'}
+def layered(out):
+    """the heroes whose weapon is a picture of its own: the body, the layer that goes over the weapon, and the weapons. For looking at and drawing from: these are not read back from art/"""
+    n=0
+    for k,w in LAYERED.items():
+        t=open(ASSETS+f'hero_{k}.js').read();d=json.loads(t[t.index(',')+1:-1]);im=img(d['img']);cut=lambda i,f:(lambda q:q.transpose(0) if f else q)(im.crop((d['rec'][i][0],d['rec'][i][1],d['rec'][i][0]+d['rec'][i][2],d['rec'][i][1]+d['rec'][i][3])))
+        D=f'{out}/heroes/{w}';os.makedirs(D+'/weapons',exist_ok=True)
+        for a,F in d['fr'].items():
+            P=[(b[o],b[o+2],b[o+3]) for L in F for b in L for o in(0,4) if b[o]>=0];x0=min(p[1] for p in P)-8;y0=min(p[2] for p in P)-8;W=max(p[1]+d['rec'][p[0]][2] for p in P)+8-x0;H=max(p[2]+d['rec'][p[0]][3] for p in P)+8-y0
+            for o,l in((0,'body'),(4,'arm' if k=='pal' else 'fingers')):
+                S=Image.new('RGBA',(W*len(F),H*16))
+                for i,L in enumerate(F):
+                    for r,b in enumerate(L):
+                        if b[o]>=0:S.paste(cut(b[o],b[o+1]),(i*W+b[o+2]-x0,r*H+b[o+3]-y0))
+                S.save(f'{D}/{a}_{l}.png');n+=1
+        for q,i in(d.get('item') or d['staff']).items():cut(i,0).save(f'{D}/weapons/{q}.png');n+=1
+    return n
 def export(out):
     g=Game(ASSETS);man={'moves':{},'pictures':{}};n=0;os.makedirs(out,exist_ok=True)
     for f,name,M,x in moves(g):
+        if name in LAYERED or name=='palb':continue# drawn from their own layers now, see below
         if f.startswith('big_'):u=x[2]['p'];T={next(iter(M)):x[2]['m']}
         else:u,T,_=x
         im=img(u)
@@ -128,6 +146,7 @@ def export(out):
             p=f'{w}/{a}.png';os.makedirs(f'{out}/{w}',exist_ok=True);S.save(f'{out}/{p}');man['moves'][p]=dict(columns=len(V),rows=len(V[0]),cell=[W,H],feet=[L,Tp],sha=sha(open(f'{out}/{p}','rb').read()));n+=1
             sp=f'{out}/{w}/settings.json'
             if not os.path.exists(sp):json.dump(SET,open(sp,'w'),indent=1)
+    n+=layered(out)
     for p,q in singles().items():
         t=g.text(q['file']);m=re.search(re.escape(q['head'])+r'[A-Za-z0-9+/=]*',t)
         if not m or sha(m[0])!=q['sha']:print('not found any more:',p);continue

@@ -305,6 +305,15 @@
 92
 ]
 },
+"icons/items/gear_9.png": {
+"file": "index.html",
+"head": "data:image/webp;base64,UklGRsYPAABXRUJQVlA4WAoAAAAQAAAAfwAAfwAAQUxQSJcEAAABoITtnyFJ+gUysta20WPbaK51sm3btm3btm3bxmDHVZmB/2FUFfWP014iYgLwP21R36SobG4t562zuWUqlDEmwwIKLGBmciOZk1klw9xtx5904kmnnHfF5ZdfdfllV5x94kknnnxMfwAQudFsiSwXAFbdY9ddj/gi0ML7F/beY69tFgMgc82RzCQgh3Z13u5qLlBZFEVRFkVRFmUxT0veWXtK60Z9AKiMH",
+"sha": "a226ed6a17619392",
+"size": [
+128,
+128
+]
+},
 "icons/items/gear_10.png": {
 "file": "index.html",
 "head": "data:image/webp;base64,UklGRh4FAABXRUJQVlA4WAoAAAAQAAAAXwAAXwAAQUxQSGQAAAARDzD/ERGCUcMgkkhGAJKwjiQEkPS53esf0f8JiDu7NFICUhltXxBWxTpkjLal8awTSAwlwVEGSKUB/ut8XhgBlLOPay2Ah+0dxxlIp7WAkhakgeM0pBNQ0oDUkE4sJbUWrV0HVlA4IJQEAABQGACdASpgAGAAPjEWiUOiISEU6XVIIAMEsoBrMApjkCswmNuF5gPOc9KW8GbyN5KF3T/ffCnwBeB/XjKSf",
@@ -2805,6 +2814,33 @@
 "size": [
 400,
 400
+]
+},
+"other/shpic_blue.png": {
+"file": "index.html",
+"head": "data:image/webp;base64,UklGRpAPAABXRUJQVlA4WAoAAAAQAAAAfwAAfwAAQUxQSJcEAAABoITtnyFJ+gUysta20WPbaK51sm3btm3btm3bxmDHVZmB/2FUFfWP014iYgLwP21R36SobG4t562zuWUqlDEmwwIKLGBmciOZk1klw9xtx5904kmnnHfF5ZdfdfllV5x94kknnnxMfwAQudFsiSwXAFbdY9ddj/gi0ML7F/beY69tFgMgc82RzCQgh3Z13u5qLlBZFEVRFkVRFmUxT0veWXtK60Z9AKiMH",
+"sha": "735a0e26c6aa9ebc",
+"size": [
+128,
+128
+]
+},
+"other/shpic_gold.png": {
+"file": "index.html",
+"head": "data:image/webp;base64,UklGRu4PAABXRUJQVlA4WAoAAAAQAAAAfwAAfwAAQUxQSJcEAAABoITtnyFJ+gUysta20WPbaK51sm3btm3btm3bxmDHVZmB/2FUFfWP014iYgLwP21R36SobG4t562zuWUqlDEmwwIKLGBmciOZk1klw9xtx5904kmnnHfF5ZdfdfllV5x94kknnnxMfwAQudFsiSwXAFbdY9ddj/gi0ML7F/beY69tFgMgc82RzCQgh3Z13u5qLlBZFEVRFkVRFmUxT0veWXtK60Z9AKiMH",
+"sha": "f17d5d1805921934",
+"size": [
+128,
+128
+]
+},
+"other/shpic_ember.png": {
+"file": "index.html",
+"head": "data:image/webp;base64,UklGRhYOAABXRUJQVlA4WAoAAAAQAAAAfwAAfwAAQUxQSJcEAAABoITtnyFJ+gUysta20WPbaK51sm3btm3btm3bxmDHVZmB/2FUFfWP014iYgLwP21R36SobG4t562zuWUqlDEmwwIKLGBmciOZk1klw9xtx5904kmnnHfF5ZdfdfllV5x94kknnnxMfwAQudFsiSwXAFbdY9ddj/gi0ML7F/beY69tFgMgc82RzCQgh3Z13u5qLlBZFEVRFkVRFmUxT0veWXtK60Z9AKiMH",
+"sha": "96d4ebe341342fad",
+"size": [
+128,
+128
 ]
 },
 "scenery/act2_north.png": {

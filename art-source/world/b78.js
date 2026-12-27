@@ -11,15 +11,15 @@ const h2Need=n=>{if(!H2F[n])return;const f=H2F[n];H2F[n]=0;const s=document.crea
 /* which staff: some named weapons have one of their own, the rest go by how rare they are. Bare hands and common staffs show the hero's own */
 const STAFFSET={Gravecaller:'skull',Soulreaper:'crescent',Voidweaver:'crescent',Starfall:'crystal',Emberbrand:'crystal'},STAFFUNQ={tooth:'skull',rift:'crescent',cinder:'crystal'};
 window.staffOf=(n,i=p?.eq?.[0])=>{const own=n=='sor'?'sorceress':'skull';if(!i)return own;return STAFFUNQ[i.uniq]||STAFFSET[i.set]||[own,'crystal','crescent','skull'][i.rar||0]||own};
-/* the paladin's sword goes by his weapon, his shield by his armor: there are no shields to find in the game */
+/* the paladin's sword goes by his weapon, his shield by the shield he wears. No shield, none drawn */
 const METSET={Dawnbringer:'gold',Sunforged:'gold',Emberbrand:'ember'},METUNQ={rift:'blue',cinder:'ember'};
 window.metalOf=i=>!i?'steel':METUNQ[i.uniq]||METSET[i.set]||['steel','blue','gold','ember'][i.rar||0]||'steel';
-const gearOf=n=>n=='rp'?'scythe':n=='pal'?metalOf(p?.eq?.[0])+'/'+metalOf(p?.eq?.[1]):staffOf(n);
+const gearOf=n=>n=='rp'?'scythe':n=='pal'?metalOf(p?.eq?.[0])+'/'+(p?.eq?.[9]?metalOf(p.eq[9]):p?.eq?.length>9?'none':'steel'):staffOf(n);
 /* body, sword arm, sword and shield, laid in the order the frame asks for; the weapons are turned and stretched, never mirrored */
-function palCut(d,r,st){const b=r.b,[sm,hm]=st.split('/'),S=d.rec[d.item['sword_'+sm]],E=d.rec[d.item[(b[16]?'shield_back_':'shield_front_')+hm]],T=[[S,d.sg,b[8],b[9],b[10]*Math.PI/180,1,b[11]],[E,d.hg,b[12],b[13],b[14]*Math.PI/180,b[15],1]];let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const add=(X,Y)=>{x0=Math.min(x0,X);y0=Math.min(y0,Y);x1=Math.max(x1,X);y1=Math.max(y1,Y)};
+function palCut(d,r,st){const b=r.b,[sm,hm]=st.split('/'),S=d.rec[d.item['sword_'+sm]],E=d.rec[d.item[(b[16]?'shield_back_':'shield_front_')+(hm=='none'?'steel':hm)]],T=[[S,d.sg,b[8],b[9],b[10]*Math.PI/180,1,b[11]],[E,d.hg,b[12],b[13],b[14]*Math.PI/180,b[15],1]];let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const add=(X,Y)=>{x0=Math.min(x0,X);y0=Math.min(y0,Y);x1=Math.max(x1,X);y1=Math.max(y1,Y)};
 for(const o of[0,4])if(b[o]>=0){const B=d.rec[b[o]];add(b[o+2],b[o+3]);add(b[o+2]+B[2],b[o+3]+B[3])}for(const[G,g,X,Y,t,sx,sy]of T)for(const[u,v]of[[0,0],[G[2],0],[0,G[3]],[G[2],G[3]]]){const a=(u-g[0])*sx,c=(v-g[1])*sy;add(X+a*Math.cos(t)-c*Math.sin(t),Y+a*Math.sin(t)+c*Math.cos(t))}
 x0=Math.floor(x0)-1;y0=Math.floor(y0)-1;const w=Math.ceil(x1)+1-x0,h=Math.ceil(y1)+1-y0,q=document.createElement('canvas');q.width=w;q.height=h;const g=q.getContext('2d');g.imageSmoothingQuality='high';
-for(const k of b[17]){g.save();if(k=='b'||k=='a'){const o=k=='b'?0:4;if(b[o]>=0){const B=d.rec[b[o]];g.translate(b[o+2]-x0,b[o+3]-y0);if(b[o+1]){g.translate(B[2],0);g.scale(-1,1)}g.drawImage(d.im,B[0],B[1],B[2],B[3],0,0,B[2],B[3])}}else{const[G,c,X,Y,t,sx,sy]=T[k=='s'?0:1];g.translate(X-x0,Y-y0);g.rotate(t);g.scale(sx,sy);g.drawImage(d.im,G[0],G[1],G[2],G[3],-c[0],-c[1],G[2],G[3])}g.restore()}
+for(const k of b[17]){if(k=='h'&&hm=='none')continue;g.save();if(k=='b'||k=='a'){const o=k=='b'?0:4;if(b[o]>=0){const B=d.rec[b[o]];g.translate(b[o+2]-x0,b[o+3]-y0);if(b[o+1]){g.translate(B[2],0);g.scale(-1,1)}g.drawImage(d.im,B[0],B[1],B[2],B[3],0,0,B[2],B[3])}}else{const[G,c,X,Y,t,sx,sy]=T[k=='s'?0:1];g.translate(X-x0,Y-y0);g.rotate(t);g.scale(sx,sy);g.drawImage(d.im,G[0],G[1],G[2],G[3],-c[0],-c[1],G[2],G[3])}g.restore()}
 return{st,im:q,dark:halfDark(q),r:[0,0,w,h,-x0,-y0],tip:[0,0]}}
 function h2Cut(r){const n=r.h2,d=H2[n],st=gearOf(n);let c=H2C.get(r);if(c&&c.st==st)return c;H2C.delete(r);if(H2C.size>110)H2C.delete(H2C.keys().next().value);if(n=='pal'){H2C.set(r,c=palCut(d,r,st));return c}
 const b=r.b,B=d.rec[b[0]],G=d.rec[d.staff[st]??0],t=b[10]*Math.PI/180;/* room for the body and for the staff, whichever way it leans */
