@@ -1945,29 +1945,29 @@
 },
 "icons/skills/fhydra.png": {
 "file": "index.html",
-"head": "data:image/webp;base64,UklGRrwOAABXRUJQVlA4ILAOAADwOwCdASpwAHAAPj0aikOiIaEkLHhruIAHiUAWI+hRMpGPK/b49z1cdh+c8+P6VdvB5jvNm9EH9u9QD/K9Sj6AH7M9af/dfPDrF/NH6X9tf7Z7V/9l5Q+kvMf+S/bP89/dv3F5V/j5qBfkX9A/xv5i+5pDp0h9Aj2e+w/8X7evSU1L++3/E9wD+V/0T/a+sffseN+wF/QP7x/0f8N+SX0v/2X/n/0Xnl+mv/H/ovgI/m/9d/3P5y9630Zv2",
-"sha": "91bf74b9b6d57f9d",
+"head": "data:image/webp;base64,UklGRiRQAABXRUJQVlA4IBhQAACQywCdASrgAOAAPjEShkKiIQ1OVx4QAYJbADH2z3E/8t+Pf9S/aH5O7E/f/7l+vv75+3fyn6XusvLR6H/5v+G/Mv55f8D1Q/2P/eewN+wX7H+vT6of3e9Qv7dfuR7wX++/ar3Nf2v/Y/sZ/zPkF/pP9v/+Htj/+X2Kv8t/2f//7hH9Q/2n//9eX90Pg9/uX/X/d34FP28///sAf/P2rP4B/7OsvhO8TPx/5Eeaf4p8v/b/7T/k/9F/df2q+",
+"sha": "8c85d5ac0e56758f",
 "size": [
-112,
-112
+224,
+224
 ]
 },
 "icons/skills/ihydra.png": {
 "file": "index.html",
-"head": "data:image/webp;base64,UklGRqQRAABXRUJQVlA4IJgRAACQQgCdASpwAHAAPj0YiUMiIaEX3P3AIAPEsoBdmZo2q7dkTfKPf0992uyJbZHpH/uu7b8y/mzelf+3b7T6AHTDf5ut7fjd5u/jPyf9x/s37O/3f2Sf5zpRv7v0H/j/2P+5/ln/bf3D+XP8x4i/GT+o9QL8c/lH9+/sv7f/mh88nt3d7Vr9Aj2G+mf8f+2/uz/h/SC/s/RH6p/7n3AP5X/Of8p/aP3I/f/6A/1P+Z8W/6//nvYB/ln9c/039",
-"sha": "6e7d87127bb07b49",
+"head": "data:image/webp;base64,UklGRlpIAABXRUJQVlA4IE5IAACQxQCdASrgAOAAPjEUh0KiIROXnh1kcAMEsQBeibtmpklci9wf0L8F/hvWL2f9h+aT0p53P+B6of6r/qPYE/Xr1Nf8j9wvdP/hf996hP6L/jv2g95P/nfup7lf8H+Tf+M+QP+uf63//+2Z6in+a/9nsCfuB6cX7qfBl/dP+p+6HwI/tF/+/YA/9ntd/wD/75qL8g/Nf8O+V/rH91/YX+1ftB8Qv8n01n9h6Cfxr7Mfd/7n+2X9n/c/5F/vH",
+"sha": "8273116ebc55640a",
 "size": [
-112,
-112
+224,
+224
 ]
 },
 "icons/skills/lhydra.png": {
 "file": "index.html",
-"head": "data:image/webp;base64,UklGRloQAABXRUJQVlA4IE4QAACQQACdASpwAHAAPj0YiUMiIaEWjTZUIAPEsYBgiBpqXlF2xvFhxYd+3r8wH7Qer36HP7vvoHoS9Kj/iP+3Xg/B38Z+YftX5S/3L2jq2T+q9CP419rfv39W/cP+2/t38o/6fxH+J/856hf43/M/7n/Xv2/9oD5TunrC+gR6+/RP9j+b3+L9FX+39CfrL/pvcA/k/8y/0H9c/cn4T/z/g+/cfUC/lf9Y/3X+F/dX/RfSx/P/97/Mf4z9pPat+",
-"sha": "fc80548f4a21eaa1",
+"head": "data:image/webp;base64,UklGRrRLAABXRUJQVlA4IKhLAABQwQCdASrgAOAAPjESh0KiIRIYXc4gQAMEsTZWqzji2uPgf73zT+T+5j4B+B/xfvQfz+rj4D/g+XV0z81Xzo/4Pqt/q3+w9gf9b/Ub/z/Vf+2H5b/AP9of+7/pfeW/7H7T+6D/Gf7/8o/kA/pv+d///rzew3/lP+/7Af7Gf//13f3P+Dv+1/8f9ufgP/af/6+wB/3faw/gH/X9QDgS+Yn4v8cP3Y9Xfw75T+vf2n/Hf4r+4/tb8M/9T+QHr",
+"sha": "dc4f368015e8114f",
 "size": [
-112,
-112
+224,
+224
 ]
 },
 "icons/skills/fnova.png": {
