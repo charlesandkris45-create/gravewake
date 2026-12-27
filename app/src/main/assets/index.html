@@ -201,7 +201,7 @@ const maxHp=()=>Math.round((C.hp+p.lv*10+(eq(1)?.v||0)*4+(eq(2)?.v||0)*3+(eq(6)?
 const power=()=>(10+p.lv*2+(eq(0)?.v||0)*1.5+(eq(5)?.v||0)*.5)*dmgMul(p.eq);
 const leg=i=>p.eq.some(e=>e&&e.leg===i&&e.cl==cls);
 function screen(h){run=0;joy=null;keys={};const m=$('menu');m.className='screen';m.style.display='block';m.innerHTML=h;m.scrollTop=0;return(t,f,off)=>{const b=document.createElement('button');b.innerHTML=t;b.onclick=f;if(off){b.disabled=true;b.style.opacity=.45}m.append(b)}}
-const BUILD='87 (APK 80)';
+const BUILD='88 (APK 81)';
 let pick=null;
 const SPOT={Sorcerer:{box:[160,330,270,355],x:322,y:592,tip:305},Barbarian:{box:[430,195,260,340],x:570,y:460,tip:178},Necromancer:{box:[870,135,265,400],x:1002,y:460,tip:122},Paladin:{box:[1150,320,190,365],x:1243,y:592,tip:302}};
 function menu(){screen('');const m=$('menu');m.className='screen camp';let last;try{last=localStorage.getItem('gw_last')}catch(e){}
@@ -6021,7 +6021,7 @@ const comet2=(X,Y,a,z,red,sd)=>{const t=performance.now(),i=(Math.floor(t/42)+(s
 /* drawn in slices, so that it sways from the root up and not like a board */const H=Q[3],N=14,top=H*(1-u);x.save();x.beginPath();x.rect(a.x-170,a.y-a.h*2.4,340,a.h*2.4+17);x.clip();x.imageSmoothingEnabled=true;x.globalAlpha=Math.min(1,(1-q)*7);for(let i=0;i<N;i++){const y0=i*H/N,h=H/N+1,v=1-(i+.5)/N,dx=Math.sin(t/210+v*2.6+a.seed*7)*v*v*15+W*v*7;x.save();x.translate(a.x+dx,a.y+6+(top+y0-Q[5])*z);x.scale(f,1);x.drawImage(PIECE.im(),Q[0],Q[1]+y0,Q[2],Math.min(h,H-y0),-Q[4]*z,0,Q[2]*z,Math.min(h,H-y0)*z);x.restore()}x.restore();x.globalAlpha=1}}
 /* ---- the angel is made of light: you see through her, and it drifts off her in wisps ---- */
 {const d1=drawAngel;let WS=null;const wsp=()=>{if(WS)return WS;WS=document.createElement('canvas');WS.width=128;WS.height=40;const g=WS.getContext('2d');for(let i=0;i<60;i++){const u=i/59,X=8+u*112,Y=20+Math.sin(u*5.2)*7,r=(1-Math.abs(u-.35)*1.15)*9+1.5;if(r<=1)continue;const G=g.createRadialGradient(X,Y,0,X,Y,r);G.addColorStop(0,'#fff2c022');G.addColorStop(1,'#ffc04000');g.fillStyle=G;g.fillRect(X-r,Y-r,r*2,r*2)}return WS};
-drawAngel=function(H,front){d1(H,front);const b=ANGEL;if(!b||!front)return;const t=performance.now()/1000,g=Math.min(1,b.age/.8)*Math.min(1,Math.max(0,b.t+.2)*2.5),X=p.x,Y=p.y-H*.2,I=wsp();x.save();x.globalCompositeOperation='lighter';x.imageSmoothingEnabled=true;for(let i=0;i<16;i++){const u=(t*(.26+.05*(i%4))+i*.618)%1,w=i*2.4+t*.5+u*2.2,r=H*(.95+.55*Math.sin(i*1.7))*(1-.35*u),X1=X+Math.cos(w)*r,Y1=Y-u*H*2.7+Math.sin(w)*r*.30,k=H*(1.1+.5*Math.sin(i*3.1))/128;x.save();x.translate(X1,Y1);x.rotate(-1.35+Math.sin(w)*.75);x.globalAlpha=Math.sin(u*3.1416)*.85*g;x.drawImage(I,-64*k,-20*k,128*k,40*k);x.restore()}x.restore();x.globalAlpha=1}}
+drawAngel=function(H,front){d1(H,front);const b=ANGEL;if(!b||!front||HX.ang)return;const t=performance.now()/1000,g=Math.min(1,b.age/.8)*Math.min(1,Math.max(0,b.t+.2)*2.5),X=p.x,Y=p.y-H*.2,I=wsp();x.save();x.globalCompositeOperation='lighter';x.imageSmoothingEnabled=true;for(let i=0;i<16;i++){const u=(t*(.26+.05*(i%4))+i*.618)%1,w=i*2.4+t*.5+u*2.2,r=H*(.95+.55*Math.sin(i*1.7))*(1-.35*u),X1=X+Math.cos(w)*r,Y1=Y-u*H*2.7+Math.sin(w)*r*.30,k=H*(1.1+.5*Math.sin(i*3.1))/128;x.save();x.translate(X1,Y1);x.rotate(-1.35+Math.sin(w)*.75);x.globalAlpha=Math.sin(u*3.1416)*.85*g;x.drawImage(I,-64*k,-20*k,128*k,40*k);x.restore()}x.restore();x.globalAlpha=1}}
 /* no rolling out of a whirlwind: let it end first */
 {const r0=roll;roll=function(){if(p&&cls=='Barbarian'&&p.spin>0)return;return r0()}}
 /* ready before the first fight: colours and splashes */
@@ -6033,24 +6033,24 @@ drawAngel=function(H,front){d1(H,front);const b=ANGEL;if(!b||!front)return;const
    hand is the one he has equipped. The body, the staff and the fingers
    are put together the first time a picture is needed
    ===================================================================== */
-const H2={},H2F={nec:'hero_nec.js',sor:'hero_sor.js',rp:'hero_rp.js',pal:'hero_pal.js'},H2C=new Map();let H2T=null;
-window.HERO2=(n,d)=>{const im=new Image();im.onload=()=>{d.im=im;H2[n]=d;for(const a in d.fr)d.fr[a]=d.fr[a].map((L,k)=>L.map((b,r)=>{const q=[0,0,90,130,45,125];q.h2=n;q.b=b;return q}));for(const r of[...H2C.keys()])if(r.h2==n)H2C.delete(r);for(const k in ROLLC)if(k.startsWith(n))delete ROLLC[k];try{(im.decode?im.decode():0)?.catch?.(()=>{})}catch(e){}};im.src=d.img;d.img=0};
+const H2={},H2F={nec:'hero_nec.js',sor:'hero_sor.js',rp:'hero_rp.js',pal:'hero_pal.js',bar:'hero_bar.js'},H2C=new Map();let H2T=null;
+window.HERO2=(n,d)=>{const im=new Image();im.onload=()=>{d.im=im;H2[n]=d;/* the ghosts of his forefathers have his new body too */if(d.plain){const q=new Image();q.onload=()=>{FGI.bar=q;FG.bar=d.plain.fr;delete FGD.bar;ANCT.fill(null);for(const k in ANCF)delete ANCF[k]};q.src=d.plain.img;d.plain.img=0}for(const a in d.fr)d.fr[a]=d.fr[a].map((L,k)=>L.map((b,r)=>{const q=[0,0,90,130,45,125];q.h2=n;q.b=b;q.row=r;return q}));for(const r of[...H2C.keys()])if(r.h2==n)H2C.delete(r);for(const k in ROLLC)if(k.startsWith(n))delete ROLLC[k];try{(im.decode?im.decode():0)?.catch?.(()=>{})}catch(e){}};im.src=d.img;d.img=0};
 /* only the hero who is played is fetched */
 const h2Need=n=>{if(!H2F[n])return;const f=H2F[n];H2F[n]=0;const s=document.createElement('script');s.src=f;s.onerror=()=>{H2F[n]=f};document.head.append(s)};
 /* which staff: some named weapons have one of their own, the rest go by how rare they are. Bare hands and common staffs show the hero's own */
 const STAFFSET={Gravecaller:'skull',Soulreaper:'crescent',Voidweaver:'crescent',Starfall:'crystal',Emberbrand:'crystal'},STAFFUNQ={tooth:'skull',rift:'crescent',cinder:'crystal'};
 window.staffOf=(n,i=p?.eq?.[0])=>{const own=n=='sor'?'sorceress':'skull';if(!i)return own;return STAFFUNQ[i.uniq]||STAFFSET[i.set]||[own,'crystal','crescent','skull'][i.rar||0]||own};
 /* the paladin's sword goes by his weapon, his shield by the shield he wears. No shield, none drawn */
-const METSET={Dawnbringer:'gold',Sunforged:'gold',Emberbrand:'ember'},METUNQ={rift:'blue',cinder:'ember'};
+const METSET={Worldbreaker:'ember',Bloodstorm:'ember',Dawnbringer:'gold',Sunforged:'gold',Emberbrand:'ember'},METUNQ={rift:'blue',cinder:'ember'};
 window.metalOf=i=>!i?'steel':METUNQ[i.uniq]||METSET[i.set]||['steel','blue','gold','ember'][i.rar||0]||'steel';
-const gearOf=n=>n=='rp'?'scythe':n=='pal'?metalOf(p?.eq?.[0])+'/'+(p?.eq?.[9]?metalOf(p.eq[9]):p?.eq?.length>9?'none':'steel'):staffOf(n);
+const gearOf=n=>n=='rp'?'scythe':n=='bar'?metalOf(p?.eq?.[0]):n=='pal'?metalOf(p?.eq?.[0])+'/'+(p?.eq?.[9]?metalOf(p.eq[9]):p?.eq?.length>9?'none':'steel'):staffOf(n);
 /* body, sword arm, sword and shield, laid in the order the frame asks for; the weapons are turned and stretched, never mirrored */
-function palCut(d,r,st){const b=r.b,[sm,hm]=st.split('/'),S=d.rec[d.item['sword_'+sm]],E=d.rec[d.item[(b[16]?'shield_back_':'shield_front_')+(hm=='none'?'steel':hm)]],T=[[S,d.sg,b[8],b[9],b[10]*Math.PI/180,1,b[11]],[E,d.hg,b[12],b[13],b[14]*Math.PI/180,b[15],1]];let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const add=(X,Y)=>{x0=Math.min(x0,X);y0=Math.min(y0,Y);x1=Math.max(x1,X);y1=Math.max(y1,Y)};
+function palCut(d,r,st){const b=r.b,bar=!!d.ag;/* the barbarian has one weapon, and his axe may be turned over */const[sm,hm]=st.split('/'),S=d.rec[d.item[(bar?'axe_':'sword_')+sm]],E=bar?0:d.rec[d.item[(b[16]?'shield_back_':'shield_front_')+(hm=='none'?'steel':hm)]],T=[[S,bar?d.ag:d.sg,b[8],b[9],b[10]*Math.PI/180,bar?b[12]:1,b[11]]];if(!bar)T.push([E,d.hg,b[12],b[13],b[14]*Math.PI/180,b[15],1]);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const add=(X,Y)=>{x0=Math.min(x0,X);y0=Math.min(y0,Y);x1=Math.max(x1,X);y1=Math.max(y1,Y)};
 for(const o of[0,4])if(b[o]>=0){const B=d.rec[b[o]];add(b[o+2],b[o+3]);add(b[o+2]+B[2],b[o+3]+B[3])}for(const[G,g,X,Y,t,sx,sy]of T)for(const[u,v]of[[0,0],[G[2],0],[0,G[3]],[G[2],G[3]]]){const a=(u-g[0])*sx,c=(v-g[1])*sy;add(X+a*Math.cos(t)-c*Math.sin(t),Y+a*Math.sin(t)+c*Math.cos(t))}
 x0=Math.floor(x0)-1;y0=Math.floor(y0)-1;const w=Math.ceil(x1)+1-x0,h=Math.ceil(y1)+1-y0,q=document.createElement('canvas');q.width=w;q.height=h;const g=q.getContext('2d');g.imageSmoothingQuality='high';
-for(const k of b[17]){if(k=='h'&&hm=='none')continue;g.save();if(k=='b'||k=='a'){const o=k=='b'?0:4;if(b[o]>=0){const B=d.rec[b[o]];g.translate(b[o+2]-x0,b[o+3]-y0);if(b[o+1]){g.translate(B[2],0);g.scale(-1,1)}g.drawImage(d.im,B[0],B[1],B[2],B[3],0,0,B[2],B[3])}}else{const[G,c,X,Y,t,sx,sy]=T[k=='s'?0:1];g.translate(X-x0,Y-y0);g.rotate(t);g.scale(sx,sy);g.drawImage(d.im,G[0],G[1],G[2],G[3],-c[0],-c[1],G[2],G[3])}g.restore()}
+for(const k of b[bar?13:17]){if(k=='h'&&hm=='none')continue;g.save();if(k=='b'||k=='a'){const o=k=='b'?0:4;if(b[o]>=0){const B=d.rec[b[o]];g.translate(b[o+2]-x0,b[o+3]-y0);if(b[o+1]){g.translate(B[2],0);g.scale(-1,1)}g.drawImage(d.im,B[0],B[1],B[2],B[3],0,0,B[2],B[3])}}else{const[G,c,X,Y,t,sx,sy]=T[k=='s'?0:1];g.translate(X-x0,Y-y0);g.rotate(t);g.scale(sx,sy);g.drawImage(d.im,G[0],G[1],G[2],G[3],-c[0],-c[1],G[2],G[3])}g.restore()}
 return{st,im:q,dark:halfDark(q),r:[0,0,w,h,-x0,-y0],tip:[0,0]}}
-function h2Cut(r){const n=r.h2,d=H2[n],st=gearOf(n);let c=H2C.get(r);if(c&&c.st==st)return c;H2C.delete(r);if(H2C.size>110)H2C.delete(H2C.keys().next().value);if(n=='pal'){H2C.set(r,c=palCut(d,r,st));return c}
+function h2Cut(r){const n=r.h2,d=H2[n],st=gearOf(n);let c=H2C.get(r);if(c&&c.st==st)return c;H2C.delete(r);if(H2C.size>110)H2C.delete(H2C.keys().next().value);if(n=='pal'||n=='bar'){H2C.set(r,c=palCut(d,r,st));return c}
 const b=r.b,B=d.rec[b[0]],G=d.rec[d.staff[st]??0],t=b[10]*Math.PI/180;/* room for the body and for the staff, whichever way it leans */
 let x0=b[2],y0=b[3],x1=x0+B[2],y1=y0+B[3];const g0=d.grip[0],gy=d.grip[1],gx=b[11]?G[2]-g0:g0;for(const[u,v]of[[0,0],[G[2],0],[0,G[3]],[G[2],G[3]]]){const X=b[8]+(u-gx)*Math.cos(t)-(v-gy)*Math.sin(t),Y=b[9]+(u-gx)*Math.sin(t)+(v-gy)*Math.cos(t);x0=Math.min(x0,X);y0=Math.min(y0,Y);x1=Math.max(x1,X);y1=Math.max(y1,Y)}
 x0=Math.floor(x0)-1;y0=Math.floor(y0)-1;const w=Math.ceil(x1)+1-x0,h=Math.ceil(y1)+1-y0,q=document.createElement('canvas');q.width=w;q.height=h;const g=q.getContext('2d'),part=(i,f,X,Y)=>{const R=d.rec[i];g.save();g.translate(X-x0,Y-y0);if(f){g.translate(R[2],0);g.scale(-1,1)}g.drawImage(d.im,R[0],R[1],R[2],R[3],0,0,R[2],R[3]);g.restore()},
@@ -6059,8 +6059,8 @@ if(b[12])staff();part(b[0],b[1],b[2],b[3]);if(!b[12])staff();if(b[4]>=0)part(b[4
 const ty=16-gy;c={st,im:q,dark:halfDark(q),r:[0,0,w,h,-x0,-y0],tip:[b[8]-ty*Math.sin(t),b[9]+ty*Math.cos(t)]};H2C.set(r,c);return c}
 {const f0=figure;figure=function(n,r,X,Y,s,al,shade){if(!r?.h2||!H2[r.h2])return f0(n,r,X,Y,s,al,shade);const c=h2Cut(r),o=FGI[n],k=FGD[n];H2T=[X+c.tip[0]*s/2,Y+c.tip[1]*s/2];const q=x.imageSmoothingEnabled,u=x.imageSmoothingQuality;FGI[n]=c.im;FGD[n]=c.dark;x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';try{return f0(n,c.r,X,Y,s/2,al,shade)}finally{if(o)FGI[n]=o;else delete FGI[n];FGD[n]=k;x.imageSmoothingEnabled=q;x.imageSmoothingQuality=u}}}
 /* how far he goes on one picture of the walk: as far as the foot on the ground travels under him, so it stays where it was put */
-const H2STEP={nec:.1/.08,sor:.1/.08,pal:.125/.108};
-{const f0=figHero;figHero=function(a,H,...z){const n=HFIG[cls];if(n=='bar')return f0(a,H,...z);h2Need(n);const d=H2[n];if(!d)return f0(a,H,...z);if(n=='nec')h2Need('rp');const F=FG[n],s=p.stride,B=FG.palb;FG[n]=d.fr;if(B&&d.fr.bash)FG.palb={bash:d.fr.bash};if(a=='walk'&&s!=null)p.stride=s*H2STEP[n];try{const v=f0(a,H,...z);/* the light of a shot sits on the head of the staff */if(a=='atk'&&H2T&&C.range>100){const q=Math.max(0,Math.min(1,1-p.atkT/.4));if(q>.3&&q<.8)glowAt(H2T[0],H2T[1],H*.27,n=='nec'?'#54e08a':'#8a9cff',.8*Math.sin((q-.3)*6.28))}return v}finally{FG[n]=F;FG.palb=B;p.stride=s}}}
+const H2STEP={nec:.1/.08,sor:.1/.08,pal:.125/.108,bar:.125/.108};
+{const f0=figHero;figHero=function(a,H,...z){const n=HFIG[cls];h2Need(n);const d=H2[n];if(!d)return f0(a,H,...z);if(n=='nec')h2Need('rp');const F=FG[n],s=p.stride,B=FG.palb;FG[n]=d.fr;if(B&&d.fr.bash)FG.palb={bash:d.fr.bash};if(a=='walk'&&s!=null)p.stride=s*H2STEP[n];try{const v=f0(a,H,...z);/* the light of a shot sits on the head of the staff */if(a=='atk'&&H2T&&C.range>100){const q=Math.max(0,Math.min(1,1-p.atkT/.4));if(q>.3&&q<.8)glowAt(H2T[0],H2T[1],H*.27,n=='nec'?'#54e08a':'#8a9cff',.8*Math.sin((q-.3)*6.28))}return v}finally{FG[n]=F;FG.palb=B;p.stride=s}}}
 {const r0=figRoll;figRoll=function(q){const n=HFIG[cls],d=H2[n];if(!d)return r0(q);const k=n+(q<.93?'w':'i')+gearOf(n);if(ROLLC[k])return ROLLC[k];const r=h2Cut(q<.93?d.fr.walk[2][4]:d.fr.idle[0][4]),z=SPR[cls].bh/FIGPX,c=document.createElement('canvas');c.width=Math.ceil(r.r[2]*z/2);c.height=Math.ceil(r.r[3]*z/2);const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(r.im,0,0,c.width,c.height);c.ax=r.r[4]/r.r[2];return ROLLC[k]=c}}
 /* the attack button shows him with that staff too */
 {const a0=atkPic;atkPic=function(){const n=HFIG[cls],d=H2[n];if(!d)return a0();const k=n+gearOf(n);if(atkBtn.h2==k&&atkBtn.cl==cls+true)return;const c=h2Cut(d.fr.atk[2][3]),F=FG[n],I=FGI[n],g=atkBtn.firstChild.getContext('2d'),D=g.drawImage;atkBtn.cl='';FG[n]={...F,atk:{2:{3:c.r}}};FGI[n]=c.im;g.drawImage=function(i,a,b,w,h){g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';D.call(g,i,a,b,w,h,78-c.r[4]*.81,166-c.r[5]*.81,w*.81,h*.81)};try{a0()}finally{FG[n]=F;FGI[n]=I;delete g.drawImage;atkBtn.h2=k}}}
@@ -6085,6 +6085,31 @@ document.head.insertAdjacentHTML('beforeend',`<style>.s9{grid-area:sh}
 .win .doll.shd{grid-template-areas:'wp gl hm am ar' 'wp lr hm rr ar' 'sh bt bl bl ar'}
 .win:not(.v-bag) .doll.shd{grid-template-areas:'wp sh hm am ar gl bl bt lr rr';grid-template-columns:repeat(10,minmax(0,1fr))}
 .win .doll.big.shd{grid-template-rows:repeat(5,minmax(0,1fr));grid-template-areas:'ar hm am' 'gl me lr' 'bl me rr' 'wp me sh' 'bt tr tr'}</style>`);
+
+/* =====================================================================
+   THE PALADIN'S LIGHT: the Guardian Angel of the Sunforged set, and the
+   wings he wears himself in Ascension (Dawnbringer). Both are painted
+   see-through and glowing already: nothing is laid over them
+   ===================================================================== */
+const HX={},HXF={ang:'hero_ang.js',wing:'hero_wing.js'};
+window.HEROX=(n,d)=>{const im=new Image();im.onload=()=>{d.im=im;HX[n]=d;if(setBtn)setBtn.cl=''};im.src=d.img;d.img=0};
+const hxNeed=n=>{const f=HXF[n];if(!f)return;HXF[n]=0;const s=document.createElement('script');s.src=f;s.onerror=()=>{HXF[n]=f};document.head.append(s)};
+/* s: how big one point of the plain sheet is */
+function hxDraw(g,n,b,X,Y,s){const d=HX[n];if(!d||b[0]<0)return;const R=d.rec[b[0]],k=s/d.z;g.save();g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.translate(X+b[2]*k,Y+b[3]*k);if(b[1]){g.translate(R[2]*k,0);g.scale(-1,1)}g.drawImage(d.im,R[0],R[1],R[2],R[3],0,0,R[2]*k,R[3]*k);g.restore()}
+{const h0=hud;hud=function(){h0();if(cls=='Paladin'&&p){const k=setOn();if(k=='Sunforged'||ANGEL)hxNeed('ang');if(k=='Dawnbringer'||HEAVEN)hxNeed('wing')}}}
+/* the angel: idle while she waits, slam or sweep when she strikes. She only grows in when called and thins out when she leaves */
+{const d0=drawAngel;drawAngel=function(H,front){const d=HX.ang,b=ANGEL;if(!d||!b)return d0(H,front);const w=b.sw;
+if(front){if(w&&!w.slam)d0A();return}
+const t=performance.now(),g=1-(1-Math.min(1,b.age/.75))**3,out=Math.min(1,Math.max(0,b.t+.25)*2.6),hd=easeTo(b,'hd',w?w.a:p.hd??1.2,w?14:9),F=d.fr;let L=F.idle,i=Math.floor(t/110)%6;
+if(w){if(w.slam){if(w.u<.84){L=F.slam;i=w.u<.38?0:w.u<.46?1:w.u<.54?2:3}}else if(w.u>.1&&w.u<.88){L=F.sweep;const q=Math.max(0,Math.min(1,(w.u-.34)/.38)),n=Math.round(q*q*(3-2*q)*4);i=w.dir>0?n:4-n}}
+x.save();x.globalCompositeOperation='source-over';x.globalAlpha=Math.min(1,b.age*3)*out;hxDraw(x,'ang',L[i][sideOf(hd,16)],p.x-Math.cos(hd)*H*.3,p.y-H*.12-Math.abs(Math.sin(hd))*H*.16+Math.sin(t/480)*4,H*2.6/118*(.55+.45*g));x.restore();x.globalAlpha=1};
+/* the light her blade leaves in the air */
+function d0A(){const w=ANGEL.sw;if(!(w.u>.34&&w.u<.86))return;const q=Math.min(1,(w.u-.34)/.38),e=q*q*(3-2*q),A=w.a-1.5*w.dir,E=A+3*w.dir*e,fade=w.u>.72?1-(w.u-.72)/.14:1;const N=30;x.save();x.globalCompositeOperation='lighter';x.translate(p.x,p.y-16);x.scale(1,145/205);for(const[wd,c,o,l]of[[44,'#c07a14',.30,1],[24,'#ffc34a',.42,.85],[7,'#fffbe0',.8,.6]]){x.globalAlpha=o*fade;x.fillStyle=c;x.beginPath();for(let i=0;i<=N;i++){const a=E-(E-A)*l*i/N;x.lineTo(Math.cos(a)*196,Math.sin(a)*196)}for(let i=N;i>=0;i--){const u=i/N,a=E-(E-A)*l*u,k=196-Math.pow(1-u,.8)*Math.min(1,u*9+.05)*wd;x.lineTo(Math.cos(a)*k,Math.sin(a)*k)}x.fill()}x.restore()}
+const a0=angelPic;angelPic=function(g,rays){if(!HX.ang)return a0(g,rays);rays('#c8963a',12);g.globalAlpha=1;hxDraw(g,'ang',HX.ang.fr.idle[0][0],64,130,.92)}}
+/* his own wings: the far ones, then him, then the near ones, on the row that goes with the way he faces */
+{const w0=wingFig;wingFig=function(X,Y,H,al){return HX.wing?true:w0(X,Y,H,al)};
+const f0=figure;figure=function(n,r,X,Y,s,al,shade){if(!HX.wing||!HEAVEN||inTown||r?.h2!='pal')return f0(n,r,X,Y,s,al,shade);const F=HX.wing.fr,i=Math.floor(performance.now()/95)%6,k=Math.round(r.row/2)%8,Z=Y-85*s;x.save();x.globalCompositeOperation='source-over';x.globalAlpha=al??1;hxDraw(x,'wing',F.behind[i][k],X,Z,s);x.restore();const v=f0(n,r,X,Y,s,al,shade);x.save();x.globalCompositeOperation='source-over';x.globalAlpha=al??1;hxDraw(x,'wing',F.front[i][k],X,Z,s);x.restore();return v};
+const s0=setPic;setPic=function(on){s0(on);if(cls!='Paladin'||on!='Dawnbringer'||!HX.wing)return;const g=setBtn.firstChild.getContext('2d'),G=g.createRadialGradient(64,64,6,64,64,64);G.addColorStop(0,'#b07a1a');G.addColorStop(1,'#0a0714');g.globalAlpha=1;g.globalCompositeOperation='source-over';g.fillStyle=G;g.fillRect(0,0,128,128);hxDraw(g,'wing',HX.wing.fr.behind[0][0],64,84,.6)}}
 /*BOOT*/hereBoot();
 
 /*B76END*/
