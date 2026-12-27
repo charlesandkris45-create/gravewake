@@ -12,4 +12,7 @@ SMOOTHER SHEETS (optional, for later)
   (row 0 faces front, 2 right, 4 away, 6 left). They are double size (use the cell_HD numbers). The layout file gives cell size, ground point and timing.
   These take much more memory than the drop-in sheet; do not load them whole on a phone.
 
-STILL OLD: the hydra skill buttons and the small status icons.
+BUTTONS AND ICONS
+  "For the game/ic_fhydra.webp", "ic_ihydra.webp", "ic_lhydra.webp" replace the same names in art-source/world/fig/.
+  They fill the skill buttons and the small status icons at the top (one picture each, now 224 x 224 so they stay sharp).
+  Do NOT rerun fig/ichyd.py: it would overwrite them.
