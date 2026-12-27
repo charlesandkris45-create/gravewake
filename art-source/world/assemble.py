@@ -235,6 +235,7 @@ s=s.replace("const BUILD='86 (APK 79)'","const BUILD='87 (APK 80)'")
 s=s.replace("const BUILD='87 (APK 80)'","const BUILD='88 (APK 81)'")
 s=s.replace("const BUILD='88 (APK 81)'","const BUILD='89 (APK 82)'")
 s=s.replace("const BUILD='89 (APK 82)'","const BUILD='90 (APK 83)'")
+s=s.replace("const BUILD='90 (APK 83)'","const BUILD='91 (APK 84)'")
 # where the new looks of the spells take over from the old
 for a,b in(("function auraFx(A,front){","function auraFx(A,front){if(window.AURA2&&AURA2(A,front,auL,auraPic))return;"),("boom(at,'soul',58,0,.3);bones(","chips(s.x,s.y-12,8,['#efe6c8','#a59a7c','#6a6048'],.8,4);bones("),("if(b?.scream>0){const q=1-b.scream/.75","if(b?.scream>0&&window.SCRSK&&SCRSK(1-b.scream/.75));else if(b?.scream>0){const q=1-b.scream/.75"),(":m.ht/F[pre+'_idle'][0][1][3],r=",":m.ht/F[pre+'_idle'][0][1][3]*({gb:1.25,sm:1.55,hd:1.3}[pre]||1),r="),("Bone is toughest, blood heals you","Mud is toughest, blood heals you"),("if(s.kind=='spear'){x.save()","if(s.kind=='spear'){if(window.BSPEAR&&BSPEAR(X,Y,a))return true;x.save()"),("else if(b.kind=='spear'){glowAt(","else if(b.kind=='spear'&&window.BSPEAR&&BSPEAR(b.x,Y,b.a));else if(b.kind=='spear'){glowAt("),("if(m.rk)return ragged(m,A2);","if(m.rk)return ragged(m,A2);if(window.BWALL&&BWALL(m,A2))return;"),("if(a.st=='spin'){x.save();x.globalCompositeOperation='lighter';x.translate(a.x,a.y-16)","if(a.st=='spin'&&window.TORN&&TORN(a.x,a.y+20,.80,1,.95));else if(a.st=='spin'){x.save();x.globalCompositeOperation='lighter';x.translate(a.x,a.y-16)"),("x.globalAlpha=(1-k/17)*.85;x.strokeStyle=k<3?'#fff':c;x.lineWidth=13*(1-k/20)","x.globalAlpha=(1-k/17)*.5;x.strokeStyle=k<3?'#fff2dc':c;x.lineWidth=7*(1-k/20)")):
     if b not in s:
@@ -331,6 +332,10 @@ for a,b in(("const q=CAMPAT[n],C=campHero(n,t);if(!C)return;const on=pick==n","c
  ("g.lineTo(X3,Y3+2);g.closePath();g.stroke();g.fill()}\ng.font='700 '","g.lineTo(X3,Y3+2);g.closePath();g.stroke();g.fill()}}\ng.font='700 '")):
     if b not in s:
         assert s.count(a)==1,(s.count(a),a[:50]);s=s.replace(a,b)
+# the bag shows the new hero pictures as well
+a="requestAnimationFrame(f);const H=campHero(cls,performance.now());if(!H)return;const g=c.getContext('2d');";b="requestAnimationFrame(f);if(bagHero(c))return;const H=campHero(cls,performance.now());if(!H)return;const g=c.getContext('2d');"
+if b not in s:
+    assert s.count(a)==1;s=s.replace(a,b)
 # one camera for all: pulled back 15% in the test room, and taps and aim follow it
 for a in('innerHeight','h'):s=s.replace(f'Math.max(.65,Math.min(1,{a}/520))',f'camK({a})')
 if 'function camK(' not in s:

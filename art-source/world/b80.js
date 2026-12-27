@@ -26,3 +26,6 @@ const s0=setPic;setPic=function(on){s0(on);if(cls!='Paladin'||on!='Dawnbringer'|
 
 /* what counts as in view follows the camera when he walks in or out of the test room */
 {let k0=0;const h0=hud;hud=function(){h0();const k=camK(innerHeight);if(k!=k0){k0=k;vsize()}}}
+
+/* the hero in the middle of the bag is his picture from the select screen, breathing a little, with the light of his weapon */
+function bagHero(c){const N=CAMPNEW[cls],i=N?.i;if(!i?.width)return false;const W=Math.round(760*PW/PH),H=760;if(c.width!=W||c.height!=H){c.width=W;c.height=H}const g=c.getContext('2d'),t=performance.now(),z=Math.min(H*.80/i.height,W*.86/i.width)*(1+.004*Math.sin(t/900)),w=i.width*z,h=i.height*z,x0=W/2-w/2,y0=H*.86-h;g.clearRect(0,0,W,H);g.imageSmoothingQuality='high';g.drawImage(i,x0,y0,w,h);if(N.gl){const X=x0+w*N.gl[0],Y=y0+h*N.gl[1],r=h*.17,G=g.createRadialGradient(X,Y,0,X,Y,r);G.addColorStop(0,N.c);G.addColorStop(1,N.c+'00');g.save();g.globalCompositeOperation='lighter';g.globalAlpha=(cls=='Paladin'?.12:.26)+.10*Math.sin(t/280);g.fillStyle=G;g.fillRect(X-r,Y-r,r*2,r*2);g.restore()}return true}
