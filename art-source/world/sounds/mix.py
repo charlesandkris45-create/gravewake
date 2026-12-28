@@ -50,8 +50,9 @@ S={
 'fist':([q('thunder_01',.0,.35,ss=.0,d=.5,fi=.3),q('cannon_02',.45,1,r=.6),q('thunder_01',.44,.9,ss=.45,d=1.4,fo=.7),q('clang - Marker #10.wav',.45,.6,r=.8),q('LightningStrike',.44,.7)],1.95,.35),
 'aura':([q('gong_01',0,.6,r=.62),q('HolyAa',.02,.45,r=.56,lp=1700,d=1.3,fi=.15,fo=.7),q('spell_fire_04.ogg',0,.12)],1.5,.5),
 # ---- the Sorcerer: fire, ice and storm
-'fball':([q(FS(9),0,.9),q('spell_fire_02.ogg',0,.6),q(FS(6),0,.5,r=.8)],.75,.08),
-'fbhit':([q('bang_03',0,.9),q(FS(16),0,.7,d=.8),q('spell_fire_07.ogg',0,.6)],.95,.12),
+# thrown: a sharp whoosh, then a low roar going away, like a torch swung past the ear. Landing: a heavy thump, then crackling
+'fball':([q('qubodup-megaswosh1',0,.75,r=1.1),q(FS(9),0,.7),q('Flame.ogg',.06,.75,r=.8,lp=1500,d=.75,fi=.08,fo=.5),q('spell_fire_04.ogg',.1,.3,r=.8,fo=.4)],.9,.06),
+'fbhit':([q('cannon_02',0,1,r=.62),q('bfh1_hit_02',0,.7,r=.75),q('bang_03',0,.5,r=.7),q('Flame.ogg',.08,.45,d=1,fi=.05,fo=.7),q('fire2' if 0 else 'spell_fire_03.ogg',.05,.4,r=.85)],1.25,.12),
 'fwall':([q(FS(3),0,.9),q('spell_fire_03.ogg',.05,.6,r=.8),q('Flame.ogg',.15,.6,d=1.2,fi=.2,fo=.6)],1.5,.08),
 'fhydra':([q('Beast Growl 1',.05,.75,r=.8),q('roar_05',.0,.7,r=.75),q(FS(8),0,.6),q('spell_fire_04.ogg',.2,.4)],1.35,.25),
 'fnova':([q(FS(19),0,.9,d=1.4),q('bang_03',0,.8,r=.7),q('spell_fire_05.ogg',0,.55,ss=.25),q('spell_fire_03.ogg',.2,.4)],1.5,.18),

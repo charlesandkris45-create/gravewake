@@ -45,12 +45,10 @@ The first part of each path is the name of its page there: opengameart.org/conte
 80-cc0-rpg-sfx/80-CC0-RPG-SFX_0/chain_03.ogg
 80-cc0-rpg-sfx/80-CC0-RPG-SFX_0/metal_02.ogg
 80-cc0-rpg-sfx/80-CC0-RPG-SFX_0/spell_01.ogg
-80-cc0-rpg-sfx/80-CC0-RPG-SFX_0/spell_fire_02.ogg
 80-cc0-rpg-sfx/80-CC0-RPG-SFX_0/spell_fire_03.ogg
 80-cc0-rpg-sfx/80-CC0-RPG-SFX_0/spell_fire_04.ogg
 80-cc0-rpg-sfx/80-CC0-RPG-SFX_0/spell_fire_05.ogg
 80-cc0-rpg-sfx/80-CC0-RPG-SFX_0/spell_fire_06.ogg
-80-cc0-rpg-sfx/80-CC0-RPG-SFX_0/spell_fire_07.ogg
 bones-2/bones-2.ogg
 cc0-deep-monster-roar/monster_roar.wav
 compressed-gas-leak-sfx/compressed_gas_leak/Compressed Gas Leak/Compressed Gas Leak.ogg
@@ -75,7 +73,6 @@ fire-staff-sound-effects/legit_audio_fire_staff_-_free_0/LEGIT Audio_FIRE STAFF 
 fire-staff-sound-effects/legit_audio_fire_staff_-_free_0/LEGIT Audio_FIRE STAFF - FREE/Wavs/LEGIT_FIR_Fire_Staff 16-Audio.wav
 fire-staff-sound-effects/legit_audio_fire_staff_-_free_0/LEGIT Audio_FIRE STAFF - FREE/Wavs/LEGIT_FIR_Fire_Staff 19-Audio.wav
 fire-staff-sound-effects/legit_audio_fire_staff_-_free_0/LEGIT Audio_FIRE STAFF - FREE/Wavs/LEGIT_FIR_Fire_Staff 3-Audio.wav
-fire-staff-sound-effects/legit_audio_fire_staff_-_free_0/LEGIT Audio_FIRE STAFF - FREE/Wavs/LEGIT_FIR_Fire_Staff 6-Audio.wav
 fire-staff-sound-effects/legit_audio_fire_staff_-_free_0/LEGIT Audio_FIRE STAFF - FREE/Wavs/LEGIT_FIR_Fire_Staff 8-Audio.wav
 fire-staff-sound-effects/legit_audio_fire_staff_-_free_0/LEGIT Audio_FIRE STAFF - FREE/Wavs/LEGIT_FIR_Fire_Staff 9-Audio.wav
 fleshy-bone-breaksnap-sfx/wet_breaks/Wet Break 1.wav

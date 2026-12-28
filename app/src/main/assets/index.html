@@ -202,7 +202,7 @@ const maxHp=()=>Math.round((C.hp+p.lv*10+(eq(1)?.v||0)*4+(eq(2)?.v||0)*3+(eq(6)?
 const power=()=>(10+p.lv*2+(eq(0)?.v||0)*1.5+(eq(5)?.v||0)*.5)*dmgMul(p.eq);
 const leg=i=>p.eq.some(e=>e&&e.leg===i&&e.cl==cls);
 function screen(h){run=0;joy=null;keys={};const m=$('menu');m.className='screen';m.style.display='block';m.innerHTML=h;m.scrollTop=0;return(t,f,off)=>{const b=document.createElement('button');b.innerHTML=t;b.onclick=f;if(off){b.disabled=true;b.style.opacity=.45}m.append(b)}}
-const BUILD='96 (APK 88)';
+const BUILD='97 (APK 89)';
 let pick=null;
 const SPOT={Sorcerer:{box:[160,330,270,355],x:322,y:592,tip:305},Barbarian:{box:[430,195,260,340],x:570,y:460,tip:178},Necromancer:{box:[870,135,265,400],x:1002,y:460,tip:122},Paladin:{box:[1150,320,190,365],x:1243,y:592,tip:302}};
 function menu(){screen('');const m=$('menu');m.className='screen camp';let last;try{last=localStorage.getItem('gw_last')}catch(e){}
@@ -579,7 +579,7 @@ if(i&&i.width){const w=s.boom?64:s.basic?28:40,h=w*i.height/i.width;x.save();x.t
 else if(!s.earth)dot(s,s.big||5,C.c)}
 for(const z of zones)if(z.noheal)img('pillar',z.x,z.y-30,90);
 if(p.spin>0&&!deep){if(!(window.TORN&&TORN(p.x,p.y+22,.92,0))){x.globalAlpha=.5;img('twist',p.x,p.y-6,170,Math.floor(performance.now()/90)%2);x.globalAlpha=1}}if(!deep||STORM)hero(68);if(deep)motes();
-x.textAlign='center';x.font='bold 13px system-ui';for(const f of fx){x.strokeStyle=x.fillStyle=f.c;if(f.vx!=null)x.fillRect(f.x-2,f.y-2,4,4);else if(f.rune){x.lineWidth=2;for(const r of[30,42]){x.beginPath();x.ellipse(f.x,f.y,r,r*.4,0,0,7);x.stroke()}}else if(f.img){x.globalAlpha=Math.min(1,f.t*4);img(f.img,f.x,f.y,f.w*(1.15-f.t*.4));x.globalAlpha=1}else if(f.txt!=null&&!numOn(f));else if(f.txt){x.font=f.big?"bold 28px system-ui":"bold 19px system-ui";x.textAlign='center';x.lineWidth=4;x.strokeStyle='#120a08';x.lineJoin='round';const Y=f.y-(.5-f.t)*44;x.strokeText(f.txt,f.x,Y);x.fillText(f.txt,f.x,Y)}else{x.beginPath();f.x2!=null?(x.moveTo(f.x,f.y),x.lineTo(f.x2,f.y2)):x.arc(f.x,f.y,f.r,0,7);x.stroke()}}
+x.textAlign='center';x.font='bold 13px system-ui';for(const f of fx){x.strokeStyle=x.fillStyle=f.c;if(f.vx!=null)mote(f);else if(f.rune){x.lineWidth=2;for(const r of[30,42]){x.beginPath();x.ellipse(f.x,f.y,r,r*.4,0,0,7);x.stroke()}}else if(f.img){x.globalAlpha=Math.min(1,f.t*4);img(f.img,f.x,f.y,f.w*(1.15-f.t*.4));x.globalAlpha=1}else if(f.txt!=null&&!numOn(f));else if(f.txt){x.font=f.big?"bold 28px system-ui":"bold 19px system-ui";x.textAlign='center';x.lineWidth=4;x.strokeStyle='#120a08';x.lineJoin='round';const Y=f.y-(.5-f.t)*44;x.strokeText(f.txt,f.x,Y);x.fillText(f.txt,f.x,Y)}else{x.beginPath();f.x2!=null?(x.moveTo(f.x,f.y),x.lineTo(f.x2,f.y2)):x.arc(f.x,f.y,f.r,0,7);x.stroke()}}
 if(!FL&&RM.grid)drawFog();if(!FL)tilt();
 x.setTransform(d,0,0,d,0,0);bossUi(w,h);note(w,h);
 if(FL)minimap();else if(RM.grid)dmap();$('hp').style.width=Math.max(0,Math.min(100,p.hp/maxHp()*100))+'%';$('mp').style.width=p.r+'%';
@@ -6201,8 +6201,8 @@ function pring2(a,q,near){const e=1-Math.pow(1-q,1.7),r=a.r*e,n=Math.max(12,Math
 {UNDER.pring=(a,q)=>{if(!a.mist){a.mist=1;AN.push({k:'pmist',t:0,d:2.1,seed:R()*99,x:a.x,y:a.y,r:a.r})}pring2(a,q,false)};OVER.pring=(a,q)=>pring2(a,q,true);
 UNDER.pmist=(a,q)=>{const n=a.r>150?22:12,al=Math.min(1,q*3.2)*Math.min(1,(1-q)*1.7);for(let i=0;i<n;i++){const s=i*2.4+a.seed,k=Math.sqrt((i+.5)/n),r=a.r*.95*k;if(k>q*6+.1)continue;const X=a.x+Math.cos(s)*r+Math.sin(q*3+s*2)*16,Y=a.y+Math.sin(s)*r*.68-q*16;fog(i%3?'rot':'rot2',i,X,Y,88+30*Math.sin(s*3),al*(i%3?.34:.24),s+q*.9,.6)}}}
 
-/* Fire Nova: it goes off with a flash, tongues of fire leap up where he stands, a second ring chases the first, sparks fly and patches of ground go on burning */
-{const c0=SKDO.fnova;SKDO.fnova=function(q){const o={x:p.x,y:p.y+8},r=170+4*q.r,v=c0.call(SKDO,q);if(v===false||!SFL)return v;anim('fnlit',{...o,r,d:.34});anim('fwave',{...o,r:r*.78,wait:.15,d:.55});anim('fnbst',{...o,r,d:.75});anim('fnspk',{...o,r,d:1.15});anim('fnpat',{...o,r,wait:.18,d:2.1});anim('fnsmk',{...o,r,wait:.30,d:1.5});vShake(.42);return v};
+/* Fire Nova: nothing burns on the Sorcerer himself. A second ring chases the first, sparks fly and patches of ground go on burning */
+{const c0=SKDO.fnova;SKDO.fnova=function(q){const o={x:p.x,y:p.y+8},r=170+4*q.r,v=c0.call(SKDO,q);if(v===false||!SFL)return v;anim('fwave',{...o,r:r*.78,wait:.15,d:.55});anim('fnspk',{...o,r,d:1.15});anim('fnpat',{...o,r,wait:.18,d:2.1});anim('fnsmk',{...o,r,wait:.30,d:1.5});vShake(.42);return v};
 UNDER.fnlit=(a,q)=>{const e=1-Math.pow(1-q,2.4),al=1-q;x.save();x.translate(a.x,a.y);x.scale(1,.68);x.globalCompositeOperation='lighter';const r=a.r*(.35+.95*e),G=x.createRadialGradient(0,0,0,0,0,r);G.addColorStop(0,'#fff2c8');G.addColorStop(.28,'#ffb040');G.addColorStop(.62,'#ff5a1080');G.addColorStop(1,'#ff3a0000');x.globalAlpha=al*.85;x.fillStyle=G;x.beginPath();x.arc(0,0,r,0,7);x.fill();x.restore()};
 OVER.fnbst=(a,q)=>{const L=[];for(let i=0;i<13;i++){const b=i*2.4+a.seed,k=i?18+26*Math.sqrt(i/13)*(.6+q):0,w=i*.012,u=(q-w)/.86;if(u<=0||u>=1)continue;L.push([a.x+Math.cos(b)*k*1.5,a.y+Math.sin(b)*k,(i?92:128)*(.75+.35*Math.sin(i*2.1))*Math.sin(Math.min(1,u*1.5)*1.9),i,Math.min(1,(1-u)*2.4)])}L.sort((A,B)=>A[1]-B[1]);for(const[X,Y,h,i,al]of L)if(h>6)flamePic(X,Y+4,h,a.seed+i*2.3,al)};
 OVER.fnsmk=(a,q)=>{const al=Math.min(1,q*5)*(1-q);for(let i=0;i<20;i++){const b=i*2.4+a.seed,k=a.r*(.35+.65*((i*.618)%1));fog('smoke',i,a.x+Math.cos(b)*k*(1+q*.12),a.y+Math.sin(b)*k*.68-12-q*(34+i%5*9),50+58*q+i%4*8,al*.42,b+q,.85)}};
@@ -6261,9 +6261,13 @@ window.sndIn=()=>{SNT=1};{const go=()=>{const s=document.createElement('script')
 const SKOF={Paladin:'slam zeal charge cleave judge hammer bolt holy ward fist aura zap',Sorcerer:'fball fbhit fwall fhydra fnova meteor metehit ibolt icehit icetick farmor ihydra orb blizz cbolt tele lhydra zap chain tstorm strike',Necromancer:'bspear pnova bwall orain orhit cexp rskel smage golem gstomp hound revive amp weak gaze decrep pact soulhit',Barbarian:'bcleave leap dswing whirl split howl ishout roar bcall whorn zerk'},SNALL='hit1 hit2 hit3 swing1 swing2 hurt die1 die2 boom cast portal';
 function sndLoad(n){if(SNB[n]!==undefined||!AC||!window.SNDB?.[n])return;SNB[n]=0;const s=atob(SNDB[n]),b=new Uint8Array(s.length);for(let i=0;i<b.length;i++)b[i]=s.charCodeAt(i);AC.decodeAudioData(b.buffer,q=>{SNB[n]=q},()=>{SNB[n]=null})}
 setInterval(()=>{if(!AC||!SNT||!cls)return;const L=(SNALL+' '+SKOF[cls]).split(' ').filter(n=>SNB[n]===undefined&&SNDB[n]);L.slice(0,3).forEach(sndLoad)},120);
+/* how loud they are to begin with: well under the music and the voices. Many at once are held down together, so a crowd is not a wall of noise */
+const SNV=.15;let SNCMP=null;function sndOut(){if(!SNCMP){SNCMP=AC.createDynamicsCompressor();SNCMP.threshold.value=-30;SNCMP.knee.value=8;SNCMP.ratio.value=6;SNCMP.attack.value=.004;SNCMP.release.value=.18;const g=AC.createGain();g.gain.value=.8;SNCMP.connect(g);g.connect(outBus('sfx'))}return SNCMP}
+/* whoever had to turn the sounds down because of build 96 starts from the middle again, once */
+try{if(!localStorage.getItem('gw_snd97')){localStorage.setItem('gw_snd97','1');if(OPT.sfx<OPTDEF.sfx){OPT.sfx=OPTDEF.sfx;optSave()}}}catch(e){}
 /* v: how loud, gap: how soon it may be heard again, o: where on the ground it happens */
-function snd(n,{v=1,gap=60,o,r=.05,at=0}={}){if(!AC||muted)return false;const b=SNB[n];if(!b){if(b===undefined)sndLoad(n);return false}const t=performance.now();if(t+at*1000-(SNL[n]||-9e9)<gap)return true;SNL[n]=t+at*1000;let k=v*.62,w=0;if(o&&p){const dx=o.x-p.x,d=Math.hypot(dx,o.y-p.y);k*=Math.max(.12,1-d/900);w=Math.max(-.7,Math.min(.7,dx/520))}
-const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;s.playbackRate.value=1+(Math.random()*2-1)*r;g.gain.value=k;s.connect(g);let e=g;if(w&&AC.createStereoPanner){const q=AC.createStereoPanner();q.pan.value=w;g.connect(q);e=q}e.connect(outBus('sfx'));s.start(AC.currentTime+at);return true}
+function snd(n,{v=1,gap=60,o,r=.05,at=0}={}){if(!AC||muted)return false;const b=SNB[n];if(!b){if(b===undefined)sndLoad(n);return false}const t=performance.now();if(t+at*1000-(SNL[n]||-9e9)<gap)return true;SNL[n]=t+at*1000;let k=v*SNV,w=0;if(o&&p){const dx=o.x-p.x,d=Math.hypot(dx,o.y-p.y);k*=Math.max(.12,1-d/900);w=Math.max(-.7,Math.min(.7,dx/520))}
+const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;s.playbackRate.value=1+(Math.random()*2-1)*r;g.gain.value=k;s.connect(g);let e=g;if(w&&AC.createStereoPanner){const q=AC.createStereoPanner();q.pan.value=w;g.connect(q);e=q}e.connect(sndOut());s.start(AC.currentTime+at);return true}
 /* the plain sounds everything shares. The old ones are only heard until the new ones are there */
 {const W=(n,f)=>{const o=SFX[n];SFX[n]=()=>{f()||o?.()}};let h=0;W('hit',()=>snd('hit'+(1+(h=(h+1+(Math.random()*2|0))%3)),{v:.55,gap:45,r:.10}));W('swing',()=>snd('swing'+(1+(Math.random()*2|0)),{v:.8,r:.10}));W('hurt',()=>snd('hurt',{v:.8,r:.08}));W('die',()=>snd('die'+(1+(Math.random()*2|0)),{v:.7,r:.12}));W('boom',()=>snd('boom',{v:.8,gap:90,r:.08}));W('cast',()=>snd('cast',{v:.7}));W('portal',()=>snd('portal',{v:.8}));W('zap',()=>snd('zap',{v:.45,gap:110,r:.12}));
 const s0=sfx;sfx=function(n){if(performance.now()<SNQ&&(n=='cast'||n=='magic'||n=='boom'||n=='level'||n=='swing'||n=='portal'))return;s0(n)}}
@@ -6283,6 +6287,15 @@ shock:a=>a.dust&&a.d<.33&&mins.some(m=>m.al=='golem')&&a.r==78?snd('gstomp',{v:.
 
 /* what is made once is made on the title screen or in town, not in the middle of a fight */
 {const J=[()=>markPic('char'),()=>markPic('holy'),()=>markPic('rot'),()=>rimePic(),()=>fogPic('rot'),()=>fogPic('rot2'),()=>fogPic('ice'),()=>cls=='Sorcerer'?orbPics():0];const w=setInterval(()=>{if(!SKR()||!(titleOn||inTown))return;const f=J.shift();if(!f)return clearInterval(w);try{f()}catch(e){}},700)}
+
+/* ---- sparks and chips were plain squares. A spark is a short streak that thins out behind it; a chip is a splinter with a lit side and a dark side ---- */
+function mote(f){const v=Math.hypot(f.vx,f.vy)||1,l=Math.min(9,2+v*.045),al=Math.min(1,f.t*5);x.save();x.globalAlpha=al;x.lineCap='round';x.lineWidth=2.1;x.beginPath();x.moveTo(f.x,f.y);x.lineTo(f.x-f.vx/v*l,f.y-f.vy/v*l);x.stroke();x.globalAlpha=al*.8;x.lineWidth=.9;x.strokeStyle='#fff';x.beginPath();x.moveTo(f.x,f.y);x.lineTo(f.x-f.vx/v*l*.4,f.y-f.vy/v*l*.4);x.stroke();x.restore()}
+const ICYC={},icy=c=>ICYC[c]??(ICYC[c]=(m=>m&&parseInt(m[3],16)>170&&parseInt(m[3],16)>parseInt(m[1],16)+15?1:0)(/^#(..)(..)(..)/.exec(c||'')));
+{const o=OVER.chip;if(o)OVER.chip=(a,q)=>{if(!icy(a.c))return o(a,q);const t=a.t,z=Math.max(0,a.vz*t-420*t*t);x.save();x.translate(a.x+a.vx*t,a.y+a.vy*t-z);x.rotate(a.r+t*(a.r>3.5?11:-11)*(z>0?1:0));x.globalAlpha=Math.min(1,(1-q)*2.4);icicle(a.s*1.35);x.restore()}}
+/* hail that lands: it bursts into splinters low over the ground, a breath of frost goes up, and rime stays where it fell */
+{const o=OVER.ifall;OVER.ifall=(a,q)=>{if(!SKR()||q<.78)return o(a,q);const v=(q-.78)/.22;if(!a.hb2){a.hb2=1;a.hb=1;AN.push({k:'hailb',t:0,d:.5,seed:a.seed||R()*9,x:a.x,y:a.y});AN.push({k:'rimeb',t:0,d:1.5,seed:R()*9,x:a.x,y:a.y+3})}}}
+OVER.hailb=(a,q)=>{const t=q*a.d;for(let i=0;i<3;i++){const b=a.seed*7+i*2.1,k=16*Math.sqrt(q);fog('ice',i,a.x+Math.cos(b)*k,a.y-5-10*q+Math.sin(b)*k*.5,24+38*q,(1-q)*.55,b)}for(let i=0;i<9;i++){const b=a.seed*5+i*2.4,v=48+60*((i*.618)%1),vz=70+110*((i*.37+a.seed)%1),z=Math.max(0,vz*t-330*t*t),X=a.x+Math.cos(b)*v*t,Y=a.y+Math.sin(b)*v*t*.6-z;x.save();x.translate(X,Y);x.rotate(b+(z>0?t*9*(i%2?1:-1):0));x.globalAlpha=Math.min(1,(1-q)*2.6);icicle(3.4+5*((i*.45)%1));x.restore()}};
+UNDER.rimeb=(a,q)=>{const r=17;x.globalAlpha=.5*Math.min(1,q*8)*(1-q);x.drawImage(rimePic(),a.x-r,a.y-r*.6,r*2,r*1.2);x.globalAlpha=1};
 /*BOOT*/hereBoot();
 
 /*B76END*/
