@@ -2915,6 +2915,42 @@
 128
 ]
 },
+"other/stpic_axe_steel.png": {
+"file": "index.html",
+"head": "data:image/webp;base64,UklGRj4TAABXRUJQVlA4WAoAAAAQAAAAfwAAfwAAQUxQSGYHAAAB8IZt2yFJ2rbtx3FGVlXbHNu21Rjbtm3btm3btm3bM+2ursqI8zz2HxmVGdUZ54V/ETEB+L+wAKLOiUh81CVOE3UtyG8dOHS2BZdfGpBIOHTdd8lVRh1w4MHXPPPaz56dOzmNQtKCYcuN3vz4o889/fB7f0nZZXUib0hUIqDAdq/+OL6D+RbSjmqa+kD+tSgSxHCLhyeTZFZNOztSH4z5Xx+zIRQR7L30X",
+"sha": "c5d72e640c88bffe",
+"size": [
+128,
+128
+]
+},
+"other/stpic_axe_blue.png": {
+"file": "index.html",
+"head": "data:image/webp;base64,UklGRqgUAABXRUJQVlA4WAoAAAAQAAAAfwAAfwAAQUxQSGYHAAAB8IZt2yFJ2rbtx3FGVlXbHNu21Rjbtm3btm3btm3bM+2ursqI8zz2HxmVGdUZ54V/ETEB+L+wAKLOiUh81CVOE3UtyG8dOHS2BZdfGpBIOHTdd8lVRh1w4MHXPPPaz56dOzmNQtKCYcuN3vz4o889/fB7f0nZZXUib0hUIqDAdq/+OL6D+RbSjmqa+kD+tSgSxHCLhyeTZFZNOztSH4z5Xx+zIRQR7L30X",
+"sha": "fb2e0d8917dc92c8",
+"size": [
+128,
+128
+]
+},
+"other/stpic_axe_gold.png": {
+"file": "index.html",
+"head": "data:image/webp;base64,UklGRvwUAABXRUJQVlA4WAoAAAAQAAAAfwAAfwAAQUxQSGYHAAAB8IZt2yFJ2rbtx3FGVlXbHNu21Rjbtm3btm3btm3bM+2ursqI8zz2HxmVGdUZ54V/ETEB+L+wAKLOiUh81CVOE3UtyG8dOHS2BZdfGpBIOHTdd8lVRh1w4MHXPPPaz56dOzmNQtKCYcuN3vz4o889/fB7f0nZZXUib0hUIqDAdq/+OL6D+RbSjmqa+kD+tSgSxHCLhyeTZFZNOztSH4z5Xx+zIRQR7L30X",
+"sha": "7db9c1730a66443a",
+"size": [
+128,
+128
+]
+},
+"other/stpic_axe_ember.png": {
+"file": "index.html",
+"head": "data:image/webp;base64,UklGRhQUAABXRUJQVlA4WAoAAAAQAAAAfwAAfwAAQUxQSGYHAAAB8IZt2yFJ2rbtx3FGVlXbHNu21Rjbtm3btm3btm3bM+2ursqI8zz2HxmVGdUZ54V/ETEB+L+wAKLOiUh81CVOE3UtyG8dOHS2BZdfGpBIOHTdd8lVRh1w4MHXPPPaz56dOzmNQtKCYcuN3vz4o889/fB7f0nZZXUib0hUIqDAdq/+OL6D+RbSjmqa+kD+tSgSxHCLhyeTZFZNOztSH4z5Xx+zIRQR7L30X",
+"sha": "4a2508ae7024f6b6",
+"size": [
+128,
+128
+]
+},
 "scenery/act2_north.png": {
 "file": "act2.js",
 "head": "data:image/webp;base64,UklGRrBrBgBXRUJQVlA4WAoAAAAQAAAA/wMADAUAQUxQSMVEAAABL6AoABk4qoG3GpKwIyICofwcCG0jCZI6lyr+oLt3/iFExASY3+/3IxAB5dhujiiwPPyG/+oWbCvbG13K9ZgQ8gIqLwmQl0euJNdjSHJwHqcKAZVtz7SoJKDKDiSey821Adp2QfgMr7oM4M0O5ENaIBm5QwQQsgDPGWYA5z1th4jfbF9BiEqiwEwXfxZdM9MwM1PatCPhH4W2na3sAEG+MwP9doN/7KO0E",
