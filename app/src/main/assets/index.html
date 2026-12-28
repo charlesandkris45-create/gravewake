@@ -202,7 +202,7 @@ const maxHp=()=>Math.round((C.hp+p.lv*10+(eq(1)?.v||0)*4+(eq(2)?.v||0)*3+(eq(6)?
 const power=()=>(10+p.lv*2+(eq(0)?.v||0)*1.5+(eq(5)?.v||0)*.5)*dmgMul(p.eq);
 const leg=i=>p.eq.some(e=>e&&e.leg===i&&e.cl==cls);
 function screen(h){run=0;joy=null;keys={};const m=$('menu');m.className='screen';m.style.display='block';m.innerHTML=h;m.scrollTop=0;return(t,f,off)=>{const b=document.createElement('button');b.innerHTML=t;b.onclick=f;if(off){b.disabled=true;b.style.opacity=.45}m.append(b)}}
-const BUILD='106 (APK 98)';
+const BUILD='107 (APK 99)';
 let pick=null;
 const SPOT={Sorcerer:{box:[160,330,270,355],x:322,y:592,tip:305},Barbarian:{box:[430,195,260,340],x:570,y:460,tip:178},Necromancer:{box:[870,135,265,400],x:1002,y:460,tip:122},Paladin:{box:[1150,320,190,365],x:1243,y:592,tip:302}};
 function menu(){screen('');const m=$('menu');m.className='screen camp';let last;try{last=localStorage.getItem('gw_last')}catch(e){}
@@ -6605,8 +6605,8 @@ let SOFT=null;function softShade(X,Y,w,al){if(!SOFT){SOFT=document.createElement
 const WHSP={i:0,on:null,out:0,t:0,bad:0};function stones(){const q=RM?.rooms?.find?.(q=>q.k=='ring');if(!q||!RM.props)return null;if(RM.stn)return RM.stn;const L=RM.props.filter(o=>/^gw_st\d/.test(o.k)&&Math.hypot(o.x-(q.i+.5)*TS,o.y-(q.j+.5)*TS)<420);if(L.length<5)return null;const r=seeded((wd().seed%99991)*7+31),I=L.map((_,i)=>i);for(let i=I.length-1;i>0;i--){const j=r()*(i+1)|0;[I[i],I[j]]=[I[j],I[i]]}WHSP.i=0;WHSP.on=null;return RM.stn={L,O:I.slice(0,5),x:(q.i+.5)*TS,y:(q.j+.5)*TS}}
 {const u0=update;update=function(dt){u0(dt);if(!run||inTown||!p||!WORLD||!RM?.wood?.open||p.dying>0)return;const S=stones();if(!S)return;const W=wd();
 if(W.stn==1){const e=en.find(e=>e.wst);if(e&&e.hp>0){S.up=1;return}if(S.up){W.stn=2;S.up=0;RM.finds.push({x:S.x,y:S.y+10,seed:R()*9,kind:'chest'});sfx('legend');say('The stones are quiet. They have left you something');save()}else if(!e){W.stn=0;WHSP.i=0}return}
-if(W.stn==2)return;if(Math.hypot(p.x-S.x,p.y-S.y)>440){WHSP.i=0;WHSP.t=0;S.told=S.told&&1;return}WHSP.t+=dt;WHSP.bad-=dt;if(!S.told){S.told=1;say('The stones light one after another')}
-if(WHSP.on&&Math.hypot(WHSP.on.x-p.x,WHSP.on.y+8-p.y)>84)WHSP.on=null;if(WHSP.on||WHSP.bad>0)return;const h=S.L.findIndex(o=>Math.hypot(o.x-p.x,(o.y+8-p.y)*1.15)<56);if(h<0)return;WHSP.on=S.L[h];if(S.O.slice(0,WHSP.i).includes(h))return;
+if(W.stn==2)return;if(Math.hypot(p.x-S.x,p.y-S.y)>440){WHSP.i=0;WHSP.t=0;S.told=S.told&&1;return}WHSP.t+=dt;WHSP.bad-=dt;if(!S.told){S.told=1;say('The stones light one after another. Stop at each of them in that order')}
+if(WHSP.on&&Math.hypot(WHSP.on.x-p.x,WHSP.on.y+8-p.y)>84)WHSP.on=null;WHSP.still=p.moving||p.roll>0||WAY?0:(WHSP.still||0)+dt;if(WHSP.on||WHSP.bad>0||WHSP.still<.12)return;let h=-1,hd=60;S.L.forEach((o,i)=>{const d=Math.hypot(o.x-p.x,(o.y+8-p.y)*1.15);if(d<hd){hd=d;h=i}});if(h<0)return;WHSP.on=S.L[h];if(S.O.slice(0,WHSP.i).includes(h))return;
 const o=S.L[h];if(S.O[WHSP.i]==h){WHSP.i++;sfx('magic');snd('icehit',{v:.5,o});anim('flash2',{x:o.x,y:o.y-70,r:90,c:'#6affb0',d:.4});if(WHSP.i==5){W.stn=1;WHSP.i=0;S.up=1;const e=foe('warden',1,S.x,S.y);e.lair=1;e.wst=1;e.next=1.4;e.hp=e.max=Math.round(e.max*1.15);fix(e,e.s);en.push(e);sfx('boom');vShake(.6);anim('shock',{x:S.x,y:S.y+14,r:260,c:'#6affb0',dust:1,d:.7});boom({x:S.x,y:S.y-20},'soul',220);say('Something wakes beneath the stones');save()}}
 else{WHSP.i=0;WHSP.t=0;WHSP.bad=1.2;sfx('hurt');vShake(.2);for(const q of S.L)anim('flash2',{x:q.x,y:q.y-60,r:56,c:'#ff5a4a',d:.35});say('Wrong stone. Watch the order, then start again')}}}
 {const l0=loot;loot=function(){l0();if(inTown||!RM?.stn||!RM.wood?.open)return;const S=RM.stn,st=wd().stn||0;if(Math.hypot(p.x-S.x,p.y-S.y)>900)return;const lit=(o,a)=>{glowAt(o.x,o.y-62,96,'#6affb0',a);glowAt(o.x,o.y-62,34,'#d8fff0',a*.9);glowAt(o.x,o.y+4,70,'#3aff9a',a*.5)};
