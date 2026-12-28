@@ -247,6 +247,7 @@ s=s.replace("const BUILD='98 (APK 90)'","const BUILD='99 (APK 91)'")
 s=s.replace("const BUILD='99 (APK 91)'","const BUILD='100 (APK 92)'")
 s=s.replace("const BUILD='100 (APK 92)'","const BUILD='101 (APK 93)'")
 s=s.replace("const BUILD='101 (APK 93)'","const BUILD='102 (APK 94)'")
+s=s.replace("const BUILD='102 (APK 94)'","const BUILD='103 (APK 95)'")
 s=s.replace("pre=='sk'?m.ht/84:m.ht/F[pre+'_idle'][0][1][3]*({sw:1.55,gb:1.25,","al=='skel'?m.ht/84:m.ht/F[pre+'_idle'][0][1][3]*({gb:1.25,")# put back below
 # where the new looks of the spells take over from the old
 for a,b in(("function auraFx(A,front){","function auraFx(A,front){if(window.AURA2&&AURA2(A,front,auL,auraPic))return;"),("boom(at,'soul',58,0,.3);bones(","chips(s.x,s.y-12,8,['#efe6c8','#a59a7c','#6a6048'],.8,4);bones("),("if(b?.scream>0){const q=1-b.scream/.75","if(b?.scream>0&&window.SCRSK&&SCRSK(1-b.scream/.75));else if(b?.scream>0){const q=1-b.scream/.75"),(":m.ht/F[pre+'_idle'][0][1][3],r=",":m.ht/F[pre+'_idle'][0][1][3]*({gb:1.25,sm:1.55,hd:1.3}[pre]||1),r="),("Bone is toughest, blood heals you","Mud is toughest, blood heals you"),("if(s.kind=='spear'){x.save()","if(s.kind=='spear'){if(window.BSPEAR&&BSPEAR(X,Y,a))return true;x.save()"),("else if(b.kind=='spear'){glowAt(","else if(b.kind=='spear'&&window.BSPEAR&&BSPEAR(b.x,Y,b.a));else if(b.kind=='spear'){glowAt("),("if(m.rk)return ragged(m,A2);","if(m.rk)return ragged(m,A2);if(window.BWALL&&BWALL(m,A2))return;"),("if(a.st=='spin'){x.save();x.globalCompositeOperation='lighter';x.translate(a.x,a.y-16)","if(a.st=='spin'&&window.TORN&&TORN(a.x,a.y+20,.80,1,.95));else if(a.st=='spin'){x.save();x.globalCompositeOperation='lighter';x.translate(a.x,a.y-16)"),("x.globalAlpha=(1-k/17)*.85;x.strokeStyle=k<3?'#fff':c;x.lineWidth=13*(1-k/20)","x.globalAlpha=(1-k/17)*.5;x.strokeStyle=k<3?'#fff2dc':c;x.lineWidth=7*(1-k/20)")):
@@ -390,6 +391,16 @@ for a in('innerHeight','h'):s=s.replace(f'Math.max(.65,Math.min(1,{a}/520))',f'c
 if 'function camK(' not in s:
     a='const say=t=>{msg=t;msgT=2.5};';assert s.count(a)==1
     s=s.replace(a,'function camK(h){return Math.min(1,Math.max(.65,h/520))*(window.ARN?.on()?.85:1)}\n'+a)
+HIS=[("const blendAt=","const blendAt=Y=>RM?.wood?.open?wave==5?Math.max(0,1-Y/(15*TS))*.8:0:blendAt0(Y),blendAt0="),
+ ("im=g.createImageData(w,h),D8=im.data,sd=W.sd??R()*100,YO=W.yo||0,look=","im=g.createImageData(w,h),D8=im.data,sd=W.sd??R()*100,KQ=P/3,YO=(W.yo||0),look="),
+ ("n1=vn(X/19+sd,(y+YO)/15),n2=vn(X/47+9,(y+YO)/39+sd),n3=vn(X/5.3,(y+YO)/4.7+sd);\nconst fl=look","n1=vn(X*KQ/19+sd,(y*KQ+YO)/15),n2=vn(X*KQ/47+9,(y*KQ+YO)/39+sd),n3=vn(X*KQ/5.3,(y*KQ+YO)/4.7+sd);\nconst fl=look"),
+ ("my=(y+YO+((X/S.w/2|0)*7)%S.h)%(S.h*2)","my=(y+Math.round(YO/KQ)+((X/S.w/2|0)*7)%S.h)%(S.h*2)"),
+ ("function* paintWoodG(){yield;const W=RM.wood,P=3,","function* paintWoodG(){yield;const W=RM.wood,P=W.tiled?2:3,"),
+ ("T[k]=texOf(k);","T[k]=W.tiled&&TILG[k]||texOf(k);"),
+ ("if(!RM.area)gloom(D8,w,h);","if(W.tiled)gloomHis(D8,w,h);else if(!RM.area)gloom(D8,w,h);"),
+ ("add=(k,X,Y,z=1)=>W.trees.push(mixProp(","add=(k,X,Y,z=1)=>W.tiled?hisProp(W,k,X,Y,z,dep):W.trees.push(mixProp("),
+ ("for(const[X,Y,z]of[[632,728,26],[235,265,17],[437,250,10],[1505,803,6]])flame(x,X,Y,z);","for(const[X,Y,z]of[[628,734,24],[303,258,15],[436,274,8],[361,241,6],[711,262,6]])flame(x,X,Y,z);")]
+for a,b in HIS:s=s.replace(b,a)
 # the open Gloomwood is painted as one piece: the same grain of ground runs on over the line between two parts
 for a,b in(("const wetAt=(X,Y)=>{if(!RM)return false;","const wetAt=(X,Y)=>{if(!RM)return false;if(RM.wood?.hard?.[Math.floor(Y/TS)*GC+Math.floor(X/TS)])return false;"),
  ("im=g.createImageData(w,h),D8=im.data,sd=R()*100,look=","im=g.createImageData(w,h),D8=im.data,sd=W.sd??R()*100,YO=W.yo||0,look="),
@@ -403,4 +414,7 @@ for a,b in(("const wetAt=(X,Y)=>{if(!RM)return false;","const wetAt=(X,Y)=>{if(!
  ("W.flies=Array.from({length:70}","if(W.open)for(let k=0;k<420;k++){const X=R()*RM.w,Y=R()*RM.h;if(stands(X,Y,14)&&W.wet(X,Y)>1.3)W.small.push({x:X,y:Y,t:R()<.86?0:3,s:R()*7})}W.small.sort((a,b)=>a.y-b.y);W.flies=Array.from({length:W.open?120:70}")):
     if b not in s:
         assert s.count(a)>=1,(s.count(a),a);s=s.replace(a,b)
+for a,b in HIS:assert a in s,a;s=s.replace(a,b)
+s=re.sub(r"(TOWN=IM\(')data:image/webp;base64,[A-Za-z0-9+/=]+'",lambda m:m[1]+open(R+'art-source/world/tiles/town.b64').read()+"'",s,count=1)
+s=s.replace("for(const f of FOLK)if(f.bg.width)x.drawImage(f.bg,f.bx,f.by);","")
 open(f,'w').write(s);print('b52',len(s)/1e6)
