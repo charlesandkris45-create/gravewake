@@ -1,6 +1,6 @@
 # those the Necromancer raises: a hound of raw sinew and bone, a dead sorcerer, and a giant of grave mud. frames: 2 idle, 8 walk, 3 attack
 G4=((.004,.03,.018),(.01,.20,.10),(.06,.62,.30),(.42,1,.66))
-for n in('a_hound','a_mage','a_mud'):ANIM[n]=[('idle',2),('walk',8),('atk',3)]
+for n in('a_hound','a_mage','a_mud','a_skel'):ANIM[n]=[('idle',2),('walk',8),('atk',3)]
 if WHO.startswith('a_'):
     BO=mat('bo',((.085,.060,.040),(.50,.41,.29)),rough=.6,scale=11,bump=1.3);BD=mat('bd',((.030,.020,.014),(.22,.165,.11)),rough=.7,scale=10,bump=1.3);DK=mat('dk',((.004,.003,.003),(.012,.008,.007)))
     EY=mat('ey',((.3,1,.6),(.5,1,.7)),emit=(.16,1,.45,9),bump=0);HT=molten('ht',1.2,12,G4);FL=molten('fl',1.1,11,G4);LV=molten('lv',1.0,11,G4);IR=mat('ir',((.020,.018,.018),(.13,.115,.105)),rough=.5,metal=.6,scale=10,bump=1.2);TT=mat('tt',((.42,.34,.22),(.75,.66,.46)),rough=.35,bump=.2)
@@ -96,7 +96,34 @@ def a_mud(f):
         limb(a_,RT,[(x*.14,.08,.08),(x*.18,.12,-.14),(x*.10,.15,-.34)],[.022,.018,.010],56,s=6)
         t,n,ft=B['th'+k],B['sh'+k],B['ft'+k];limb(t,MU,[(0,0,.03),(0,.01,-.14),(0,0,-.28)],[.17,.155,.14],57,s=14);B2(n,MU,(0,.02,-.16),(.17,.17,.22),58+(x>0));B2(ft,MU,(0,.05,-.01),(.21,.26,.09),60+(x>0),.55);B2(ft,MD,(0,.02,-.045),(.29,.33,.035),62+(x>0),.8)
     for j in range(6):x=(j-2.5)*.13;drip(S,(x,.16-.6*abs(x)*.4,.04),.14+.06*(j%3),.034,64+j)
-for n,q in(('a_hound',a_hound),('a_mage',a_mage),('a_mud',a_mud)):MAKE[n]=q
+# ---------- the raised skeleton: a soldier who was buried in his iron. Heavy bones, rust, grave light where the heart was, a notched slab of a sword and half a shield
+if WHO=='a_skel':
+    BN=mat('bn',((.060,.050,.032),(.52,.45,.32)),rough=.62,scale=12,bump=1.5);IR=mat('_ir',((.014,.014,.015),(.120,.115,.112)),rough=.40,metal=.7,scale=9,bump=1.3);RU=mat('_ru',((.045,.020,.010),(.23,.100,.045)),rough=.8,metal=.3,scale=11,bump=1.2);LV=molten('lv',1.15,11,G4);CL=mat('cl',((.006,.007,.006),(.050,.050,.042)),rough=.95,scale=18,bump=1.);EY=mat('ey',((.3,1,.6),(.5,1,.7)),emit=(.16,1,.45,11),bump=0);BL=mat('_bl',((.030,.022,.018),(.26,.215,.185)),rough=.38,metal=.65,scale=7,bump=1.4)
+LIGHT['a_skel']=(((1,.90,.78),5.2),((.22,1,.55),2.2),((.12,1,.45),13,(0,.5,.8)),96,300,268,.24)
+_k=open(here+'/bodies.py').read();_k=_k[_k.index('def ash(f):'):_k.index("MAKE['ash']=ash")]
+for _a,_b in (("def ash(f):","def _ash(f):"),("shw=.27","shw=.31"),("[.045,.048,.050,.038],2","[.060,.062,.064,.050],2"),("[.020,.022,.021,.018,.014],4+i","[.029,.031,.030,.026,.020],4+i"),
+ # no cloak: rags at the hips only
+ ("limb(S,CL,[(x*.9,-.12,.50),(x*1.1,-.20-.02*(i%2),.22),(x*1.35+sw,-.25-abs(sw),-.06),(x*1.4+sw*2,-.29,.50-L-.18)],[.060,.066,.058,.016],15,s=6,flat=.35)","limb(S,CL,[(x*.8,-.10,.46-.05*(i%3)),(x*.95,-.17,.34-.05*(i%2)),(x*1.0+sw*.4,-.17,.20-.06*(i%3))],[.050,.044,.012],15,s=6,flat=.35)"),
+ # skull larger, brow heavy; helmet split and plain, no crown of spikes
+ ("(.105,.125,.115),17","(.122,.140,.130),17"),("(.075,.060,.060),18","(.086,.074,.072),18"),("(.015,.012,.013),21","(.021,.016,.018),21"),
+ ("for i in range(5):a=-.9+i*.45;horn(M,IR,(math.sin(a)*.10,-.02,.12+math.cos(a)*.10),(math.sin(a)*.21,-.05,.14+math.cos(a)*.25),.028,i,s=5,n=4)","horn(M,RU,(0,.10,.23),(0,-.17,.24),.030,3,s=5,n=5)"),
+ ("blob(M,IR,(0,-.015,.145),(.125,.140,.100),23)","blob(M,IR,(0,-.025,.165),(.140,.150,.105),23,lump=.08)"),("*.128,-.015+math.cos(a)*.142,.110)","*.143,-.020+math.cos(a)*.155,.125)"),
+ # arms and shoulders
+ ("[.046,.030,.027,.040],26","[.058,.040,.037,.052],26"),("[.026,.019,.022],27","[.034,.026,.029],27"),("[.026,.019,.022],28","[.034,.026,.029],28"),("(.100-.008*j,.105-.008*j,.050),31+j","(.138-.012*j,.138-.012*j,.066),31+j"),("(s_*.08,0,.06),(s_*.20,-.02,.22),.034,34","(s_*.09,0,.07),(s_*.24,-.02,.17),.046,34"),
+ ("[.074,.058,.054,.066],36","[.088,.070,.066,.080],36"),("limb(t,RU,[(-.10","limb(t,IR,[(-.10"),
+ # the blade: longer, broader, bitten along its edge, iron and not fire
+ ("pr=[(-.038,.09),(.038,.09),(.046,.50),(.034,.72),(.0,.92),(-.030,.74),(-.044,.46)]","pr=[(-.055,.09),(.055,.09),(.062,.26),(.044,.30),(.070,.36),(.074,.56),(.052,.60),(.080,.67),(.074,.86),(.010,1.06),(-.050,.92),(-.060,.50)]")):
+    assert _a in _k,_a;_k=_k.replace(_a,_b)
+exec(_k)
+def a_skel(f):
+    g=(0,2)[f] if f<2 else 4+(f-2)*.75 if f<10 else f;_ash(g)
+    # half a shield on the left arm: planks, an iron rim, a boss
+    q=pick(g,IDLE,lambda i:gait(i,st=30,arm=20,kn=36,bob=.03,tw=9,sway=4),[dict(arr=140,elr=50,abr=16,arl=20,lean=-12,twist=-34,hlr=-10,hll=14),dict(arr=62,elr=-22,abr=-14,arl=-24,lean=22,twist=36,hlr=24,hll=-22,bob=-.06),dict(arr=30,elr=-6,arl=-10,lean=14,twist=18,hlr=14,hll=-12)],[{},{}])
+    B=rig(q,dict(neck=.55,ny=.05,shw=.31,shz=.46,ua=.31,fa=.31,abd=12,elb=26,hw=.13,th=.36,sh=.38,spr=7,hf=12,kn=20,lean=10,ank=.04));b=B['fal']
+    for j in range(5):
+        y=(j-2)*.088;h=math.sqrt(max(.01,.052-y*y))*(1 if j!=3 else .62);limb(b,RU if j%2 else IR,[(-.075,y,-.17-h),(-.092,y,-.17),(-.075,y,-.17+h*(.8 if j==1 else 1))],[.050,.052,.046],60+j,s=6,flat=.42)
+    limb(b,IR,[(-.085,math.sin(a)*.225,-.17+math.cos(a)*.232) for a in np.linspace(.35,5.0,11)],[.024]*11,66,s=6,n=2);blob(b,IR,(-.125,.0,-.17),(.040,.066,.066),67)
+for n,q in(('a_hound',a_hound),('a_mage',a_mage),('a_mud',a_mud),('a_skel',a_skel)):MAKE[n]=q
 # ================= loose pieces for the spells: 0 the bone spear, 1-4 pieces of the bone wall, 5 a long bone, 6 a skull, 7 half a ribcage, 8 a blade; and a ghost, seen from everywhere
 ANIM['x_bits']=[('idle',9)];ANIM['x_ghost']=[('idle',2)]
 if WHO.startswith('x_'):

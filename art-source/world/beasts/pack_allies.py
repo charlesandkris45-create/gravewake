@@ -5,7 +5,8 @@ from PIL import Image
 here=os.path.dirname(os.path.abspath(__file__));R=here+'/../../../';sys.path.insert(0,R+'tools');sys.argv=['x'];import art
 g=art.Game(R+'app/src/main/assets/');u,T,put=g.sheet('sheets.js','sum');im=art.img(u);O=os.environ['OUT'];F={}
 #         made from, width, height, feet, how large, how much brighter
-W={'gb':('a_mud',290,290,.22,.80,1.25),'sm':('a_mage',320,372,.16,.70,1.45),'hd':('a_hound',290,232,.27,.72,1.45)}
+W={'gb':('a_mud',290,290,.22,.80,1.25),'sm':('a_mage',320,372,.16,.70,1.45),'hd':('a_hound',290,232,.27,.72,1.45),'sw':('a_skel',300,268,.24,.74,1.55)}
+if os.environ.get('ONLY'):W={k:W[k] for k in os.environ['ONLY'].split(',')}# just these, the rest stay as they are
 for k,v in T.items():
     if k.split('_')[0] not in W:
         for i,f in enumerate(v):
@@ -26,4 +27,4 @@ for(k,i,d),(X,Y) in pl.items():
     m,ax,ay,e=F[k,i,d];S.paste(m,(X,Y));L=N.setdefault(k,[])
     while len(L)<=i:L.append([0]*8)
     L[i][d]=[X,Y,m.width,m.height,ax,ay,*e]
-q=io.BytesIO();S.save(q,'WEBP',quality=84,alpha_quality=100,method=6);put('data:image/webp;base64,'+base64.b64encode(q.getvalue()).decode(),{k:N[k] for k in T});g.save();print(S.size,len(q.getvalue()),'was',im.size)
+q=io.BytesIO();S.save(q,'WEBP',quality=84,alpha_quality=100,method=6);put('data:image/webp;base64,'+base64.b64encode(q.getvalue()).decode(),N);g.save();print(S.size,len(q.getvalue()),'was',im.size)

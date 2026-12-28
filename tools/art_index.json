@@ -2879,6 +2879,60 @@
 128
 ]
 },
+"other/wpd_img.png": {
+"file": "index.html",
+"head": "data:image/webp;base64,UklGRvKGAABXRUJQVlA4WAoAAAAQAAAAtQQAKwEAQUxQSAUUAAABylHQtg2T8KfdXQQRMQE0nbM8Yu6X5Uo9ICrDWTO4jfLywOVPHvB/VjOn/7+7ym7dFfd6cXd3hxZ317q7IMVd6+4uWxzq7u4K77qx7ZZc1+4kOTlz5nB/SK4PM0lESIIkSW6bXN9nt0CBEAViAT7hxLItW5lBAzJIsYAJIgojhERzjBJkEI02UPA/3Hpvr3P+VBURjtxIUiQPLFPcluoB/P8kjJfvptn1/",
+"sha": "4e2b310ea40afd0c",
+"size": [
+1206,
+300
+]
+},
+"other/wpi_sword_steel.png": {
+"file": "index.html",
+"head": "data:image/webp;base64,UklGRgoQAABXRUJQVlA4WAoAAAAQAAAAfwAAfwAAQUxQSNMFAAAB8EZbt2nbtm19OZdap23btm0s27ZtY9q2bdu2bQ3bo7dacv4mW15oeeFfREwA/m8uRVLTWQBsuCU0KS3AbNse9dTZKimJAEv+5cZh5EGSU8FWJ79Acmo9TpGuYP6FDntpGlk7G+Kf0WQjDQ5hR7qR7PHbmCWbgk92Zs53ms/YHW0ygg1HuvHdndM/hCYZLPscne9pHLsDSiaCsv41NL535ZMrpyIFX3uGx",
+"sha": "6cc28ba5e9a8e242",
+"size": [
+128,
+128
+]
+},
+"other/wpi_sword_blue.png": {
+"file": "index.html",
+"head": "data:image/webp;base64,UklGRkgQAABXRUJQVlA4WAoAAAAQAAAAfwAAfwAAQUxQSNMFAAAB8EZbt2nbtm19OZdap23btm0s27ZtY9q2bdu2bQ3bo7dacv4mW15oeeFfREwA/m8uRVLTWQBsuCU0KS3AbNse9dTZKimJAEv+5cZh5EGSU8FWJ79Acmo9TpGuYP6FDntpGlk7G+Kf0WQjDQ5hR7qR7PHbmCWbgk92Zs53ms/YHW0ygg1HuvHdndM/hCYZLPscne9pHLsDSiaCsv41NL535ZMrpyIFX3uGx",
+"sha": "96e27b37fcdb3d5e",
+"size": [
+128,
+128
+]
+},
+"other/wpi_sword_gold.png": {
+"file": "index.html",
+"head": "data:image/webp;base64,UklGRu4QAABXRUJQVlA4WAoAAAAQAAAAfwAAfwAAQUxQSNMFAAAB8EZbt2nbtm19OZdap23btm0s27ZtY9q2bdu2bQ3bo7dacv4mW15oeeFfREwA/m8uRVLTWQBsuCU0KS3AbNse9dTZKimJAEv+5cZh5EGSU8FWJ79Acmo9TpGuYP6FDntpGlk7G+Kf0WQjDQ5hR7qR7PHbmCWbgk92Zs53ms/YHW0ygg1HuvHdndM/hCYZLPscne9pHLsDSiaCsv41NL535ZMrpyIFX3uGx",
+"sha": "9185a05c5d9c6586",
+"size": [
+128,
+128
+]
+},
+"other/wpi_sword_ember.png": {
+"file": "index.html",
+"head": "data:image/webp;base64,UklGRpgPAABXRUJQVlA4WAoAAAAQAAAAfwAAfwAAQUxQSNMFAAAB8EZbt2nbtm19OZdap23btm0s27ZtY9q2bdu2bQ3bo7dacv4mW15oeeFfREwA/m8uRVLTWQBsuCU0KS3AbNse9dTZKimJAEv+5cZh5EGSU8FWJ79Acmo9TpGuYP6FDntpGlk7G+Kf0WQjDQ5hR7qR7PHbmCWbgk92Zs53ms/YHW0ygg1HuvHdndM/hCYZLPscne9pHLsDSiaCsv41NL535ZMrpyIFX3uGx",
+"sha": "4a197175089151b0",
+"size": [
+128,
+128
+]
+},
+"other/wpi_scythe.png": {
+"file": "index.html",
+"head": "data:image/webp;base64,UklGRiwUAABXRUJQVlA4WAoAAAAQAAAAfwAAfwAAQUxQSAgIAAAB8EbbtmnZtrbV1vqYK1Ysr23btm3btm3btm3btm0s214rVszRW6s/YsaasUaf4+BfREwA/n+d1ZJMSkrRtNBac86zAAApJcEuL/087tOvf7pvj9kh5SPAGlNZu3r7gihdQc81/mY1Wowxp7+8bgYpFUHX12jO2k7+dEgFUiqdLqU7Z3jkVqUimO0vj5zhKp8OImWy9GTnjHucuBFK9SFaHYy8d9ug5SE31",
+"sha": "9b316f6c183a5c42",
+"size": [
+128,
+128
+]
+},
 "other/stpic_sorceress.png": {
 "file": "index.html",
 "head": "data:image/webp;base64,UklGRgQcAABXRUJQVlA4WAoAAAAQAAAAfwAAfwAAQUxQSO4KAAAB8IZt2zKn2f7tx3leM5OQEAjuUBrcAnW5pe5uuNTd3d2Buru7u3txd21wgjVGMnNd57F/mElKWM5rue+PETEB+H+5sRJz8V9YnC8xZoB9hu2TgokXaxsQQE5//cpmCOIFCKSeBDB66kedkIyXgm598iA5Atizl0/vHisWOG3iiCLYLBHp/F74UwekYiQI8m95clBSDAAJAvSfwTc6IREDIgDEGAD3PJACB",

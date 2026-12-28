@@ -1,0 +1,136 @@
+Every sound in snd.js is mixed from these recordings. All were published as CC0 (public domain) on OpenGameArt.org.
+The first part of each path is the name of its page there: opengameart.org/content/<name>
+
+10-impactshield-blocks/impact_-_starninjas/impact.4.ogg
+10-impactshield-blocks/impact_-_starninjas/impact.5.ogg
+10-impactshield-blocks/impact_-_starninjas/impact.9.ogg
+100-cc0-sfx-2/sfx_100_v2/sfx100v2_air_01.ogg
+100-cc0-sfx-2/sfx_100_v2/sfx100v2_air_03.ogg
+100-cc0-sfx-2/sfx_100_v2/sfx100v2_footstep_wood_01.ogg
+100-cc0-sfx-2/sfx_100_v2/sfx100v2_footstep_wood_04.ogg
+100-cc0-sfx-2/sfx_100_v2/sfx100v2_glass_05.ogg
+100-cc0-sfx-2/sfx_100_v2/sfx100v2_hit_01.ogg
+100-cc0-sfx-2/sfx_100_v2/sfx100v2_thunder_01.ogg
+100-cc0-sfx/100-CC0-SFX_0/gong_01.ogg
+100-cc0-sfx/100-CC0-SFX_0/gong_02.ogg
+100-cc0-sfx/100-CC0-SFX_0/hit_01.ogg
+100-cc0-sfx/100-CC0-SFX_0/slam_03.ogg
+100-cc0-sfx/100-CC0-SFX_0/slam_04.ogg
+25-cc0-bang-firework-sfx/25-CC0-bang-sfx/bang_01.ogg
+25-cc0-bang-firework-sfx/25-CC0-bang-sfx/bang_03.ogg
+25-cc0-bang-firework-sfx/25-CC0-bang-sfx/cannon_02.ogg
+25-cc0-bang-firework-sfx/25-CC0-bang-sfx/cannon_03.ogg
+3-dark-magic-spells/dark_magic/dark_magic/fout-01.flac
+3-dark-magic-spells/dark_magic/dark_magic/fout-02.flac
+3-dark-magic-spells/dark_magic/dark_magic/fout-03.flac
+40-cc0-water-splash-slime-sfx/water-splash-slime-sfx/loop_bubbles_1.ogg
+40-cc0-water-splash-slime-sfx/water-splash-slime-sfx/slime_03.ogg
+40-cc0-water-splash-slime-sfx/water-splash-slime-sfx/slime_09.ogg
+40-cc0-water-splash-slime-sfx/water-splash-slime-sfx/splash_04.ogg
+5-break-crunch-impacts/independent_nu_ljudbank-break_crunch_impact/impcrunch/impactcrunch02.mp3.flac
+75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_glass_breaking_02.ogg
+75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_glass_falling_02.ogg
+75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_glass_falling_04.ogg
+75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_glass_hit_01.ogg
+75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_glass_hit_02.ogg
+75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_hit_02.ogg
+75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_hit_06.ogg
+75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_rock_breaking_02.ogg
+75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_rock_breaking_03.ogg
+75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_rock_falling_01.ogg
+75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_rock_falling_03.ogg
+80-cc0-creature-sfx/80-CC0-creature-SFX_0/howl.ogg
+80-cc0-creture-sfx-2/80-CC0-creature-sfx-2/roar_05.ogg
+80-cc0-creture-sfx-2/80-CC0-creature-sfx-2/stomp_01.ogg
+80-cc0-rpg-sfx/80-CC0-RPG-SFX_0/chain_03.ogg
+80-cc0-rpg-sfx/80-CC0-RPG-SFX_0/metal_02.ogg
+80-cc0-rpg-sfx/80-CC0-RPG-SFX_0/spell_01.ogg
+80-cc0-rpg-sfx/80-CC0-RPG-SFX_0/spell_fire_02.ogg
+80-cc0-rpg-sfx/80-CC0-RPG-SFX_0/spell_fire_03.ogg
+80-cc0-rpg-sfx/80-CC0-RPG-SFX_0/spell_fire_04.ogg
+80-cc0-rpg-sfx/80-CC0-RPG-SFX_0/spell_fire_05.ogg
+80-cc0-rpg-sfx/80-CC0-RPG-SFX_0/spell_fire_06.ogg
+80-cc0-rpg-sfx/80-CC0-RPG-SFX_0/spell_fire_07.ogg
+bones-2/bones-2.ogg
+cc0-deep-monster-roar/monster_roar.wav
+compressed-gas-leak-sfx/compressed_gas_leak/Compressed Gas Leak/Compressed Gas Leak.ogg
+deep-bone-crackbreak-sfx/deep_breaks/Deep Break 2.wav
+deep-bone-crackbreak-sfx/deep_breaks/Deep Break 3.wav
+deep-bone-crackbreak-sfx/deep_breaks/Deep Break 4.wav
+deep-bone-crackbreak-sfx/deep_breaks/Deep Break 5.wav
+deep-bone-crackbreak-sfx/deep_breaks/Deep Break 6.wav
+deep-bone-crackbreak-sfx/deep_breaks/Deep Break 7.wav
+deep-bone-crackbreak-sfx/deep_breaks/Deep Break 8.wav
+deep-bone-crackbreak-sfx/deep_breaks/Deep Break 9.wav
+dog-snarl-grunt-grumble/dog_0/dog/dog-growl.flac
+dog-snarl-grunt-grumble/dog_0/dog/dog-snarl.flac
+earth-element-magic-spell/Earth Element Magic Spell_3.ogg
+earthquake-and-open-sesame/shake.flac
+electricity-game-sound-pack/groundhit.wav
+electricity-game-sound-pack/powerdown.wav
+electricity-game-sound-pack/shieldhit.wav
+electricity-sound-effects-0/spark.wav
+fire-staff-sound-effects/legit_audio_fire_staff_-_free_0/LEGIT Audio_FIRE STAFF - FREE/Wavs/LEGIT_FIR_Fire_Staff 1-Audio.wav
+fire-staff-sound-effects/legit_audio_fire_staff_-_free_0/LEGIT Audio_FIRE STAFF - FREE/Wavs/LEGIT_FIR_Fire_Staff 14-Audio.wav
+fire-staff-sound-effects/legit_audio_fire_staff_-_free_0/LEGIT Audio_FIRE STAFF - FREE/Wavs/LEGIT_FIR_Fire_Staff 16-Audio.wav
+fire-staff-sound-effects/legit_audio_fire_staff_-_free_0/LEGIT Audio_FIRE STAFF - FREE/Wavs/LEGIT_FIR_Fire_Staff 19-Audio.wav
+fire-staff-sound-effects/legit_audio_fire_staff_-_free_0/LEGIT Audio_FIRE STAFF - FREE/Wavs/LEGIT_FIR_Fire_Staff 3-Audio.wav
+fire-staff-sound-effects/legit_audio_fire_staff_-_free_0/LEGIT Audio_FIRE STAFF - FREE/Wavs/LEGIT_FIR_Fire_Staff 6-Audio.wav
+fire-staff-sound-effects/legit_audio_fire_staff_-_free_0/LEGIT Audio_FIRE STAFF - FREE/Wavs/LEGIT_FIR_Fire_Staff 8-Audio.wav
+fire-staff-sound-effects/legit_audio_fire_staff_-_free_0/LEGIT Audio_FIRE STAFF - FREE/Wavs/LEGIT_FIR_Fire_Staff 9-Audio.wav
+fleshy-bone-breaksnap-sfx/wet_breaks/Wet Break 1.wav
+fleshy-bone-breaksnap-sfx/wet_breaks/Wet Break 3.wav
+fleshy-bone-breaksnap-sfx/wet_breaks/Wet Break 4.wav
+fleshy-bone-breaksnap-sfx/wet_breaks/Wet Break 5.wav
+fleshy-bone-breaksnap-sfx/wet_breaks/Wet Break 6.wav
+fleshy-bone-breaksnap-sfx/wet_breaks/Wet Break 7.wav
+fleshy-bone-breaksnap-sfx/wet_breaks/Wet Break 9.wav
+foghorn-kinda-gross/foghorn_kinda_gross.mp3
+freeze-spell-0/freeze.wav
+ghost-breath/ghostbreath.flac
+ghost-monster-voice-moaning-growling/qubodup-GhostMoans/qubodup-GhostMoans/wav/qubodup-GhostMoan01.wav
+ghost-monster-voice-moaning-growling/qubodup-GhostMoans/qubodup-GhostMoans/wav/qubodup-GhostMoan02.wav
+ghost-monster-voice-moaning-growling/qubodup-GhostMoans/qubodup-GhostMoans/wav/qubodup-GhostMoan05.wav
+growl/growl_0.flac
+ice-breakingshattering/IceShatters_0/IceShatters/LedasLuzta.ogg
+ice-breakingshattering/IceShatters_0/IceShatters/LedasLuzta33.ogg
+ice-breakingshattering/IceShatters_0/IceShatters/LedasLuzta4.ogg
+ice-breakingshattering/IceShatters_0/IceShatters/LedasLuzta5.ogg
+ice-spells/icespells/ice.wav
+impact/qubodupImpact/qubodupImpact/qubodupImpactMeat01.flac
+impact/qubodupImpact/qubodupImpact/qubodupImpactMeat02.flac
+metal-clang-sounds/clangs/clang - Marker #10.wav
+metal-clang-sounds/clangs/clang - Marker #11.wav
+metal-clang-sounds/clangs/clang - Marker #3.wav
+metal-clang-sounds/clangs/clang - Marker #5.wav
+metal-clang-sounds/clangs/clang - Marker #7.wav
+metal-clang-sounds/clangs/clang - Marker #8.wav
+metal-clang-sounds/clangs/clang - Marker #9.wav
+misc-sfx-pack/SFX/SFX/BoneSplosion.ogg
+misc-sfx-pack/SFX/SFX/ElectricSpark.ogg
+misc-sfx-pack/SFX/SFX/Flame.ogg
+misc-sfx-pack/SFX/SFX/GhostAaah.ogg
+misc-sfx-pack/SFX/SFX/GhostOhh.ogg
+misc-sfx-pack/SFX/SFX/GhostOhh2.ogg
+misc-sfx-pack/SFX/SFX/GhostOo.ogg
+misc-sfx-pack/SFX/SFX/HolyAa.ogg
+misc-sfx-pack/SFX/SFX/LightningStrike.ogg
+monster-or-beast-sounds/monsters_or_beasts/Monsters or Beasts/Beast Growl 1.wav
+monster-or-beast-sounds/monsters_or_beasts/Monsters or Beasts/Beast Growl 4.wav
+monster-or-beast-sounds/monsters_or_beasts/Monsters or Beasts/Demon Growl.wav
+monster-or-beast-sounds/monsters_or_beasts/Monsters or Beasts/Dieing Beast.wav
+nhfea-sound/sound/sound/as_d_laugh.wav
+short-wind-sound/short wind sound.wav
+skeletonsfxshortpack/skeleton1sfx_0.wav
+skeletonsfxshortpack/skeleton2sfx_0.wav
+sound-effects-from-monster-rpg-2/Monster RPG 2 Sound Effects - OGG/Monster RPG 2 Sound Effects - OGG/enemy_explosion.ogg
+sound-effects-from-monster-rpg-2/Monster RPG 2 Sound Effects - OGG/Monster RPG 2 Sound Effects - OGG/ice1.ogg
+sound-effects-mini-pack15/Sound effects Mini Pack1.5/Sound effects Mini Pack1.5/Teleport/FLAC/Teleport4.flac
+teleport/172206__fins__teleport.wav
+their-coming-generic-horn-sound/theircoming3_0.ogg
+wind-hit-time-morph/qubodup-timehitwind/60009__qubodup__swosh_22.flac
+wind-hit-time-morph/qubodup-timehitwind/qubodup-megaswosh1.wav
+wind-hit-time-morph/qubodup-timehitwind/qubodup-megaswosh2.wav
+wind-hit-time-morph/qubodup-timehitwind/qubodup-slomo1.wav
+zombie-skeleton-monster-voice-effects/Voice Effects Zombie-Skeleton-Monster Human Male/Voice Effects Zombie-Skeleton-Monster Human Male/zombieDeath3.wav
+zombie-skeleton-monster-voice-effects/Voice Effects Zombie-Skeleton-Monster Human Male/Voice Effects Zombie-Skeleton-Monster Human Male/zombieDeath4.wav
