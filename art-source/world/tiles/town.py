@@ -54,7 +54,7 @@ def tl(k,x,y,s,ys):L.append((ys,k,x,s,dict(tl=y)))
 tl('inn',1290,-62,1.3,330);tl('church',510,-59,1.4,300);tl('smithy',134,-13,1.55,330);tl('shop',925,-14,1.5,380);tl('house',90,296,1.2,600)
 add('statue',905,287,1.15,sh=26);add('cross',470,60,1.2);add('flag',1290,420,1.25);add('barrel',585,262,1.25);add('sack',912,322,1.2);add('crates',1262,405,1.2)
 add('well',172,826,1.35);add('pen',118,1010,1.45);add('cart',1186,985,1.45);add('stall',978,1040,1.45) if 0 else None
-add('crates',1080,676,1.25);add('rock3',1172,602,1.05);add('bush1',1120,545,1.2);add('stump1',1264,778,1.2);add('bush1',1376,758,1.25);add('sign',1168,650,1.2)
+add('crates',1080,676,1.25);add('rock3',1172,602,1.05);add('bush1',1120,545,1.2);add('stump1',1264,778,1.2);add('log1',1478,806,1.25);add('bush2',1440,770,1.1);add('bush1',1376,758,1.25);add('sign',1168,650,1.2)
 add('barrel',455,640,1.25);add('barrel',425,652,1.25);add('sack',470,652,1.2);add('wheel0',118,650,1.1);add('box',250,656,1.2)
 for x,y in((40,592),(100,634),(262,745)):pass
 add('fence',60,640,1.3);add('fence',190,730,1.3);add('palis',214,905,1.0)
@@ -69,8 +69,6 @@ for y,k,x,s,o in sorted(L,key=lambda t:t[0]):
     if o.get('sh') is not None or 'tl' not in o:shadow(x,y-6*s,sizes[k][1]*s*.42,.5)
     if 'tl' in o:shadow(x+sizes[k][1]*s*.5,o['tl']+sizes[k][0]*s*.80,sizes[k][1]*s*.52,.55);put(k,x,o['tl'],s,tl=True)
     else:put(k,x,y,s,flip=o.get('flip',False))
-# the arch down to the test gate, with the dark in it
-h=round(sizes['arch1'][0]*1.2);cv2.fillPoly(img,[np.array([(1449,800),(1449,722),(1462,700),(1480,694),(1497,704),(1505,726),(1505,786)])],(5,4,6));put('arch1',1482,822,1.2)
 # the stash chest
 cm=np.zeros((H,W),np.uint8);cv2.fillPoly(cm,[np.array([(302,566),(304,554),(322,545),(366,539),(384,546),(388,560),(387,600),(314,622),(302,612)])],255);cm=cv2.GaussianBlur(cm,(0,0),.8).astype(np.float32)[...,None]/255;shadow(346,616,52);img[:]=img*(1-cm)+np.clip(old*1.45,0,255)*cm
 # ---- night, and what burns in it

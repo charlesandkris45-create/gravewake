@@ -11,7 +11,7 @@ def load(n):
     if n in C:return C[n]
     r,f=find(n);USED.add(f);b=subprocess.run(['ffmpeg','-v','quiet','-i',R+r+'/'+f,'-t','12','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout
     a=np.frombuffer(b,np.float32).astype(np.float64);a=a-a.mean();a/=np.abs(a).max()+1e-9;ix=np.where(np.abs(a)>.012)[0];C[n]=a[ix[0]:ix[-1]+1];return C[n]
-def lay(n,at=0,g=1,r=1,lp=0,hp=0,ss=0,d=0,fi=0,fo=.12,rev=0,wob=0):
+def lay(n,at=0,g=1,r=1,lp=0,hp=0,ss=0,d=0,fi=0,fo=.12,rev=0,wob=0,even=0):
     a=load(n)
     if rev:a=a[::-1]
     a=a[int(ss*SR):]
@@ -21,6 +21,8 @@ def lay(n,at=0,g=1,r=1,lp=0,hp=0,ss=0,d=0,fi=0,fo=.12,rev=0,wob=0):
     if lp:a=sosfilt(butter(3,lp,'low',fs=SR,output='sos'),a)
     if hp:a=sosfilt(butter(3,hp,'high',fs=SR,output='sos'),a)
     a/=np.abs(a).max()+1e-9
+    if even:# a horn that throbs is ironed flat: its slow swell is measured and taken out
+        e=np.sqrt(np.convolve(a*a,np.hanning(int(.09*SR))/int(.045*SR),'same'))+1e-4;a=a/np.maximum(e,.12*e.max());a/=np.abs(a).max()+1e-9
     if fi:k=min(len(a),int(fi*SR));a[:k]*=np.linspace(0,1,k)**1.5
     k=min(len(a),int(fo*SR));a[-k:]*=np.linspace(1,0,k)**1.5
     return int(at*SR),a*g
@@ -105,7 +107,7 @@ S={
 'ishout':([q('clang - Marker #10.wav',.0,.8,r=.75),q('clang - Marker #8.wav',.05,.6,r=.8),q('chain_03.ogg',.02,.2,r=.6),q('bfh1_hit_02',0,.6)],1.3,.25),
 'roar':([q('monster_roar.wav',0,.6,r=.8,d=1.3,fo=.5),q('shake.flac',0,.8,ss=1,d=1.2,fo=.6),q('cannon_02',0,.6,r=.5)],1.4,.25),
 'bcall':([q('stomp_01',0,1,r=.8),q('stomp_01',.24,.8,r=.75),q('Wet Break 1.wav',0,.45,r=.7),q('splash_04',.05,.5,r=.7),q('stomp_01',.75,1,r=.8),q('stomp_01',.99,.8,r=.75)],1.35,.15),
-'whorn':([q('theircoming3_0',0,1,d=1.9,hp=140,fi=.05,fo=.8)],2.0,.55),
+'whorn':([q('theircoming3_0',0,1,d=1.9,hp=170,fi=.09,fo=.9,even=1)],2.0,.4),
 'zerk':([q('Beast Growl 4.wav',0,.6,r=1.1,d=1.3,fo=.5),q('growl_0.flac',0,.7,r=.8),q('cannon_02',.11,1,r=.5),q(FS(1),.11,.6),q('stomp_01',.5,.7),q('stomp_01',.72,.6)],1.4,.2),
 # ---- what everything shares
 'hit1':([q('bfh1_hit_06',0,.8,r=1.05),q('impact.4.ogg',0,.5,hp=250)],.22,.0,.12),
@@ -121,10 +123,12 @@ S={
 # everything drags inward: a breath drawn backwards, then the graves shut
 'gpull':([q('ghostbreath',0,.8,ss=.4,d=.55,rev=1,r=1.1,fi=.3,fo=.03),q('qubodup-slomo1',0,.7,r=1.6,rev=1,d=.5),q('GhostOhh.ogg',0,.4,r=.55,d=.6),q('cannon_02',.47,.9,r=.55),q('Deep Break 3.wav',.47,.5,r=.8)],1.15,.35),
 # the sky answers: far voices, a deep bell, glass that rings the wrong way round
-'starcall':([q('HolyAa',.0,.6,r=.42,lp=1500,fi=.5,fo=.8,d=2),q('gong_01',.05,.5,r=.45),q('bfh1_glass_falling_02',.3,.22,r=.6,rev=1,fi=.3),q('thunder_01',.5,.45,d=1.6,fi=.3,fo=.9)],2.4,.6),
-'rock1':([q('cannon_02',0,1,r=0.62),q('bang_03',0,.55,r=0.67),q('bfh1_rock_falling_01',.05,.6,r=.9),q(FS(16),.02,.45,r=.8,d=.7)],1.0,.16),
-'rock2':([q('cannon_02',0,1,r=0.54),q('bang_03',0,.55,r=0.59),q('bfh1_rock_breaking_02',.05,.6,r=.9),q(FS(16),.02,.45,r=.8,d=.7)],1.0,.16),
-'rock3':([q('cannon_02',0,1,r=0.7),q('bang_03',0,.55,r=0.75),q('bfh1_rock_falling_03',.05,.6,r=.9),q(FS(16),.02,.45,r=.8,d=.7)],1.0,.16),
+# Meteor Storm: the sky breaks, every star lands like a shell, and the great one comes with a boom of its own
+'starcall':([q('cannon_02',0,1,r=.45),q('bang_03',0,.8,r=.5),q('enemy_explosion.ogg',.02,.7,r=.7),q('thunder_01',.05,.7,ss=.4,d=1.7,fo=1.1)],2.0,.35),
+'starbig':([q('cannon_02',0,1,r=.4),q('bang_03',0,.9,r=.45),q('enemy_explosion.ogg',0,.8,r=.6),q('thunder_01',.03,.6,ss=.5,d=1.1,fo=.6),q('shake.flac',.1,.5,ss=1,d=1,fi=.5,fo=.15)],1.3,.3),
+'rock1':([q('cannon_02',0,1,r=0.5),q('bang_03',0,.85,r=0.52),q('enemy_explosion.ogg',0,.75,r=0.75),q('bfh1_rock_falling_01',.06,.45,r=.8),q('thunder_01',.03,.3,ss=.55,d=.9,fo=.7)],1.2,.18),
+'rock2':([q('cannon_02',0,1,r=0.43),q('bang_03',0,.85,r=0.45),q('enemy_explosion.ogg',0,.75,r=0.68),q('bfh1_rock_breaking_02',.06,.45,r=.8),q('thunder_01',.03,.3,ss=.55,d=.9,fo=.7)],1.2,.18),
+'rock3':([q('cannon_02',0,1,r=0.57),q('bang_03',0,.85,r=0.59),q('enemy_explosion.ogg',0,.75,r=0.82),q('bfh1_rock_falling_03',.06,.45,r=.8),q('thunder_01',.03,.3,ss=.55,d=.9,fo=.7)],1.2,.18),
 'boom':([q('bang_03',0,.9,r=.8),q('cannon_02',0,.7,r=.7),q('bfh1_rock_falling_03',.08,.25)],.85,.12),
 'cast':([q('qubodup-slomo1',0,.7,r=1.7),q('fout-02',0,.3,r=.9)],.5,.15,.10),
 'portal':([q('Teleport4.flac',0,.35,lp=2600,r=.7,d=2),q('short wind sound',0,.7,r=.8,d=1.8),q('gong_01',0,.3,r=.5)],2.0,.4),
