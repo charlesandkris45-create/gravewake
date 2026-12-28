@@ -34,3 +34,23 @@ const L=d.firstChild,B=(t,f)=>{const b=document.createElement('button');b.textCo
 {const s0=statsScreen;statsScreen=function(back){s0(back);const L=document.querySelector('#menu .sheet .who2');if(!L)return;const b=document.createElement('button');b.textContent='Stat limits';b.onclick=()=>capsScreen(back);L.insertBefore(b,L.querySelector('button'))}}
 /* Meteor Storm: every star that lands goes off like a shell (its blast had changed its name, and the sound never heard of it) */
 ANS.mblast=a=>STORM&&a.pal=='fire'&&snd('rock'+(1+(Math.random()*3|0)),{v:1.05,gap:110,o:a,r:.12});
+/* =====================================================================
+   BUILD 105: open hands, no swaying tufts
+   ===================================================================== */
+(()=>{const E={},F={bar:'hero_bar_empty.js',nec:'hero_nec_empty.js',sor:'hero_sor_empty.js',pal:'hero_pal_empty.js'},M=new Map();
+const drop=n=>{for(const r of[...H2C.keys()])if(r.h2==n)H2C.delete(r);for(const k in ROLLC)if(k.startsWith(n))delete ROLLC[k]};
+window.HERO2E=(n,d)=>{const im=new Image();im.onload=()=>{d.im=im;d.img=0;E[n]=d;drop(n);try{createImageBitmap(im).then(b=>d.im=b).catch(()=>{})}catch(e){}};im.src=d.img};
+const need=n=>{const f=F[n];if(!f)return;F[n]=0;const s=document.createElement('script');s.src=f;s.onerror=()=>{setTimeout(()=>F[n]=f,5000)};document.head.append(s)};
+/* which picture of which move is this one? */
+const swap=r=>{const n=r.h2,d=H2[n],e=E[n];let m=M.get(n);if(!m||m.d!=d){m={d,m:new Map()};for(const a in e.fr)d.fr[a].forEach((L,k)=>L.forEach((q,w)=>m.m.set(q,[e.fr[a][k][w],e.frS?.[a][k][w]])));M.set(n,m)}return m.m.get(r)};
+const h0=h2Cut;h2Cut=function(r){const n=r.h2,g=n in F?gearOf(n):'',v=g=='none'||g=='none/none'?0:n=='pal'&&g.endsWith('/none')?1:-1;if(v<0)return h0(r);if(!E[n]){need(n);return h0(r)}
+const s=swap(r)?.[v];if(!s)return h0(r);const c=H2C.get(r);if(c&&c.st==g)return c;
+const b=r.b,d=H2[n],q=n=='pal'?[...s,...b.slice(8)]:s.slice();if(n=='nec'||n=='sor')q.splice(8,2,b[8],b[9]);r.b=q;H2[n]={...d,rec:E[n].rec,im:E[n].im};try{return h0(r)}finally{r.b=b;H2[n]=d}}})();
+
+/* the little tufts that waved about on their own are gone, on every map */
+{const g0=ground;ground=function(){const W=RM?.wood;if(W?.small&&!W.calm&&RM.props){W.calm=1;W.small=W.small.filter(o=>W.tiled?o.t==2:o.t>0)}return g0()}}
+/* the arrow and the green mark give the way out only once he has found it himself, or after four minutes of looking */
+function outSeen(){if(!RM?.grid||!RM.exitRoom||bossWave(wave)||practice||TRIAL)return true;if(!RM.outS&&(RM.outT>240||known(RM.exitRoom)||Math.hypot(RM.door.x-p.x,RM.door.y-p.y)<620))RM.outS=1;return!!RM.outS}
+{const u0=update;update=function(dt){u0(dt);if(RM&&run&&!inTown)RM.outT=(RM.outT||0)+dt}}
+/* tapping to walk: when he catches on a corner he steps aside and goes round it, and does not simply give up */
+{const u0=update;update=function(dt){u0(dt);const W=WAY;if(!W||W.hold||!p||inTown||!RM?.grid||!(W.stuck>.2)||(W.tries||0)>=7||!W.pts?.length)return;const n=W.pts[0],a=Math.atan2(n.y-p.y,n.x-p.x),s=(W.tries||0)%2?-1:1;for(const[t,d]of[[1,46],[-1,46],[1.6,58],[-1.6,58],[2.3,58],[-2.3,58],[3.1,50]].slice((W.tries||0)>3?2:0)){const q={x:p.x+Math.cos(a+t*s)*d,y:p.y+Math.sin(a+t*s)*d};if(stands(q.x,q.y,18)&&okAt(q.x,q.y)){W.pts.unshift(q);break}}W.tries=(W.tries||0)+1;W.stuck=0}}
