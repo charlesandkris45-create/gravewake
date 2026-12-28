@@ -4,17 +4,29 @@
    ===================================================================== */
 /* ---- the size of the town, and the eye that follows him in it. On the road north it lets go of the town and comes along ---- */
 function tW(){return TNOW?TWN:2800}function tH(){return TNOW?1024:1232}
-const smst=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)},TEX={0:[2239,130,1],1:[1392,172,49],2:[1400,136,20],3:[1400,136,36]},nextOut=()=>TEX[TNOW][2],upRoad=()=>!p||!inTown?0:TNOW?Math.abs(p.x-TEX[TNOW][0])<70?smst((430-p.y)/230):0:p.x>2000?smst((700-p.y)/520):0;
-function tZ(w,h){const z=Math.max(.6,w/tW(),h/tH()),u=upRoad();return u?z+(camK(h)-z)*u:z}
+const smst=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)},TEX={0:[2239,40,1],1:[1392,172,49],2:[1400,136,20],3:[1400,136,36]},nextOut=()=>TEX[TNOW][2],upRoad=()=>!p||!inTown?0:TNOW?Math.abs(p.x-TEX[TNOW][0])<70?smst((430-p.y)/230):0:p.x>2000?smst((700-p.y)/520):0;
+/* a step in the town's painting is this much of a step in the wild (he is 86 tall there and 68 here). With it he is one size everywhere */
+const TSC=68/86;function tZ(w,h){return Math.max(camK(h)*TSC,w/tW(),h/tH())}
 function tCam(v,view,size){const c=view>=size?size/2:Math.max(view/2,Math.min(size-view/2,v)),u=TNOW&&size==tH()?0:upRoad();return u?c+(v-c)*u:c}
-/* above the top of the painting the woods go on */
-function townUp(){if(TNOW||!(upRoad()>.3)||!TOWN.width)return;const k=TOWN.width/2800;x.save();x.beginPath();x.rect(1500,-460,1300,461);x.clip();x.translate(0,1);x.scale(1,-1);x.drawImage(TOWN,1500*k,0,1300*k,460*k,1500,0,1300,460);x.restore();x.save();x.translate(2799,0);x.scale(-1,1);x.drawImage(TOWN,2300*k,0,500*k,TOWN.height,-500,0,500,1232);x.restore()}
+/* ---- Hollowmere and the wood are one piece of land: the wood is drawn above the town as it really is, the town below the wood.
+   The town's top edge lies on the last hundred steps of the wood and runs out softly into it ---- */
+const LAP=96;let VIGA=1,TSTR=null;const joinW=()=>wave==1&&WORLD&&!inTown&&!!RM?.wood?.open&&!!RM.back?.south;
+function townBody(h){const k=TOWN.width/2800;if(!TOWN.width)return;if(!TSTR){TSTR=document.createElement('canvas');TSTR.width=TOWN.width;TSTR.height=Math.round(LAP*k);const g=TSTR.getContext('2d');g.drawImage(TOWN,0,0);g.globalCompositeOperation='destination-in';const G=g.createLinearGradient(0,0,0,TSTR.height);G.addColorStop(0,'#0000');G.addColorStop(.25,'#0002');G.addColorStop(1,'#000');g.fillStyle=G;g.fillRect(0,0,TSTR.width,TSTR.height)}
+x.drawImage(TSTR,0,0,2800,LAP);x.drawImage(TOWN,0,LAP*k,TOWN.width,(h-LAP)*k,0,LAP,2800,h-LAP);townEdge(LAP,h)}
+/* a little more wood past the painting's right edge */
+function townEdge(y0,h){const k=TOWN.width/2800;x.save();x.translate(5599,0);x.scale(-1,1);x.drawImage(TOWN,2500*k,y0*k,300*k,(h-y0)*k,2500,y0,300,h-y0);x.restore()}
+function townScene(){const Z=!TNOW&&p.x>1900&&p.y<470&&LIVE.get(1),on=Z&&Z.ready&&Z.RM.bg?.width&&Z.RM.wood?.open;if(!on){x.drawImage(townPic(),0,0,tW(),tH());if(!TNOW&&p.x>1900&&TOWN.width)townEdge(0,1232);townFx();folk(false);hero(86);folk(true);return}
+const R1=Z.RM,X0=R1.back.x,Y0=R1.h-LAP*TSC,ox=p.x-(X0+(p.x-2239)*TSC),oy=p.y-(Y0+p.y*TSC),into=f=>inZone(Z,()=>{const w=WORLD,t=inTown;WORLD=true;inTown=false;x.save();x.translate(2239,0);x.scale(1/TSC,1/TSC);x.translate(-X0,-Y0);try{f()}finally{x.restore();WORLD=w;inTown=t}},ox,oy);roadClear(Z.RM);
+into(()=>{x.save();x.beginPath();x.rect(-2400,0,RM.w+4800,RM.h);x.clip();room();ground();x.restore()});townBody(1232);townFx();folk(false);into(()=>inDepth());hero(86);into(()=>{for(const o of RM.props)if(o.y>p.y+12&&o.y<p.y+420&&inView(o,o.big||170))prop(o)});folk(true);VIGA=upRoad();try{into(()=>drawFog())}finally{VIGA=1}}
+/* nothing tall stands on the road where the two meet */
+function roadClear(R0){if(!R0.props||R0.rcl)return;R0.rcl=1;const X=R0.back.x;R0.props=R0.props.filter(o=>!(o.y>R0.h-620&&Math.abs(o.x-X)<(o.big?215:150)))}
+{const r0=room;room=function(){r0();if(GHOST||!joinW())return;roadClear(RM);if(p.y<RM.h-VHK-160)return;x.save();x.translate(RM.back.x,RM.h-LAP*TSC);x.scale(TSC,TSC);x.translate(-2239,0);x.imageSmoothingEnabled=false;townBody(760);for(const[X,Y]of TROAD.lamps)if(Y<760)glowAt(X+18,Y-48,96,'#ffb04a',.26);x.restore()}}
 /* ---- everything in Hollowmere in its new place ---- */
 {const put=(a,L)=>a.splice(0,a.length,...L),S=n=>SPOTS.findIndex(s=>s[2]==n),at=(i,X,Y,nx,ny)=>{if(i<0)return;SPOTS[i][0]=X;SPOTS[i][1]=Y;if(NPC[i]){NPC[i][0]=nx;NPC[i][1]=ny}};
 at(3,362,862,361,786);at(5,758,850,758,883);
 put(TC,[1212,576]);at(S('Open the test chest'),1212,610,1212,564);put(BOARD,[636,366]);at(S('Read the quest board'),636,406,636,366);at(S('Use the waypoint'),908,686,908,652);put(ARCH,[-999,-999]);
 put(TPT,[720,760]);TPSPOT[0]=720;TPSPOT[1]=770;for(const l of TROAD.lamps){l[0]=Math.round(l[0]*1.2);l[1]=Math.round(l[1]*1.2)}
-const W=[[240,500],[330,425],[560,425],[650,410],[1000,400],[1080,392],[1354,509],[1370,672],[1380,797],[1454,828],[1548,797],[1680,722],[1848,708],[1992,689],[2083,624],[2150,516],[2174,396],[2179,20],[2299,20],[2294,444],[2261,576],[2191,708],[2076,792],[1920,818],[1862,854],[1862,1061],[1644,1056],[1488,1006],[1344,984],[1310,1056],[1080,1134],[672,1160],[408,1100],[300,960],[110,900],[95,600]],
+const W=[[240,500],[330,425],[560,425],[650,410],[1000,400],[1080,392],[1354,509],[1370,672],[1380,797],[1454,828],[1548,797],[1680,722],[1848,708],[1992,689],[2070,614],[2126,516],[2146,396],[2138,8],[2340,8],[2334,444],[2290,590],[2205,724],[2076,792],[1920,818],[1862,854],[1862,1061],[1644,1056],[1488,1006],[1344,984],[1310,1056],[1080,1134],[672,1160],[408,1100],[300,960],[110,900],[95,600]],
 B=[[80,500,404,822],[285,760,394,822],[408,800,516,852],[60,860,284,1014],[762,600,834,702],[984,600,1048,702],[240,300,600,405],[1140,330,1462,430],[1040,330,1135,402],[704,868,820,934],[1246,745,1340,806],[1385,760,1420,784],[1174,554,1250,586],[596,366,676,384],[1140,938,1268,982],[1480,902,1554,936],[1600,874,1700,912],[1700,926,1850,968],[1090,1110,1210,1170],[1310,640,1376,740]];
 for(const L of[WALK,T0.W])put(L,W);for(const L of[BLOCK,T0.B])put(L,B);
 const T=new Set([...TF,...T0.T,TOB]);for(const f of T){if(f.k=='alch'||f.k=='stall')continue;for(const k of['x','hx'])f[k]=Math.round(f[k]*1.2);for(const k of['y','hy'])f[k]=Math.round(f[k]*1.2);if(f.k=='cat'){f.x=f.hx=590;f.y=f.hy=800}if(f.k=='guard'){f.x=f.hx=1424;f.y=f.hy=872}}
@@ -25,21 +37,18 @@ tpos={x:912,y:792}}
 {let bad=0;const u0=update;update=function(dt){u0(dt);if(p&&inTown&&run&&!moving){if(!free(p.x,p.y)){if((bad+=dt)>.25){bad=0;tpos={x:908,y:722};homeAt();p.x=tpos.x;p.y=tpos.y}}else bad=0}}}
 /* ---- from the square into the trees and back without a break: he never stops walking ---- */
 const keepOn=f=>{const h=joy,ks={...keys};noWay();MOUSE.down=false;f();run=1;joy=h;for(const k in ks)keys[k]=ks[k]};
-function toWood(){if(moving)return;const off=Math.max(-40,Math.min(40,p.x-2239)),f=p.face,hd=p.hd,st=p.stride;keepOn(()=>{keepHere();arrive(1,'fwd');p.x=RM.back.x+off;p.y=RM.back.y-60;p.gx=null;p.face=f;p.hd=hd;p.stride=st;fix(p,14);firstLook({});RM.arm=0;for(const m of mins){m.x=p.x;m.y=p.y+20;m.gx=null}})}
-function homeWalk(){const off=Math.max(-40,Math.min(40,p.x-RM.back.x)),f=p.face,hd=p.hd,st=p.stride;keepOn(()=>{keepHere();bank(1);tpos={x:2239+off,y:158};reset0();town('');p.face=f;p.hd=hd;p.stride=st})}
+function toWood(){if(moving)return;const p0y=p.y,off=p.x-2239,f=p.face,hd=p.hd,st=p.stride;keepOn(()=>{keepHere();arrive(1,'walk');msgT=0;p.x=RM.back.x+off*TSC;p.y=RM.h+(p0y-LAP)*TSC;p.gx=null;p.face=f;p.hd=hd;p.stride=st;fix(p,14);firstLook({});RM.arm=0;for(const m of mins){m.x=p.x;m.y=p.y+20;m.gx=null}})}
+function homeWalk(){const ty=Math.max(48,(p.y-RM.h)/TSC+LAP),off=(p.x-RM.back.x)/TSC,f=p.face,hd=p.hd,st=p.stride;keepOn(()=>{keepHere();bank(1);tpos={x:2239+off,y:ty};reset0();town('');p.face=f;p.hd=hd;p.stride=st})}
 /* the same out of every other town: into the snow, into the smoke, down into the dark */
 function stepOut(w){if(moving)return;const f=p.face,hd=p.hd,st=p.stride;keepOn(()=>{keepHere();arrive(w,'fwd');p.face=f;p.hd=hd;p.stride=st;RM.jn={x:p.x,y:p.y}})}
 function ribWalk(){const f=p.face,hd=p.hd,st=p.stride;keepOn(()=>{keepHere();bank(1);tpos={x:1392,y:262};reset0();town('');p.face=f;p.hd=hd;p.stride=st})}
-/* where the two meet the wood closes over the road. The same trees stand there from both sides. Elsewhere it is mist, smoke or the dark that closes in */
+/* outside the other towns a light mist, smoke or dusk lies where the two meet */
 const JCOL={1:'150,166,188',2:'34,14,8',3:'5,3,10'};
-function joinAt(){if(!p||titleOn)return null;if(inTown){const E=TEX[TNOW];return Math.abs(p.x-E[0])>(TNOW?90:240)?null:{s:E[1]-p.y,off:p.x-E[0],c:TNOW?JCOL[TNOW]:'3,6,5',tree:!TNOW}}
-if(!WORLD||!RM)return null;if(wave==1&&RM.wood?.open&&RM.back?.south)return{s:RM.back.y-60-p.y,off:p.x-RM.back.x,c:'3,6,5',tree:1};if(RM.jn||wave==49&&RM.back?.south){const o=RM.jn||{x:RM.back.x,y:RM.back.y-86},c=JCOL[wave==49?1:wave==20?2:3];return{s:Math.hypot(p.x-o.x,p.y-o.y),off:0,c,tree:0}}return null}
-const JTREE=(()=>{let a=7;const r=()=>(a=(a*16807)%2147483647)/2147483647,L=[];for(let i=0;i<64;i++){const s=-420+i*13.2,side=i%2?1:-1,k=['t_pine0','t_oak0','t_pine1','t_oak1','t_pine0','t_dead','t_oak1'][r()*7|0];L.push({s,x:side*(104+r()*(i%4<2?90:420)),k,z:1.55+r()*.5,f:r()<.5})}for(let i=0;i<26;i++){const s=-380+i*29;L.push({s,x:(i%2?1:-1)*(78+r()*60),k:['t_bush0','t_bush1','t_bush3','t_mound'][r()*4|0],z:1.4+r()*.4,f:r()<.5})}return L.sort((a,b)=>b.s-a.s)})();
+function joinAt(){if(!p||titleOn)return null;if(inTown){if(!TNOW)return null;const E=TEX[TNOW];return Math.abs(p.x-E[0])>(TNOW?90:240)?null:{s:E[1]-p.y,off:p.x-E[0],c:TNOW?JCOL[TNOW]:'3,6,5',tree:!TNOW}}
+if(!WORLD||!RM)return null;if(RM.jn||wave==49&&RM.back?.south){const o=RM.jn||{x:RM.back.x,y:RM.back.y-86},c=JCOL[wave==49?1:wave==20?2:3];return{s:Math.hypot(p.x-o.x,p.y-o.y),off:0,c,tree:0}}return null}
 function joinDraw(){const J=joinAt();if(!J||Math.abs(J.s)>760)return;const s=J.s;const d=DPR(),w=innerWidth,h=innerHeight,z=inTown?tZ(w,h):camK(h),hx=inTown?w/2+(p.x-tCam(p.x,w/z,tW()))*z:w/2,hy=inTown?h/2+(p.y-tCam(p.y,h/z,tH()))*z:h/2,off=J.off,k=smst(1-(Math.abs(s)-(J.tree?40:20))/(J.tree?430:260));
-x.setTransform(d,0,0,d,0,0);x.globalAlpha=1;x.imageSmoothingEnabled=false;if(J.tree)for(const o of JTREE){const Y=hy-(o.s-s)*z,X=hx+(o.x-off)*z,q=SCN[o.k];if(!q||!q[0].width||Y<-10)continue;const r=q[1],W=r[2]*o.z*z,H=r[3]*o.z*z;if(Y-H>h||X+W/2<0||X-W/2>w)continue;/* never a trunk or a crown across the man himself */x.save();if(Y>hy+4&&Y-H<hy&&Math.abs(X-hx)<W*.5+14*z)x.globalAlpha=.45;x.translate(X,Y);if(o.f)x.scale(-1,1);x.drawImage(q[0],r[0],r[1],r[2],r[3],-W/2,-H,W,H);x.restore()}
-if(k>0){const G=x.createRadialGradient(hx,hy-30*z,(90+330*(1-k))*z,hx,hy-30*z,(330+520*(1-k))*z);G.addColorStop(0,`rgba(${J.c},0)`);G.addColorStop(.6,`rgba(${J.c},${(.72*k).toFixed(3)})`);G.addColorStop(1,`rgba(${J.c},${(.97*k).toFixed(3)})`);x.fillStyle=G;x.fillRect(0,0,w,h)}}
+x.setTransform(d,0,0,d,0,0);x.globalAlpha=1;if(k>0){const G=x.createRadialGradient(hx,hy-30*z,(90+330*(1-k))*z,hx,hy-30*z,(330+520*(1-k))*z);G.addColorStop(0,`rgba(${J.c},0)`);G.addColorStop(.6,`rgba(${J.c},${(.30*k).toFixed(3)})`);G.addColorStop(1,`rgba(${J.c},${(.58*k).toFixed(3)})`);x.fillStyle=G;x.fillRect(0,0,w,h)}}
 {const d0=draw;draw=function(...a){d0(...a);if(p&&run!==undefined)try{joinDraw()}catch(e){}}}
-/* the trees that will stand there are fetched and the first part of the wood is built before he gets near */
 /* ---- the man himself: the light of the place he is in on him, dark at the feet, and a soft shadow where he stands ---- */
 let HAM=[1,1,1],HAMK='',HAMAT=null;function ambient(){const src=inTown?townPic():RM?.bg;if(!src?.width||src===HAMAT)return;if(!inTown&&RM.job)return;HAMAT=src;try{const c=document.createElement('canvas');c.width=c.height=12;const g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingQuality='high';g.drawImage(src,0,0,12,12);const D0=g.getImageData(0,0,12,12).data;let r=0,G=0,b=0,n=0;for(let i=0;i<D0.length;i+=4)if(D0[i]+D0[i+1]+D0[i+2]>24){r+=D0[i];G+=D0[i+1];b+=D0[i+2];n++}if(!n)return;const m=Math.max(r,G,b),q=[r/m,G/m,b/m],B=.97;HAM=q.map(v=>B*(1-.20*(1-v)));HAMK=HAM.map(v=>Math.round(v*24)).join()}catch(e){HAMK=''}}
 /* and the thin dark line round him that everything else in the world has */

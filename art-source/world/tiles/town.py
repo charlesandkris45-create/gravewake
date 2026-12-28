@@ -14,7 +14,7 @@ poly=np.zeros((H,W),np.uint8);cv2.fillPoly(poly,[np.array(WK,np.int32)],255);sq=
 dq=cv2.distanceTransform(255-sq,cv2.DIST_L2,5)
 rd=np.full((H,W),255,np.uint8);cv2.polylines(rd,[np.array(ROAD,np.int32)],False,0,1);cv2.line(rd,(1356,924),(1272,924),0,1);cv2.line(rd,(1488,882),(1764,1020),0,1);dr=cv2.distanceTransform(rd,cv2.DIST_L2,5)
 def mix(a,b,m):return a*(1-m[...,None])+b*m[...,None]
-G=mix(gr,mo,sm(.50,.62,n2));G=mix(G,di,sm(66,50,dr+(n1-.5)*46));sh=sm(74,56,dr+(n1-.5)*46)*sm(50,60,dr+(n1-.5)*46);G*=1-.30*sh[...,None]
+G=mix(gr,mo,sm(.50,.62,n2));yy0=np.arange(H,dtype=np.float32)[:,None];wide=34*sm(640,420,yy0);G=mix(G,di,sm(66,50,dr-wide+(n1-.5)*46));sh=sm(74,56,dr-wide+(n1-.5)*46)*sm(50,60,dr-wide+(n1-.5)*46);G*=1-.30*sh[...,None]
 C=mix(co,cd,sm(.42,.62,n1));C=mix(C,mix(di,gr,sm(.4,.6,n2)),sm(.80,.90,noise(34,8)*.7+noise(11,9)*.35)*.75)
 G=mix(G,C,sm(96,74,dq+(n1-.5)*90))
 img=G.astype(np.float32)
@@ -38,6 +38,7 @@ for z in range(8200):
     if x<1380 and y>72 and not(x<84 and y>240) and not(x<300 and y>1060):continue
     if x>2016 or y>456 or x<1380:pass
     elif y>144:continue
+    if y<640 and dr[int(np.clip(y,0,H-1)),int(np.clip(x,0,W-1))]<185:continue# the road out keeps open ground on both sides
     k=T[r.randint(len(T))];k='pine0' if k=='red' and r.rand()<.55 else k;s=r.uniform(1.25,1.6);h=sizes[k][0]*s;w=sizes[k][1]*s
     yy=np.arange(max(0,int(y-h*.95)),min(H,int(y+8)),8);xx=np.clip(np.array([x-w*.36,x,x+w*.36]).astype(int),0,W-1)
     if len(yy) and big[np.ix_(yy,xx)].any():continue
@@ -47,6 +48,7 @@ for z in range(8200):
 for z in range(1400):
     x,y=r.uniform(1380,W),r.uniform(396,H+20)
     k=['bush0','bush1','bush2','bush3','mound','rock0','rock1','rock2','rock4','stump1','log1','tuft','log0'][r.randint(13)];s=r.uniform(1.1,1.45);h=sizes[k][0]*s;w=sizes[k][1]*s;yy=np.clip(np.array([y-h*.8,y-h*.4,y]).astype(int),0,H-1);xx=np.clip(np.array([x-w*.45,x,x+w*.45]).astype(int),0,W-1)
+    if y<640 and dr[int(np.clip(y,0,H-1)),int(np.clip(x,0,W-1))]<120:continue
     if poly[np.ix_(yy,xx)].any() or any(math.hypot(x-a,(y-b)*1.7)<58 for a,b in base):continue
     base.append((x,y));add(k,x,y,s,flip=r.rand()<.5,sh=0)
     if len(base)>680:break
