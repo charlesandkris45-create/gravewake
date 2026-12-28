@@ -1,5 +1,8 @@
 """The two robed heroes: staffless bodies (HD), the fingers that go over the staff, and the staffs, into hero_nec.js / hero_sor.js.
    python3 -I pack_heroes.py KITS OUTDIR"""
+import sys
+if '--old' not in sys.argv:sys.exit('hero_nec.js and hero_sor.js are finished files now (Three new heroes kit, build 94). Running this would bring the old heroes back. Add --old if you really mean to.')
+sys.argv.remove('--old')
 import sys,json,base64,io
 from PIL import Image
 K,OUT=sys.argv[1]+'/',sys.argv[2]+'/'

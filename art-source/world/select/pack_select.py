@@ -3,7 +3,7 @@
 import base64,io,os
 from PIL import Image
 H=os.path.dirname(os.path.abspath(__file__))+'/'
-D=dict(Sorcerer=('Sorceress',268,.44,0,[.93,.10],'#8f7cff'),Barbarian=('Barbarian',250,.60,0,None,None),Necromancer=('Necromancer',240,.54,1,[.89,.10],'#28e070'),Paladin=('Paladin',268,.52,0,[.86,.47],'#ffd35a')); HEAD=dict(Sorcerer=(.32,.11),Barbarian=(.63,.0),Necromancer=(.47,.08),Paladin=(.505,.0))
+D=dict(Sorcerer=('Sorcerer',268,.51,0,[.17,.115],'#4f9cff'),Barbarian=('Barbarian',255,.62,0,None,None),Necromancer=('Necromancer',252,.47,1,None,None),Paladin=('Paladin',268,.52,0,[.86,.47],'#ffd35a')); HEAD=dict(Sorcerer=(.527,.10),Barbarian=(.635,.0),Necromancer=(.47,.09),Paladin=(.505,.0))
 o=[]
 for n,(f,h,ax,fl,gl,c) in D.items():
   im=Image.open(H+f'{f}.png'); b=io.BytesIO(); im.save(b,'WEBP',quality=90,method=6,alpha_quality=100); print(n,im.size,len(b.getvalue()))

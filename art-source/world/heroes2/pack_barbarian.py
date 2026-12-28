@@ -1,5 +1,8 @@
 """The barbarian: body, arm and axe as separate layers, into hero_bar.js, with a plain-size sheet of him holding the first axe for the Ancients.
    python3 -I pack_barbarian.py KITS OUTDIR      The axe comes in four metals, made from the kit's own picture."""
+import sys
+if '--old' not in sys.argv:sys.exit('hero_bar.js are finished files now (Three new heroes kit, build 94). Running this would bring the old heroes back. Add --old if you really mean to.')
+sys.argv.remove('--old')
 import sys,json,base64,io,colorsys
 from PIL import Image
 K,OUT=sys.argv[1]+'/bar/',sys.argv[2]+'/'

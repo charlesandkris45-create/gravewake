@@ -1693,29 +1693,29 @@
 },
 "other/campnew_sorcerer_i.png": {
 "file": "index.html",
-"head": "data:image/webp;base64,UklGRljpAABXRUJQVlA4WAoAAAAQAAAAogEAuwIAQUxQSC04AAAB/yckSPD/eGtEpO4TFGzbrts29/OSlEuX8x8wSOAB7AAi+j8BOPu+8UVJX6j6BFTf+Kcv3H+/YNvH2U6bOVaDHVtSj5+45scm+43VQ2ITa07PlBq88JvCDq7WFF7Q4jlphSwDXAJ+fZIUSIjWkj160iY2APZRqP9UIGxfK7Y3oKpIMvZRgEjaSznhxrLGbdJxdkfoDyRsXJFIY972vioqc25i1ZwonaEpr",
-"sha": "382bd64a26baaefc",
+"head": "data:image/webp;base64,UklGRpJZAQBXRUJQVlA4WAoAAAAQAAAAYAEA6QIAQUxQSKdaAAABFAZtIzlKhj/rLXdfAETEBPCX6lPZ8rz6Dm/11p0PaFqF9OAhc0w2LuYDE23SiIKaWSlVdVBBUUuWVlr1gCk7njOa2E8Y1SQHWV5rH5uvHef4J2zymviBXMUrCgioxh7oBJwZQAsKslQtdQWG8QBsPHsvPfz/1zhNctarU6UtXopDKcXd3WXYcBg+GGzMcHcfw2XI0CHD3aW4lhYo1Gip63ny/T3P3S+/5",
+"sha": "19d21797d6325e61",
 "size": [
-419,
-700
+353,
+746
 ]
 },
 "other/campnew_barbarian_i.png": {
 "file": "index.html",
-"head": "data:image/webp;base64,UklGRsZhAQBXRUJQVlA4WAoAAAAQAAAAMAIAuwIAQUxQSKRCAAAB/yckSPD/eGtEpO4TlNxIkiRJunX3JNLy/w8OdwsPy8ScI/o/AZjr4jWn59j+NTo7xjsmP4LKF7mVX8Hka0rXHb/HvvEP33orv4LMNxR9gCQ47P3m8VFvPkHOKfPpIfUjbD9HDfCMDKgZGpAZlB7zkHquZgjPD+EASNIAnWKnvshV6niGTrin64A6YNuF5hTd+9jmp4NvsW2pY698SGO8k44oWTF36mX7H",
-"sha": "af00d553581b7e25",
+"head": "data:image/webp;base64,UklGRpo3AQBXRUJQVlA4WAoAAAAQAAAABgIAjAIAQUxQSJBeAAABFEiSJMdtqur/vwY4ALzcI2IC+JXqq3pV9aS93mqqF8JXNFcfuJSekZvPKzDrgs2tM2BUTKWAnNHnIGcyVAG0+Qj1igcC5iiGCih2eAR0SZTxjfVLG/rBrLG0BdVLQ7dAjsqvfUFTFXS0TtwcVqNurD+rSwzkuC1Wml74dPgGHsF/UC9U1u6tFagPjv1h27/Iaf9/O7MSd1cChADBAsGDS3HX4oWWF7S4u",
+"sha": "cbdb1751885c4fef",
 "size": [
-561,
-700
+519,
+653
 ]
 },
 "other/campnew_necromancer_i.png": {
 "file": "index.html",
-"head": "data:image/webp;base64,UklGRkY9AQBXRUJQVlA4WAoAAAAQAAAAzQEAuwIAQUxQSHM2AAAB/yckSPD/eGtEpO4TlNxIkiRJulihwxGW/3+we5hvgzlH9H8CcLpNktEfZueAV3jEwOHqR9T/CvZXOAdk/E1gn+0PRkwEi2tyImogng+sZYVTkEa5CFKBU28eRNWcvia/pELqCNsfEV+ZWbDXSdKIBUlACgC9I6JAld58gN8eRAwyqQpJkzSnJ6BVi6WaO9uViFhGRsUrAG2QvjxIACCGEdAR6aQUqCoCb",
-"sha": "13ede927f7437bf9",
+"head": "data:image/webp;base64,UklGRiIgAQBXRUJQVlA4WAoAAAAQAAAAIwEA3gIAQUxQSGdiAAABFIZt24aR/j/baep1D0TEBPCgBfUve/UJFAETAZO1wegkoaiTCw4qzqvLOyo07HHBwIJnzisT3DaAcCVAJb+yMna8JBvOBAeIBIYxuBARZSsEH1lhDG+QYqWqBj3s/xQ5ze5d3BMSggcJENyluBWKFHe3Gk4VKkBbSltoi7s7VChStEBxgmsCwaNEicvd7f7meW5nZmdmN0n/jAhYkG1FjU4yZCBPgmw+E",
+"sha": "4a4532aff45650a9",
 "size": [
-462,
-700
+292,
+735
 ]
 },
 "other/campnew_paladin_i.png": {
@@ -2874,6 +2874,42 @@
 "file": "index.html",
 "head": "data:image/webp;base64,UklGRp4TAABXRUJQVlA4WAoAAAAQAAAAfwAAfwAAQUxQSIgEAAABoEZrmyFJeiMjC8O1bdu2bdu2bdu2bdtjmzuetboyK/AuGlUZX6x+RcQE4P+dnXAZH0c1Xp1xw3e//vwMypEqVXGPoSFfRimJkEqBW0hDSz6KpBSbpKqwwSWkIeksbwA664goXQKwbW8ax7/6jBfPBpR0JBINYKZ1DhrFmmebv/KGjRYAdBIBBQCLLX4eScv25uSTiy8CQIkHdO2+8TTSWs/2O2M5pHtXC",
 "sha": "dfab5d2ea46217b0",
+"size": [
+128,
+128
+]
+},
+"other/stpic_sorceress.png": {
+"file": "index.html",
+"head": "data:image/webp;base64,UklGRgQcAABXRUJQVlA4WAoAAAAQAAAAfwAAfwAAQUxQSO4KAAAB8IZt2zKn2f7tx3leM5OQEAjuUBrcAnW5pe5uuNTd3d2Buru7u3txd21wgjVGMnNd57F/mElKWM5rue+PETEB+H+5sRJz8V9YnC8xZoB9hu2TgokXaxsQQE5//cpmCOIFCKSeBDB66kedkIyXgm598iA5Atizl0/vHisWOG3iiCLYLBHp/F74UwekYiQI8m95clBSDAAJAvSfwTc6IREDIgDEGAD3PJACB",
+"sha": "69dc59abc3655fa0",
+"size": [
+128,
+128
+]
+},
+"other/stpic_skull.png": {
+"file": "index.html",
+"head": "data:image/webp;base64,UklGRj4UAABXRUJQVlA4WAoAAAAQAAAAfwAAfwAAQUxQSAMIAAABsAZt2zE52nXfz9ujaGJ7bW/stW3btm3btm0E9W2crG1NnHG63+e5rx/dyfZUvU/V9zMiJgD/l3Y59N9/qERLFdjy8SkTBRInATpu9h7fHh4toP9Rzy59pKuIIMYq6H3+gvDCxoAgxqLS48pf+fV2UEGUE8gBv3PhNb0kQZxzGPx2ky0+sQs0SgL0OLeZXL53peZyOeeSxKlIPETQ/pCvyaa31lKsqkskF",
+"sha": "18403f93a2449def",
+"size": [
+128,
+128
+]
+},
+"other/stpic_crystal.png": {
+"file": "index.html",
+"head": "data:image/webp;base64,UklGRvQbAABXRUJQVlA4WAoAAAAQAAAAfwAAfwAAQUxQSO4KAAAB8IZt2zKn2f7tx3leM5OQEAjuUBrcAnW5pe5uuNTd3d2Buru7u3txd21wgjVGMnNd57F/mElKWM5rue+PETEB+H+5sRJz8V9YnC8xZoB9hu2TgokXaxsQQE5//cpmCOIFCKSeBDB66kedkIyXgm598iA5Atizl0/vHisWOG3iiCLYLBHp/F74UwekYiQI8m95clBSDAAJAvSfwTc6IREDIgDEGAD3PJACB",
+"sha": "b5e1bed3cffeeb24",
+"size": [
+128,
+128
+]
+},
+"other/stpic_crescent.png": {
+"file": "index.html",
+"head": "data:image/webp;base64,UklGRrAUAABXRUJQVlA4WAoAAAAQAAAAfwAAfwAAQUxQSKsIAAAB8Mb/nylH/v89X1Wn42Sc9yAZvsf22rZtjta2bdu2be+ObdueSXefqtfzQndmNrmdut32YkRMAP5rNtYChWWFgRKxACp63nJ2E0ACJACK2p/0+A8rbmkYJgCNj39qIVc81hEiCK4IKtueN78m/c3hjYwgvCZC5T1fjGP6yT4pIEgouXw1mX2mE6KUQYCjokMXUuNf+iIlCK8xUfV5v1E5cjcDg/BaoPlVE",
+"sha": "64218e75cb8d3f22",
 "size": [
 128,
 128
