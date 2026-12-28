@@ -253,6 +253,7 @@ s=s.replace("const BUILD='104 (APK 96)'","const BUILD='105 (APK 97)'")
 s=s.replace("const BUILD='105 (APK 97)'","const BUILD='106 (APK 98)'")
 s=s.replace("const BUILD='106 (APK 98)'","const BUILD='107 (APK 99)'")
 s=s.replace("const BUILD='107 (APK 99)'","const BUILD='108 (APK 100)'")
+s=s.replace("const BUILD='108 (APK 100)'","const BUILD='109 (APK 101)'")
 s=s.replace("pre=='sk'?m.ht/84:m.ht/F[pre+'_idle'][0][1][3]*({sw:1.55,gb:1.25,","al=='skel'?m.ht/84:m.ht/F[pre+'_idle'][0][1][3]*({gb:1.25,")# put back below
 # where the new looks of the spells take over from the old
 for a,b in(("function auraFx(A,front){","function auraFx(A,front){if(window.AURA2&&AURA2(A,front,auL,auraPic))return;"),("boom(at,'soul',58,0,.3);bones(","chips(s.x,s.y-12,8,['#efe6c8','#a59a7c','#6a6048'],.8,4);bones("),("if(b?.scream>0){const q=1-b.scream/.75","if(b?.scream>0&&window.SCRSK&&SCRSK(1-b.scream/.75));else if(b?.scream>0){const q=1-b.scream/.75"),(":m.ht/F[pre+'_idle'][0][1][3],r=",":m.ht/F[pre+'_idle'][0][1][3]*({gb:1.25,sm:1.55,hd:1.3}[pre]||1),r="),("Bone is toughest, blood heals you","Mud is toughest, blood heals you"),("if(s.kind=='spear'){x.save()","if(s.kind=='spear'){if(window.BSPEAR&&BSPEAR(X,Y,a))return true;x.save()"),("else if(b.kind=='spear'){glowAt(","else if(b.kind=='spear'&&window.BSPEAR&&BSPEAR(b.x,Y,b.a));else if(b.kind=='spear'){glowAt("),("if(m.rk)return ragged(m,A2);","if(m.rk)return ragged(m,A2);if(window.BWALL&&BWALL(m,A2))return;"),("if(a.st=='spin'){x.save();x.globalCompositeOperation='lighter';x.translate(a.x,a.y-16)","if(a.st=='spin'&&window.TORN&&TORN(a.x,a.y+20,.80,1,.95));else if(a.st=='spin'){x.save();x.globalCompositeOperation='lighter';x.translate(a.x,a.y-16)"),("x.globalAlpha=(1-k/17)*.85;x.strokeStyle=k<3?'#fff':c;x.lineWidth=13*(1-k/20)","x.globalAlpha=(1-k/17)*.5;x.strokeStyle=k<3?'#fff2dc':c;x.lineWidth=7*(1-k/20)")):
@@ -426,7 +427,7 @@ HIS=[("if(Math.hypot(door.x-p.x,door.y-p.y)>200){x.save()","if(Math.hypot(door.x
  ("[[628,734,24],[303,258,15],[436,274,8],[361,241,6],[711,262,6]]","[[754,892,24],[371,322,15],[504,338,8],[429,305,6],[850,322,6]]"),
  ("flame(x,646,470,11,1);flame(x,853,464,11,1)","flame(x,797,582,11,1);flame(x,1004,576,11,1)"),
  ("tpos.y<310&&tpos.x>1700","tpos.y<20&&tpos.x>2000"),
- ("p.y<262&&p.x>1780)goZone(1)","p.y<40&&p.x>2000&&!TNOW)toWood()"),
+ ("p.y<262&&p.x>1780)goZone(1)","p.y<40&&p.x>2000&&!TNOW)toWild()"),
  ("walkHome('Home again.',[1322,724])","homeWalk()"),
  ("townSees(1864,250,300)","townSees(2239,250,300)"),
  ("X=1740+(i*97%250)","X=2115+(i*97%250)"),
@@ -443,12 +444,17 @@ HIS=[("if(Math.hypot(door.x-p.x,door.y-p.y)>200){x.save()","if(Math.hypot(door.x
  ("(TNOW?LIVE.get(49)||makeZone(49):LIVE.get(1)||makeZone(1))","(LIVE.get(nextOut())||makeZone(nextOut()))"),
  ("p.x>1330&&p.x<1450)goZone(49)","p.x>1330&&p.x<1450)stepOut(49)"),
  ("p.x>a-20&&p.x<b+20)goZone(w)","p.x>a-20&&p.x<b+20)stepOut(w)"),
- ("walkHome('Back inside the ribs.',[1392,330])","ribWalk()"),
- ("p.y>RM.back.y-34&&Math.abs(p.x-RM.back.x)<110;if((RM.arm&&db<42||past)","p.y>(joinW()?RM.h-28:RM.back.y-34)&&Math.abs(p.x-RM.back.x)<(joinW()?400:110);if((RM.arm&&db<42&&!joinW()||past)"),
- ("glowAt(b.x,b.y,70,'#ffd98a',","if(wave!=1)glowAt(b.x,b.y,70,'#ffd98a',"),
- ("if(near2(b,240)&&!RM.seamS)sayAt(","if(near2(b,240)&&!RM.seamS&&wave!=1)sayAt("),
- ("if(!q||!q.Z.RM.fogA)return 255;","if(!q&&j>=GR&&wave==1&&RM.wood?.open)return 0;if(!q||!q.Z.RM.fogA)return 255;"),
- ("x.fillStyle=g;x.fillRect(p.x-VWK-60,p.y-VHK-160,VWK*2+120,VHK*2+320);","x.globalAlpha=VIGA;x.fillStyle=g;x.fillRect(p.x-VWK-60,p.y-VHK-160,VWK*2+120,VHK*2+320);x.globalAlpha=1;")]
+ ("return wave==49?walkHome('Back inside the ribs.',[1392,330]):wave==1?homeWalk():goZone(","return joinW()?homeWalk():goZone("),
+ ("p.y>RM.back.y-34&&Math.abs(p.x-RM.back.x)<110;if((RM.arm&&db<42||past)","p.y>(joinW()?joinOut():RM.back.y-34)&&Math.abs(p.x-RM.back.x)<(joinW()?400:110);if((RM.arm&&db<42&&!joinW()||past)"),
+ ("glowAt(b.x,b.y,70,'#ffd98a',","if(!joinW())glowAt(b.x,b.y,70,'#ffd98a',"),
+ ("if(near2(b,240)&&!RM.seamS)sayAt(","if(near2(b,240)&&!RM.seamS&&!joinW())sayAt("),
+ ("get=(i,j)=>{if(i<0||i>=GC)return 255;if(j>=0","get=(i,j)=>{if(fogOpen(i,j))return 0;if(i<0||i>=GC)return 255;if(j>=0"),
+ ("x.fillStyle=g;x.fillRect(p.x-VWK-60,p.y-VHK-160,VWK*2+120,VHK*2+320);","x.globalAlpha=VIGA;x.fillStyle=g;x.fillRect(p.x-VWK-60,p.y-VHK-160,VWK*2+120,VHK*2+320);x.globalAlpha=1;"),
+ ("p.y<172&&p.x>1330&&p.x<1450)stepOut(49)","p.y<150&&p.x>1330&&p.x<1450)toWild()"),
+ ("if(p.y<136&&p.x>a-20&&p.x<b+20)stepOut(w)","if(p.y<110&&p.x>a-20&&p.x<b+20)toWild()"),
+ ("(p.north&&A2.ok?tpos.y<250:tpos.y<20&&","!WALKIN&&(p.north&&A2.ok?tpos.y<250:tpos.y<20&&"),
+ ("if(p&&p.north>1&&tpos.y<300&&","if(p&&!WALKIN&&p.north>1&&tpos.y<300&&"),
+ ("if(townSees(1392,340,120)){const u=(t/1400)%1;","if(0){const u=(t/1400)%1;")]
 for a,b in HIS[::-1]:s=s.replace(b,a)
 # the open Gloomwood is painted as one piece: the same grain of ground runs on over the line between two parts
 for a,b in(("const wetAt=(X,Y)=>{if(!RM)return false;","const wetAt=(X,Y)=>{if(!RM)return false;if(RM.wood?.hard?.[Math.floor(Y/TS)*GC+Math.floor(X/TS)])return false;"),

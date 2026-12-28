@@ -202,7 +202,7 @@ const maxHp=()=>Math.round((C.hp+p.lv*10+(eq(1)?.v||0)*4+(eq(2)?.v||0)*3+(eq(6)?
 const power=()=>(10+p.lv*2+(eq(0)?.v||0)*1.5+(eq(5)?.v||0)*.5)*dmgMul(p.eq);
 const leg=i=>p.eq.some(e=>e&&e.leg===i&&e.cl==cls);
 function screen(h){run=0;joy=null;keys={};const m=$('menu');m.className='screen';m.style.display='block';m.innerHTML=h;m.scrollTop=0;return(t,f,off)=>{const b=document.createElement('button');b.innerHTML=t;b.onclick=f;if(off){b.disabled=true;b.style.opacity=.45}m.append(b)}}
-const BUILD='108 (APK 100)';
+const BUILD='109 (APK 101)';
 let pick=null;
 const SPOT={Sorcerer:{box:[160,330,270,355],x:322,y:592,tip:305},Barbarian:{box:[430,195,260,340],x:570,y:460,tip:178},Necromancer:{box:[870,135,265,400],x:1002,y:460,tip:122},Paladin:{box:[1150,320,190,365],x:1243,y:592,tip:302}};
 function menu(){screen('');const m=$('menu');m.className='screen camp';let last;try{last=localStorage.getItem('gw_last')}catch(e){}
@@ -2533,7 +2533,7 @@ if(db>43.5)RM.arm=1;
 if(RM.wp){const w=RM.wp,d=Math.hypot(p.x-w.x,p.y-w.y);if(d<64&&!wd().wps.includes(wave)){wd().wps.push(wave);bank(1);sfx('legend');anim('flash2',{x:w.x,y:w.y-10,r:150,c:'#4aa0ff',d:.7});say('Waypoint found. You can come back here from town')}
 if(wpGo&&d<60){wpGo=0;return wpMenu()}if(wpGo&&!WAY)wpGo=0}
 if(dn<46&&!RM.seamN){if(open)return wave==48?walkHome('Malgrim is dead. Father Aldous is waiting.'):wave>=LASTW?endHome():goZone(NX(wave));if(msgT<=0)say('Defeat '+NAMES[boss.type]+' to pass')}
-const past=RM.back.south&&p.y>(joinW()?RM.h-28:RM.back.y-34)&&Math.abs(p.x-RM.back.x)<(joinW()?400:110);if((RM.arm&&db<42&&!joinW()||past)&&!RM.seamS)return wave==49?ribWalk():wave==1?homeWalk():goZone(PV(wave),'back')}}
+const past=RM.back.south&&p.y>(joinW()?joinOut():RM.back.y-34)&&Math.abs(p.x-RM.back.x)<(joinW()?400:110);if((RM.arm&&db<42&&!joinW()||past)&&!RM.seamS)return joinW()?homeWalk():goZone(PV(wave),'back')}}
 /* dying in the world: the place keeps what is left in it */
 {const e0=enter;enter=function(w,test){WORLD=TRAVEL;if(!TRAVEL)TPR=null;e0(w,test)};const f0=enterFloor;enterFloor=function(...a){WORLD=false;f0(...a)};const t0=town;town=function(n){if(HOLD&&inTown&&!n)return t0(n);WORLD=false;areaCard.className='';t0(n)};
 const l0=tpLeave;tpLeave=function(){const w=WORLD;l0();areaCard.className='';HOLD.world=w;HOLD.CHEST=CHEST;WORLD=false};const r0=tpReturn;tpReturn=function(){const w=HOLD?.world;r0();WORLD=!!w;if(w)RM.arm=0};
@@ -2556,8 +2556,8 @@ x.font="24px 'Grenze Gotisch',serif";x.textAlign='center';x.lineWidth=5;x.stroke
 /* signs, waypoints and the way back, drawn on the ground */
 const sayAt=(t,X,Y)=>{x.font="20px 'Grenze Gotisch',serif";x.textAlign='center';x.lineWidth=5;x.strokeStyle='#0c0810';x.fillStyle='#ffe2a0';x.strokeText(t,X,Y);x.fillText(t,X,Y)};
 {const r0=room;room=function(){r0();if(!WORLD||!RM.back||inTown)return;const t=performance.now(),b=RM.back,near2=(o,d)=>Math.hypot(o.x-p.x,o.y-p.y)<d;
-if(wave!=1)glowAt(b.x,b.y,70,'#ffd98a',.22+.06*Math.sin(t/400));x.globalAlpha=1;
-if(near2(b,240)&&!RM.seamS&&wave!=1)sayAt(wave==1||wave==49?'Back to town':'Back to '+zoneN(PV(wave)).replace('The ','the '),b.x,b.y+(b.south||b.dn?58:-44));
+if(!joinW())glowAt(b.x,b.y,70,'#ffd98a',.22+.06*Math.sin(t/400));x.globalAlpha=1;
+if(near2(b,240)&&!RM.seamS&&!joinW())sayAt(wave==1||wave==49?'Back to town':'Back to '+zoneN(PV(wave)).replace('The ','the '),b.x,b.y+(b.south||b.dn?58:-44));
 const d=RM.grid?RM.door:{x:RM.w/2,y:110};if(near2(d,300)&&!RM.seamN)sayAt(wave==48||wave>=LASTW?'Home':'To '+(areaTitle(NX(wave))==areaTitle(wave)?zoneN(NX(wave)):areaTitle(NX(wave))).replace('The ','the '),d.x,(RM.grid?RM.top:wave==28?176:90)+62);
 if(RM.wp){const w=RM.wp,on=wd().wps.includes(wave);if(on){glowAt(w.x,w.y,150,'#4aa0ff',.34+.08*Math.sin(t/300))}else glowAt(w.x,w.y,110,'#9ab8d8',.13+.05*Math.sin(t/500));wsp('z_w'+(RM.area&&RM.area.from!=11||RM.arena||RM.nave?'d':'p')+(on?1:0),w.x,w.y+54,1);if(on)for(let i=0;i<8;i++){const u=(t/1800+i/8)%1,a=i*2.4;x.globalAlpha=Math.sin(u*Math.PI);x.fillStyle='#c8ecff';x.fillRect(w.x+Math.cos(a)*40,w.y+6+Math.sin(a)*14-u*70,3,5)}x.globalAlpha=1;if(near2(w,170))sayAt(on?'Tap to travel':'Waypoint',w.x,w.y-74)}}}
 {const h0=hud;hud=function(){h0();if(!WORLD||inTown||!RM)return;const n=leftToKill(),b=bossWave(wave)&&en.find(e=>e.b&&!e.lair&&!e.sum);$('left').textContent=b?'Defeat '+NAMES[b.type].split(',')[0]:''}}
@@ -2615,7 +2615,7 @@ const FOGC=document.createElement('canvas');let fogBuf=null;
 var FOGR=null,FOGD=1,FOGK='';function fogStep(R0){const T=R0.fogT,A=R0.fogA;if(!T||!A)return;const now=performance.now(),k=Math.min(1,(now-(R0.fogN||now))/260);R0.fogN=now;for(let n=0;n<T.length;n++)if(A[n]!=T[n]){FOGD=1;const q=T[n]-A[n];A[n]=Math.abs(q)<2?T[n]:A[n]+q*k}}
 drawFog=function(){reveal();fogStep(RM);for(const q of nbs()){inZone(q.Z,()=>reveal(),q.ox,q.oy);fogStep(q.Z.RM)}
 const k=camK(innerHeight),W=Math.ceil(innerWidth/k/TS)+8,H=Math.ceil(innerHeight/k/TS)+8,i0=Math.floor(p.x/TS)-(W>>1),j0=Math.floor(p.y/TS)-(H>>1),g=FOGC.getContext('2d');if(FOGC.width!=W||FOGC.height!=H||!fogBuf){FOGC.width=W;FOGC.height=H;fogBuf={a:new Float32Array(W*H),b:new Float32Array(W*H),I:g.createImageData(W,H)}}
-let{a,b,I}=fogBuf;const n0=RM.nb?.n,s0=RM.nb?.s,get=(i,j)=>{if(i<0||i>=GC)return 255;if(j>=0&&j<GR)return RM.fogA[j*GC+i];const q=j<0?n0:s0;if(!q&&j>=GR&&wave==1&&RM.wood?.open)return 0;if(!q||!q.Z.RM.fogA)return 255;const I2=i-Math.round(q.ox/TS),J=j-Math.round(q.oy/TS);return I2>=0&&I2<GC&&J>=0&&J<GR?q.Z.RM.fogA[J*GC+I2]:255};
+let{a,b,I}=fogBuf;const n0=RM.nb?.n,s0=RM.nb?.s,get=(i,j)=>{if(fogOpen(i,j))return 0;if(i<0||i>=GC)return 255;if(j>=0&&j<GR)return RM.fogA[j*GC+i];const q=j<0?n0:s0;if(!q||!q.Z.RM.fogA)return 255;const I2=i-Math.round(q.ox/TS),J=j-Math.round(q.oy/TS);return I2>=0&&I2<GC&&J>=0&&J<GR?q.Z.RM.fogA[J*GC+I2]:255};
 const fk=[W,H,i0,j0,wave,!!n0?.Z.RM.fogA,!!s0?.Z.RM.fogA].join();if(FOGD||fk!=FOGK||FOGR!==RM){FOGD=0;FOGK=fk;FOGR=RM;for(let y=0;y<H;y++)for(let X=0;X<W;X++)a[y*W+X]=get(i0+X,j0+y);
 for(let r=0;r<2;r++){for(let y=0;y<H;y++)for(let X=0;X<W;X++){let s=0;for(let q=-1;q<2;q++){const Y=Math.max(0,Math.min(H-1,y+q));for(let e=-1;e<2;e++)s+=a[Y*W+Math.max(0,Math.min(W-1,X+e))]}b[y*W+X]=s/9}[a,b]=[b,a]}
 const c=RM.wood?[5,10,9]:[8,7,10],d=I.data;for(let n=0;n<W*H;n++){d[n*4]=c[0];d[n*4+1]=c[1];d[n*4+2]=c[2];d[n*4+3]=a[n]}g.putImageData(I,0,0)}x.imageSmoothingEnabled=true;x.imageSmoothingQuality='low';x.globalAlpha=.97;x.drawImage(FOGC,i0*TS,j0*TS,W*TS,H*TS);x.globalAlpha=1;x.imageSmoothingEnabled=false};
@@ -4102,7 +4102,7 @@ const a=FG.folk,b=FGI.folk;FG.folk=T;FGI.folk=FGI.town1;x.save();x.translate(f.x
 const gone=[[1118,512],[1118,655],[1222,640],[1262,540],[1380,540],[1384,690]];for(let i=BLOCK.length-1;i>=0;i--)if(gone.some(g=>g[0]==BLOCK[i][0]&&g[1]==BLOCK[i][1]))BLOCK.splice(i,1);BLOCK.push([1424,700,1532,806],[1226,744,1300,776],[1332,724,1420,756])}
 SPOTS[4][0]=-999;SPOTS[4][1]=-999;SPOTS[4][2]='Into the Gloomwood';NPC[4]=[-999,-999];SPOTS.find(s=>s[2]=='Open the test gate')[1]=836;
 {const w0=walkHome;walkHome=function(note,at){return w0(note,at&&at[0]==1322?[1862,330]:at)}}
-{const u0=update;update=function(dt){u0(dt);if(p&&inTown&&run&&!moving&&p.y<40&&p.x>2000&&!TNOW)toWood()}}
+{const u0=update;update=function(dt){u0(dt);if(p&&inTown&&run&&!moving&&p.y<40&&p.x>2000&&!TNOW)toWild()}}
 {const f0=townFx;townFx=function(){f0();const t=performance.now();for(const[X,Y]of TROAD.lamps)if(townSees(X,Y,150))glowAt(X+18,Y-48,96,'#ffb04a',.24+.04*Math.sin(t/260+X));if(townSees(2239,250,300)){for(let i=0;i<14;i++){const u=(t/6200+i/14)%1,X=2115+(i*97%250)+Math.sin(t/1100+i*2)*22,Y=600-(i*61%330)-u*60;x.globalAlpha=Math.sin(u*3.14)*.8;x.fillStyle='#d8ff8a';x.fillRect(Math.round(X),Math.round(Y),2,2)}x.globalAlpha=1;if(Math.hypot(p.x-2239,p.y-640)<0)sayAt('To the Gloomwood',2222,560)}}}
 /* ---- every place has a name ---- */
 const ZNAME=['The Lantern Road','The Hollow Oak','Dog\u2019s Crossing','The Drowned Stand','The Captain\u2019s Clearing','The Broken Doors','The Long Nave','The Choir of Ash','The Candle Vaults','The Skull Throne','The Back Gate','Widow\u2019s Row','The Open Plots','The Warden\u2019s Watch','The Bone Stair','The Stacked Halls','The Bell Crypt','The Silent Loom','The Weaver\u2019s Web','The Split Mountain','Cinder Street','The Merchant\u2019s Ruin','Ashfall Square','The Herald\u2019s Steps','The Forge Gate','Edric\u2019s Hall','The Spade Works','The Burning Caldera','The Cold Shaft','The Singing Dark','Miner\u2019s Rest','The Broodmother\u2019s Hollow','The Chorus','The Frozen Seam','The Frozen Star','The Last Ladder','The Watching Wall','The Drowned Chapel','The Bile Pit','The Thousand Lids','The Narrow Way','The Open Eye','The Red Shore','The Field of Hooks','The Second Burial','The Ember Toll','The Last Door','The Last Grave'];
@@ -4192,10 +4192,10 @@ const ribDraw=front=>{for(const[k,X,Y]of RIBS){if((Y>p.y+4)!=front||!townSees(X,
 {const f0=townFx;townFx=function(){if(!TNOW)return f0();const t=performance.now();wpSign(985,660);fnd('chest',472,428,.8);
 A2.F.forEach(([X,Y,k,r],i)=>{if(townSees(X,Y,r))glowAt(X,Y,r*.8,'#ff9a3a',k*(.17+.03*Math.sin(t/190+i*2)+.02*Math.sin(t/71+i)))});
 if(townSees(757,538,160)){flame(x,743,552,17);flame(x,773,556,15);flame(x,757,542,21);for(let i=0;i<9;i++){const u=(t/3100+i/9)%1;x.globalAlpha=(1-u)*.8;x.fillStyle=i%3?'#ff9a4a':'#ffe0a0';x.fillRect(757+Math.sin(i*4+t/600)*(8+u*26),528-u*130,2,2)}x.globalAlpha=1}
-if(townSees(1392,340,120)){const u=(t/1400)%1;for(let i=0;i<3;i++){const v=(u+i/3)%1,Y=430-v*230;x.globalAlpha=Math.sin(v*3.14)*.75;x.strokeStyle='#ffd98a';x.lineWidth=5;x.lineCap='round';x.beginPath();x.moveTo(1376,Y+11);x.lineTo(1392,Y);x.lineTo(1408,Y+11);x.stroke()}x.globalAlpha=1;sayAt('North to the Winterwood',1392,452)}
+if(0){const u=(t/1400)%1;for(let i=0;i<3;i++){const v=(u+i/3)%1,Y=430-v*230;x.globalAlpha=Math.sin(v*3.14)*.75;x.strokeStyle='#ffd98a';x.lineWidth=5;x.lineCap='round';x.beginPath();x.moveTo(1376,Y+11);x.lineTo(1392,Y);x.lineTo(1408,Y+11);x.stroke()}x.globalAlpha=1;sayAt('North to the Winterwood',1392,452)}
 if(townSees(800,980,60))sayAt('Joss drives you south to Hollowmere',806,1012);if(HOLD)drawTP(TPT[0],TPT[1]);ribDraw(false)};
 const g0=folk;folk=function(front){g0(front);if(TNOW==1&&front){ribDraw(true);snowFall(90,1,.9)}}}
-{const u0=update;update=function(dt){const n=TNOW;u0(dt);if(n==1&&p&&inTown&&run&&!moving&&p.y<172&&p.x>1330&&p.x<1450)stepOut(49)}}
+{const u0=update;update=function(dt){const n=TNOW;u0(dt);if(n==1&&p&&inTown&&run&&!moving&&p.y<150&&p.x>1330&&p.x<1450)toWild()}}
 
 /* ---- it is cold out there ---- */
 const coldAt=()=>!inTown&&(RM?.area?.cold||(RM?.arena=='hroth'?4:0));
@@ -4338,7 +4338,7 @@ T1.S.push([985,872,'Open the test menu',()=>tmOpen()]);T1.N.push([985,830]);T1.B
 /* (CROWD and worth are changed where they stand) */
 
 /* ---- when you come home without having walked there, you stand by the waypoint, never in the doorway you left through ---- */
-{const t0=town;town=function(n){if(p&&!(HOLD&&inTown&&!n)&&(p.north&&A2.ok?tpos.y<250:tpos.y<20&&tpos.x>2000))tpos={x:908,y:722};t0(n)}}
+{const t0=town;town=function(n){if(p&&!(HOLD&&inTown&&!n)&&!WALKIN&&(p.north&&A2.ok?tpos.y<250:tpos.y<20&&tpos.x>2000))tpos={x:908,y:722};t0(n)}}
 T0.B.push([1096,520,1244,598]);if(!TNOW)BLOCK.push([1096,520,1244,598]);
 
 /* ---- the way out of each great boss room, shut while its master lives. [shut, open, size, light] ---- */
@@ -5136,8 +5136,8 @@ for(let i=0;i<34;i++){const u=(t/(7000+i%5*1300)+i*.618)%1,X=(i*397)%2048+Math.s
 /* the way on */const[X,Y]=Q.at;if(townSees(X,Y,140)){const u=(t/1400)%1;for(let i=0;i<3;i++){const w=(u+i/3)%1,V=Y+60-w*150;x.globalAlpha=Math.sin(w*3.14)*.75;x.strokeStyle=v?'#d8b8ff':'#ffd98a';x.lineWidth=5;x.lineCap='round';x.beginPath();x.moveTo(X-16,V+11);x.lineTo(X,V);x.lineTo(X+16,V+11);x.stroke()}x.globalAlpha=1;if(Math.hypot(p.x-X,p.y-Y)<230)sayAt(Q.to,X,Y+86)}
 if(HOLD)drawTP(TPT[0],TPT[1])}}
 function zwisp(X,Y,r,c,al){const g=x.createRadialGradient(X,Y,1,X,Y,r);g.addColorStop(0,c);g.addColorStop(1,c+'00');x.globalAlpha=al;x.fillStyle=g;x.beginPath();x.arc(X,Y,r,0,7);x.fill();x.globalAlpha=1}
-{const u0=update;update=function(dt){const n=TNOW;u0(dt);if(n<2||n!=TNOW||!p||!inTown||!run||moving)return;const[a,b,w]=TWN2[n].exit;if(p.y<136&&p.x>a-20&&p.x<b+20)stepOut(w)}}
-{const t0=town;town=function(n){if(p&&p.north>1&&tpos.y<300&&!(HOLD&&inTown&&!n))tpos={x:908,y:722};t0(n)}}
+{const u0=update;update=function(dt){const n=TNOW;u0(dt);if(n<2||n!=TNOW||!p||!inTown||!run||moving)return;const[a,b,w]=TWN2[n].exit;if(p.y<110&&p.x>a-20&&p.x<b+20)toWild()}}
+{const t0=town;town=function(n){if(p&&!WALKIN&&p.north>1&&tpos.y<300&&!(HOLD&&inTown&&!n))tpos={x:908,y:722};t0(n)}}
 /* the waypoint in any town knows the way to every other */
 {const fix2=()=>{const m=$('menu');if(!inTown||!p.still||!m.classList.contains('wpm'))return;const t=[...m.querySelectorAll('.t')].find(e=>/Hollowmere|Stillbone/.test(e.textContent));if(!t)return;t.innerHTML='';t.style.flexWrap='wrap';for(let n=0;n<4;n++)if(n!=TNOW&&townOpen(n)){const b=document.createElement('button');b.innerHTML='<b>'+TNAMES[n]+'</b>';b.onclick=()=>{wpShut();run=1;joy=null;keys={};ride(n)};t.append(b)}},w0=wpMenu,a0=wpMenuAgain;wpMenu=function(){w0();fix2()};wpMenuAgain=function(){a0();fix2()}}
 
@@ -6557,23 +6557,35 @@ function outSeen(){if(!RM?.grid||!RM.exitRoom||practice||TRIAL)return true;if(!R
    ===================================================================== */
 /* ---- the size of the town, and the eye that follows him in it. On the road north it lets go of the town and comes along ---- */
 function tW(){return TNOW?TWN:2800}function tH(){return TNOW?1024:1232}
-const smst=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)},TEX={0:[2239,40,1],1:[1392,172,49],2:[1400,136,20],3:[1400,136,36]},nextOut=()=>TEX[TNOW][2],upRoad=()=>!p||!inTown?0:TNOW?Math.abs(p.x-TEX[TNOW][0])<70?smst((430-p.y)/230):0:p.x>2000?smst((700-p.y)/520):0;
+const smst=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)},TEX={0:[2239,40,1],1:[1392,150,49],2:[1392,110,20],3:[1381,110,36]},nextOut=()=>TEX[TNOW][2],upRoad=()=>!p||!inTown?0:JFX?1:TNOW?smst((430-p.y)/230)*smst((210-Math.abs(p.x-TEX[TNOW][0]))/110):p.x>2000?smst((700-p.y)/520):0;
 /* a step in the town's painting is this much of a step in the wild (he is 86 tall there and 68 here). With it he is one size everywhere */
 const TSC=68/86;function tZ(w,h){return Math.max(camK(h)*TSC,w/tW(),h/tH())}
-function tCam(v,view,size){const c=view>=size?size/2:Math.max(view/2,Math.min(size-view/2,v)),u=TNOW&&size==tH()?0:upRoad();return u?c+(v-c)*u:c}
-/* ---- Hollowmere and the wood are one piece of land: the wood is drawn above the town as it really is, the town below the wood.
-   The town's top edge lies on the last hundred steps of the wood and runs out softly into it ---- */
-const LAP=96;let VIGA=1,TSTR=null;const joinW=()=>wave==1&&WORLD&&!inTown&&!!RM?.wood?.open&&!!RM.back?.south;
-function townBody(h){const k=TOWN.width/2800;if(!TOWN.width)return;if(!TSTR){TSTR=document.createElement('canvas');TSTR.width=TOWN.width;TSTR.height=Math.round(LAP*k);const g=TSTR.getContext('2d');g.drawImage(TOWN,0,0);g.globalCompositeOperation='destination-in';const G=g.createLinearGradient(0,0,0,TSTR.height);G.addColorStop(0,'#0000');G.addColorStop(.25,'#0002');G.addColorStop(1,'#000');g.fillStyle=G;g.fillRect(0,0,TSTR.width,TSTR.height)}
-x.drawImage(TSTR,0,0,2800,LAP);x.drawImage(TOWN,0,LAP*k,TOWN.width,(h-LAP)*k,0,LAP,2800,h-LAP);townEdge(LAP,h)}
-/* a little more wood past the painting's right edge */
-function townEdge(y0,h){const k=TOWN.width/2800;x.save();x.translate(5599,0);x.scale(-1,1);x.drawImage(TOWN,2500*k,y0*k,300*k,(h-y0)*k,2500,y0,300,h-y0);x.restore()}
-function townScene(){const Z=!TNOW&&p.x>1900&&p.y<470&&LIVE.get(1),on=Z&&Z.ready&&Z.RM.bg?.width&&Z.RM.wood?.open;if(!on){x.drawImage(townPic(),0,0,tW(),tH());if(!TNOW&&p.x>1900&&TOWN.width)townEdge(0,1232);townFx();folk(false);hero(86);folk(true);return}
-const R1=Z.RM,X0=R1.back.x,Y0=R1.h-LAP*TSC,ox=p.x-(X0+(p.x-2239)*TSC),oy=p.y-(Y0+p.y*TSC),into=f=>inZone(Z,()=>{const w=WORLD,t=inTown;WORLD=true;inTown=false;x.save();x.translate(2239,0);x.scale(1/TSC,1/TSC);x.translate(-X0,-Y0);try{f()}finally{x.restore();WORLD=w;inTown=t}},ox,oy);roadClear(Z.RM);
-into(()=>{x.save();x.beginPath();x.rect(-2400,0,RM.w+4800,RM.h);x.clip();room();ground();x.restore()});townBody(1232);townFx();folk(false);into(()=>inDepth());hero(86);into(()=>{for(const o of RM.props)if(o.y>p.y+12&&o.y<p.y+420&&inView(o,o.big||170))prop(o)});folk(true);VIGA=upRoad();try{into(()=>drawFog())}finally{VIGA=1}}
-/* nothing tall stands on the road where the two meet */
-function roadClear(R0){if(!R0.props||R0.rcl)return;R0.rcl=1;const X=R0.back.x;R0.props=R0.props.filter(o=>!(o.y>R0.h-620&&Math.abs(o.x-X)<(o.big?215:150)))}
-{const r0=room;room=function(){r0();if(GHOST||!joinW())return;roadClear(RM);if(p.y<RM.h-VHK-160)return;x.save();x.translate(RM.back.x,RM.h-LAP*TSC);x.scale(TSC,TSC);x.translate(-2239,0);x.imageSmoothingEnabled=false;townBody(760);for(const[X,Y]of TROAD.lamps)if(Y<760)glowAt(X+18,Y-48,96,'#ffb04a',.26);x.restore()}}
+function tCam(v,view,size){const c=view>=size?size/2:Math.max(view/2,Math.min(size-view/2,v)),u=upRoad();return u?c+(v-c)*u:c}
+/* ---- every town and the wild outside its gate are one piece of land: from the town the wild is drawn above it as it really is,
+   from the wild the town below. The town's top edge lies on the last steps of the wild and runs out softly into it ---- */
+let VIGA=1,JFX=0,WALKIN=0;const TSTR={},LAPN=n=>n?130:96,TWD=n=>n?[TWN,1024]:[2800,1232],TWPIC=n=>n>1?TWP[n]:n?A2.town:TOWN;
+/* which town lies outside the south end of this part of the wild; -1: none */
+const joinOf=(w,R0)=>!R0?.grid||!R0.back?.south?-1:w==1?R0.wood?.open?0:-1:w==49?1:w==20?2:w==36?3:-1,joinN=()=>WORLD&&!inTown?joinOf(wave,RM):-1,joinW=()=>joinN()>=0;
+/* where the town's top edge lies in the wild, and where he crosses */
+const joinY=(n,R0)=>n?R0.back.y-40-TEX[n][1]*TSC:R0.h-96*TSC,joinOut=()=>{const n=joinN();return joinY(n,RM)+(TEX[n][1]+(n?14:21))*TSC};
+function townBody(n,h){const P=TWPIC(n),[W]=TWD(n),L=LAPN(n);if(!P?.width)return;const k=P.width/W;let q=TSTR[n];if(q?.p!==P){const c=document.createElement('canvas');c.width=P.width;c.height=Math.round(L*k);const g=c.getContext('2d');g.drawImage(P,0,0);g.globalCompositeOperation='destination-in';const G=g.createLinearGradient(0,0,0,c.height);G.addColorStop(0,'#0000');G.addColorStop(.25,'#0002');G.addColorStop(1,'#000');g.fillStyle=G;g.fillRect(0,0,c.width,c.height);q=TSTR[n]={p:P,c}}
+for(const m of[0,1]){x.save();if(m){x.beginPath();x.rect(W-1,0,301,h);x.clip();x.translate(W*2-1,0);x.scale(-1,1)}x.drawImage(q.c,0,0,W,L);x.drawImage(P,0,L*k,P.width,(h-L)*k,0,L,W,h-L);x.restore()}}
+/* a little more land past the painting's right edge */
+function townEdge(n){const P=TWPIC(n),[W,H]=TWD(n);if(!P?.width)return;const k=P.width/W;x.save();x.translate(W*2-1,0);x.scale(-1,1);x.drawImage(P,(W-300)*k,0,300*k,P.height,W-300,0,300,H);x.restore()}
+function townScene(){const n=TNOW,[ex,ey,w1]=TEX[n],near=p.y<470&&Math.abs(p.x-ex)<(n?620:340),Z=near&&LIVE.get(w1),on=Z&&Z.ready&&Z.RM.bg?.width&&joinOf(w1,Z.RM)==n&&TWPIC(n)?.width;if(!on){x.drawImage(townPic(),0,0,tW(),tH());if(upRoad())townEdge(n);townFx();folk(false);hero(86);folk(true);return}
+const R1=Z.RM,X0=R1.back.x,Y0=joinY(n,R1),ox=p.x-(X0+(p.x-ex)*TSC),oy=p.y-(Y0+p.y*TSC),into=f=>inZone(Z,()=>{const w=WORLD,t=inTown;WORLD=true;inTown=false;x.save();x.translate(ex,0);x.scale(1/TSC,1/TSC);x.translate(-X0,-Y0);try{f()}finally{x.restore();WORLD=w;inTown=t}},ox,oy);roadClear(R1,w1);
+into(()=>{x.save();x.beginPath();x.rect(-2400,0,RM.w+4800,RM.h);x.clip();room();ground();x.restore()});townBody(n,tH());townFx();folk(false);into(()=>inDepth());hero(86);into(()=>{for(const o of RM.props||[])if(o.y>p.y+12&&o.y<p.y+420&&inView(o,o.big||170))prop(o)});folk(true);VIGA=upRoad();try{into(()=>drawFog())}finally{VIGA=1}}
+/* nothing tall stands on the road where the two meet, and nothing of the wild stands on the town */
+function roadClear(R0,w){if(!R0.props||R0.rcl||R0.job)return;R0.rcl=1;const X=R0.back.x,n=joinOf(w,R0),Y=joinY(n,R0),[ex]=TEX[n],[W]=TWD(n),x0=X-ex*TSC,x1=X+(W+300-ex)*TSC;R0.props=R0.props.filter(o=>n?!(o.y>Y+40&&o.x>x0&&o.x<x1)&&!(o.y>R0.back.y-330&&Math.abs(o.x-X)<(o.big?150:95)):!(o.y>R0.h-620&&Math.abs(o.x-X)<(o.big?215:150)))}
+/* the town below, with its fires, its lamps and its people, as long as they are at home */
+function townBelow(f){const n=joinN(),X0=RM.back.x,Y0=joinY(n,RM),ex=TEX[n][0],a=p.x,b=p.y;x.save();x.translate(X0,Y0);x.scale(TSC,TSC);x.translate(-ex,0);x.imageSmoothingEnabled=false;const w=WORLD;try{f(n,()=>{if(TNOW!=n)return 0;p.x=ex+(a-X0)/TSC;p.y=(b-Y0)/TSC;inTown=true;JFX=1;return 1})}finally{p.x=a;p.y=b;inTown=false;JFX=0;WORLD=w;x.restore()}}
+const belowNear=()=>!GHOST&&joinW()&&p.y>joinY(joinN(),RM)-VHK-90;
+{const r0=room;room=function(){r0();if(GHOST||!joinW())return;roadClear(RM,wave);if(belowNear())townBelow((n,as)=>{townBody(n,760);if(as()){townFx();folk(false)}})};
+const i0=inDepth;inDepth=function(){i0();if(belowNear())townBelow((n,as)=>{if(as())folk(true)})}}
+/* the wild's own walls stop where the town begins */
+{const c0=drawCaps;drawCaps=function(){const n=WORLD&&RM?joinOf(wave,RM):-1;if(n<1)return c0();x.save();x.beginPath();x.rect(-3000,-3000,RM.w+6000,joinY(n,RM)+104*TSC+3000);x.clip();try{c0()}finally{x.restore()}}}
+/* no dark lies over the town, seen from the wild */
+function fogOpen(i,j){const n=joinOf(wave,RM);if(n<0)return false;if(!n)return j>=GR;const X=RM.back.x,[ex]=TEX[n],[W]=TWD(n);return(j+.5)*TS>joinY(n,RM)+LAPN(n)*TSC*.6&&(i+.5)*TS>X-ex*TSC&&(i+.5)*TS<X+(W+300-ex)*TSC}
 /* ---- everything in Hollowmere in its new place ---- */
 {const put=(a,L)=>a.splice(0,a.length,...L),S=n=>SPOTS.findIndex(s=>s[2]==n),at=(i,X,Y,nx,ny)=>{if(i<0)return;SPOTS[i][0]=X;SPOTS[i][1]=Y;if(NPC[i]){NPC[i][0]=nx;NPC[i][1]=ny}};
 at(3,362,862,361,786);at(5,758,850,758,883);
@@ -6590,18 +6602,13 @@ tpos={x:912,y:792}}
 {let bad=0;const u0=update;update=function(dt){u0(dt);if(p&&inTown&&run&&!moving){if(!free(p.x,p.y)){if((bad+=dt)>.25){bad=0;tpos={x:908,y:722};homeAt();p.x=tpos.x;p.y=tpos.y}}else bad=0}}}
 /* ---- from the square into the trees and back without a break: he never stops walking ---- */
 const keepOn=f=>{const h=joy,ks={...keys};noWay();MOUSE.down=false;f();run=1;joy=h;for(const k in ks)keys[k]=ks[k]};
-function toWood(){if(moving)return;const p0y=p.y,off=p.x-2239,f=p.face,hd=p.hd,st=p.stride;keepOn(()=>{keepHere();arrive(1,'walk');msgT=0;p.x=RM.back.x+off*TSC;p.y=RM.h+(p0y-LAP)*TSC;p.gx=null;p.face=f;p.hd=hd;p.stride=st;fix(p,14);firstLook({});RM.arm=0;for(const m of mins){m.x=p.x;m.y=p.y+20;m.gx=null}})}
-function homeWalk(){const ty=Math.max(48,(p.y-RM.h)/TSC+LAP),off=(p.x-RM.back.x)/TSC,f=p.face,hd=p.hd,st=p.stride;keepOn(()=>{keepHere();bank(1);tpos={x:2239+off,y:ty};reset0();town('');p.face=f;p.hd=hd;p.stride=st})}
-/* the same out of every other town: into the snow, into the smoke, down into the dark */
-function stepOut(w){if(moving)return;const f=p.face,hd=p.hd,st=p.stride;keepOn(()=>{keepHere();arrive(w,'fwd');p.face=f;p.hd=hd;p.stride=st;RM.jn={x:p.x,y:p.y}})}
-function ribWalk(){const f=p.face,hd=p.hd,st=p.stride;keepOn(()=>{keepHere();bank(1);tpos={x:1392,y:262};reset0();town('');p.face=f;p.hd=hd;p.stride=st})}
-/* outside the other towns a light mist, smoke or dusk lies where the two meet */
-const JCOL={1:'150,166,188',2:'34,14,8',3:'5,3,10'};
-function joinAt(){if(!p||titleOn)return null;if(inTown){if(!TNOW)return null;const E=TEX[TNOW];return Math.abs(p.x-E[0])>(TNOW?90:240)?null:{s:E[1]-p.y,off:p.x-E[0],c:TNOW?JCOL[TNOW]:'3,6,5',tree:!TNOW}}
-if(!WORLD||!RM)return null;if(RM.jn||wave==49&&RM.back?.south){const o=RM.jn||{x:RM.back.x,y:RM.back.y-86},c=JCOL[wave==49?1:wave==20?2:3];return{s:Math.hypot(p.x-o.x,p.y-o.y),off:0,c,tree:0}}return null}
-function joinDraw(){const J=joinAt();if(!J||Math.abs(J.s)>760)return;const s=J.s;const d=DPR(),w=innerWidth,h=innerHeight,z=inTown?tZ(w,h):camK(h),hx=inTown?w/2+(p.x-tCam(p.x,w/z,tW()))*z:w/2,hy=inTown?h/2+(p.y-tCam(p.y,h/z,tH()))*z:h/2,off=J.off,k=smst(1-(Math.abs(s)-(J.tree?40:20))/(J.tree?430:260));
-x.setTransform(d,0,0,d,0,0);x.globalAlpha=1;if(k>0){const G=x.createRadialGradient(hx,hy-30*z,(90+330*(1-k))*z,hx,hy-30*z,(330+520*(1-k))*z);G.addColorStop(0,`rgba(${J.c},0)`);G.addColorStop(.6,`rgba(${J.c},${(.30*k).toFixed(3)})`);G.addColorStop(1,`rgba(${J.c},${(.58*k).toFixed(3)})`);x.fillStyle=G;x.fillRect(0,0,w,h)}}
-{const d0=draw;draw=function(...a){d0(...a);if(p&&run!==undefined)try{joinDraw()}catch(e){}}}
+function toWild(){if(moving)return;const n=TNOW,[ex,,w]=TEX[n],py=p.y,off=p.x-ex,f=p.face,hd=p.hd,st=p.stride;keepOn(()=>{keepHere();arrive(w,'walk');msgT=0;p.x=RM.back.x+off*TSC;p.y=joinY(n,RM)+py*TSC;p.gx=null;p.face=f;p.hd=hd;p.stride=st;fix(p,14);firstLook({});RM.arm=0;for(const m of mins){m.x=p.x;m.y=p.y+20;m.gx=null}})}
+const toWood=toWild,stepOut=toWild;
+function homeWalk(){const n=joinN(),[ex,ey]=TEX[n],ty=Math.max(ey+8,(p.y-joinY(n,RM))/TSC),off=(p.x-RM.back.x)/TSC,f=p.face,hd=p.hd,st=p.stride;WALKIN=1;try{keepOn(()=>{keepHere();bank(1);p.north=n;tpos={x:ex+off,y:ty};reset0();town('');p.face=f;p.hd=hd;p.stride=st})}finally{WALKIN=0}}
+/* no arrows and no names over the way out of the other towns either */
+for(const n of[2,3])TWN2[n].at=[-9999,-9999];
+/* ---- the wood is laid out anew every time he starts to play. A run he left standing keeps its wood ---- */
+{let keep=0;const b0=hereBack;hereBack=function(h){keep=h?.w?1:0;return b0(h)};const q0=play;play=function(h){const k=keep;keep=0;const r=q0(h);if(!k&&p&&inTown&&!HOLD&&!TRIAL&&!LAB){const W=wd();W.seed=Math.random()*4294967296>>>0;W.stn=0;GWPL=null;for(const w of[1,2,3,5]){LIVE.delete(w);ZS.delete(w)}save()}return r}}
 /* ---- the man himself: the light of the place he is in on him, dark at the feet, and a soft shadow where he stands ---- */
 let HAM=[1,1,1],HAMK='',HAMAT=null;function ambient(){const src=inTown?townPic():RM?.bg;if(!src?.width||src===HAMAT)return;if(!inTown&&RM.job)return;HAMAT=src;try{const c=document.createElement('canvas');c.width=c.height=12;const g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingQuality='high';g.drawImage(src,0,0,12,12);const D0=g.getImageData(0,0,12,12).data;let r=0,G=0,b=0,n=0;for(let i=0;i<D0.length;i+=4)if(D0[i]+D0[i+1]+D0[i+2]>24){r+=D0[i];G+=D0[i+1];b+=D0[i+2];n++}if(!n)return;const m=Math.max(r,G,b),q=[r/m,G/m,b/m],B=.97;HAM=q.map(v=>B*(1-.20*(1-v)));HAMK=HAM.map(v=>Math.round(v*24)).join()}catch(e){HAMK=''}}
 /* and the thin dark line round him that everything else in the world has */
