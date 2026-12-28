@@ -242,6 +242,7 @@ s=s.replace("const BUILD='93 (APK 85)'","const BUILD='94 (APK 86)'")
 s=s.replace("const BUILD='94 (APK 86)'","const BUILD='95 (APK 87)'")
 s=s.replace("const BUILD='95 (APK 87)'","const BUILD='96 (APK 88)'")
 s=s.replace("const BUILD='96 (APK 88)'","const BUILD='97 (APK 89)'")
+s=s.replace("const BUILD='97 (APK 89)'","const BUILD='98 (APK 90)'")
 s=s.replace("pre=='sk'?m.ht/84:m.ht/F[pre+'_idle'][0][1][3]*({sw:1.55,gb:1.25,","al=='skel'?m.ht/84:m.ht/F[pre+'_idle'][0][1][3]*({gb:1.25,")# put back below
 # where the new looks of the spells take over from the old
 for a,b in(("function auraFx(A,front){","function auraFx(A,front){if(window.AURA2&&AURA2(A,front,auL,auraPic))return;"),("boom(at,'soul',58,0,.3);bones(","chips(s.x,s.y-12,8,['#efe6c8','#a59a7c','#6a6048'],.8,4);bones("),("if(b?.scream>0){const q=1-b.scream/.75","if(b?.scream>0&&window.SCRSK&&SCRSK(1-b.scream/.75));else if(b?.scream>0){const q=1-b.scream/.75"),(":m.ht/F[pre+'_idle'][0][1][3],r=",":m.ht/F[pre+'_idle'][0][1][3]*({gb:1.25,sm:1.55,hd:1.3}[pre]||1),r="),("Bone is toughest, blood heals you","Mud is toughest, blood heals you"),("if(s.kind=='spear'){x.save()","if(s.kind=='spear'){if(window.BSPEAR&&BSPEAR(X,Y,a))return true;x.save()"),("else if(b.kind=='spear'){glowAt(","else if(b.kind=='spear'&&window.BSPEAR&&BSPEAR(b.x,Y,b.a));else if(b.kind=='spear'){glowAt("),("if(m.rk)return ragged(m,A2);","if(m.rk)return ragged(m,A2);if(window.BWALL&&BWALL(m,A2))return;"),("if(a.st=='spin'){x.save();x.globalCompositeOperation='lighter';x.translate(a.x,a.y-16)","if(a.st=='spin'&&window.TORN&&TORN(a.x,a.y+20,.80,1,.95));else if(a.st=='spin'){x.save();x.globalCompositeOperation='lighter';x.translate(a.x,a.y-16)"),("x.globalAlpha=(1-k/17)*.85;x.strokeStyle=k<3?'#fff':c;x.lineWidth=13*(1-k/20)","x.globalAlpha=(1-k/17)*.5;x.strokeStyle=k<3?'#fff2dc':c;x.lineWidth=7*(1-k/20)")):
@@ -353,6 +354,17 @@ for a,b in((",nameOf=i=>i.uniq?",",nameOf0=i=>i.uniq?"),("const i=mins.indexOf(m
  ("*(far>300?1.5:1)*dt,q=Math.min(v,d-stop+1)","*(far>300?1.5:1)*(e?1:m.lz||1)*dt,q=Math.min(v,d-stop+1)"),
  ("pre=al=='skel'?'sk':al=='mage'","pre=al=='skel'?(FG.sum?.sw_idle?'sw':'sk'):al=='mage'"),("al=='skel'?m.ht/84:m.ht/F[pre+'_idle'][0][1][3]*({gb:1.25,","pre=='sk'?m.ht/84:m.ht/F[pre+'_idle'][0][1][3]*({sw:1.55,gb:1.25,"),
  ("hd:['sum','hound'],sk:['fx','rskel']}","hd:['sum','hound'],sw:['sum','rskel'],sk:['fx','rskel']}"),
+ ("chips(p.x,p.y+12,2,['#a89078','#ffe08a'],.3,3);","anim('chl',{x:p.x,y:p.y+12,a:c.a,d:.7});"),
+ ("x.drawImage(BLO,i*210,202","x.drawImage(deadBlood(BLO),i*210,202"),("x.drawImage(BLO,f*240,0","x.drawImage(deadBlood(BLO),f*240,0"),("const B=bloodDrop(),X=","const B=deadDrop(bloodDrop()),X="),("x.fillStyle='#4a0607';x.beginPath();x.ellipse(a.fx1","x.fillStyle=cls=='Necromancer'?'#1e120a':'#4a0607';x.beginPath();x.ellipse(a.fx1"),
+ ("c=['130,16,14','86,8,9','168,30,20'][i%3]","c=(cls=='Necromancer'?['62,34,20','38,22,14','78,46,26']:['130,16,14','86,8,9','168,30,20'])[i%3]"),
+ ("x.fillRect(p.x+((i*211.7)%1000)-500+260*(1-v),p.y-330+v*620,3,3)}","x.beginPath();x.arc(p.x+((i*211.7)%1000)-500+260*(1-v),p.y-330+v*620,1.5,0,7);x.fill()}"),
+ ("Math.random()*.06;g.gain.value=.22;","Math.random()*.06;g.gain.value=.14;"),
+ ("else if(f.rune){x.lineWidth=2;for(const r of[30,42])","else if(f.rune){for(const r of[])"),
+ ("anim('shock',{x:p.x,y:p.y+12,r:200,c:'#ffb060',dust:1,d:.5});for(let k=0;k<12;k++)spike(p.x+Math.cos(k*.524)*105,p.y+12+Math.sin(k*.524)*72,30+R()*18);vShake(.35);sfx('boom')}","quakeFx()}"),
+ ("anim('shock',{x:c.x,y:c.y+8,r:92,c:'#54e08a',dust:1,d:.45});anim('ossup'","/*bone*/anim('ossup'"),("anim('shock',{x:o.x,y:o.y-128,r:120,c:'#b8ffd0',d:.3});","/*dust*/"),("chips(c.x,c.y,14,['#efe6c8','#a59a7c','#54e08a'],1,6)","chips(c.x,c.y,14,['#efe6c8','#a59a7c','#6a6048'],1,6)"),
+ ("g.addColorStop(0,'#54e08a00');g.addColorStop(1,'#54e08a');x.fillStyle=g;x.beginPath();x.moveTo(a.x-34,a.y+6)","g.addColorStop(0,'#cfc6a800');g.addColorStop(1,'#8f866c');x.fillStyle=g;x.beginPath();x.moveTo(a.x-34,a.y+6)"),
+ ("y:Y+8*j},7-j,'#54e08a')}x.globalAlpha=1;if(!fxPic(","y:Y+8*j},7-j,'#8f866c')}x.globalAlpha=1;if(!fxPic("),
+ ("if(K>0)glowAt(a.x2,a.y2,40+46*K,'#54e08a',.85*K);else glowAt(a.x,a.y-30*L,46,'#54e08a',.7*L)}","if(K>0)glowAt(a.x2,a.y2,40+46*K,'#cfc6a8',.35*K);else glowAt(a.x,a.y-30*L,46,'#cfc6a8',.25*L)}"),
  ("if(f.vx!=null)x.fillRect(f.x-2,f.y-2,4,4);","if(f.vx!=null)mote(f);"),
  ("tpFar=()=>Math.max(207,Math.min(460,VHK*.86))","tpFar=()=>Math.max(248,Math.min(552,VHK*1.03))"),("blizz:360,fwall:330,tele:300,","blizz:360,fwall:330,tele:360,")):
     if b not in s:

@@ -32,7 +32,8 @@ def mix(L,dur,room=.0,loud=.16):
         rn=np.random.default_rng(3);n=int(.9*SR);h=rn.normal(size=n)*np.exp(-np.arange(n)/SR*6.5);h=sosfilt(butter(2,[180,3800],'band',fs=SR,output='sos'),h);h/=np.sqrt((h*h).sum());N=len(o)+n;w=np.fft.irfft(np.fft.rfft(o,N)*np.fft.rfft(h,N),N)[:len(o)];o=o+w*room
     o=sosfilt(butter(2,38,'high',fs=SR,output='sos'),o)
     pk=np.abs(o).max()+1e-9;H=lambda a,f:sosfilt(butter(2,f,'high',fs=SR,output='sos'),a);o=o/pk;o=o+.7*H(np.tanh(o*3.5),650)# a phone has no bass: what is heavy must also be heard higher up
-    z=H(o,320);e=np.convolve(z*z,np.ones(3200)/3200,'same')**.5;o*=loud/(e.max()+1e-9)*1.55;o=np.tanh(o*1.15)/1.15# every one as loud as the next, whatever it was made from
+    z=H(o,250)+.8*H(o,1600);n=min(len(z),9600);e=np.convolve(z*z,np.ones(n)/9600,'same')**.5;# as loud as the ear finds it over a third of a second, sharp sounds counted for more
+    o*=loud/(e.max()+1e-9)*1.55;o=np.tanh(o*1.15)/1.15# every one as loud as the next, whatever it was made from
     k=int(.10*SR);o[-k:]*=np.linspace(1,0,k);return o
 def q(n,at=0,g=1,**k):return((n,at,g),k)
 FS=lambda i:f'LEGIT_FIR_Fire_Staff {i}-Audio.wav'
@@ -43,7 +44,8 @@ S={
 'charge':([q('footstep_wood_04',0,.6,r=.8),q('chainmail1.wav' if 0 else 'chain_03.ogg',0,.22,r=.7),q('footstep_wood_01',.12,.7,r=.8),q('footstep_wood_04',.24,.8,r=.8),q('qubodup-slomo1',0,.5,d=.4),q('clang - Marker #10.wav',.37,.6),q('slam_04',.37,1),q('impact.4.ogg',.37,.6)],1.15,.15),
 'cleave':([q('qubodup-slomo1',0,.6,r=1.6),q('spell_fire_03.ogg',0,.7,r=.9),q(FS(1),.10,.8),q('clang - Marker #5.wav',.12,.35,r=1.4)],1.25,.15),
 'judge':([q('qubodup-megaswosh1',.02,.55,r=.6),q('gong_01',.34,.7,r=.7),q('clang - Marker #7.wav',.35,.7),q('cannon_02',.35,1,r=.7),q('bfh1_rock_falling_03',.44,.35)],1.7,.45),
-'hammer':([q('qubodup-megaswosh1',0,.8,r=.8),q('clang - Marker #3.wav',.04,.55,r=1.25),q('gong_02',.0,.4,r=1.5)],.95,.25),
+# a ding as it leaves the hand, then the air it pushes, round and round and further off
+'hammer':([q('clang - Marker #3.wav',0,.55,r=1.3),q('gong_02',0,.25,r=1.9)]+[q('qubodup-megaswosh1',.10+i*.27,.85*(1-.085*i),r=.62+.05*(i%2),lp=2600,hp=160,fi=.10,fo=.16,d=.36) for i in range(9)],2.6,.12),
 'bolt':([q('air_03',0,.45),q('sfx100v2_glass_05',.0,.35,r=.55),q('spell_fire_06.ogg',0,.5,hp=900),q('gong_02',0,.35,r=2)],.75,.3),
 'holy':([q(FS(8),0,.9),q('spell_fire_04.ogg',.08,.45),q('gong_01',0,.55,r=.55),q('HolyAa',.05,.35,r=.5,lp=1500,d=1.5,fi=.2,fo=.6)],1.7,.45),
 'ward':([q('gong_02',0,.7,r=.8),q('shieldhit.wav',0,.7,r=.8),q('qubodup-slomo1',0,.35),q('clang - Marker #11.wav',0,.35)],1.3,.4),
@@ -73,7 +75,8 @@ S={
 'tstorm':([q('thunder_01',0,1,d=2.5,fo=1.2),q('short wind sound',0,.25,d=1.8)],2.5,.2),
 'strike':([q('LightningStrike',0,1),q('cannon_03',0,.6),q('thunder_01',.02,.5,ss=.6,d=1.1,fo=.7)],1.25,.15),
 # ---- the Necromancer: bone, grave dirt and gas
-'bspear':([q('qubodup-megaswosh1',0,.6,r=.9),q('Deep Break 5.wav',0,.9),q('bones-2.ogg',.05,.45,ss=.3),q('Wet Break 5.wav',0,.35)],.8,.18),
+# the bone cracks out of the ground, whistles away; the wet blow is heard where it lands
+'bspear':([q('Deep Break 5.wav',0,1),q('Deep Break 9.wav',.03,.6),q('sfx100v2_air_03' if 0 else 'air_03',.08,.55,r=1.5,hp=1800),q('qubodup-megaswosh2',.08,.5,r=1.7,hp=1400)],.62,.10),
 'pnova':([q('Compressed Gas Leak',0,.8,r=.7,lp=3000,d=1.5,fi=.04,fo=.8),q('fout-02',0,.4,r=.6,lp=2200),q('loop_bubbles_1',.1,.5,d=1.3,fi=.1,fo=.6),q('slime_09',0,.5,r=.7)],1.7,.2),
 'bwall':([q('shake.flac',0,.55,ss=1,d=.8,fo=.4),q('BoneSplosion',0,.9,r=.9),q('Deep Break 2.wav',.08,.8),q('Deep Break 7.wav',.2,.7),q('bfh1_rock_breaking_02',.05,.4)],1.15,.18),
 'orain':([q('qubodup-megaswosh1',0,.8,r=.6),q('Wet Break 7.wav',0,.8,r=.8),q('slime_03',.05,.3)],.8,.15),
@@ -92,26 +95,36 @@ S={
 'pact':([q('as_d_laugh.wav',.05,.8,r=.7,fo=.4),q('fout-02',0,.6,r=.6),q('Deep Break 6.wav',0,.4)],1.7,.45),
 'soulhit':([q('80-CC0-RPG-SFX_0/spell_01.ogg',0,.8,r=.75),q('GhostAaah',0,.35,r=.6,d=.5)],.55,.2),
 # ---- the Barbarian: weight. His own voice stays, this is what lies under it
-'bcleave':([q('qubodup-megaswosh1',0,.8,r=.75),q('qubodupImpactMeat01',.09,.9,r=.8),q('Wet Break 9.wav',.10,.5),q('slam_04',.10,.6)],.6,.06),
+'bcleave':([q('qubodup-megaswosh1',0,.8,r=.75),q('slam_04',.10,.9),q('bfh1_hit_02',.10,.8,r=.9),q('80-CC0-RPG-SFX_0/metal_02.ogg',.10,.25,r=.8)],.6,.06),
 'leap':([q('qubodup-slomo1',0,.8,r=1.6,rev=0),q('cannon_02',.3,1,r=.55),q('bfh1_hit_02',.3,.9,r=.8),q('bfh1_rock_breaking_02',.12,.4),q('bfh1_rock_falling_03',.38,.5)],1.35,.18),
-'dswing':([q('qubodup-megaswosh1',0,.8),q('qubodupImpactMeat01',.05,.6),q('qubodup-megaswosh2',.17,.9,r=.85),q('qubodupImpactMeat02',.22,.8,r=.8),q('Wet Break 3.wav',.2,.4)],.7,.06),
+# a grunt with each swing, and an axe that cuts air
+'dswing':([q('grunt_05.ogg',0,1,r=.80),q('qubodup-megaswosh1',.03,.8,r=.95),q('80-CC0-RPG-SFX_0/metal_02.ogg',.07,.22,r=.9),q('grunt_04.ogg',.27,1,r=.76),q('qubodup-megaswosh1',.30,.9,r=.80),q('slam_04',.34,.35,r=1.1)],.78,.05),
 'whirl':([q('qubodup-megaswosh1',0,.9,r=.7),q('swosh_22',.05,.5,r=.7)],.5,.05),
 'split':([q('cannon_02',0,1,r=.5),q('shake.flac',0,.8,ss=1,d=1.4,fo=.7),q('bfh1_rock_breaking_02',0,.7,ss=.3),q('bfh1_rock_breaking_03',.12,.6,r=.8),q('bfh1_rock_falling_03',.3,.5),q('bfh1_rock_falling_01',.5,.4)],1.6,.2),
 'howl':([q('80-CC0-creature-SFX_0/howl.ogg',.1,.8,r=.5),q('growl_0.flac',0,.5,r=.7),q('short wind sound',0,.35)],1.4,.5),
 'ishout':([q('clang - Marker #10.wav',.0,.8,r=.75),q('clang - Marker #8.wav',.05,.6,r=.8),q('chain_03.ogg',.02,.2,r=.6),q('bfh1_hit_02',0,.6)],1.3,.25),
 'roar':([q('monster_roar.wav',0,.6,r=.8,d=1.3,fo=.5),q('shake.flac',0,.8,ss=1,d=1.2,fo=.6),q('cannon_02',0,.6,r=.5)],1.4,.25),
 'bcall':([q('stomp_01',0,1,r=.8),q('stomp_01',.24,.8,r=.75),q('Wet Break 1.wav',0,.45,r=.7),q('splash_04',.05,.5,r=.7),q('stomp_01',.75,1,r=.8),q('stomp_01',.99,.8,r=.75)],1.35,.15),
-'whorn':([q('theircoming3_0',0,1,d=1.9,fi=.05,fo=.7),q('foghorn_kinda_gross',.0,.35,r=1.15,ss=.7,d=1.4,fi=.2,fo=.6)],2.0,.45),
+'whorn':([q('theircoming3_0',0,1,d=1.9,hp=140,fi=.05,fo=.8)],2.0,.55),
 'zerk':([q('Beast Growl 4.wav',0,.6,r=1.1,d=1.3,fo=.5),q('growl_0.flac',0,.7,r=.8),q('cannon_02',.11,1,r=.5),q(FS(1),.11,.6),q('stomp_01',.5,.7),q('stomp_01',.72,.6)],1.4,.2),
 # ---- what everything shares
-'hit1':([q('qubodupImpactMeat01',0,1,r=.95),q('hit_01.ogg',0,.35)],.26,.0,.12),
-'hit2':([q('qubodupImpactMeat02',0,1,r=.9),q('Deep Break 9.wav',0,.35)],.26,.0,.12),
-'hit3':([q('sfx100v2_hit_01',0,1),q('Wet Break 9.wav',0,.4)],.28,.0,.12),
+'hit1':([q('bfh1_hit_06',0,.8,r=1.05),q('impact.4.ogg',0,.5,hp=250)],.22,.0,.12),
+'hit2':([q('slam_04',0,.8,r=1.35),q('bfh1_hit_02',0,.6,r=1.4)],.24,.0,.12),
+'hit3':([q('sfx100v2_hit_01',0,.8,r=.95),q('impact.5.ogg',0,.5,r=.9)],.24,.0,.12),
 'swing1':([q('qubodup-megaswosh2',0,1,r=1.2)],.3,.0,.10),
 'swing2':([q('qubodup-megaswosh1',0,1,r=1.25)],.3,.0,.10),
 'hurt':([q('qubodupImpactMeat02',0,1,r=.7),q('bfh1_hit_06',0,.6)],.3,.05,.14),
 'die1':([q('Wet Break 6.wav',0,.7,r=.8),q('zombieDeath3.wav',0,.6,r=.8),q('footstep_wood_04',.2,.5,r=.7)],.6,.08,.12),
 'die2':([q('Deep Break 7.wav',0,.8),q('zombieDeath4.wav',0,.5,r=.75),q('bones-2.ogg',.1,.4,ss=.3)],.6,.08,.12),
+'bshit':([q('Wet Break 6.wav',0,.9,r=.9),q('bfh1_hit_02',0,.8),q('impactcrunch02',0,.5)],.42,.05),
+'scythe':([q('qubodup-megaswosh1',.0,.9,r=.62),q('80-CC0-RPG-SFX_0/metal_02.ogg',.05,.25,r=.7),q('clang - Marker #3.wav',.08,.16,r=1.5),q('qubodup-megaswosh1',.27,1,r=.56),q('GhostMoan05.wav',0,.22,d=.8,fo=.4)],.95,.28),
+# everything drags inward: a breath drawn backwards, then the graves shut
+'gpull':([q('ghostbreath',0,.8,ss=.4,d=.55,rev=1,r=1.1,fi=.3,fo=.03),q('qubodup-slomo1',0,.7,r=1.6,rev=1,d=.5),q('GhostOhh.ogg',0,.4,r=.55,d=.6),q('cannon_02',.47,.9,r=.55),q('Deep Break 3.wav',.47,.5,r=.8)],1.15,.35),
+# the sky answers: far voices, a deep bell, glass that rings the wrong way round
+'starcall':([q('HolyAa',.0,.6,r=.42,lp=1500,fi=.5,fo=.8,d=2),q('gong_01',.05,.5,r=.45),q('bfh1_glass_falling_02',.3,.22,r=.6,rev=1,fi=.3),q('thunder_01',.5,.45,d=1.6,fi=.3,fo=.9)],2.4,.6),
+'rock1':([q('cannon_02',0,1,r=0.62),q('bang_03',0,.55,r=0.67),q('bfh1_rock_falling_01',.05,.6,r=.9),q(FS(16),.02,.45,r=.8,d=.7)],1.0,.16),
+'rock2':([q('cannon_02',0,1,r=0.54),q('bang_03',0,.55,r=0.59),q('bfh1_rock_breaking_02',.05,.6,r=.9),q(FS(16),.02,.45,r=.8,d=.7)],1.0,.16),
+'rock3':([q('cannon_02',0,1,r=0.7),q('bang_03',0,.55,r=0.75),q('bfh1_rock_falling_03',.05,.6,r=.9),q(FS(16),.02,.45,r=.8,d=.7)],1.0,.16),
 'boom':([q('bang_03',0,.9,r=.8),q('cannon_02',0,.7,r=.7),q('bfh1_rock_falling_03',.08,.25)],.85,.12),
 'cast':([q('qubodup-slomo1',0,.7,r=1.7),q('fout-02',0,.3,r=.9)],.5,.15,.10),
 'portal':([q('Teleport4.flac',0,.35,lp=2600,r=.7,d=2),q('short wind sound',0,.7,r=.8,d=1.8),q('gong_01',0,.3,r=.5)],2.0,.4),
