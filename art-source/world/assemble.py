@@ -243,6 +243,7 @@ s=s.replace("const BUILD='94 (APK 86)'","const BUILD='95 (APK 87)'")
 s=s.replace("const BUILD='95 (APK 87)'","const BUILD='96 (APK 88)'")
 s=s.replace("const BUILD='96 (APK 88)'","const BUILD='97 (APK 89)'")
 s=s.replace("const BUILD='97 (APK 89)'","const BUILD='98 (APK 90)'")
+s=s.replace("const BUILD='98 (APK 90)'","const BUILD='99 (APK 91)'")
 s=s.replace("pre=='sk'?m.ht/84:m.ht/F[pre+'_idle'][0][1][3]*({sw:1.55,gb:1.25,","al=='skel'?m.ht/84:m.ht/F[pre+'_idle'][0][1][3]*({gb:1.25,")# put back below
 # where the new looks of the spells take over from the old
 for a,b in(("function auraFx(A,front){","function auraFx(A,front){if(window.AURA2&&AURA2(A,front,auL,auraPic))return;"),("boom(at,'soul',58,0,.3);bones(","chips(s.x,s.y-12,8,['#efe6c8','#a59a7c','#6a6048'],.8,4);bones("),("if(b?.scream>0){const q=1-b.scream/.75","if(b?.scream>0&&window.SCRSK&&SCRSK(1-b.scream/.75));else if(b?.scream>0){const q=1-b.scream/.75"),(":m.ht/F[pre+'_idle'][0][1][3],r=",":m.ht/F[pre+'_idle'][0][1][3]*({gb:1.25,sm:1.55,hd:1.3}[pre]||1),r="),("Bone is toughest, blood heals you","Mud is toughest, blood heals you"),("if(s.kind=='spear'){x.save()","if(s.kind=='spear'){if(window.BSPEAR&&BSPEAR(X,Y,a))return true;x.save()"),("else if(b.kind=='spear'){glowAt(","else if(b.kind=='spear'&&window.BSPEAR&&BSPEAR(b.x,Y,b.a));else if(b.kind=='spear'){glowAt("),("if(m.rk)return ragged(m,A2);","if(m.rk)return ragged(m,A2);if(window.BWALL&&BWALL(m,A2))return;"),("if(a.st=='spin'){x.save();x.globalCompositeOperation='lighter';x.translate(a.x,a.y-16)","if(a.st=='spin'&&window.TORN&&TORN(a.x,a.y+20,.80,1,.95));else if(a.st=='spin'){x.save();x.globalCompositeOperation='lighter';x.translate(a.x,a.y-16)"),("x.globalAlpha=(1-k/17)*.85;x.strokeStyle=k<3?'#fff':c;x.lineWidth=13*(1-k/20)","x.globalAlpha=(1-k/17)*.5;x.strokeStyle=k<3?'#fff2dc':c;x.lineWidth=7*(1-k/20)")):
@@ -332,7 +333,7 @@ for k in('hyd','sum','mini'):
     m=re.search("FGI\\."+k+"=IM\\('(data:image/webp;base64,[A-Za-z0-9+/=]+)'\\);",s);_x[k]=m[1];s=s[:m.start()]+"FGI."+k+"=new Image();"+s[m.end():]
 open(XJ,'w').write('SHEETS2('+json.dumps(_x)+')')
 # the four hero pictures at the fire on the select screen (from the Hero Changes chat, build 89b)
-_c=open(R+'art-source/world/select.js',encoding='utf-8').read();_a='/* the four heroes at the fire are their own';
+_c=open(R+'art-source/world/select.js',encoding='utf-8').read()+open(R+'art-source/world/camp/campart.js',encoding='utf-8').read();_a='/* the four heroes at the fire are their own';
 if _a in s:_i=s.index(_a);s=s[:_i]+_c+s[s.index('function drawCamp(',_i):]
 else:
     assert s.count('function drawCamp(')==1;s=s.replace('function drawCamp(',_c+'function drawCamp(')
@@ -341,6 +342,14 @@ for a,b in(("const q=CAMPAT[n],C=campHero(n,t);if(!C)return;const on=pick==n","c
  ("g.lineTo(X3,Y3+2);g.closePath();g.stroke();g.fill()}\ng.font='700 '","g.lineTo(X3,Y3+2);g.closePath();g.stroke();g.fill()}}\ng.font='700 '")):
     if b not in s:
         assert s.count(a)==1,(s.count(a),a[:50]);s=s.replace(a,b)
+# the clearing is a new picture: moonlight, firelight on its own so it can flicker, and a real fire
+s=s.replace("g.globalAlpha=.12;g.fillStyle=q;g.fillRect(-r,-r,r*2,r*2);g.restore()}\ncampLight","g.globalAlpha=.07;g.fillStyle=q;g.fillRect(-r,-r,r*2,r*2);g.restore()}\ncampLight")
+s=re.sub(r'(const CAMPART=\{"bg": ")data:image/webp;base64,[A-Za-z0-9+/=]+"',lambda m:m[1]+open(R+'art-source/world/camp/bg.txt').read()+'"',s,count=1)
+for a,b in(("glow(644,566,430,'#ff7a1e',.12+.1*fl,.36);","campLight(g,fl);"),
+ ("glow(644,505,170,'#ff8a2a',.2+.16*fl);burnFire(t);g.imageSmoothingEnabled=false;g.drawImage(FIRE,644-FW*1.75,574-FH*3.5,FW*3.5,FH*3.5);g.imageSmoothingEnabled=true;\ng.drawImage(CRK,CAMPART.rx,CAMPART.ry);","campFire(g,t,fl,glow);"),
+ ("const z=2+i%3;g.fillRect(X,Y,z,z)}g.globalAlpha=1;","const z=.7+i%3*.45;g.beginPath();g.arc(X,Y,z,0,7);g.fill()}g.globalAlpha=1;")):
+    if b not in s:
+        assert s.count(a)==1,(s.count(a),a);s=s.replace(a,b)
 # the bag shows the new hero pictures as well
 a="requestAnimationFrame(f);const H=campHero(cls,performance.now());if(!H)return;const g=c.getContext('2d');";b="requestAnimationFrame(f);if(bagHero(c))return;const H=campHero(cls,performance.now());if(!H)return;const g=c.getContext('2d');"
 if b not in s:

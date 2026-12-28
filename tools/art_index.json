@@ -1630,11 +1630,11 @@
 },
 "menus/campfire/bg.png": {
 "file": "index.html",
-"head": "data:image/webp;base64,UklGRgRBAgBXRUJQVlA4IPhAAgBwwAedASoIBdQCPkkijkUioiGlJlNrcKAJCWduls/Sn7rAO/9+037gPoyZe5g9urIH+/oA+47k/t656D0Cf//+35DH6W/57+d/v/yAFk3eP7QozwCcOb6PiG6D+nv+RzYuTfzX/T/1vu8f3L8qvUz8q/sn+M/Mr6AP4x/MP8H+aX+J2gL/cf4//je2fmU0Wf7p+0vsp/R/PZf6H+I/0f7d+l/68/9f/f/1MzO7cnLl8td71U+g/iP/npiZG",
-"sha": "f2e9efb07a2f4d7d",
+"head": "data:image/webp;base64,UklGRlDmAQBXRUJQVlA4IETmAQCwywqdASqMBz4EPlUqkkYjpKYnpbG5oPAKiWluUJU3+lMfd9OvhX2yrgjaTDJIHo7c5xes1pHM/6viZ+m/7b2BfK+/2u0P/0PYN8u7NNpQedDSY/7/Mt9w4f1se9HxjY7/dfxvuM+S/kv4/+T6Tujx+N5N+vfmn+8+871TeYP/TfSn6rv+b6Cf209Vb/ifut7vf289gD+aelF6tP98/8P//9xj+n/9H//+0r/8faX/tuR6/J//B/0vT/83/",
+"sha": "613fc2d2c5e12cc2",
 "size": [
-1288,
-724
+1932,
+1086
 ]
 },
 "menus/campfire/rk.png": {
@@ -1725,6 +1725,33 @@
 "size": [
 428,
 700
+]
+},
+"other/cf2_f.png": {
+"file": "index.html",
+"head": "data:image/webp;base64,UklGRiLuAABXRUJQVlA4IBbuAADQbgedASqMBz4EPnk8m0okoykpItFpKSAPCWdu1Py602mk+q93Cn5KGzdC23Ba5kTxK7v+aRx/zaWnRH/Uqv/sBt9/6vf89bv+f7b2Rck70LQL+w/9vNv/9P36+B/9h/+fTv9ZH9Y6Hfzct/e6J/16f8PkaXyz/wefP5x/ieGP51+f/7P9V7nn+3ob+0/9fHd/OcrH7b82fpJqTYb//fyL9o/+fhL9HmRrow8nigh5Sn/36ff2b/3iLW5rm",
+"sha": "6bcba9feac71fd8c",
+"size": [
+1932,
+1086
+]
+},
+"other/cf2_k.png": {
+"file": "index.html",
+"head": "data:image/webp;base64,UklGRsISAABXRUJQVlA4WAoAAAAQAAAAUAEASwAAQUxQSFMGAAABoAEAuNbseuSRI4eSJEqSKEmiSTKaJMkomYzu/8/o/iWjyfd9946SZDKaTKJkEiVHoiOPPHTg3fZurXXDiJgAeFmESRgBLStYpGmSzOfz2WwWuQKnG2F5Qbot646ImZhJMxHRKQvlJCOD1blWHZtHsj7/HFiIEwqCFWyOms0T2VCVR/bkgTesKK+16SHT+Q9rskAUwnG9MIzieZrXmk1fdTg9CGE5/mz5x",
+"sha": "9c36358380f37077",
+"size": [
+337,
+76
+]
+},
+"other/cf2_s.png": {
+"file": "index.html",
+"head": "data:image/webp;base64,UklGRgyBAQBXRUJQVlA4IACBAQAw2AedASoAB0AFPpFIoEulpLSspRO46pASCU3fikT2sq/PPZmQN6Hvz+gcuDi3+M8D4wv/D6gGXC86H8z2tY/qUdf+Kj23+K/0P/o/y3u78X9anqP7j/kf+v/f/39+u/9j+0HkP1p+yv+n9hfzT9//Rf+r95H+5/Z7/bfD3+e/7P/4/6b9////9hn84/wv/+/2Pr5esH/af/L1Hfuf+9X/1+GH/rfvD/2/ib/Zf+z7B/9V/6f///8Pvr//P",
+"sha": "158d709eac0d2785",
+"size": [
+1792,
+1344
 ]
 },
 "scenery/act1_gloomwood.png": {
@@ -3003,6 +3030,15 @@
 "size": [
 128,
 128
+]
+},
+"other/capbl.png": {
+"file": "index.html",
+"head": "data:image/webp;base64,UklGRpgMAABXRUJQVlA4WAoAAAAQAAAALgAAoQAAQUxQSLgFAAABoHZr2/FGn9CdpO1k7Hlt27Zt27Zt27Zt27Yxtl2nOY4Pz5PO3HdETIB+2y/MxXUbARRUUb+sC1n/3SjMeWH501szKP+PU6GyeMjdL8zVR0BQYPbwF5vhzxPLeXN5wcGQEfit+9ofdNxTDDEL3W/NQ7gqhIYDDwxRl/ynOU/gtdMKIRTjlJ6jhsBNIf5bnZDWDeP1GQ0qKgzZJF7DayLm4q/laGHBwYCCw",
+"sha": "41a5974c5480c106",
+"size": [
+47,
+162
 ]
 },
 "scenery/act2_north.png": {
