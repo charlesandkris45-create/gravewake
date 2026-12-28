@@ -21,10 +21,10 @@ function capRows(){const A=Object.fromEntries(statsWith(p.eq).map(([n,v,u=''])=>
 ['Damage',A.Damage,N,'Grows with your level, weapon, gloves and bonuses.'],
 ['Crit chance',A['Crit chance'],'100%','A critical hit does double damage.'],
 ['Burn a second',A['Burn a second'],N,'Fire damage your hits leave behind.'],
-['Faster cooldowns',A['Faster cooldowns'],'50%','More than 50% does nothing.'],
+['Faster cooldowns',A['Faster cooldowns'],'75%','More than 75% does nothing. Only a build made for it gets there.'],
 ['Max health',A['Max health'],N,''],
 ['Armor',A.Armor,N,`You block ${f(ar/(60+ar)*100)}% of each blow. 60 armor blocks 50%, 180 blocks 75%, 540 blocks 90%. It never reaches 100%.`],
-['Magic resist',A['Magic resist'],'60%','More than 60% does nothing.'],
+['Magic resist',A['Magic resist'],'60%','Fire, ice, lightning, poison and every other spell, all in one. More than 60% does nothing.'],
 ['Life on hit',A['Life on hit'],N,''],['Health a second',A['Health a second'],N,''],
 ['Move speed',A['Move speed'],N,'Boots alone give up to 15%. Bonuses on items add to that.'],
 ['Gold found',A['Gold found'],N,'']]}
@@ -49,8 +49,7 @@ const b=r.b,d=H2[n],q=n=='pal'?[...s,...b.slice(8)]:s.slice();if(n=='nec'||n=='s
 
 /* the little tufts that waved about on their own are gone, on every map */
 {const g0=ground;ground=function(){const W=RM?.wood;if(W?.small&&!W.calm&&RM.props){W.calm=1;W.small=W.small.filter(o=>W.tiled?o.t==2:o.t>0)}return g0()}}
-/* the arrow and the green mark give the way out only once he has found it himself, or after four minutes of looking */
-function outSeen(){if(!RM?.grid||!RM.exitRoom||bossWave(wave)||practice||TRIAL)return true;if(!RM.outS&&(RM.outT>240||known(RM.exitRoom)||Math.hypot(RM.door.x-p.x,RM.door.y-p.y)<620))RM.outS=1;return!!RM.outS}
-{const u0=update;update=function(dt){u0(dt);if(RM&&run&&!inTown)RM.outT=(RM.outT||0)+dt}}
+/* no arrow shows him the way any more. The green mark on the small map comes only once he has found the way out himself */
+function outSeen(){if(!RM?.grid||!RM.exitRoom||practice||TRIAL)return true;if(!RM.outS&&(known(RM.exitRoom)||Math.hypot(RM.door.x-p.x,RM.door.y-p.y)<620))RM.outS=1;return!!RM.outS}
 /* tapping to walk: when he catches on a corner he steps aside and goes round it, and does not simply give up */
 {const u0=update;update=function(dt){u0(dt);const W=WAY;if(!W||W.hold||!p||inTown||!RM?.grid||!(W.stuck>.2)||(W.tries||0)>=7||!W.pts?.length)return;const n=W.pts[0],a=Math.atan2(n.y-p.y,n.x-p.x),s=(W.tries||0)%2?-1:1;for(const[t,d]of[[1,46],[-1,46],[1.6,58],[-1.6,58],[2.3,58],[-2.3,58],[3.1,50]].slice((W.tries||0)>3?2:0)){const q={x:p.x+Math.cos(a+t*s)*d,y:p.y+Math.sin(a+t*s)*d};if(stands(q.x,q.y,18)&&okAt(q.x,q.y)){W.pts.unshift(q);break}}W.tries=(W.tries||0)+1;W.stuck=0}}

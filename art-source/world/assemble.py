@@ -97,7 +97,7 @@ rs("x.drawImage(TOWN,0,0,TWN,1024)","x.drawImage(townPic(),0,0,TWN,1024)")
 rs("UI[k]||QFACE[{elder","UI[k]||QFACE[k]||QFACE[{elder")
 rs("add('Act One boss: '","add('Act Two boss: '+NAMES.hroth,()=>a2Need(()=>{TESTB='hroth';try{enter(76,true)}finally{TESTB=''}}));add('Act One boss: '")
 A='\n/*B51START*/\n';Z='\n/*B51END*/\n';i=s.rindex(e)
-s=s[:i].rstrip('\n')+A+open(R+'art-source/world/b51.js').read()+Z+'\n/*B52START*/\n'+open(R+'art-source/world/b52.js').read()+'\n/*B52END*/\n/*B53START*/\n'+open(R+'art-source/world/b53.js').read()+'\n/*B53END*/\n/*B54START*/\n'+open(R+'art-source/world/b54.js').read()+'\n/*B54END*/\n/*B55START*/\n'+open(R+'art-source/world/b55.js').read()+'\n/*B55END*/\n/*B56START*/\n'+open(R+'art-source/world/b56.js').read()+'\n/*B56END*/\n/*B57START*/\n'+open(R+'art-source/world/b57.js').read()+'\n/*B57END*/\n/*B58START*/\n'+open(R+'art-source/world/b58.js').read()+'\n/*B58END*/\n/*B59START*/\n'+open(R+'art-source/world/b59.js').read()+'\n/*B59END*/\n/*B60START*/\n'+open(R+'art-source/world/b60.js').read()+'\n/*B60END*/\n/*B61START*/\n'+open(R+'art-source/world/b61.js').read()+'\n/*B61END*/\n/*B62START*/\n'+open(R+'art-source/world/b62.js').read()+'\n/*B62END*/\n/*B63START*/\n'+open(R+'art-source/world/b63.js').read()+'\n/*B63END*/\n/*B64START*/\n'+open(R+'art-source/world/b64.js').read()+'\n/*B64END*/\n/*B65START*/\n'+open(R+'art-source/world/b65.js').read()+'\n/*B65END*/\n/*B66START*/\n'+open(R+'art-source/world/b66.js').read()+'\n/*B66END*/\n/*B67START*/\n'+open(R+'art-source/world/b67.js').read()+'\n/*B67END*/\n/*B68START*/\n'+open(R+'art-source/world/b68.js').read()+'\n/*B68END*/\n/*B69START*/\n'+open(R+'art-source/world/b69.js').read()+'\n/*B69END*/\n/*B70START*/\n'+open(R+'art-source/world/b70.js').read()+'\n/*B70END*/\n/*B71START*/\n'+open(R+'art-source/world/b71.js').read()+'\n/*B71END*/\n/*B72START*/\n'+open(R+'art-source/world/b72.js').read()+'\n/*B72END*/\n/*B73START*/\n'+open(R+'art-source/world/b73.js').read()+'\n/*B73END*/\n/*B74START*/\n'+open(R+'art-source/world/b74.js').read()+'\n/*B74END*/\n/*B75START*/\n'+open(R+'art-source/world/b75.js').read()+'\n/*B75END*/\n/*B76START*/\n'+open(R+'art-source/world/b76.js').read()+'\n'+open(R+'art-source/world/b77.js').read()+open(R+'art-source/world/b78.js').read()+open(R+'art-source/world/b79.js').read()+open(R+'art-source/world/b80.js').read()+open(R+'art-source/world/b81.js').read()+open(R+'art-source/world/b82.js').read()+open(R+'art-source/world/b83.js').read()+open(R+'art-source/world/b84.js').read()+open(R+'art-source/world/boot.js').read()+'\n/*B76END*/\n'+s[i:]
+s=s[:i].rstrip('\n')+A+open(R+'art-source/world/b51.js').read()+Z+'\n/*B52START*/\n'+open(R+'art-source/world/b52.js').read()+'\n/*B52END*/\n/*B53START*/\n'+open(R+'art-source/world/b53.js').read()+'\n/*B53END*/\n/*B54START*/\n'+open(R+'art-source/world/b54.js').read()+'\n/*B54END*/\n/*B55START*/\n'+open(R+'art-source/world/b55.js').read()+'\n/*B55END*/\n/*B56START*/\n'+open(R+'art-source/world/b56.js').read()+'\n/*B56END*/\n/*B57START*/\n'+open(R+'art-source/world/b57.js').read()+'\n/*B57END*/\n/*B58START*/\n'+open(R+'art-source/world/b58.js').read()+'\n/*B58END*/\n/*B59START*/\n'+open(R+'art-source/world/b59.js').read()+'\n/*B59END*/\n/*B60START*/\n'+open(R+'art-source/world/b60.js').read()+'\n/*B60END*/\n/*B61START*/\n'+open(R+'art-source/world/b61.js').read()+'\n/*B61END*/\n/*B62START*/\n'+open(R+'art-source/world/b62.js').read()+'\n/*B62END*/\n/*B63START*/\n'+open(R+'art-source/world/b63.js').read()+'\n/*B63END*/\n/*B64START*/\n'+open(R+'art-source/world/b64.js').read()+'\n/*B64END*/\n/*B65START*/\n'+open(R+'art-source/world/b65.js').read()+'\n/*B65END*/\n/*B66START*/\n'+open(R+'art-source/world/b66.js').read()+'\n/*B66END*/\n/*B67START*/\n'+open(R+'art-source/world/b67.js').read()+'\n/*B67END*/\n/*B68START*/\n'+open(R+'art-source/world/b68.js').read()+'\n/*B68END*/\n/*B69START*/\n'+open(R+'art-source/world/b69.js').read()+'\n/*B69END*/\n/*B70START*/\n'+open(R+'art-source/world/b70.js').read()+'\n/*B70END*/\n/*B71START*/\n'+open(R+'art-source/world/b71.js').read()+'\n/*B71END*/\n/*B72START*/\n'+open(R+'art-source/world/b72.js').read()+'\n/*B72END*/\n/*B73START*/\n'+open(R+'art-source/world/b73.js').read()+'\n/*B73END*/\n/*B74START*/\n'+open(R+'art-source/world/b74.js').read()+'\n/*B74END*/\n/*B75START*/\n'+open(R+'art-source/world/b75.js').read()+'\n/*B75END*/\n/*B76START*/\n'+open(R+'art-source/world/b76.js').read()+'\n'+open(R+'art-source/world/b77.js').read()+open(R+'art-source/world/b78.js').read()+open(R+'art-source/world/b79.js').read()+open(R+'art-source/world/b80.js').read()+open(R+'art-source/world/b81.js').read()+open(R+'art-source/world/b82.js').read()+open(R+'art-source/world/b83.js').read()+open(R+'art-source/world/b84.js').read()+open(R+'art-source/world/b85.js').read()+open(R+'art-source/world/boot.js').read()+'\n/*B76END*/\n'+s[i:]
 s=s.replace("const BUILD='50 (APK 43)'","const BUILD='51 (APK 44)'")
 s=s.replace("const BUILD='51 (APK 44)'","const BUILD='52 (APK 45)'")
 def r3(a,b):
@@ -250,6 +250,7 @@ s=s.replace("const BUILD='101 (APK 93)'","const BUILD='102 (APK 94)'")
 s=s.replace("const BUILD='102 (APK 94)'","const BUILD='103 (APK 95)'")
 s=s.replace("const BUILD='103 (APK 95)'","const BUILD='104 (APK 96)'")
 s=s.replace("const BUILD='104 (APK 96)'","const BUILD='105 (APK 97)'")
+s=s.replace("const BUILD='105 (APK 97)'","const BUILD='106 (APK 98)'")
 s=s.replace("pre=='sk'?m.ht/84:m.ht/F[pre+'_idle'][0][1][3]*({sw:1.55,gb:1.25,","al=='skel'?m.ht/84:m.ht/F[pre+'_idle'][0][1][3]*({gb:1.25,")# put back below
 # where the new looks of the spells take over from the old
 for a,b in(("function auraFx(A,front){","function auraFx(A,front){if(window.AURA2&&AURA2(A,front,auL,auraPic))return;"),("boom(at,'soul',58,0,.3);bones(","chips(s.x,s.y-12,8,['#efe6c8','#a59a7c','#6a6048'],.8,4);bones("),("if(b?.scream>0){const q=1-b.scream/.75","if(b?.scream>0&&window.SCRSK&&SCRSK(1-b.scream/.75));else if(b?.scream>0){const q=1-b.scream/.75"),(":m.ht/F[pre+'_idle'][0][1][3],r=",":m.ht/F[pre+'_idle'][0][1][3]*({gb:1.25,sm:1.55,hd:1.3}[pre]||1),r="),("Bone is toughest, blood heals you","Mud is toughest, blood heals you"),("if(s.kind=='spear'){x.save()","if(s.kind=='spear'){if(window.BSPEAR&&BSPEAR(X,Y,a))return true;x.save()"),("else if(b.kind=='spear'){glowAt(","else if(b.kind=='spear'&&window.BSPEAR&&BSPEAR(b.x,Y,b.a));else if(b.kind=='spear'){glowAt("),("if(m.rk)return ragged(m,A2);","if(m.rk)return ragged(m,A2);if(window.BWALL&&BWALL(m,A2))return;"),("if(a.st=='spin'){x.save();x.globalCompositeOperation='lighter';x.translate(a.x,a.y-16)","if(a.st=='spin'&&window.TORN&&TORN(a.x,a.y+20,.80,1,.95));else if(a.st=='spin'){x.save();x.globalCompositeOperation='lighter';x.translate(a.x,a.y-16)"),("x.globalAlpha=(1-k/17)*.85;x.strokeStyle=k<3?'#fff':c;x.lineWidth=13*(1-k/20)","x.globalAlpha=(1-k/17)*.5;x.strokeStyle=k<3?'#fff2dc':c;x.lineWidth=7*(1-k/20)")):
@@ -393,7 +394,7 @@ for a in('innerHeight','h'):s=s.replace(f'Math.max(.65,Math.min(1,{a}/520))',f'c
 if 'function camK(' not in s:
     a='const say=t=>{msg=t;msgT=2.5};';assert s.count(a)==1
     s=s.replace(a,'function camK(h){return Math.min(1,Math.max(.65,h/520))*(window.ARN?.on()?.85:1)}\n'+a)
-HIS=[("if(Math.hypot(door.x-p.x,door.y-p.y)>200){x.save()","if(Math.hypot(door.x-p.x,door.y-p.y)>200&&outSeen()){x.save()"),("if(open||known(RM.exitRoom))x.fillRect","if(open&&outSeen()||known(RM.exitRoom))x.fillRect"),("const exit=(WORLD?rooms.filter(r=>r.cy==0):rooms).reduce((a,r)=>!a||r.d>a.d||","const wayOut=r=>r.d+(WORLD?(r.cx!=rooms[st].cx?1.6:0)+(r.cx!=1?.7:0)+R()*1.2:0);for(const r of rooms)r.wo=wayOut(r);const exit=(WORLD?rooms.filter(r=>r.cy==0):rooms).reduce((a,r)=>!a||(WORLD?r.wo>a.wo:r.d>a.d)||!WORLD&&"),("x.globalAlpha=1;flame(x,1505,803,6);","x.globalAlpha=1;/* the arch had a fire here */"),("const mv=(p.root>0?0:","const mv=(p.root>0||p.halt>0?0:"),("p.moving=!!(dx||dy);if(dx||dy)p.face","p.moving=!!(dx||dy)&&!(p.halt>0&&!inTown);if(dx||dy)p.face"),
+HIS=[("if(Math.hypot(door.x-p.x,door.y-p.y)>200){x.save()","if(Math.hypot(door.x-p.x,door.y-p.y)>200&&0){x.save()"),("if(open||known(RM.exitRoom))x.fillRect","if(open&&outSeen()||known(RM.exitRoom))x.fillRect"),("const exit=(WORLD?rooms.filter(r=>r.cy==0):rooms).reduce((a,r)=>!a||r.d>a.d||","const wayOut=r=>r.d+(WORLD?(r.cx!=rooms[st].cx?1.6:0)+(r.cx!=1?.7:0)+R()*1.2:0);for(const r of rooms)r.wo=wayOut(r);const exit=(WORLD?rooms.filter(r=>r.cy==0):rooms).reduce((a,r)=>!a||(WORLD?r.wo>a.wo:r.d>a.d)||!WORLD&&"),("x.globalAlpha=1;flame(x,1505,803,6);","x.globalAlpha=1;/* the arch had a fire here */"),("const mv=(p.root>0?0:","const mv=(p.root>0||p.halt>0?0:"),("p.moving=!!(dx||dy);if(dx||dy)p.face","p.moving=!!(dx||dy)&&!(p.halt>0&&!inTown);if(dx||dy)p.face"),
  ("pits:[],n:0,last:null};sfx('portal');","pits:[],n:0,last:null};/* no whirl */"),("b.last={x:b.x,y:b.y};sfx('portal')}","b.last={x:b.x,y:b.y};snd('starbig',{v:1.25,gap:200});vShake(.45)}"),
  ("kind:'icebolt',big:12,fx:{chl:r}});sfx('cast')","kind:'icebolt',big:12,fx:{chl:r,ibn:1}});sfx('cast')"),("const blendAt=","const blendAt=Y=>RM?.wood?.open?wave==5?Math.max(0,1-Y/(15*TS))*.8:0:blendAt0(Y),blendAt0="),
  ("im=g.createImageData(w,h),D8=im.data,sd=W.sd??R()*100,YO=W.yo||0,look=","im=g.createImageData(w,h),D8=im.data,sd=W.sd??R()*100,KQ=P/3,YO=(W.yo||0),look="),
@@ -403,8 +404,45 @@ HIS=[("if(Math.hypot(door.x-p.x,door.y-p.y)>200){x.save()","if(Math.hypot(door.x
  ("T[k]=texOf(k);","T[k]=W.tiled&&TILG[k]||texOf(k);"),
  ("if(!RM.area)gloom(D8,w,h);","if(W.tiled)gloomHis(D8,w,h);else if(!RM.area)gloom(D8,w,h);"),
  ("add=(k,X,Y,z=1)=>W.trees.push(mixProp(","add=(k,X,Y,z=1)=>W.tiled?hisProp(W,k,X,Y,z,dep):W.trees.push(mixProp("),
- ("for(const[X,Y,z]of[[632,728,26],[235,265,17],[437,250,10],[1505,803,6]])flame(x,X,Y,z);","for(const[X,Y,z]of[[628,734,24],[303,258,15],[436,274,8],[361,241,6],[711,262,6]])flame(x,X,Y,z);")]
-for a,b in HIS:s=s.replace(b,a)
+ ("for(const[X,Y,z]of[[632,728,26],[235,265,17],[437,250,10],[1505,803,6]])flame(x,X,Y,z);","for(const[X,Y,z]of[[628,734,24],[303,258,15],[436,274,8],[361,241,6],[711,262,6]])flame(x,X,Y,z);"),
+ ("Math.max(.6,w/TWN,h/1024)","tZ(w,h)"),
+ ("cam=(v,view,size)=>view>=size?size/2:Math.max(view/2,Math.min(size-view/2,v))","cam=tCam"),
+ ("w/z,TWN)","w/z,tW())"),
+ ("h/z,1024)","h/z,tH())"),
+ ("cam(p.x,vw,TWN)","cam(p.x,vw,tW())"),
+ ("cam(p.y,vh,1024)","cam(p.y,vh,tH())"),
+ ("x.drawImage(townPic(),0,0,TWN,1024)","townUp();x.drawImage(townPic(),0,0,tW(),tH())"),
+ ("x:757,y:602","x:908,y:722"),
+ ("tpos.x-757","tpos.x-908"),
+ ("tpos.y-602","tpos.y-722"),
+ ("x:757,y:640","x:908,y:768"),
+ ("[757,600]","[908,720]"),
+ ("{x:760,y:660}","{x:912,y:792}"),
+ ("p.x=760;p.y=660","p.x=912;p.y=792"),
+ ("wpSign(757,546)","wpSign(908,658)"),
+ ("((X-757)/215)**2+((Y-540)/165)**2","((X-908)/215)**2+((Y-652)/165)**2"),
+ ("[[628,734,24],[303,258,15],[436,274,8],[361,241,6],[711,262,6]]","[[754,892,24],[371,322,15],[504,338,8],[429,305,6],[850,322,6]]"),
+ ("flame(x,646,470,11,1);flame(x,853,464,11,1)","flame(x,797,582,11,1);flame(x,1004,576,11,1)"),
+ ("tpos.y<310&&tpos.x>1700","tpos.y<150&&tpos.x>2000"),
+ ("p.y<262&&p.x>1780)goZone(1)","p.y<130&&p.x>2000&&!TNOW)toWood()"),
+ ("walkHome('Home again.',[1322,724])","homeWalk()"),
+ ("townSees(1864,250,300)","townSees(2239,250,300)"),
+ ("X=1740+(i*97%250)","X=2115+(i*97%250)"),
+ ("p.x-1862,p.y-300)<260)sayAt('To the Gloomwood',1864,238)","p.x-2239,p.y-640)<170)sayAt('To the Gloomwood',2222,560)"),
+ ("const AX=1002,AY=812;","const AX=1202,AY=974;"),
+ ("captain:[1,62,1,140]","captain:[1,86,1,140]"),
+ ("B3ST={captain:.11,","B3ST={captain:.086,"),
+ ("Math.min(.5,(E[4]?.v||0)*.006+","Math.min(.75,(E[4]?.v||0)*.0025+"),
+ ("for(let i=0;i<n;i++){const k=keys.splice(R()*keys.length|0,1)[0],[,base,per]","for(let i=0;i<n;i++){let j=R()*keys.length|0;if(keys[j]=='cdr'&&R()<.6)j=R()*keys.length|0;const k=keys.splice(j,1)[0],[,base,per]"),
+ ("for(const o of W.small)if(inView(o,30)){const X=Math.round(o.x),Y=Math.round(o.y);if(o.t==0)","for(const o of W.small)if((o.t==2||!W.tiled&&o.t)&&inView(o,30)){const X=Math.round(o.x),Y=Math.round(o.y);if(o.t==0)"),
+ ("if(W&&A.blade)for(","if(0&&W&&A.blade)for("),
+ ("for(const o of W.bridges){const X=Math.round((o.x-o.w)/P)","for(const o of W.bridges){if(W.tiled&&SCN.t_bridge){hisBridge(g,o,P);continue}const X=Math.round((o.x-o.w)/P)"),
+ ("for(const o of W.lamps)if(inView(o,120)){const X=o.x","for(const o of W.lamps)if(inView(o,120)){if(W.tiled&&SCN.t_lamp){hisLamp(o);continue}const X=o.x"),
+ ("(TNOW?LIVE.get(49)||makeZone(49):LIVE.get(1)||makeZone(1))","(LIVE.get(nextOut())||makeZone(nextOut()))"),
+ ("p.x>1330&&p.x<1450)goZone(49)","p.x>1330&&p.x<1450)stepOut(49)"),
+ ("p.x>a-20&&p.x<b+20)goZone(w)","p.x>a-20&&p.x<b+20)stepOut(w)"),
+ ("walkHome('Back inside the ribs.',[1392,330])","ribWalk()")]
+for a,b in HIS[::-1]:s=s.replace(b,a)
 # the open Gloomwood is painted as one piece: the same grain of ground runs on over the line between two parts
 for a,b in(("const wetAt=(X,Y)=>{if(!RM)return false;","const wetAt=(X,Y)=>{if(!RM)return false;if(RM.wood?.hard?.[Math.floor(Y/TS)*GC+Math.floor(X/TS)])return false;"),
  ("im=g.createImageData(w,h),D8=im.data,sd=R()*100,look=","im=g.createImageData(w,h),D8=im.data,sd=W.sd??R()*100,YO=W.yo||0,look="),

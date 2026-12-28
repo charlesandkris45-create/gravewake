@@ -1396,11 +1396,11 @@
 },
 "places/town_1_hollowmere.png": {
 "file": "index.html",
-"head": "data:image/webp;base64,UklGRsIxCQBXRUJQVlA4ILYxCQBQOxqdASoACAAEPkkejESioaEUeccMKASEsbQW5AwDHzB/qvtm+gH8e/of+5xI71v4dPfQv3v/x/0PSG6V9Zv6X7L/ge+V/r6vfkv/P5d/v3+R86Pz0/9Xq1/vH5v/Aj/cP9V6qv/p++XvS/zX/v9T37sfuz7zH/r/dX3tf5X80/9T8h/9u/2n/1/4ft7////3fC5+9////8PwU/uV/7/aP/O7/ufLt/gP/f+9X/g+R79yP/9/zf/H8AH//",
-"sha": "6cbd17db6c314f09",
+"head": "data:image/webp;base64,UklGRprIDABXRUJQVlA4II7IDABQPCqdASrwCtAEPlUkj0WjoaETqR8AOAVEsp94rxZWUtyBTAIolJPl4mf39g6o+6/31/v/sel71P78/4f4f/G99//l2V/L/+3zK/hf8350Pn7/8f//7Sf8F/5v3g+BX+2ejT/8euf99fy8+Dv7u/up7y//y/dz/r/HD/Mfed8jH9o/43/09fn///+/4c/3z/+//Z+Dj9zv//7SP51f/H5i/8H/8v3t+CX9zf///1fcA//3t2fwD/+dDv5h/",
+"sha": "8d256f836d81bb0b",
 "size": [
-2048,
-1024
+2800,
+1232
 ]
 },
 "icons/items/gi_17.png": {
