@@ -202,7 +202,7 @@ const maxHp=()=>Math.round((C.hp+p.lv*10+(eq(1)?.v||0)*4+(eq(2)?.v||0)*3+(eq(6)?
 const power=()=>(10+p.lv*2+(eq(0)?.v||0)*1.5+(eq(5)?.v||0)*.5)*dmgMul(p.eq);
 const leg=i=>p.eq.some(e=>e&&e.leg===i&&e.cl==cls);
 function screen(h){run=0;joy=null;keys={};const m=$('menu');m.className='screen';m.style.display='block';m.innerHTML=h;m.scrollTop=0;return(t,f,off)=>{const b=document.createElement('button');b.innerHTML=t;b.onclick=f;if(off){b.disabled=true;b.style.opacity=.45}m.append(b)}}
-const BUILD='110 (APK 102)';
+const BUILD='111 (APK 103)';
 let pick=null;
 const SPOT={Sorcerer:{box:[160,330,270,355],x:322,y:592,tip:305},Barbarian:{box:[430,195,260,340],x:570,y:460,tip:178},Necromancer:{box:[870,135,265,400],x:1002,y:460,tip:122},Paladin:{box:[1150,320,190,365],x:1243,y:592,tip:302}};
 function menu(){screen('');const m=$('menu');m.className='screen camp';let last;try{last=localStorage.getItem('gw_last')}catch(e){}
@@ -3042,7 +3042,7 @@ let L=F[k+'_idle'],i=Math.floor(t/620+e.seed*3)%2,dx=0,dy=0,al=1;if(still)i=0;el
 if(e.hurt>0&&!still)dx+=Math.sin(t/18)*1.6;let up=0;if(k=='cimp'&&!still)up=3+Math.abs(Math.sin(t/150+e.seed))*5;if(k=='stalker'&&!still)al=.82+.14*Math.sin(t/110+e.seed);
 const r=L[i][sideOf(e.hd??1.57,8)],s=mobScale(k,ht),px=X+dx,py=Y+dy;x.save();if(up)x.translate(0,0);figure('mob',r,px,py-up,s,al,k=='stalker'?.2:.38);
 if(still){x.globalAlpha=.34;x.globalCompositeOperation='lighter';x.drawImage(FGI.mob,r[0],r[1],r[2],r[3],px-r[4]*s,py-up-r[5]*s,r[2]*s,r[3]*s);x.globalCompositeOperation='source-over'}
-if(e.hurt>.07&&!(e.flAt&&t-e.flAt>90&&t-e.flAt<420)){if(!e.flAt||t-e.flAt>420)e.flAt=t;x.globalAlpha=.62;x.drawImage(whiteOf(FGI.mob),r[0],r[1],r[2],r[3],px-r[4]*s,py-up-r[5]*s,r[2]*s,r[3]*s)}x.restore()};
+if(e.hurt>.07&&!(e.flAt&&t-e.flAt>90&&t-e.flAt<420)){if(!e.flAt||t-e.flAt>420)e.flAt=t;x.globalAlpha=.62;x.drawImage(whitePart(FGI.mob,r),0,0,r[2],r[3],px-r[4]*s,py-up-r[5]*s,r[2]*s,r[3]*s)}x.restore()};
 const d0=die;die=function(e){const n=corpses.length;d0(e);for(let i=Math.min(n,corpses.length-1);i>=0&&i<corpses.length;i++){const c=corpses[i];if(c.hd==null&&Math.hypot(c.x-e.x,c.y-e.y)<2)c.hd=e.hd??aim(e)}};
 const f0=fallen;fallen=function(c){if(!FGI.mob.width||!FG.mob[c.type+'_die'])return f0(c);const u=12-c.t,k=c.type,a=c.hd??(c.left?0:3.1),sl=Math.min(1,u*4),back=(1-(1-sl)**2)*c.ht*.2,L=FG.mob[k+'_die'],r=L[u<.17?0:1][sideOf(a,8)],s=mobScale(k,c.ht),hop=Math.sin(Math.min(1,u*4.2)*Math.PI)*7;figure('mob',r,c.x-Math.cos(a)*back,c.y+c.s*.8-Math.sin(a)*back*.7-hop,s,Math.min(k=='stalker'?.45*Math.max(.3,1-u*.5):.9,c.t/3),u<.17?.25:0)}}
 
@@ -6641,6 +6641,8 @@ function hisBridge(g,o,P){const q=SCN.t_bridge,r=q[1],k=1.5/P,W=r[2]*k,H=r[3]*k,
 function hisLamp(o){const q=SCN.t_lamp,r=q[1],z=1.35,W=r[2]*z,H=r[3]*z,f=o.x%2<1?1:-1;x.fillStyle='#0007';x.beginPath();x.ellipse(o.x,o.y+8,15,5,0,0,7);x.fill();x.save();x.translate(o.x,o.y+10);x.scale(f,1);x.drawImage(q[0],r[0],r[1],r[2],r[3],-W*.22,-H,W,H);x.restore();glowAt(o.x+f*W*.5,o.y-H*.5,104,'#ffb04a',.40+.05*Math.sin(performance.now()/260+o.x))}
 /* ---- new art for Act 1's five regular monsters, a file of its own fetched once the game is up. Until then the old ones stand in ---- */
 {const go=()=>{const s=document.createElement('script');s.src='mob_act1.js';s.onload=()=>s.remove();s.onerror=()=>{s.remove();setTimeout(go,9000)};document.head.append(s)};setTimeout(go,2600)}
+/* the white of a blow, one frame at a time, the last sixty kept */
+const WHP=new Map();function whitePart(im,r){let m=WHP.get(r);if(m&&m.im===im&&m.k==r[0]+','+r[1])return m.c;const c=document.createElement('canvas');c.width=r[2];c.height=r[3];const g=c.getContext('2d');g.drawImage(im,r[0],r[1],r[2],r[3],0,0,r[2],r[3]);g.globalCompositeOperation='source-in';g.fillStyle='#fff4e0';g.fillRect(0,0,r[2],r[3]);if(WHP.size>60)WHP.delete(WHP.keys().next().value);WHP.set(r,{im,k:r[0]+','+r[1],c});return c}
 /*BOOT*/hereBoot();
 
 /*B76END*/
