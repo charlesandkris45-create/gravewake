@@ -202,7 +202,7 @@ const maxHp=()=>Math.round((C.hp+p.lv*10+(eq(1)?.v||0)*4+(eq(2)?.v||0)*3+(eq(6)?
 const power=()=>(10+p.lv*2+(eq(0)?.v||0)*1.5+(eq(5)?.v||0)*.5)*dmgMul(p.eq);
 const leg=i=>p.eq.some(e=>e&&e.leg===i&&e.cl==cls);
 function screen(h){run=0;joy=null;keys={};const m=$('menu');m.className='screen';m.style.display='block';m.innerHTML=h;m.scrollTop=0;return(t,f,off)=>{const b=document.createElement('button');b.innerHTML=t;b.onclick=f;if(off){b.disabled=true;b.style.opacity=.45}m.append(b)}}
-const BUILD='116 (APK 108)';
+const BUILD='117 (APK 109)';
 let pick=null;
 const SPOT={Sorcerer:{box:[160,330,270,355],x:322,y:592,tip:305},Barbarian:{box:[430,195,260,340],x:570,y:460,tip:178},Necromancer:{box:[870,135,265,400],x:1002,y:460,tip:122},Paladin:{box:[1150,320,190,365],x:1243,y:592,tip:302}};
 function menu(){screen('');const m=$('menu');m.className='screen camp';let last;try{last=localStorage.getItem('gw_last')}catch(e){}
@@ -881,14 +881,14 @@ return cv2}
 function reveal(){if(!RM.seen){RM.seen=new Uint8Array(GC*GR);RM.fog=document.createElement('canvas');RM.fog.width=GC;RM.fog.height=GR;RM.mini=document.createElement('canvas');RM.mini.width=GC*4;RM.mini.height=GR*4;RM.fogAt=null}
 const pi=Math.floor(p.x/TS),pj=Math.floor(p.y/TS),key=pi+','+pj;if(RM.fogAt===key)return;RM.fogAt=key;
 for(let j=Math.max(0,pj-11);j<=Math.min(GR-1,pj+11);j++)for(let i=Math.max(0,pi-11);i<=Math.min(GC-1,pi+11);i++)if(RM.grid[j*GC+i]&&Math.hypot(i-pi,j-pj)<=11&&(see(p,{x:(i+.5)*TS,y:(j+.5)*TS})||RM.wood&&seeOver(p,{x:(i+.5)*TS,y:(j+.5)*TS})))RM.seen[j*GC+i]=1;
-const lit=new Path2D(),f=RM.fog.getContext('2d');f.clearRect(0,0,GC,GR);const rim=RM.wood?3:RM.nave?4:1,FT=RM.fogT||(RM.fogT=new Uint8Array(GC*GR));f.fillStyle=RM.wood?'#050a09':'#08070a';
+const lit=new Path2D(),f=RM.fog.getContext('2d');f.clearRect(0,0,GC,GR);const rim=RM.wood?RM.wood.hall?6:3:RM.nave?4:1,FT=RM.fogT||(RM.fogT=new Uint8Array(GC*GR));f.fillStyle=RM.wood?'#050a09':'#08070a';
 for(let j=0;j<GR;j++)for(let i=0;i<GC;i++){let n=false;for(let b=-rim;b<=rim&&!n;b++)for(let a=-rim;a<=rim;a++)if(i+a>=0&&i+a<GC&&RM.seen[(j+b)*GC+i+a]){n=true;break}FT[j*GC+i]=n?0:255;if(n)lit.rect(i*4,j*4,4,4)}
 const m=RM.mini.getContext('2d');m.clearRect(0,0,GC*4,GR*4);m.save();m.clip(lit);m.scale(4/TS,4/TS);m.fillStyle='#b4a6c855';m.fill(RM.floorPath);m.strokeStyle='#f0c468cc';m.lineWidth=14;m.lineCap='round';m.stroke(RM.edgePath);m.restore()}
 const known=o=>{const i=Math.floor(o.x/TS),j=Math.floor(o.y/TS);return!!(RM.seen&&RM.seen[j*GC+i])};
 function drawFog(){reveal();fogEase();x.imageSmoothingEnabled=true;x.globalAlpha=.96;x.drawImage(RM.fog,0,0,RM.w,RM.h);x.globalAlpha=1;x.imageSmoothingEnabled=false}
 
 let AREA=null;const enterRoom0=enterRoom;enterRoom=function(){const m=fin()?15:(wave-1)%15+1;if(practice||bossKind(wave)==2)return enterRoom0();
-AREA=areaOf(wave);const wood=wave<=WOODS||AREA?.kind=='out',nave=!wood&&(wave<=NAVES||AREA?.kind=='in'),act=AREA?AREA.act:wood?5:nave?6:actOf(wave);RM={act,area:AREA,kind:wood?'forest':nave?'cathedral':'dungeon',w:GC*TS,h:GR*TS,round:false,pil:[],...(wood?woodMap():nave?naveMap():makeMap())};if(!wood&&!nave)RM.bg=paintMap();
+AREA=areaOf(wave);const wood=!!window.KITW?.()||(wave<=WOODS||AREA?.kind=='out'),nave=!wood&&(wave<=NAVES||AREA?.kind=='in'),act=AREA?AREA.act:wood?5:nave?6:actOf(wave);RM={act,area:AREA,kind:wood?'forest':nave?'cathedral':'dungeon',w:GC*TS,h:GR*TS,round:false,pil:[],...(wood?woodMap():nave?naveMap():makeMap())};if(!wood&&!nave)RM.bg=paintMap();
 {const d=RM.door;let y=RM.exitRoom.y;while(y>0&&onFloor(d.x,y-4))y-=4;RM.top=y;d.y=y+26;while(!stands(d.x,d.y,14)&&d.y<RM.exitRoom.y)d.y+=4}
 if(WORLD)seams();if(PREP)RM.job=AREA?(wood?paintOutG():paintInG()):wood?paintWoodG():paintNaveG();else if(AREA){wood?paintOut():paintIn()}else{if(wood)paintWood();if(nave)paintNave()}open=false;drops=[];corpses=[];zones=[];sh=[];eb=[];hz=[];p.root=p.slow=0;p.x=RM.start.x;p.y=RM.start.y;for(const n of mins){n.x=p.x;n.y=p.y}};
 
@@ -2611,13 +2611,13 @@ const seenAt=(i,j)=>{if(i>=0&&i<GC&&j>=0&&j<GR)return RM.seen[j*GC+i];const q=nb
 reveal=function(){if(!RM.seen){RM.seen=new Uint8Array(GC*GR);RM.mini=document.createElement('canvas');RM.mini.width=GC*4;RM.mini.height=GR*4;RM.fogT=new Uint8Array(GC*GR).fill(255);RM.fogA=new Float32Array(GC*GR).fill(255);RM.fogAt=null}
 const pi=Math.floor(p.x/TS),pj=Math.floor(p.y/TS),key=pi+','+pj;if(RM.fogAt===key)return;const first=RM.fogAt==null&&!GHOST;RM.fogAt=key;
 for(let j=Math.max(0,pj-12);j<=Math.min(GR-1,pj+12);j++)for(let i=Math.max(0,pi-12);i<=Math.min(GC-1,pi+12);i++){const n=j*GC+i,d=Math.hypot(i-pi,j-pj);if(RM.seen[n]||d>12||!RM.grid[n])continue;const o={x:(i+.5)*TS,y:(j+.5)*TS};if(d<4.5||see(p,o)||RM.wood&&seeOver(p,o))RM.seen[n]=1}
-const rim=RM.wood?3:RM.nave?4:2,F=RM.fogT,lit=new Path2D();for(let j=0;j<GR;j++)for(let i=0;i<GC;i++){let v=0;const n=j*GC+i;if(F[n]==0&&!(j<rim||j>=GR-rim))v=1;else for(let b=-rim;b<=rim&&!v;b++)for(let a=-rim;a<=rim;a++)if(a*a+b*b<=rim*rim+2&&seenAt(i+a,j+b)){v=1;break}F[n]=v?0:255;if(v)lit.rect(i*4,j*4,4,4)}
+const rim=RM.wood?RM.wood.hall?6:3:RM.nave?4:2,F=RM.fogT,lit=new Path2D();for(let j=0;j<GR;j++)for(let i=0;i<GC;i++){let v=0;const n=j*GC+i;if(F[n]==0&&!(j<rim||j>=GR-rim))v=1;else for(let b=-rim;b<=rim&&!v;b++)for(let a=-rim;a<=rim;a++)if(a*a+b*b<=rim*rim+2&&seenAt(i+a,j+b)){v=1;break}F[n]=v?0:255;if(v)lit.rect(i*4,j*4,4,4)}
 if(first)RM.fogA.set(F);if(!RM.floorPath)return;const m=RM.mini.getContext('2d');m.clearRect(0,0,GC*4,GR*4);m.save();m.clip(lit);m.scale(4/TS,4/TS);m.fillStyle='#b4a6c855';m.fill(RM.floorPath);m.strokeStyle='#f0c468cc';m.lineWidth=14;m.lineCap='round';m.stroke(RM.edgePath);m.restore()};
 const FOGC=document.createElement('canvas');let fogBuf=null;
 var FOGR=null,FOGD=1,FOGK='';function fogStep(R0){const T=R0.fogT,A=R0.fogA;if(!T||!A)return;const now=performance.now(),k=Math.min(1,(now-(R0.fogN||now))/260);R0.fogN=now;for(let n=0;n<T.length;n++)if(A[n]!=T[n]){FOGD=1;const q=T[n]-A[n];A[n]=Math.abs(q)<2?T[n]:A[n]+q*k}}
 drawFog=function(){reveal();fogStep(RM);for(const q of nbs()){inZone(q.Z,()=>reveal(),q.ox,q.oy);fogStep(q.Z.RM)}
 const k=camK(innerHeight),W=Math.ceil(innerWidth/k/TS)+(GHOST?48:8),H=Math.ceil(innerHeight/k/TS)+(GHOST?24:8),i0=Math.floor(p.x/TS)-(W>>1),j0=Math.floor(p.y/TS)-(H>>1),g=FOGC.getContext('2d');if(FOGC.width!=W||FOGC.height!=H||!fogBuf){FOGC.width=W;FOGC.height=H;fogBuf={a:new Float32Array(W*H),b:new Float32Array(W*H),I:g.createImageData(W,H)}}
-let{a,b,I}=fogBuf;const kit=RM.wood?.kit,rmp=kit&&wave==1,n0=RM.nb?.n||RM.nb?.e||RM.nb?.w,s0=RM.nb?.s||n0,get=(i,j)=>{if(fogOpen(i,j))return 0;if(i>=0&&i<GC&&j>=0&&j<GR)return RM.fogA[j*GC+i]*(rmp&&j>GR-10?(GR-j)/10:1);const q=nbAt(i,j);if((!q||!q.Z.RM.fogA)&&kit)return RM.fogA[(j<0?-1-j:j>=GR?2*GR-1-j:j)*GC+(i<0?-1-i:i>=GC?2*GC-1-i:i)]??255;if(!q||!q.Z.RM.fogA)return 255;{const GC=q.Z.RM.gc||82,GR=q.Z.RM.gr||57,I2=i-Math.round(q.ox/TS),J=j-Math.round(q.oy/TS);return I2>=0&&I2<GC&&J>=0&&J<GR?q.Z.RM.fogA[J*GC+I2]:255}};
+let{a,b,I}=fogBuf;const kit=RM.wood?.kit,rmp=kit&&wave==1,n0=RM.nb?.n||RM.nb?.e||RM.nb?.w,s0=RM.nb?.s||n0,get=(i,j)=>{if(fogOpen(i,j))return 0;if(i>=0&&i<GC&&j>=0&&j<GR)return RM.fogA[j*GC+i]*(rmp&&j>GR-10?(GR-j)/10:1);const q=nbAt(i,j);if((!q||!q.Z.RM.fogA)&&kit&&!kit.hall)return RM.fogA[(j<0?-1-j:j>=GR?2*GR-1-j:j)*GC+(i<0?-1-i:i>=GC?2*GC-1-i:i)]??255;if(!q||!q.Z.RM.fogA)return 255;{const GC=q.Z.RM.gc||82,GR=q.Z.RM.gr||57,I2=i-Math.round(q.ox/TS),J=j-Math.round(q.oy/TS);return I2>=0&&I2<GC&&J>=0&&J<GR?q.Z.RM.fogA[J*GC+I2]:255}};
 const fk=[W,H,i0,j0,wave,!!n0?.Z.RM.fogA,!!s0?.Z.RM.fogA].join();if(FOGD||fk!=FOGK||FOGR!==RM){FOGD=0;FOGK=fk;FOGR=RM;for(let y=0;y<H;y++)for(let X=0;X<W;X++)a[y*W+X]=get(i0+X,j0+y);
 for(let r=0;r<2;r++){for(let y=0;y<H;y++)for(let X=0;X<W;X++){let s=0;for(let q=-1;q<2;q++){const Y=Math.max(0,Math.min(H-1,y+q));for(let e=-1;e<2;e++)s+=a[Y*W+Math.max(0,Math.min(W-1,X+e))]}b[y*W+X]=s/9}[a,b]=[b,a]}
 const c=RM.wood?[5,10,9]:[8,7,10],d=I.data;for(let n=0;n<W*H;n++){d[n*4]=c[0];d[n*4+1]=c[1];d[n*4+2]=c[2];d[n*4+3]=a[n]}g.putImageData(I,0,0)}x.imageSmoothingEnabled=true;x.imageSmoothingQuality='low';x.globalAlpha=.97;x.drawImage(FOGC,i0*TS,j0*TS,W*TS,H*TS);x.globalAlpha=1;x.imageSmoothingEnabled=false};
@@ -2901,7 +2901,7 @@ else if(q<.34){put(item({x:0,y:0,b:3}));say('Something useful in here')}
 else if(q<.68){const n=gold(6+Math.round(lv*(.8+R()*1.6)));say(n+' gold');if(R()<.4)drops.push({x:f.x+26,y:f.y+40,pot:R()<.5?0:1})}
 else{say(DUST[R()*DUST.length|0]);if(R()<.4)gold(1+(R()*4|0))}}
 const worldAt=e=>{const k=camK(innerHeight),[X,Y]=unTilt(e.clientX,e.clientY);return{x:p.x+(X-innerWidth/2)/k,y:p.y+(Y-innerHeight/2)/k}};
-const cacheNear=(o,r)=>{let b=null,bd=r;for(const f of RM?.finds||[])if(f.kind=='cache'&&!f.done){const d=Math.hypot(f.x-o.x,(f.y-16-o.y)*1.1);if(d<bd){bd=d;b=f}}return b};
+let cacheNear=(o,r)=>{let b=null,bd=r;for(const f of RM?.finds||[])if(f.kind=='cache'&&!f.done){const d=Math.hypot(f.x-o.x,(f.y-16-o.y)*1.1);if(d<bd){bd=d;b=f}}return b};
 let goCache=null;{const D0=cv.onpointerdown;cv.onpointerdown=e=>{goCache=null;if(run&&p&&!inTown&&!FL&&!(p.dying>0)&&!e.button){const f=cacheNear(worldAt(e),40);if(f&&!(e.pointerType=='mouse'&&en.some(q=>q.hp>0&&D(q,f)<50))){if(Math.hypot(f.x-p.x,f.y-p.y)<105){openCache(f);return}if(e.pointerType=='mouse'){goTo({x:f.x,y:f.y+30});goCache=f;return}}}return D0(e)};
 const u0=update;update=function(dt){u0(dt);if(goCache&&!inTown&&p){if(goCache.done||!WAY&&Math.hypot(goCache.x-p.x,goCache.y-p.y)>=105)goCache=null;else if(Math.hypot(goCache.x-p.x,goCache.y-p.y)<78){noWay();openCache(goCache);goCache=null}}};
 const a0=airSwing;airSwing=function(){const f=!FL&&cacheNear({x:p.x,y:p.y-10},84);a0();if(f)openCache(f)}}
@@ -6684,4 +6684,5 @@ if(k=='eq'){const it=p.eq[i];if(!it)return true;p.eq[i]=null;p.bag.push(it);i=p.
 /*B76END*/
 </script>
 <script src="lrkit.js" onerror="LRNO=1"></script>
+<script src="hallkit.js" onerror="LRNO=1"></script>
 <script src="lr.js" onerror="LRBOOT()"></script></body></html>

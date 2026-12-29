@@ -8,7 +8,7 @@ s=s.replace('x.drawImage(whitePart(FGI.mob,r),0,0,r[2],r[3],px-r[4]*s','x.drawIm
 import sys as _s
 for _d in(R+'art-source/world','/home/claude/work'):_s.path.insert(0,_d)
 from lrpatch import P as LRP
-LRT=('</script></body></html>','</script>\n<script src="lrkit.js" onerror="LRNO=1"></script>\n<script src="lr.js" onerror="LRBOOT()"></script></body></html>')
+LRT=('</script></body></html>','</script>\n<script src="lrkit.js" onerror="LRNO=1"></script>\n<script src="hallkit.js" onerror="LRNO=1"></script>\n<script src="lr.js" onerror="LRBOOT()"></script></body></html>')
 for a,b in[LRT]+LRP[::-1]:s=s.replace(b,a)
 # three big sheets live in sheets.js so the page itself stays small; they are put back in here while it is being worked on
 XJ=R+'app/src/main/assets/sheets.js'
@@ -268,6 +268,7 @@ s=s.replace("const BUILD='112 (APK 104)'","const BUILD='113 (APK 105)'")
 s=s.replace("const BUILD='113 (APK 105)'","const BUILD='114 (APK 106)'")
 s=s.replace("const BUILD='114 (APK 106)'","const BUILD='115 (APK 107)'")
 s=s.replace("const BUILD='115 (APK 107)'","const BUILD='116 (APK 108)'")
+s=s.replace("const BUILD='116 (APK 108)'","const BUILD='117 (APK 109)'")
 s=s.replace("pre=='sk'?m.ht/84:m.ht/F[pre+'_idle'][0][1][3]*({sw:1.55,gb:1.25,","al=='skel'?m.ht/84:m.ht/F[pre+'_idle'][0][1][3]*({gb:1.25,")# put back below
 # where the new looks of the spells take over from the old
 for a,b in(("function auraFx(A,front){","function auraFx(A,front){if(window.AURA2&&AURA2(A,front,auL,auraPic))return;"),("boom(at,'soul',58,0,.3);bones(","chips(s.x,s.y-12,8,['#efe6c8','#a59a7c','#6a6048'],.8,4);bones("),("if(b?.scream>0){const q=1-b.scream/.75","if(b?.scream>0&&window.SCRSK&&SCRSK(1-b.scream/.75));else if(b?.scream>0){const q=1-b.scream/.75"),(":m.ht/F[pre+'_idle'][0][1][3],r=",":m.ht/F[pre+'_idle'][0][1][3]*({gb:1.25,sm:1.55,hd:1.3}[pre]||1),r="),("Bone is toughest, blood heals you","Mud is toughest, blood heals you"),("if(s.kind=='spear'){x.save()","if(s.kind=='spear'){if(window.BSPEAR&&BSPEAR(X,Y,a))return true;x.save()"),("else if(b.kind=='spear'){glowAt(","else if(b.kind=='spear'&&window.BSPEAR&&BSPEAR(b.x,Y,b.a));else if(b.kind=='spear'){glowAt("),("if(m.rk)return ragged(m,A2);","if(m.rk)return ragged(m,A2);if(window.BWALL&&BWALL(m,A2))return;"),("if(a.st=='spin'){x.save();x.globalCompositeOperation='lighter';x.translate(a.x,a.y-16)","if(a.st=='spin'&&window.TORN&&TORN(a.x,a.y+20,.80,1,.95));else if(a.st=='spin'){x.save();x.globalCompositeOperation='lighter';x.translate(a.x,a.y-16)"),("x.globalAlpha=(1-k/17)*.85;x.strokeStyle=k<3?'#fff':c;x.lineWidth=13*(1-k/20)","x.globalAlpha=(1-k/17)*.5;x.strokeStyle=k<3?'#fff2dc':c;x.lineWidth=7*(1-k/20)")):
