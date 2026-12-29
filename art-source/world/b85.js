@@ -90,3 +90,5 @@ function hisLamp(o){const q=SCN.t_lamp,r=q[1],z=1.35,W=r[2]*z,H=r[3]*z,f=o.x%2<1
 {const go=()=>{const s=document.createElement('script');s.src='mob_act1.js';s.onload=()=>s.remove();s.onerror=()=>{s.remove();setTimeout(go,9000)};document.head.append(s)};setTimeout(go,2600)}
 /* the white of a blow, one frame at a time, the last sixty kept */
 const WHP=new Map();function whitePart(im,r){let m=WHP.get(r);if(m&&m.im===im&&m.k==r[0]+','+r[1])return m.c;const c=document.createElement('canvas');c.width=r[2];c.height=r[3];const g=c.getContext('2d');g.drawImage(im,r[0],r[1],r[2],r[3],0,0,r[2],r[3]);g.globalCompositeOperation='source-in';g.fillStyle='#fff4e0';g.fillRect(0,0,r[2],r[3]);if(WHP.size>60)WHP.delete(WHP.keys().next().value);WHP.set(r,{im,k:r[0]+','+r[1],c});return c}
+/* a new level fills health and mana back up */
+{const u0=update;update=function(dt){const q=p,l=q?.lv;u0(dt);if(q&&p===q&&q.lv>l&&!(q.dying>0)&&q.hp>0){q.hp=maxHp();q.r=Math.max(q.r||0,100);save()}}}

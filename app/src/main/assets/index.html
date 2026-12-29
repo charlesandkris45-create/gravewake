@@ -202,7 +202,7 @@ const maxHp=()=>Math.round((C.hp+p.lv*10+(eq(1)?.v||0)*4+(eq(2)?.v||0)*3+(eq(6)?
 const power=()=>(10+p.lv*2+(eq(0)?.v||0)*1.5+(eq(5)?.v||0)*.5)*dmgMul(p.eq);
 const leg=i=>p.eq.some(e=>e&&e.leg===i&&e.cl==cls);
 function screen(h){run=0;joy=null;keys={};const m=$('menu');m.className='screen';m.style.display='block';m.innerHTML=h;m.scrollTop=0;return(t,f,off)=>{const b=document.createElement('button');b.innerHTML=t;b.onclick=f;if(off){b.disabled=true;b.style.opacity=.45}m.append(b)}}
-const BUILD='111 (APK 103)';
+const BUILD='112 (APK 104)';
 let pick=null;
 const SPOT={Sorcerer:{box:[160,330,270,355],x:322,y:592,tip:305},Barbarian:{box:[430,195,260,340],x:570,y:460,tip:178},Necromancer:{box:[870,135,265,400],x:1002,y:460,tip:122},Paladin:{box:[1150,320,190,365],x:1243,y:592,tip:302}};
 function menu(){screen('');const m=$('menu');m.className='screen camp';let last;try{last=localStorage.getItem('gw_last')}catch(e){}
@@ -6643,6 +6643,8 @@ function hisLamp(o){const q=SCN.t_lamp,r=q[1],z=1.35,W=r[2]*z,H=r[3]*z,f=o.x%2<1
 {const go=()=>{const s=document.createElement('script');s.src='mob_act1.js';s.onload=()=>s.remove();s.onerror=()=>{s.remove();setTimeout(go,9000)};document.head.append(s)};setTimeout(go,2600)}
 /* the white of a blow, one frame at a time, the last sixty kept */
 const WHP=new Map();function whitePart(im,r){let m=WHP.get(r);if(m&&m.im===im&&m.k==r[0]+','+r[1])return m.c;const c=document.createElement('canvas');c.width=r[2];c.height=r[3];const g=c.getContext('2d');g.drawImage(im,r[0],r[1],r[2],r[3],0,0,r[2],r[3]);g.globalCompositeOperation='source-in';g.fillStyle='#fff4e0';g.fillRect(0,0,r[2],r[3]);if(WHP.size>60)WHP.delete(WHP.keys().next().value);WHP.set(r,{im,k:r[0]+','+r[1],c});return c}
+/* a new level fills health and mana back up */
+{const u0=update;update=function(dt){const q=p,l=q?.lv;u0(dt);if(q&&p===q&&q.lv>l&&!(q.dying>0)&&q.hp>0){q.hp=maxHp();q.r=Math.max(q.r||0,100);save()}}}
 /*BOOT*/hereBoot();
 
 /*B76END*/
