@@ -259,6 +259,7 @@ s=s.replace("const BUILD='109 (APK 101)'","const BUILD='110 (APK 102)'")
 s=s.replace("const BUILD='110 (APK 102)'","const BUILD='111 (APK 103)'")
 s=s.replace("const BUILD='111 (APK 103)'","const BUILD='112 (APK 104)'")
 s=s.replace("const BUILD='112 (APK 104)'","const BUILD='113 (APK 105)'")
+s=s.replace("const BUILD='113 (APK 105)'","const BUILD='114 (APK 106)'")
 s=s.replace("pre=='sk'?m.ht/84:m.ht/F[pre+'_idle'][0][1][3]*({sw:1.55,gb:1.25,","al=='skel'?m.ht/84:m.ht/F[pre+'_idle'][0][1][3]*({gb:1.25,")# put back below
 # where the new looks of the spells take over from the old
 for a,b in(("function auraFx(A,front){","function auraFx(A,front){if(window.AURA2&&AURA2(A,front,auL,auraPic))return;"),("boom(at,'soul',58,0,.3);bones(","chips(s.x,s.y-12,8,['#efe6c8','#a59a7c','#6a6048'],.8,4);bones("),("if(b?.scream>0){const q=1-b.scream/.75","if(b?.scream>0&&window.SCRSK&&SCRSK(1-b.scream/.75));else if(b?.scream>0){const q=1-b.scream/.75"),(":m.ht/F[pre+'_idle'][0][1][3],r=",":m.ht/F[pre+'_idle'][0][1][3]*({gb:1.25,sm:1.55,hd:1.3}[pre]||1),r="),("Bone is toughest, blood heals you","Mud is toughest, blood heals you"),("if(s.kind=='spear'){x.save()","if(s.kind=='spear'){if(window.BSPEAR&&BSPEAR(X,Y,a))return true;x.save()"),("else if(b.kind=='spear'){glowAt(","else if(b.kind=='spear'&&window.BSPEAR&&BSPEAR(b.x,Y,b.a));else if(b.kind=='spear'){glowAt("),("if(m.rk)return ragged(m,A2);","if(m.rk)return ragged(m,A2);if(window.BWALL&&BWALL(m,A2))return;"),("if(a.st=='spin'){x.save();x.globalCompositeOperation='lighter';x.translate(a.x,a.y-16)","if(a.st=='spin'&&window.TORN&&TORN(a.x,a.y+20,.80,1,.95));else if(a.st=='spin'){x.save();x.globalCompositeOperation='lighter';x.translate(a.x,a.y-16)"),("x.globalAlpha=(1-k/17)*.85;x.strokeStyle=k<3?'#fff':c;x.lineWidth=13*(1-k/20)","x.globalAlpha=(1-k/17)*.5;x.strokeStyle=k<3?'#fff2dc':c;x.lineWidth=7*(1-k/20)")):
@@ -461,7 +462,10 @@ HIS=[("if(Math.hypot(door.x-p.x,door.y-p.y)>200){x.save()","if(Math.hypot(door.x
  ("if(p&&p.north>1&&tpos.y<300&&","if(p&&!WALKIN&&p.north>1&&tpos.y<300&&"),
  ("if(townSees(1392,340,120)){const u=(t/1400)%1;","if(0){const u=(t/1400)%1;"),
  # the white of a blow: only the one frame that is hit, not a second copy of the whole sheet
- ("x.drawImage(whiteOf(FGI.mob),r[0],r[1],r[2],r[3],px-r[4]*s","x.drawImage(whitePart(FGI.mob,r),0,0,r[2],r[3],px-r[4]*s")]
+ ("x.drawImage(whiteOf(FGI.mob),r[0],r[1],r[2],r[3],px-r[4]*s","x.drawImage(whitePart(FGI.mob,r),0,0,r[2],r[3],px-r[4]*s"),
+ # seen from the town he is not in the middle of the screen, so the shade has to reach further
+ ("const k=camK(innerHeight),W=Math.ceil(innerWidth/k/TS)+8,H=Math.ceil(innerHeight/k/TS)+8,","const k=camK(innerHeight),W=Math.ceil(innerWidth/k/TS)+(GHOST?48:8),H=Math.ceil(innerHeight/k/TS)+(GHOST?24:8),"),
+ ("x.fillRect(p.x-VWK-60,p.y-VHK-160,VWK*2+120,VHK*2+320);x.globalAlpha=1;for(const o of RM.props)if(o.lit","const GX=GHOST?1700:0;x.fillRect(p.x-VWK-60-GX,p.y-VHK-160-GX,VWK*2+120+GX*2,VHK*2+320+GX*2);x.globalAlpha=1;for(const o of RM.props)if(o.lit")]
 for a,b in HIS[::-1]:s=s.replace(b,a)
 # the open Gloomwood is painted as one piece: the same grain of ground runs on over the line between two parts
 for a,b in(("const wetAt=(X,Y)=>{if(!RM)return false;","const wetAt=(X,Y)=>{if(!RM)return false;if(RM.wood?.hard?.[Math.floor(Y/TS)*GC+Math.floor(X/TS)])return false;"),
