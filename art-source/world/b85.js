@@ -86,3 +86,5 @@ fxRow.addEventListener('pointerdown',e=>{const el=e.target.closest('.fxi');if(!e
 /* ---- his bridge of stone, and his lanterns beside it ---- */
 function hisBridge(g,o,P){const q=SCN.t_bridge,r=q[1],k=1.5/P,W=r[2]*k,H=r[3]*k,a=g.imageSmoothingEnabled;g.imageSmoothingEnabled=k<1;g.drawImage(q[0],r[0],r[1],r[2],r[3],Math.round(o.x/P-W/2),Math.round((o.y-66)/P-24*k),Math.round(W),Math.round(H));g.imageSmoothingEnabled=a}
 function hisLamp(o){const q=SCN.t_lamp,r=q[1],z=1.35,W=r[2]*z,H=r[3]*z,f=o.x%2<1?1:-1;x.fillStyle='#0007';x.beginPath();x.ellipse(o.x,o.y+8,15,5,0,0,7);x.fill();x.save();x.translate(o.x,o.y+10);x.scale(f,1);x.drawImage(q[0],r[0],r[1],r[2],r[3],-W*.22,-H,W,H);x.restore();glowAt(o.x+f*W*.5,o.y-H*.5,104,'#ffb04a',.40+.05*Math.sin(performance.now()/260+o.x))}
+/* ---- new art for Act 1's five regular monsters, a file of its own fetched once the game is up. Until then the old ones stand in ---- */
+{const go=()=>{const s=document.createElement('script');s.src='mob_act1.js';s.onload=()=>s.remove();s.onerror=()=>{s.remove();setTimeout(go,9000)};document.head.append(s)};setTimeout(go,2600)}
