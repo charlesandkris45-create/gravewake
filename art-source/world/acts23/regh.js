@@ -1,0 +1,47 @@
+/* the halls of the other acts */
+{const cr=(n,o,p)=>({n,s:'c',...o,p:p.map(q=>['crystal.'+q[0],...q.slice(1)])}),ab=(n,o,p)=>({n,s:'c',...o,p:p.map(q=>[q[0]=='chest'?'chest':'abbey.'+q[0],...q.slice(1)])}),fo=(n,o,p)=>({n,s:'c',...o,p:p.map(q=>[q[0]=='chest'?'chest':'forge.'+q[0],...q.slice(1)])});
+const K1={s:'k'},W3=['win','wall','win'];Object.assign(HKIND,{
+ crhall:cr('The Way In',{w:W3},[['lamp',4.4,1.8],['crate',7.4,2.4],['stal',12.6,2.2],['tool',9.8,1.8],['cl1',12.4,-1.4],['skel',6.6,-1.4]]),
+ crway:cr('',{w:['win','beam','win']},[['lamp',4.4,1.8],['stal',8,2.2],['cl1',12.6,2.2],['cart',7,-1.6],['stal',12.6,-1.4]]),
+ crvault:cr('The Miners\u2019 Cache',{cen:1,s:'k',w:['win','wall','win']},[['lamp',2.8,2.6],['crate',6.4,2.4],['crate',10.6,2.4],['cart',7.6,-1.6],['tool',12.2,-1.4]]),
+ crlift:cr('The Old Shaft',{cen:1,s:'k',w:W3},[['lift',0,3.6],['lamp',3.7,3.4],['crate',7.2,2.4],['cart',11.6,4.8],['rail',7.6,5.4],['crate',7,-1.6],['tool',10.8,-1.4],['stal',13.4,-1.6]]),
+ crheart:cr('The Heart of Ice',{cen:1,w:['win','win','win']},[['big',0,3.7],['shard',3.4,3.1],['cl1',7,2.2],['stal',11.6,2.4],['cl1',6.4,-1.6],['shard',9.6,-1.4],['cl1',13,-1.6]]),
+ crmid:cr('The Singing Crystal',{isl:1,w:W3},[['big',0,10.4],['cl1',6.6,2.2],['shard',10,1.9],['stal',13.4,2.2],['cl1',7,-1.5],['stal',12,-1.6]]),
+ crfroz:cr('The Frozen Miners',{w:['win','wall','wall']},[['miner',6.4,3.2],['lamp',9.6,2],['miner',12.6,3.2],['skel',6.6,-1.5],['tool',9.6,-1.3],['cl1',12.8,-1.6]]),
+ crstore:cr('The Store Cave',{s:'k',w:['beam','beam','win']},[['crate',5.2,2.3],['crate',8.4,2.3],['lamp',10.8,1.9],['crate',13.2,2.3],['cart',6.6,-1.6],['tool',9.9,-1.4],['crate',13,-1.6]]),
+ crstal:cr('The Stone Teeth',{w:['win','wall','win']},[['stal',5.4,2.4],['stal',9.6,2.4],['stal',13.6,2.4],['cl1',7,-1.5],['stal',11,-1.7]]),
+ crnest:cr('The Hatchery',{web:1,w:['web','web','web']},[['eggs',5.8,2.4],['eggs',9.6,2.2],['eggs',13.2,2.5],['skel',6.4,-1.5],['eggs',9.6,-1.6],['eggs',13.2,-1.5]]),
+ crcart:cr('The Broken Rails',{s:'k',w:['beam','win','beam']},[['cart',5.8,3],['rail',9.4,2.8],['cart',12.8,3.2],['lamp',4.4,-1.2],['rail',7.6,-1.6],['cart',11.8,-1.7]]),
+ abhall:ab('The Way In',{rug:1,w:['ban','win','ban']},[['cand',4.2,1.8],['pil',6.8,5],['pil',12,5],['monk',9.4,1.8],['pil',6.8,-2.6],['pil',12,-2.6],['bench',9.4,-1]]),
+ abway:ab('',{rug:1,w:['door','win','ice']},[['cand',4.2,1.8],['pil',7.4,5],['pil',12.6,5],['tomb',10,2.2],['pil',7.4,-2.6],['pil',12.6,-2.6]]),
+ abvault:ab('The Reliquary',{cen:1,w:['win','ban','win']},[['chest',0,2.6],['cand',2.8,2.4],['tomb',7,5.2],['pil',11.6,5.2],['tomb',7,-1.6],['cand',11,-1.4]]),
+ abaltar:ab('The Frozen Altar',{cen:1,rug:1,w:['win','win','ban']},[['altar',0,3.2],['cand',3.1,3],['monk',6.8,2],['pil',12.6,5.2],['bench',5.8,-3.8],['bench',10,-3.8],['bench',5.8,-1.2],['bench',10,-1.2],['pil',14,-3]]),
+ abseat:ab('The Abbot\u2019s Seat',{cen:1,rug:1,w:['ban','win','ban']},[['chair',0,3.1],['cand',2.7,2.8],['pil',7.4,5],['pil',12.6,5],['table',7.2,-1.5],['table',12,-1.5],['cand',9.9,2]]),
+ abchoir:ab('The Frozen Choir',{rug:1,w:['win','win','ban']},[['cand',3.6,1.7],['bench',5.8,5.6],['bench',10,5.6],['pil',14,5.4],['bench',5.8,-3.9],['bench',10,-3.9],['bench',5.8,-1.3],['bench',10,-1.3]]),
+ abdesk:ab('The Copying Room',{w:['wall','win','wall']},[['shelf',5,1.5],['shelf',8.4,1.5],['shelf',11.8,1.5],['cand',14,2],['desk',6,-3.6],['desk',10.4,-3.6],['desk',6,-1],['desk',10.4,-1],['cand',13.4,-1.6]]),
+ abbooks:ab('The Library',{w:['ice','ice','win']},[['shelf',4.9,1.5],['shelf',8.1,1.5],['shelf',11.3,1.5],['cand',13.8,2],['shelf',6.4,-3],['shelf',9.6,-3],['shelf',12.8,-3],['desk',8,-.9]]),
+ abtable:ab('The Long Table',{w:['ban','win','ban']},[['cand',4.2,1.8],['table',7.6,5.2],['table',12.4,5.2],['cand',10,2],['table',7.6,-1.6],['table',12.4,-1.6]]),
+ abmonks:ab('The Kneeling Brothers',{w:['door','ban','ice']},[['monk',4.6,2],['monk',8.2,2],['monk',11.8,2],['cand',6.4,1.8],['cand',10,1.8],['monk',6.4,-1.4],['monk',10,-1.4],['pil',13.4,-2.4]]),
+ abbell:ab('The Fallen Bell',{isl:1,w:['win','ban','win']},[['bell',0,10.2],['pil',7.4,5],['pil',12.6,5],['cand',10,1.9],['pil',7.4,-2.6],['pil',12.6,-2.6],['bench',10,-1]]),
+ abtombs:ab('The Abbots\u2019 Rest',{w:['ban','win','ban']},[['cand',4.2,1.8],['tomb',7,5.4],['tomb',11.8,5.4],['monk',9.4,1.9],['tomb',7,-1.6],['tomb',11.8,-1.6],['cand',14,2]]),
+ fohall:fo('The Way In',{rug:1,w:['win','ban','win']},[['braz',4.4,2],['pil',7,5],['pil',12.2,5],['spade',9.6,1.9],['pil',7,-2.6],['pil',12.2,-2.6],['ingot',9.6,-1.2]]),
+ foway:fo('',{rug:1,w:['win','ban','bar']},[['braz',4.4,2],['pil',7.4,5],['pil',12.6,5],['ingot',10,2],['pil',7.4,-2.6],['pil',12.6,-2.6],['coal',10,-1.2]]),
+ fovault:fo('The Master\u2019s Store',{cen:1,s:'k',w:['win','bar','bar']},[['chest',0,2.6],['braz',3,2.6],['rack',7,1.8],['ingot',10.6,2],['ingot',7,-1.4],['pil',12,-2]]),
+ fofurn:fo('The Great Furnace',{cen:1,rug:1,w:['win','win','win']},[['furn',0,4],['braz',4.1,3.4],['coal',7.6,2.4],['spade',11,2.2],['anvil',6.4,-3.2],['anvil',11,-3.2],['trough',6.4,-1],['ingot',11,-1]]),
+ foedric:fo('Edric\u2019s Anvil',{cen:1,rug:1,w:['ban','win','win']},[['anvil',0,3.4],['braz',2.8,3],['rack',6.8,1.8],['rack',10.4,1.8],['pil',12.8,5.2],['bench',6.6,-1.4],['trough',10.8,-1.4]]),
+ fopour:fo('The Pouring Floor',{isl:1,w:['win','win','win']},[['cauld',0,10.4],['pil',7,5],['pil',12.4,5],['ingot',9.8,2],['pil',7,-2.6],['pil',12.4,-2.6],['ingot',9.8,-1.2]]),
+ foanvil:fo('The Anvil Rows',{w:['win','ban','win']},[['braz',4.4,2],['anvil',6.8,5.4],['anvil',11.4,5.4],['trough',9,2.1],['anvil',6.8,-1.4],['anvil',11.4,-1.4],['coal',13.8,2]]),
+ forack:fo('The Armoury',{s:'k',w:['wall','ban','wall']},[['rack',5,1.7],['rack',8.4,1.7],['rack',11.8,1.7],['braz',14,2.2],['bench',6.8,-1.3],['ingot',11,-1.3]]),
+ fospade:fo('The Spade Works',{s:'k',w:['win','bar','ban']},[['spade',5,2],['spade',8,2],['spade',11,2],['braz',13.6,2.2],['bench',6.6,-1.4],['spade',10.2,-1.4],['coal',13.2,-1.3]]),
+ fogear:fo('The Gear Hall',{w:['ban','win','ban']},[['gear',5.4,1.8],['gear',9.4,1.8],['gear',13.2,1.8],['bell',7,-1.5],['coal',11,-1.3]]),
+ fobell:fo('The Bellows',{s:'k',w:['win','win','bar']},[['bell',5.6,3],['coal',9.2,2.2],['bell',12.6,3],['braz',4.4,-1.3],['coal',7.6,-1.3],['bell',11.4,-1.6]]),
+ fostore:fo('The Iron Store',{s:'k',w:['bar','wall','bar']},[['ingot',4.8,2],['ingot',7.6,2],['ingot',10.4,2],['braz',13.2,2.2],['ingot',6,-1.2],['trough',9.4,-1.4],['ingot',12.6,-1.2]])});
+if(HK)Object.assign(HALL,{29:['crystal',['crfroz','crstal','crmid'],['crstore','crcart'],['crlift','crheart'],'cr'],30:['crystal',['crmid','crstal','crfroz'],['crcart','crstore'],['crheart','crlift'],'cr'],32:['crystal',['crnest','crstal','crmid','crfroz'],['crcart'],['crheart','crlift'],'cr'],33:['crystal',['crmid','crstal','crfroz','crnest'],['crcart','crstore'],['crheart','crlift'],'cr'],
+53:['abbey',['abchoir','abmonks','abtombs','abbell'],['abbooks','abtable'],['abaltar','abseat'],'ab'],54:['abbey',['abchoir','abbell','abmonks','abtombs'],['abdesk','abtable'],['abaltar','abseat'],'ab'],55:['abbey',['abdesk','abbooks','abmonks','abchoir'],['abtable','abtombs'],['abaltar','abseat'],'ab'],56:['abbey',['abtable','abmonks','abtombs','abchoir'],['abbooks','abbell'],['abseat','abaltar'],'ab'],
+25:['forge',['foanvil','fogear','fopour'],['forack','fostore','fobell'],['fofurn','foedric'],'fo'],26:['forge',['foanvil','fopour','fogear'],['forack','fobell','fostore'],['foedric','fofurn'],'fo'],27:['forge',['fogear','fopour','foanvil'],['fospade','fobell','fostore'],['fofurn','foedric'],'fo']});
+for(const r of['crystal','abbey','forge'])for(const k in RMETA[r].f)HFT[r+'.'+k]=RMETA[r].f[k]}
+/* how each land's halls are laid and lit */
+const THEME={c:{im:()=>ATLH,m:HK?.m,t:TH2,FS:.2,li:[.62,.5],AW:364,amb:'#8f8792',lit:'#8a5a2c',lit2:'#5a3818',mid:'#2e2a30',arch:'#4a3018',cap:'196,184,160'},
+crystal:{FS:.26,li:[.55,.42],AW:400,amb:'#8a94a4',lit2:'#2a3a48',mid:'#28303a',arch:'#3a3a40',cap:'150,164,184',ban:['web',150],patch:['xf','ff'],gl:'#3a7aa8'},
+abbey:{FS:.19,li:[0,0],AW:410,amb:'#8e98ac',lit2:'#4a3a28',mid:'#2c323c',arch:'#4a3a28',cap:'206,214,226',ban:['ban',176],patch:['xf'],rug:'rug',gl:'#8a6a40'},
+forge:{FS:.19,li:[.5,.3],AW:372,amb:'#94867e',lit2:'#6a3414',mid:'#38281e',arch:'#6a3818',cap:'150,120,96',ban:['hook',170],patch:['xf'],rug:'rug',rugw:1,winl:'#a8501c',gl:'#a8581e'}},TH=m=>{const t=THEME[m.hall];if(m.hall!='c'){t.im=()=>RIMG(m.hall);t.m=RMETA[m.hall].m;t.t=RKS[m.hall]?.t||{}}return t};

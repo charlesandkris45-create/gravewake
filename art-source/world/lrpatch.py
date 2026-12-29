@@ -25,6 +25,7 @@ P=[
 ("const POWER=[[1,1],[4,5],[8,15],[11,21],[15,29],[16,31],[20,37],[25,46],[29,52],[33,58],[42,68],[52,80]];","const POWER=[[1,1],[4,5],[7,12],[8,15],[9,19],[11,25],[12,31],[16,37],[21,46],[25,52],[29,58],[38,68],[48,80]];"),
 ("if(practice||bossKind(wave)==2)return enterRoom0();","if(practice||bossKind(wave)==2&&!window.GRAVEW?.())return enterRoom0();"),("wave!=19||practice||!RM.door&&!RM.arena","wave!=10||practice||!RM.door&&!RM.arena"),
 ("const areaTitle=w=>w>=25","const areaTitle=w=>w==19?'The Weaver\u2019s Web':w>=25"),
+("(RM?.area?.cold||(RM?.arena=='hroth'","(RM?.area?.cold||RM?.kitA?.cold||(RM?.arena=='hroth'"),("c=RM.area?.motes||(RM.wood?","c=(RM.area||RM.kitA)?.motes||(RM.wood?"),
 ("ledger:[8,","ledger:[7,"),("bell:[17,","bell:[6,"),("the bell in the Bone Catacombs","the bell in the Cathedral"),
 ("after:'lost',at:10,it:'tobin'","after:'lost',at:5,it:'tobin'"),("who:'odo',at:10,boss:14","who:'odo',at:5,boss:14"),
 ("wave==5?Math.max(0,1-Y/(15*TS))*.8","wave==5&&!RM.wood.kit?Math.max(0,1-Y/(15*TS))*.8"),
