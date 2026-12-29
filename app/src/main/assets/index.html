@@ -202,7 +202,7 @@ const maxHp=()=>Math.round((C.hp+p.lv*10+(eq(1)?.v||0)*4+(eq(2)?.v||0)*3+(eq(6)?
 const power=()=>(10+p.lv*2+(eq(0)?.v||0)*1.5+(eq(5)?.v||0)*.5)*dmgMul(p.eq);
 const leg=i=>p.eq.some(e=>e&&e.leg===i&&e.cl==cls);
 function screen(h){run=0;joy=null;keys={};const m=$('menu');m.className='screen';m.style.display='block';m.innerHTML=h;m.scrollTop=0;return(t,f,off)=>{const b=document.createElement('button');b.innerHTML=t;b.onclick=f;if(off){b.disabled=true;b.style.opacity=.45}m.append(b)}}
-const BUILD='115 (APK 107)';
+const BUILD='116 (APK 108)';
 let pick=null;
 const SPOT={Sorcerer:{box:[160,330,270,355],x:322,y:592,tip:305},Barbarian:{box:[430,195,260,340],x:570,y:460,tip:178},Necromancer:{box:[870,135,265,400],x:1002,y:460,tip:122},Paladin:{box:[1150,320,190,365],x:1243,y:592,tip:302}};
 function menu(){screen('');const m=$('menu');m.className='screen camp';let last;try{last=localStorage.getItem('gw_last')}catch(e){}
@@ -246,8 +246,8 @@ if(to=='eq'){if(it.ch)return done('A charm works from your bag. There is no need
 else{const dst=list(to);if(to=='bag'?!hasRoom(it):dst.length>=30)return done('No room there.');take();dst.push(it)}
 if(tab&&(from=='box'||to=='box'))putShared(v);p.hp=Math.min(p.hp,maxHp());done('Moved.')};
 const drag=(c,it,key,i)=>{c.style.touchAction='none';c.onpointerdown=d=>{let g;
-const mv=e=>{if(!g&&Math.hypot(e.clientX-d.clientX,e.clientY-d.clientY)<8)return;if(!g){g=el(document.body,'img','drag');g.src=picOf(it)}g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'};
-const up=e=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);if(!g)return;g.remove();if(e.type!='pointerup')return;const t=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-k],.doll');if(!t)return;const to=t.dataset.k||'eq';if(to!='stock')move(key,i,to,+t.dataset.i)};
+const mv=e=>{if(!g&&Math.hypot(e.clientX-d.clientX,e.clientY-d.clientY)<8)return;if(!g){g=el(document.body,'img','drag');g.src=picOf(it);drpShow(m)}g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'};
+const up=e=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);if(!g)return;g.remove();if(e.type!='pointerup')return drpHide();if(drpDone(e,m,key,i,done))return;const t=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-k],.doll');if(!t)return;const to=t.dataset.k||'eq';if(to!='stock')move(key,i,to,+t.dataset.i)};
 addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)}};
 const cell=(g,it,key,i)=>{const c=mk(g,it,key,i);c.dataset.k=key;c.dataset.i=i;if(it&&key!='stock')drag(c,it,key,i);return c};
 const grid=(list,key,n,to=m)=>{const g=el(to,'div','grid g-'+key);if(key=='bag')n=Math.max(list.length,list.length+BAG-bagUse());for(let i=0;i<n;i++){const c=cell(g,list[i],key,i);if(list[i])c.style.borderColor=colorOf(list[i])}};
@@ -625,7 +625,7 @@ pick:()=>{tone(520,.07,'square',.04);tone(780,.08,'square',.04,.05)},drink:()=>{
 portal:()=>{tone(200,.9,'sine',.12,0,800);tone(303,.9,'sine',.07,.1,1200)},chest:()=>{noise(.15,.2,700);[440,554,659].forEach((f,i)=>tone(f,.3,'triangle',.09,.12+i*.07))},boom:()=>{noise(.45,.3,400);tone(90,.4,'sine',.2,0,35)}};
 function sfx(n){if(!AC||muted)return;const now=performance.now(),gap={hit:70,hurt:220,die:90,swing:150}[n]||30;if(now-(lastSfx[n]||0)<gap)return;lastSfx[n]=now;SFX[n]()}
 let beat=0,nextAt=0,mode='';
-function music(){if(!AC||muted||AC.state!='running')return;const m=!p||inTown||!run&&$('menu').className.includes('camp')?'town':en.some(e=>e.b)?'boss':'dungeon';if(m!=mode){mode=m;beat=0;nextAt=AC.currentTime+.05}
+function music(){if(!AC||muted||AC.state!='running')return;const m=!p||inTown||!run&&$('menu').className.includes('camp')?'town':BOSSNEAR()?'boss':'dungeon';if(m!=mode){mode=m;beat=0;nextAt=AC.currentTime+.05}
 const step={town:.38,dungeon:.46,boss:.19}[m];if(nextAt<AC.currentTime)nextAt=AC.currentTime+.05;
 while(nextAt<AC.currentTime+.3){const at=nextAt-AC.currentTime,n=semi=>220*Math.pow(2,semi/12),bar=(beat>>3)%4;
 if(m=='town'){const root=[0,-4,3,-2][bar],ch=[0,3,7,12,7,3,10,7][beat%8];tone(n(root+ch),.6,'triangle',.035,at);if(beat%8==0){tone(n(root-12),2.8,'sine',.06,at);tone(n(root+7-12),2.8,'sine',.03,at)}if(beat%16==12)tone(n(root+19),1.1,'sine',.025,at)}
@@ -834,7 +834,7 @@ const reset4=reset0;reset0=function(){CHEST=null;reset4()};
 /* ===== winding wave maps: rooms joined by corridors ===== */
 const TS=48,BGS=.75;Object.defineProperties(window,{GC:{get(){return window.ZBIG?window.ZBIG[0]:RMOF()?.gc||82}},GR:{get(){return window.ZBIG?window.ZBIG[1]:RMOF()?.gr||57}}});function RMOF(){try{return RM}catch(e){return null}}
 const field=(S,X,Y)=>{const GC=S.length>9000?123:82,GR=S.length>9000?84:57,u=X/TS-.5,v=Y/TS-.5,i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,at=(i,j)=>{if(WORLD){j=j==-1?0:j==GR?GR-1:j;if(GC>82)i=i==-1?0:i==GC?GC-1:i}return i>=0&&j>=0&&i<GC&&j<GR?S[j*GC+i]:0};return(at(i,j)*(1-a)+at(i+1,j)*a)*(1-b)+(at(i,j+1)*(1-a)+at(i+1,j+1)*a)*b};
-const onFloor=(X,Y)=>{const N=RM.nb;if(N){if(RM.lock&&Y<RM.lock)return false;let q=Y<0?N.n:Y>=RM.h?N.s:null;if(X<0&&N.w)q=N.w;else if(X>=RM.w&&N.e)q=N.e;if(!q&&(Y<-30||Y>RM.h+30||Y<0&&!RM.seamN||Y>=RM.h&&!RM.seamS))return false;if(q)return field(q.Z.RM.soft,X-q.ox,Y-q.oy)>=.5}return field(RM.soft,X,Y)>=.5};
+const onFloor=(X,Y)=>{const N=RM.nb;if(N){if(RM.lock&&Y<RM.lock&&(!RM.lockX||Math.abs(X-RM.lockX)<430))return false;let q=Y<0?N.n:Y>=RM.h?N.s:null;if(X<0&&N.w)q=N.w;else if(X>=RM.w&&N.e)q=N.e;if(!q&&(Y<-30||Y>RM.h+30||Y<0&&!RM.seamN||Y>=RM.h&&!RM.seamS))return false;if(q)return field(q.Z.RM.soft,X-q.ox,Y-q.oy)>=.5}return field(RM.soft,X,Y)>=.5};
 const stands=(X,Y,r)=>onFloor(X-r,Y-r*.5)&&onFloor(X+r,Y-r*.5)&&onFloor(X-r,Y+r*.6)&&onFloor(X+r,Y+r*.6);
 function see(a,b){if(!RM||!RM.grid||inTown)return true;const d=Math.hypot(b.x-a.x,b.y-a.y),n=Math.ceil(d/20);for(let i=1;i<n;i++){const X=a.x+(b.x-a.x)*i/n,Y=a.y+(b.y-a.y)*i/n;if(!onFloor(X,Y)&&!wetAt(X,Y))return false}return true}
 function seeWalk(a,b){const d=Math.hypot(b.x-a.x,b.y-a.y),n=Math.ceil(d/20);for(let i=1;i<n;i++)if(!onFloor(a.x+(b.x-a.x)*i/n,a.y+(b.y-a.y)*i/n))return false;return true}
@@ -6344,7 +6344,7 @@ document.head.insertAdjacentHTML('beforeend','<style>.doll.big{touch-action:none
 {const T={},go=()=>{const s=document.createElement('script');s.src='music.js';s.onerror=()=>setTimeout(go,9000);document.head.append(s)};setTimeout(go,1300);let cur=null,node=null;const LV=.11;
 const get=k=>{if(T[k]!==undefined||!window.MUSB?.[k])return T[k]||null;T[k]=0;const s=atob(MUSB[k].d),b=new Uint8Array(s.length);for(let i=0;i<b.length;i++)b[i]=s.charCodeAt(i);MUSB[k].d=null;AC.decodeAudioData(b.buffer,q=>{T[k]=q},()=>{T[k]=null});return null};
 const stop=()=>{if(!node)return;const{s,g}=node,t=AC.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+1.4);s.stop(t+1.5);node=null;cur=null};
-const m0=music;music=function(){if(!AC||AC.state!='running')return;if(muted){return}const m=!p||inTown||!run&&$('menu').className.includes('camp')?'town':en.some(e=>e.b)?'boss':'dungeon',b=m=='boss'?null:get(m);if(m=='boss'||!b){if(m=='boss')stop();if(m!='boss'&&window.MUSB)return;return m0()}
+const m0=music;music=function(){if(!AC||AC.state!='running')return;if(muted){return}const m=!p||inTown||!run&&$('menu').className.includes('camp')?'town':BOSSNEAR()?'boss':'dungeon',b=m=='boss'?null:get(m);if(m=='boss'||!b){if(m=='boss')stop();if(m!='boss'&&window.MUSB)return;return m0()}
 mode=m;if(cur==m)return;stop();const s=AC.createBufferSource(),g=AC.createGain(),t=AC.currentTime;s.buffer=b;s.loop=true;s.loopStart=MUSB[m].a;s.loopEnd=Math.min(b.duration,MUSB[m].b);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(LV,t+1.6);s.connect(g);g.connect(outBus('music'));s.start(t,MUSB[m].a);node={s,g};cur=m}}
 
 /* ---- the Earthshaker: the ground itself heaves, rolls outward in waves and settles again ---- */
@@ -6649,6 +6649,36 @@ function hisLamp(o){const q=SCN.t_lamp,r=q[1],z=1.35,W=r[2]*z,H=r[3]*z,f=o.x%2<1
 const WHP=new Map();function whitePart(im,r){let m=WHP.get(r);if(m&&m.im===im&&m.k==r[0]+','+r[1])return m.c;const c=document.createElement('canvas');c.width=r[2];c.height=r[3];const g=c.getContext('2d');g.drawImage(im,r[0],r[1],r[2],r[3],0,0,r[2],r[3]);g.globalCompositeOperation='source-in';g.fillStyle='#fff4e0';g.fillRect(0,0,r[2],r[3]);if(WHP.size>60)WHP.delete(WHP.keys().next().value);WHP.set(r,{im,k:r[0]+','+r[1],c});return c}
 /* a new level fills health and mana back up */
 {const u0=update;update=function(dt){const q=p,l=q?.lv;u0(dt);if(q&&p===q&&q.lv>l&&!(q.dying>0)&&q.hp>0){q.hp=maxHp();q.r=Math.max(q.r||0,100);save()}}}
+
+/* =====================================================================
+   BUILD 116: poison that looks like poison, one shrine at most, boss music
+   only near the boss, and things dragged out of the bag fall to the floor
+   ===================================================================== */
+/* a puddle of venom: thick, wet and uneven, dark where it soaks into the ground, with bubbles that swell and burst */
+let VSMK=null;const VENP=[];function venPic(v){if(VENP[v])return VENP[v];const N=256,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d'),d=g.createImageData(N,N),D=d.data,H=new Float32Array(N*N),s=v*37.3+4;
+const fb=(x,y)=>vn(x,y)*.52+vn(x*2.1+9,y*2.1)*.26+vn(x*4.3,y*4.3+5)*.14+vn(x*8.7+3,y*8.7)*.08;
+for(let j=0;j<N;j++)for(let i=0;i<N;i++){const X=(i-128)/122,Y=(j-128)/104,r=Math.hypot(X,Y),a=Math.atan2(Y,X),ray=Math.pow(vn(Math.cos(a)*3.1+s,Math.sin(a)*3.1+s*2),2)*.13;let h=(.66+ray+(fb(X*2.3+s,Y*2.3+s)-.5)*.72-r)*2.6;for(let k=0;k<16;k++){const b=k*2.4+s,q=.66+.30*((k*.618+v*.27)%1),z=.016+.05*Math.pow((k*.37+v*.41)%1,2);h=Math.max(h,(z-Math.hypot(X-Math.cos(b)*q,(Y-Math.sin(b)*q)*1.1)+(vn(i/5,j/5)-.5)*.02)*13)}H[j*N+i]=Math.min(h,h*Math.max(0,(1-r)*9))}
+const lump=(i,j)=>{const h=H[j*N+i];return Math.min(1,Math.max(0,h*3.2))*.8+.55*fb(i/30+s,j/20)+.10*vn(i/3.1,j/2.7)};
+for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){const h=H[j*N+i],n=(j*N+i)*4;if(h<=-.30)continue;if(h<=0){const u=1+h/.30;D[n]=9;D[n+1]=12;D[n+2]=5;D[n+3]=170*u*u;continue}
+const nx=lump(i-1,j)-lump(i+1,j),ny=lump(i,j-1)-lump(i,j+1),f=fb(i/44+s*3,j/36),st=fb(i/15+s+f*3,j/34+f*4),dp=Math.min(1,h*1.5),L=.55-nx*1.9-ny*2.9,q=Math.max(.22,Math.min(1.35,L));let R0=(40+78*st*st*1.7)*q,G0=(48+88*st*st*1.7)*q,B0=(12+12*st)*q;const sp=Math.pow(Math.max(0,L-1.02)*1.5,1.6);D[n]=Math.min(255,R0+sp*170);D[n+1]=Math.min(255,G0+sp*185);D[n+2]=Math.min(255,B0+sp*120);D[n+3]=255*Math.min(.95,.50+dp*.50)}
+g.putImageData(d,0,0);return VENP[v]=c}
+{const p0=poolArt;poolArt=function(h){const w=h.c;if(w=='#d8d0e8'||w=='#ff6a1a'||w=='#4aa8ff'||h.art=='herald2')return p0(h);const t=performance.now(),r=h.r;h.sd=h.sd??Math.random()*9;h.t0=h.t0??h.t;const al=Math.min(1,h.t*1.3),grow=Math.min(1,.35+(h.t0-h.t)*3.2),v=(h.sd*3|0)%3,R1=r*1.28*(1-(1-grow)*(1-grow)),fl=(h.sd*7|0)%2?-1:1;
+x.save();x.imageSmoothingEnabled=true;x.translate(h.x,h.y);x.scale(fl,1);x.globalAlpha=.94*al;x.drawImage(venPic(v),-R1,-R1,R1*2,R1*2);
+x.restore();
+const n=Math.max(3,Math.min(9,r/11|0));for(let i=0;i<n;i++){const T=1500+i%4*420,u=(t/T+i*.37+h.sd)%1,c=Math.floor(t/T+i*.37+h.sd),a=i*2.4+h.sd+c*1.7,d=r*.66*Math.sqrt((i+.5)/n)*grow,X=h.x+Math.cos(a)*d,Y=h.y+Math.sin(a)*d,z=(1.6+(i*1.7)%2.6)*Math.min(1,u*1.5);
+if(u<.82){x.globalAlpha=al*.9;x.fillStyle='#141c08';x.beginPath();x.ellipse(X,Y+z*.25,z*1.25,z*.95,0,0,7);x.fill();x.fillStyle='#3f4f18';x.beginPath();x.arc(X,Y-z*.2,z,0,7);x.fill();x.fillStyle='#6b7d2c';x.beginPath();x.arc(X-z*.14,Y-z*.34,z*.62,0,7);x.fill();x.fillStyle='#d6deac';x.beginPath();x.arc(X-z*.34,Y-z*.55,Math.max(.6,z*.2),0,7);x.fill()}
+else{const q=(u-.82)/.18;x.globalAlpha=al*(1-q)*.8;x.strokeStyle='#a8bc58';x.lineWidth=1.2;x.beginPath();x.ellipse(X,Y,z*(1+q*1.1),z*(.7+q*.7),0,0,7);x.stroke();for(let m=0;m<3;m++){x.fillStyle='#9cb044';x.fillRect(X+(m-1)*z*(1+q)-.8,Y-z-8*Math.sin(q*3.1)-m%2*2,1.7,1.7)}}}
+/* a little vapour */{const S=VSMK||(VSMK=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');for(let i=0;i<9;i++){const X=32+15*Math.cos(i*2.4)*(i%3/2),Y=32+13*Math.sin(i*2.4)*(i%3/2),G=g.createRadialGradient(X,Y,0,X,Y,15);G.addColorStop(0,'#8aa04a66');G.addColorStop(1,'#8aa04a00');g.fillStyle=G;g.fillRect(0,0,64,64)}return c})());for(let i=0;i<4;i++){const u=(t/3400+i*.25+h.sd)%1,a=i*2.1+h.sd,w=r*(.55+.55*u);x.globalAlpha=Math.sin(u*3.14)*.13*al;x.drawImage(S,h.x+Math.cos(a)*r*.38-w/2,h.y+Math.sin(a)*r*.3-r*.34*u-w*.35,w,w*.7)}}
+x.globalAlpha=1;glowAt(h.x,h.y,r*1.15,'#8aa82c',.22*al)}}
+/* one shrine on a map at the most, and on some none */
+{const r0=rollFinds;rollFinds=function(){r0();let n=Math.random()<.6?1:0;RM.finds=RM.finds.filter(f=>f.kind!='shrine'||n-->0)}}
+/* the boss's music starts when he is close, and stops again when he is left well behind */
+let BNR=0;function BOSSNEAR(){let d=1e9;for(const e of en)if(e.b&&e.hp>0)d=Math.min(d,RM?.grid?Math.hypot(e.x-p.x,e.y-p.y):0);if(d<520)BNR=1;else if(d>980)BNR=0;return BNR>0}
+/* dragged out of the bag: past its edge, or onto the red field that shows while something is held */
+let DRZ=null;function drpShow(m){drpHide();if(inTown||view!='bag')return;const s=m.querySelector('.slist'),q=s?.getBoundingClientRect(),r=q&&q.width?q:{left:0,top:innerHeight*.3,width:130,height:innerHeight*.4};DRZ=document.createElement('div');DRZ.id='drpz';DRZ.textContent='Drop on the floor';DRZ.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;z-index:9998;pointer-events:none;display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;border:2px dashed #d9583a;background:#2a0c08e6;color:#ffd9b0;font:600 17px Georgia,serif;border-radius:6px`;document.body.append(DRZ);DRZ.r=r}
+function drpHide(){DRZ?.remove();DRZ=null}
+function drpDone(e,m,k,i,done){const z=DRZ?.r;drpHide();const r=m.getBoundingClientRect(),X=e.clientX,Y=e.clientY,out=X<r.left-4||X>r.right+4||Y<r.top-4||Y>r.bottom+4||X<6||Y<6||X>innerWidth-7||Y>innerHeight-7,on=z&&X>=z.left&&X<=z.left+z.width&&Y>=z.top&&Y<=z.top+z.height;if(!out&&!on||view!='bag')return false;if(inTown){done('You can drop things once you are out of town.');return true}
+if(k=='eq'){const it=p.eq[i];if(!it)return true;p.eq[i]=null;p.bag.push(it);i=p.bag.length-1;p.hp=Math.min(p.hp,maxHp())}else if(k!='bag')return false;const n=nameOf(p.bag[i]);dropItem(i);sfx('drop');done(n+' dropped on the floor.');return true}
 /*BOOT*/window.LRBOOT=()=>hereBoot();
 
 /*B76END*/

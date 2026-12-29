@@ -3,6 +3,7 @@ P=[
 ("const TS=48,GC=82,GR=57,BGS=.75;","const TS=48,BGS=.75;Object.defineProperties(window,{GC:{get(){return window.ZBIG?window.ZBIG[0]:RMOF()?.gc||82}},GR:{get(){return window.ZBIG?window.ZBIG[1]:RMOF()?.gr||57}}});function RMOF(){try{return RM}catch(e){return null}}"),
 ("const field=(S,X,Y)=>{const u=","const field=(S,X,Y)=>{const GC=S.length>9000?123:82,GR=S.length>9000?84:57,u="),
 ("at=(i,j)=>{if(WORLD)j=j==-1?0:j==GR?GR-1:j;return i>=0","at=(i,j)=>{if(WORLD){j=j==-1?0:j==GR?GR-1:j;if(GC>82)i=i==-1?0:i==GC?GC-1:i}return i>=0"),
+("if(RM.lock&&Y<RM.lock)return false;","if(RM.lock&&Y<RM.lock&&(!RM.lockX||Math.abs(X-RM.lockX)<430))return false;"),
 ("const q=Y<0?N.n:Y>=RM.h?N.s:null;if(!q&&(","let q=Y<0?N.n:Y>=RM.h?N.s:null;if(X<0&&N.w)q=N.w;else if(X>=RM.w&&N.e)q=N.e;if(!q&&("),
 ("if(q.RM.nb.s?.Z===Z)delete q.RM.nb.s}","if(q.RM.nb.s?.Z===Z)delete q.RM.nb.s;for(const d of'ew')if(q.RM.nb[d]?.Z===Z)delete q.RM.nb[d]}"),
 ("if(RM.seamS&&p.y>RM.h-1500)want.reverse();","if(RM.seamS&&edgeD(sideIn())<1500)want.reverse();"),
@@ -20,5 +21,9 @@ P=[
 ("ACTR=[[1,2,3,5,6,7,8,10,11,12,14,15,","ACTR=[[1,2,3,5,11,12,14,6,7,8,10,15,"),
 ("after:'lost',at:10,it:'tobin'","after:'lost',at:5,it:'tobin'"),("who:'odo',at:10,boss:14","who:'odo',at:5,boss:14"),
 ("wave==5?Math.max(0,1-Y/(15*TS))*.8","wave==5&&!RM.wood.kit?Math.max(0,1-Y/(15*TS))*.8"),
+("?'town':en.some(e=>e.b)?'boss':'dungeon';if(m!=mode)","?'town':BOSSNEAR()?'boss':'dungeon';if(m!=mode)"),
+("?'town':en.some(e=>e.b)?'boss':'dungeon',b=m==","?'town':BOSSNEAR()?'boss':'dungeon',b=m=="),
+("if(!g){g=el(document.body,'img','drag');g.src=picOf(it)}g.style.left","if(!g){g=el(document.body,'img','drag');g.src=picOf(it);drpShow(m)}g.style.left"),
+("if(!g)return;g.remove();if(e.type!='pointerup')return;const t=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-k],.doll');","if(!g)return;g.remove();if(e.type!='pointerup')return drpHide();if(drpDone(e,m,key,i,done))return;const t=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-k],.doll');"),
 ("/*BOOT*/hereBoot();","/*BOOT*/window.LRBOOT=()=>hereBoot();"),
 ]
