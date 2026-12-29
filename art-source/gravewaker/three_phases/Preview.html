@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>Gravewake • Malgrim</title>
+<style>body{background:#141215;color:#e5d7bf;font:17px Georgia;text-align:center}canvas{display:block;margin:16px auto;max-width:95vw;image-rendering:pixelated;background:#252329}select,button{font:inherit;color:inherit;background:#372429;padding:8px;border:1px solid #875}h1{letter-spacing:4px}</style>
+<h1>MALGRIM</h1><select id="p"><option value="1">Crowned Sovereign</option><option value="2">Unbound Ossuary</option><option value="3">Avatar of the Wake</option></select>
+<select id="r"></select><button id="play">Pause</button> <button id="step">Step</button>
+<canvas id="c" width="512" height="512"></canvas><div id="info"></div>
+<script>
+let im=new Image(),ctx=c.getContext('2d'),running=true,i=0
+for(let j=0;j<24;j++)r.add(new Option('Row '+(1+(j>>1))+' • '+(j%2?'4–6':'1–3'),j))
+function death(){return p.value==='3'&&r.value==='8'}function draw(){let x=death()?i%6:3*(r.value%2)+i,y=death()?4+Math.floor(i/6):r.value>>1;ctx.clearRect(0,0,512,512);ctx.drawImage(im,512*x,512*y,512,512,0,0,512,512);info.textContent='Row '+(y+1)+' • Frame '+(x+1)}
+im.onload=draw;p.onchange=()=>{i=0;im.src='Malgrim_P'+p.value+'.png'};p.onchange()
+r.onchange=()=>{i=0;draw()};function advance(){i=(i+1)%(death()?9:3);draw()}
+play.onclick=()=>{running=!running;play.textContent=running?'Pause':'Play'}
+step.onclick=()=>{if(running)play.click();advance()};setInterval(()=>{if(running&&im.naturalWidth)advance()},230)
+</script>

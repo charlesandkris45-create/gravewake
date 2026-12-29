@@ -1,0 +1,53 @@
+# Gravewake development log
+
+Newest first. Every build adds an entry.
+
+## Build 124 (APK 116), 29 December 2026: the Gravewaker, drawn
+
+Branch `gravewaker-three-phases`, made from build 123. The build before it is kept on branch `build-123-safe` and as release `build-115`.
+
+### Who this is
+The kit is titled "Malgrim the Gravewaker". In the game those are two people: Malgrim is the gravedigger priest at the end of Act One, and the Gravewaker is the last boss (zone 61, The First Grave). The three bodies in the kit (Crowned Sovereign, Unbound Ossuary, Avatar of the Wake) are the Gravewaker's, so the art went to him. Names and story were not changed.
+
+### Files
+- Added: `art-source/world/b86.js` (moves, specials, transitions, death, camera), `art-source/gravewaker/three_phases/` (the kit as it came), `art-source/gravewaker/tools/` (cutting and packing), this log.
+- Replaced: `app/src/main/assets/big_waker1.js`, `big_waker2.js`, `big_waker3.js`.
+- Moved, not deleted: the old three went to `art-source/gravewaker/recordings_b74/`.
+- Changed: `art-source/world/lrpatch.py`, `assemble.py`, `index.html` (built from the sources).
+
+### Artwork
+- 216 of 216 pictures looked at. The packed sheets clip some blades and wing tips and carry scraps of the next picture, so every figure was cut again from the original renders by what it is joined to.
+- All pictures brought to one body size and one standing point, then doubled in size with cleaned edges.
+- In-between pictures made for every move (RIFE v4.6), from her drawings only.
+- Corrected: a second sword in P1 rows 8 and 11 column 4; gravestones fixed to his feet in the P3 rear pictures; the P3 rear slam that shows his face (replaced by the rear crouch).
+- Front, side and rear for standing, moving and most attacks. Side and rear pictures are mirrored for the other direction.
+
+### Gameplay
+- Six moves a phase in place of four. New: overhead strike, claw attacks (P2, P3), wing sweep.
+- Crown of the Condemned (P1): ten blades hang round the player, each shows its line for half a second, then flies.
+- Ossuary Storm (P2): three turning arms of skulls with room between them, then a marked blast and a ring of fire with three gaps.
+- Wake of the Damned (P3): three waves of marked graves, then a ring of fire over the arena. Its three safe lanes are shown 1.2 seconds ahead.
+- He is knocked off balance at set points of his health and stops for about a second.
+- Changes between phases last 3.8 and 3.2 seconds. He cannot be hurt during them. The view leans toward him during the changes, the fight and the death.
+- Health, damage per hit and rewards are what they were.
+
+### Tests
+- Every move of every phase, both changes and the death, at 900x520 and 915x412: no errors.
+- One 62 second fight in the story and one in the practice room, with the boss choosing his own moves: all three phases, no errors, about 58 frames a second in a desktop test browser.
+- Saving works; nothing in the save changed.
+- Not tested: a real phone, and difficulty with a real player.
+
+### Known issues
+- Dust from the ground cracks covers him for a moment after a slam.
+- A few in-between pictures blur where two drawings are far apart.
+
+### Artwork still needed
+1. P1 side and rear: hurt, stagger, Crown of the Condemned. He turns to the front for these now.
+2. P1 side and rear: a plunge of its own. It shares the overhead strike now.
+3. P2 side and rear: wing sweep, hurt, Ossuary Storm. He turns to the front now.
+4. P3 true rear: slam impact without the face, and standing and moving without gravestones.
+5. P3 side and rear: roar, hurt, death.
+6. P1 rows 8 and 11 column 4 with one sword.
+
+### Next
+- Rooms for the Weaver's Web and the Skull Throne when their art arrives.
