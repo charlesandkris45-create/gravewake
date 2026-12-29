@@ -202,7 +202,7 @@ const maxHp=()=>Math.round((C.hp+p.lv*10+(eq(1)?.v||0)*4+(eq(2)?.v||0)*3+(eq(6)?
 const power=()=>(10+p.lv*2+(eq(0)?.v||0)*1.5+(eq(5)?.v||0)*.5)*dmgMul(p.eq);
 const leg=i=>p.eq.some(e=>e&&e.leg===i&&e.cl==cls);
 function screen(h){run=0;joy=null;keys={};const m=$('menu');m.className='screen';m.style.display='block';m.innerHTML=h;m.scrollTop=0;return(t,f,off)=>{const b=document.createElement('button');b.innerHTML=t;b.onclick=f;if(off){b.disabled=true;b.style.opacity=.45}m.append(b)}}
-const BUILD='117 (APK 109)';
+const BUILD='118 (APK 110)';
 let pick=null;
 const SPOT={Sorcerer:{box:[160,330,270,355],x:322,y:592,tip:305},Barbarian:{box:[430,195,260,340],x:570,y:460,tip:178},Necromancer:{box:[870,135,265,400],x:1002,y:460,tip:122},Paladin:{box:[1150,320,190,365],x:1243,y:592,tip:302}};
 function menu(){screen('');const m=$('menu');m.className='screen camp';let last;try{last=localStorage.getItem('gw_last')}catch(e){}
@@ -325,10 +325,10 @@ const FINAL='waker';let TESTB='';
 /* great bosses close an area, mini bosses sit about half way between them */
 const GREATS={10:'varkhul',19:'silith',28:'ignar',35:'morveth',42:'maw',48:'waker'},MINIW={5:'captain',14:'warden',24:'herald',32:'brood',39:'bile',45:'captain'},BOSSW=[5,10,14,19,24,28,32,35,39,42,45,48];
 /* the road, act by act. The numbers are only names for places now: what comes after what is this list. Places that are not in it were filler and are skipped */
-const ACTR=[[1,2,3,5,11,12,14,6,7,8,10,15,17,18,19,48],[49,50,51,52,29,30,32,33,35,53,54,55,56,57,58,59,60],[20,21,22,23,24,25,26,27,28],[36,37,39,40,42,43,44,45,47,61]],ROAD=ACTR.flat(),ORDX={};ROAD.forEach((w,i)=>ORDX[w]=i+1);
-const ORD=w=>w<1?0:ORDX[w]||(w>61?w:(ORDX[w-1]||0)+.5),NX=w=>ROAD[Math.floor(ORD(w))]||62,PV=w=>ROAD[Math.ceil(ORD(w))-2]||0,FAR=(a,b)=>ORD(b)>ORD(a)?b:a,actW=w=>1+ACTR.findIndex(a=>a.includes(ORDX[w]?w:w-1));
+const ACTR=[[1,2,3,5,11,12,14,6,19,7,10,48],[49,50,51,52,29,30,32,33,35,53,54,55,56,57,58,59,60],[20,21,22,23,24,25,26,27,28],[36,37,39,40,42,43,44,45,47,61]],ROAD=ACTR.flat(),ORDX={};ROAD.forEach((w,i)=>ORDX[w]=i+1);
+const ORD=w=>w<1?0:ORDX[w]||({8:10,15:11,17:11,18:11})[w]||(w>61?w:(ORDX[w-1]||0)+.5),NX=w=>ROAD[Math.floor(ORD(w))]||62,PV=w=>ROAD[Math.ceil(ORD(w))-2]||0,FAR=(a,b)=>ORD(b)>ORD(a)?b:a,actW=w=>1+ACTR.findIndex(a=>a.includes(ORDX[w]?w:w-1));
 /* strength: place on the road, and the old wave (1 to 76) it is as strong as. Bosses are as hard as they always were */
-const POWER=[[1,1],[4,5],[8,15],[11,21],[15,29],[16,31],[20,37],[25,46],[29,52],[33,58],[42,68],[52,80]];
+const POWER=[[1,1],[4,5],[7,12],[8,15],[9,19],[11,25],[12,31],[16,37],[21,46],[25,52],[29,58],[38,68],[48,80]];
 const lvOf=w0=>{const w=ORD(w0);for(let i=1;i<POWER.length;i++){const[a,x0]=POWER[i-1],[b,x1]=POWER[i];if(w<=b)return Math.round((x0+(x1-x0)*(w-a)/(b-a))*2)/2}return 80};
 const fin=()=>practice?wave==76:wave==48||wave==60||wave==61,bossKind=w=>GREATS[w]?2:MINIW[w]?1:0;
 /* fewer places, so each kill is worth more: the hero is as strong at every boss as before */
@@ -887,7 +887,7 @@ const m=RM.mini.getContext('2d');m.clearRect(0,0,GC*4,GR*4);m.save();m.clip(lit)
 const known=o=>{const i=Math.floor(o.x/TS),j=Math.floor(o.y/TS);return!!(RM.seen&&RM.seen[j*GC+i])};
 function drawFog(){reveal();fogEase();x.imageSmoothingEnabled=true;x.globalAlpha=.96;x.drawImage(RM.fog,0,0,RM.w,RM.h);x.globalAlpha=1;x.imageSmoothingEnabled=false}
 
-let AREA=null;const enterRoom0=enterRoom;enterRoom=function(){const m=fin()?15:(wave-1)%15+1;if(practice||bossKind(wave)==2)return enterRoom0();
+let AREA=null;const enterRoom0=enterRoom;enterRoom=function(){const m=fin()?15:(wave-1)%15+1;if(practice||bossKind(wave)==2&&!window.GRAVEW?.())return enterRoom0();
 AREA=areaOf(wave);const wood=!!window.KITW?.()||(wave<=WOODS||AREA?.kind=='out'),nave=!wood&&(wave<=NAVES||AREA?.kind=='in'),act=AREA?AREA.act:wood?5:nave?6:actOf(wave);RM={act,area:AREA,kind:wood?'forest':nave?'cathedral':'dungeon',w:GC*TS,h:GR*TS,round:false,pil:[],...(wood?woodMap():nave?naveMap():makeMap())};if(!wood&&!nave)RM.bg=paintMap();
 {const d=RM.door;let y=RM.exitRoom.y;while(y>0&&onFloor(d.x,y-4))y-=4;RM.top=y;d.y=y+26;while(!stands(d.x,d.y,14)&&d.y<RM.exitRoom.y)d.y+=4}
 if(WORLD)seams();if(PREP)RM.job=AREA?(wood?paintOutG():paintInG()):wood?paintWoodG():paintNaveG();else if(AREA){wood?paintOut():paintIn()}else{if(wood)paintWood();if(nave)paintNave()}open=false;drops=[];corpses=[];zones=[];sh=[];eb=[];hz=[];p.root=p.slow=0;p.x=RM.start.x;p.y=RM.start.y;for(const n of mins){n.x=p.x;n.y=p.y}};
@@ -2611,7 +2611,7 @@ const seenAt=(i,j)=>{if(i>=0&&i<GC&&j>=0&&j<GR)return RM.seen[j*GC+i];const q=nb
 reveal=function(){if(!RM.seen){RM.seen=new Uint8Array(GC*GR);RM.mini=document.createElement('canvas');RM.mini.width=GC*4;RM.mini.height=GR*4;RM.fogT=new Uint8Array(GC*GR).fill(255);RM.fogA=new Float32Array(GC*GR).fill(255);RM.fogAt=null}
 const pi=Math.floor(p.x/TS),pj=Math.floor(p.y/TS),key=pi+','+pj;if(RM.fogAt===key)return;const first=RM.fogAt==null&&!GHOST;RM.fogAt=key;
 for(let j=Math.max(0,pj-12);j<=Math.min(GR-1,pj+12);j++)for(let i=Math.max(0,pi-12);i<=Math.min(GC-1,pi+12);i++){const n=j*GC+i,d=Math.hypot(i-pi,j-pj);if(RM.seen[n]||d>12||!RM.grid[n])continue;const o={x:(i+.5)*TS,y:(j+.5)*TS};if(d<4.5||see(p,o)||RM.wood&&seeOver(p,o))RM.seen[n]=1}
-const rim=RM.wood?RM.wood.hall?6:3:RM.nave?4:2,F=RM.fogT,lit=new Path2D();for(let j=0;j<GR;j++)for(let i=0;i<GC;i++){let v=0;const n=j*GC+i;if(F[n]==0&&!(j<rim||j>=GR-rim))v=1;else for(let b=-rim;b<=rim&&!v;b++)for(let a=-rim;a<=rim;a++)if(a*a+b*b<=rim*rim+2&&seenAt(i+a,j+b)){v=1;break}F[n]=v?0:255;if(v)lit.rect(i*4,j*4,4,4)}
+const rim=RM.wood?RM.wood.rim||(RM.wood.hall?6:3):RM.nave?4:2,F=RM.fogT,lit=new Path2D(),D=[],W2=GC,H2=GR,sn=RM.seen,ins=(i,j)=>i>=0&&j>=0&&i<W2&&j<H2?sn[j*W2+i]:seenAt(i,j);for(let b=-rim;b<=rim;b++)for(let a=-rim;a<=rim;a++)if(a*a+b*b<=rim*rim+2)D.push(a,b);for(let j=0;j<H2;j++)if(j<rim||j>=H2-rim)F.fill(255,j*W2,j*W2+W2);for(let j=-rim;j<H2+rim;j++)for(let i=-rim;i<W2+rim;i++)if(ins(i,j)){if(i>0&&j>0&&i<W2-1&&j<H2-1&&F[j*W2+i]==0&&sn[j*W2+i-1]&&sn[j*W2+i+1]&&sn[j*W2-W2+i]&&sn[j*W2+W2+i])continue;for(let q=0;q<D.length;q+=2){const a=i+D[q],b=j+D[q+1];if(a>=0&&b>=0&&a<W2&&b<H2)F[b*W2+a]=0}}for(let j=0;j<H2;j++)for(let i=0;i<W2;i++)if(!F[j*W2+i]){let e=i;while(e<W2&&!F[j*W2+e])e++;lit.rect(i*4,j*4,(e-i)*4,4);i=e}
 if(first)RM.fogA.set(F);if(!RM.floorPath)return;const m=RM.mini.getContext('2d');m.clearRect(0,0,GC*4,GR*4);m.save();m.clip(lit);m.scale(4/TS,4/TS);m.fillStyle='#b4a6c855';m.fill(RM.floorPath);m.strokeStyle='#f0c468cc';m.lineWidth=14;m.lineCap='round';m.stroke(RM.edgePath);m.restore()};
 const FOGC=document.createElement('canvas');let fogBuf=null;
 var FOGR=null,FOGD=1,FOGK='';function fogStep(R0){const T=R0.fogT,A=R0.fogA;if(!T||!A)return;const now=performance.now(),k=Math.min(1,(now-(R0.fogN||now))/260);R0.fogN=now;for(let n=0;n<T.length;n++)if(A[n]!=T[n]){FOGD=1;const q=T[n]-A[n];A[n]=Math.abs(q)<2?T[n]:A[n]+q*k}}
@@ -3958,7 +3958,7 @@ const TOB={k:'man',who:'tobin',x:940,y:760,hx:940,hy:760,a:1.57,t:2,ph:3,mode:'i
 const folkOf=w=>FOLK.find(f=>f.who==w)||TF.find(f=>f.who==w);
 
 /* ---- the quests. w: where. it: the thing to find. boss: the place whose master has to fall ---- */
-const RELIC={ledger:[8,'The Sexton\u2019s Ledger','Malgrim\u2019s ledger. Every name in town is in it, and every one is crossed out'],bell:[17,'The Burial Bell','The bell comes down without a sound'],hammer:[26,'Edric\u2019s Hammer','A smith\u2019s hammer, with a notch cut in the handle'],lantern:[3,'Tobin\u2019s Lantern','A small lantern, still lit. No sign of who dropped it'],shard:[33,'The Singing Shard','It hums in your hand. Almost a word'],box:[22,'Corvin\u2019s Strongbox','A strongbox with C. P. burned into the lid'],tobin:[12,'Tobin','']},LOCKS=['ledger','bell'];
+const RELIC={ledger:[7,'The Sexton\u2019s Ledger','Malgrim\u2019s ledger. Every name in town is in it, and every one is crossed out'],bell:[6,'The Burial Bell','The bell comes down without a sound'],hammer:[26,'Edric\u2019s Hammer','A smith\u2019s hammer, with a notch cut in the handle'],lantern:[3,'Tobin\u2019s Lantern','A small lantern, still lit. No sign of who dropped it'],shard:[33,'The Singing Shard','It hums in your hand. Almost a word'],box:[22,'Corvin\u2019s Strongbox','A strongbox with C. P. burned into the lid'],tobin:[12,'Tobin','']},LOCKS=['ledger','bell'];
 const Q1=[
 {id:'graves',act:1,main:1,n:'The Empty Graves',who:'elder',boss:5,goal:'Kill the Captain of Bones in the Gloomwood',hail:'You there. A word, before you go into that wood.',
  say:['The graves behind the cathedral are open. Nobody robbed them. They were opened from underneath.','What climbed out went into the Gloomwood and made itself a captain. Put it back down, and I will tell you what I think is doing this.'],
@@ -3966,7 +3966,7 @@ const Q1=[
 {id:'ledger',act:1,main:1,n:'The Sexton\u2019s Ledger',who:'elder',it:'ledger',boss:10,goal:'Find the sexton\u2019s ledger in the Fallen Cathedral, then kill Lord Varkhul',hail:'I know who had the spade. Come here.',
  say:['Our sexton was a man named Malgrim. He buried this town for thirty years and wrote down every name. The night the bells stopped, he walked into the cathedral and never came out.','His ledger should still be on its stand. Find it. Lord Varkhul holds the cathedral now, and he will not want it read.'],
  seen:'I know that look. You have seen something in the cathedral, and it had Malgrim\u2019s name on it.',end:'Every name is crossed out, oldest first. He is not hiding among the dead. He is working through a list.',rw:{hp:25}},
-{id:'bell',act:1,main:1,n:'The Bell That Called Them',who:'guard',it:'bell',boss:19,goal:'Take down the bell in the Bone Catacombs, then kill Queen Silith',hail:'Halt. Not a warning. I need a favor.',
+{id:'bell',act:1,main:1,n:'The Bell That Called Them',who:'guard',it:'bell',boss:19,goal:'Take down the bell in the Cathedral, then kill Queen Silith',hail:'Halt. Not a warning. I need a favor.',
  say:['I stood watch the night it started. One bell, slow, from under the ground. Everyone we ever buried came walking to it.','It hangs somewhere in the catacombs. Take it down. The Weaver has built her nest around it, so take her down too.'],
  seen:'You heard it as well, down there. The bell. Do not tell me you didn\u2019t, it is all over your face.',end:'No bell tonight. My first quiet watch in a year. It was Malgrim who rang it. I knew his hand on the rope.',rw:{pt:1}},
 {id:'hammer',act:3,main:1,n:'My Brother\u2019s Hammer',who:'brynja',home:1,it:'hammer',boss:28,goal:'Find Edric\u2019s hammer in the Buried Forge, then kill Ignar',hail:'You. Before you buy anything. It\u2019s about my brother.',
@@ -4022,7 +4022,7 @@ if(!f.done)for(let i=0;i<6;i++){const u=(t/2400+i/6)%1;x.globalAlpha=Math.sin(u*
 /* the last door and its three locks */
 const locksLeft=()=>LOCKS.filter(k=>!tale().it[k]);
 {const g0=goZone;goZone=function(w,how='fwd'){if(w==48&&how=='fwd'&&!practice&&locksLeft().length){if(!(qcAt>performance.now()-5200)){qcAt=performance.now();qCard('','The last door is locked','Still missing: '+locksLeft().map(k=>`${RELIC[k][1]} (${zoneN(RELIC[k][0]).replace('The ','the ')}, in ${areaTitle(RELIC[k][0]).replace('The ','the ')})`).join(', ')+'.');tale().news=1}return}return g0(w,how)};}
-{const r0=room;room=function(){r0();if(!WORLD||inTown||wave!=19||practice||!RM.door&&!RM.arena)return;const X=(RM.grid?RM.door.x:RM.w/2)-190,Y=(RM.grid?RM.top:90)+44,full=!locksLeft().length;x.fillStyle='#0007';x.beginPath();x.ellipse(X+4,Y+6,54,14,0,0,7);x.fill();if(full)glowAt(X,Y-60,110,'#ffd060',.35);relPic('slab',full?1:0,X,Y+8)}}
+{const r0=room;room=function(){r0();if(!WORLD||inTown||wave!=10||practice||!RM.door&&!RM.arena)return;const X=(RM.grid?RM.door.x:RM.w/2)-190,Y=(RM.grid?RM.top:90)+44,full=!locksLeft().length;x.fillStyle='#0007';x.beginPath();x.ellipse(X+4,Y+6,54,14,0,0,7);x.fill();if(full)glowAt(X,Y-60,110,'#ffd060',.35);relPic('slab',full?1:0,X,Y+8)}}
 
 /* ---- a card that speaks: who, and one line. It goes by itself; a tap in town walks you there ---- */
 document.head.insertAdjacentHTML('beforeend',`<style>#qcard{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(430px,52vw);display:none;gap:11px;align-items:center;padding:8px 13px 8px 8px;background:#0e0b13f2;border:1px solid #8a6a34;border-radius:8px;box-shadow:0 6px 22px #000c;color:#e8dcc8;text-align:left;font:15px/1.32 system-ui;z-index:4}#qcard img{width:62px;height:62px;border-radius:5px;object-fit:cover;object-position:50% 12%;border:1px solid #6a5436;flex:none}#qcard b{display:block;font:600 19px/1.1 'Grenze Gotisch',serif;color:#ffd98a;margin-bottom:2px}#qcard.in{display:flex}@media(prefers-reduced-motion:no-preference){#qcard.in{animation:qcin .25s ease-out}@keyframes qcin{from{opacity:0;transform:translate(-50%,14px)}}}body.front #qcard,body.wpo #qcard{display:none}
