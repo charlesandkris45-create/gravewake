@@ -2,6 +2,10 @@
 
 Newest first. Every build adds an entry.
 
+## Build 129 (APK 122), 30 December 2026: the waypoint screen
+
+- The town he stands in no longer goes missing from the list of towns. All of them keep their places and his own says "You are here". Checked in all four towns at phone size, travelling from each to the next.
+
 ## Build 128 (APK 121), 30 December 2026: smoother walking, bosses, the Hulk and Act 1's minions
 
 - `art-source/smooth/feel.js` (added after the last script by assemble.py) and small changes in `lrpatch.py`: full speed after a short thumb push, soft starts, stops and turns, the hero no longer trembles, even frame times, weight in the bosses' speed and turning, moves melt into each other.

@@ -202,7 +202,7 @@ const maxHp=()=>Math.round((C.hp+p.lv*10+(eq(1)?.v||0)*4+(eq(2)?.v||0)*3+(eq(6)?
 const power=()=>(10+p.lv*2+(eq(0)?.v||0)*1.5+(eq(5)?.v||0)*.5)*dmgMul(p.eq);
 const leg=i=>p.eq.some(e=>e&&e.leg===i&&e.cl==cls);
 function screen(h){run=0;joy=null;keys={};const m=$('menu');m.className='screen';m.style.display='block';m.innerHTML=h;m.scrollTop=0;return(t,f,off)=>{const b=document.createElement('button');b.innerHTML=t;b.onclick=f;if(off){b.disabled=true;b.style.opacity=.45}m.append(b)}}
-const BUILD='128 (APK 121)';
+const BUILD='129 (APK 122)';
 let pick=null;
 const SPOT={Sorcerer:{box:[160,330,270,355],x:322,y:592,tip:305},Barbarian:{box:[430,195,260,340],x:570,y:460,tip:178},Necromancer:{box:[870,135,265,400],x:1002,y:460,tip:122},Paladin:{box:[1150,320,190,365],x:1243,y:592,tip:302}};
 function menu(){screen('');const m=$('menu');m.className='screen camp';let last;try{last=localStorage.getItem('gw_last')}catch(e){}
@@ -6918,6 +6918,10 @@ g.globalCompositeOperation='lighter';q=g.createRadialGradient(fx2,H*.5,0,fx2,H*.
 g.globalCompositeOperation='source-over';g.save();g.translate(fx2,fy-H*.005);g.scale(1,.2);q=g.createRadialGradient(0,0,0,0,0,w*.62);q.addColorStop(0,'#000');q.addColorStop(1,'#0000');g.globalAlpha=.85;g.fillStyle=q;g.beginPath();g.arc(0,0,w*.62,0,7);g.fill();g.restore();g.globalAlpha=1;g.drawImage(N.i,X,Y,w,hh);
 if(N.gl){const x1=X+w*N.gl[0],y1=Y+hh*N.gl[1],R1=hh*.2;q=g.createRadialGradient(x1,y1,0,x1,y1,R1);q.addColorStop(0,N.c);q.addColorStop(1,N.c+'00');g.globalCompositeOperation='lighter';g.globalAlpha=(n=='Paladin'?.12:.3)+.1*Math.sin(t/280);g.fillStyle=q;g.fillRect(x1-R1,y1-R1,R1*2,R1*2);g.globalCompositeOperation='source-over'}
 dust(g,W,H,t,34,['#c8d4f0','#ffcf90','#e8d8b0'],.8);g.globalAlpha=1})()}}
+
+/* BUILD 129: the waypoint screen always names all the towns he can reach, in the same places; the one he stands in is marked instead of missing */
+{const mark=()=>{const m=$('menu');if(!inTown||!p?.still||!m.classList.contains('wpm'))return;const t=[...m.querySelectorAll('.t')].find(e=>[...e.querySelectorAll('button')].some(b=>TNAMES.includes(b.textContent.trim())));if(!t||t.querySelector('.here'))return;const h=document.createElement('button');h.className='here';h.disabled=true;h.innerHTML='<b>'+TNAMES[TNOW]+'</b><br><small>You are here</small>';
+t.insertBefore(h,[...t.querySelectorAll('button')].find(b=>TNAMES.indexOf(b.textContent.trim())>TNOW)||null);for(const b of t.querySelectorAll('button'))b.style.cssText='flex:1 1 0;min-width:0;padding-left:6px;padding-right:6px;text-align:center';h.style.opacity=1;h.style.borderColor='#d9a441';h.style.color='#ffe6b0';t.style.flexWrap='nowrap'},w0=wpMenu,a0=wpMenuAgain;wpMenu=function(){w0();mark()};wpMenuAgain=function(){a0();mark()}}
 /*BOOT*/window.LRBOOT=()=>hereBoot();
 
 /*B76END*/
