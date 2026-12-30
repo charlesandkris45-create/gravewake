@@ -195,14 +195,14 @@ const SL=['Weapon','Armor','Helm','Ring','Amulet','Gloves','Belt','Boots'],EQN=[
 let p,cls,C,en=[],sh=[],fx=[],mins=[],corpses=[],drops=[],zones=[],wave,run=0,cds=[0,0,0,0],joy=null,keys={},msg='',msgT=0,last=0;
 let saveKey='gw_none',heroName='';
 const save=()=>{if(TRIAL)return;if(typeof lendSync=='function')lendSync();try{localStorage.setItem(saveKey,safeJSON({p,wave}))}catch(e){}};
-function camK(h){return Math.min(1,Math.max(.65,h/520))*(window.ZOOMK||.85)*(window.ARN?.on()&&(window.ZOOMK||.85)>.9?.85:1)}
+function camK(h){return Math.min(1,Math.max(.65,h/520))*(window.ZOOMK||1)*(window.ARN?.on()&&(window.ZOOMK||1)>.9?.85:1)}
 const say=t=>{msg=t;msgT=2.5};
 const eq=s=>p.eq[s];
 const maxHp=()=>Math.round((C.hp+p.lv*10+(eq(1)?.v||0)*4+(eq(2)?.v||0)*3+(eq(6)?.v||0)*3+(eq(9)?.v||0)*2+mod('hp'))*(hpMul(p.eq)+vigor()));
 const power=()=>(10+p.lv*2+(eq(0)?.v||0)*1.5+(eq(5)?.v||0)*.5)*dmgMul(p.eq);
 const leg=i=>p.eq.some(e=>e&&e.leg===i&&e.cl==cls);
 function screen(h){run=0;joy=null;keys={};const m=$('menu');m.className='screen';m.style.display='block';m.innerHTML=h;m.scrollTop=0;return(t,f,off)=>{const b=document.createElement('button');b.innerHTML=t;b.onclick=f;if(off){b.disabled=true;b.style.opacity=.45}m.append(b)}}
-const BUILD='124 (APK 116)';
+const BUILD='125 (APK 117)';
 let pick=null;
 const SPOT={Sorcerer:{box:[160,330,270,355],x:322,y:592,tip:305},Barbarian:{box:[430,195,260,340],x:570,y:460,tip:178},Necromancer:{box:[870,135,265,400],x:1002,y:460,tip:122},Paladin:{box:[1150,320,190,365],x:1243,y:592,tip:302}};
 function menu(){screen('');const m=$('menu');m.className='screen camp';let last;try{last=localStorage.getItem('gw_last')}catch(e){}
@@ -3693,7 +3693,7 @@ x.save();x.globalCompositeOperation='lighter';for(let i=0;i<9;i++){const u=(t/26
 /* =====================================================================
    OPTIONS: sound, screen, map, fighting and buttons, kept on this phone
    ===================================================================== */
-var OPTDEF={all:100,music:70,sfx:70,voice:70,amb:50,pic:'auto',fps:60,bright:100,shake:1,motes:1,count:0,map:1,mapa:90,maps:100,dmg:2,bars:'std',names:'rare',pick:0,pot:0,vib:0,size:100,see:100,left:0,zoom:85},OPT={...OPTDEF},OPTON=false,OUTK='',BUS=null,OPTTAB='sound';
+var OPTDEF={all:100,music:70,sfx:70,voice:70,amb:50,pic:'auto',fps:60,bright:100,shake:1,motes:1,count:0,map:1,mapa:90,maps:100,dmg:2,bars:'std',names:'rare',pick:0,pot:0,vib:0,size:100,see:100,left:0,cam:100},OPT={...OPTDEF},OPTON=false,OUTK='',BUS=null,OPTTAB='sound';
 try{const o=JSON.parse(localStorage.getItem('gw_opts')||'{}');for(const k in OPTDEF)if(typeof o[k]==typeof OPTDEF[k])OPT[k]=o[k]}catch(e){}
 const optSave=()=>{try{localStorage.setItem('gw_opts',JSON.stringify(OPT))}catch(e){}};
 /* ---- each kind of sound has its own tap ---- */
@@ -3727,7 +3727,7 @@ addEventListener('resize',()=>setTimeout(optLayout,60));
 /* ---- the screen itself ---- */
 const OPTS=[
 ['sound','Sound',[['mute','Sound','On or off, all at once','sw'],['all','Overall volume','','sl',0,100],['music','Music','','sl',0,100],['sfx','Sound effects','Swings, spells, loot and drinks','sl',0,100],['voice','Cries and roars','You, the monsters and war cries','sl',0,100],['amb','Background sounds','Wind, fire, crows, bells and the rest','sl',0,100]]],
-['screen','Screen',[['pic','Sharpness','Fast is easiest on the phone','ch',[['auto','Auto'],['sharp','Sharp'],['fast','Fast']]],['fps','Frames a second','30 saves battery','ch',[[60,'Full'],[30,'30']]],['zoom','Camera','Lower is farther back, so you see more. 100 is close up','sl',70,115],['bright','Brightness','','sl',60,150],['shake','Screen shake','When something big lands','sw'],['motes','Floating lights','Fireflies and dust in the air','sw'],['count','Show frames a second','Handy if it ever lags','sw']]],
+['screen','Screen',[['pic','Sharpness','Fast is easiest on the phone','ch',[['auto','Auto'],['sharp','Sharp'],['fast','Fast']]],['fps','Frames a second','30 saves battery','ch',[[60,'Full'],[30,'30']]],['cam','Camera','Lower is farther back, so you see more. 100 is close up','sl',70,115],['bright','Brightness','','sl',60,150],['shake','Screen shake','When something big lands','sw'],['motes','Floating lights','Fireflies and dust in the air','sw'],['count','Show frames a second','Handy if it ever lags','sw']]],
 ['map','Mini map',[['map','Mini map','','sw'],['mapa','How solid it is','Lower is more see-through','sl',10,100],['maps','Size','','sl',60,130],['','','','map']]],
 ['fight','Fighting',[['dmg','Damage numbers','','ch',[[2,'All'],[1,'Crits only'],[0,'None']]],['bars','Monster health bars','Bosses always show theirs','ch',[['all','Always'],['std','In a fight'],['hurt','When hurt'],['off','Never']]],['names','Names on dropped items','','ch',[['all','All'],['rare','Rare and up'],['off','None']]],['pick','Pick up','Charms and potions are always picked up','ch',[[0,'Everything'],[1,'Magic and up'],[2,'Rare and up']]],['pot','Drink by itself','Uses a health potion when you drop under a third','sw'],['vib','Buzz when hit','If your phone can','sw']]],
 ['btn','Buttons',[['size','Button size','','sl',75,130],['see','How solid they are','Lower is more see-through','sl',25,100],['left','Left-handed','Puts the buttons on the left side','sw']]]];
@@ -6129,7 +6129,7 @@ const f0=figure;figure=function(n,r,X,Y,s,al,shade){if(!HX.wing||!HEAVEN||inTown
 const s0=setPic;setPic=function(on){s0(on);if(cls!='Paladin'||on!='Dawnbringer'||!HX.wing)return;const g=setBtn.firstChild.getContext('2d'),G=g.createRadialGradient(64,64,6,64,64,64);G.addColorStop(0,'#b07a1a');G.addColorStop(1,'#0a0714');g.globalAlpha=1;g.globalCompositeOperation='source-over';g.fillStyle=G;g.fillRect(0,0,128,128);hxDraw(g,'wing',HX.wing.fr.behind[0][0],64,84,.6)}}
 
 /* what counts as in view follows the camera when he walks in or out of the test room */
-{let k0=0;const h0=hud;hud=function(){h0();window.ZOOMK=OPT.zoom/100;const k=camK(innerHeight);if(k!=k0){k0=k;vsize()}}}
+{let k0=0;const h0=hud;hud=function(){h0();window.ZOOMK=OPT.cam/100*(window.PULL||1);const k=camK(innerHeight);if(k!=k0){k0=k;vsize()}}}
 
 /* the hero in the middle of the bag is the hero himself, as he stands in the game, holding what he has on. What is taken off is gone */
 function bagHero(c){const n=HFIG[cls],d=H2[n];if(!d){h2Need(n);return false}const W=Math.round(760*PW/PH),H=760;if(c.width!=W||c.height!=H){c.width=W;c.height=H}const g=c.getContext('2d'),t=performance.now(),q=h2Cut(d.fr.idle[Math.floor(t/800)%2][((Math.round(BGA)%16)+16)%16]),r=q.r,z=H*.90/250*(1+.004*Math.sin(t/900)),X=W/2+(n=='pal'?-6:n=='bar'?4:0),Y=H*.91;
@@ -6682,7 +6682,7 @@ if(k=='eq'){const it=p.eq[i];if(!it)return true;p.eq[i]=null;p.bag.push(it);i=p.
 /* ---- build 119: her new Act 1 bosses. Each comes in shortly before he is met, so nobody carries all four at once; the old one stands in until then ---- */
 {const AT={warden:14,silith:19,varkhul:10,sexton:48},got={},get=k=>{if(got[k])return;got[k]=1;const s=document.createElement('script');s.src='boss_'+k+'.js';s.onload=()=>s.remove();s.onerror=()=>{s.remove();setTimeout(()=>{got[k]=0},9000)};document.head.append(s)};
 let at=0;const u0=update;update=function(dt){u0(dt);const t=performance.now();if(t<at||!p||!run)return;at=t+900;const far=practice||FL,o=ORD(wave);for(const k in AT)if(far||en.some(e=>e.type==k)||!inTown&&o<=ORD(AT[k])&&o>=ORD(AT[k])-1)get(k)}}
-window.ZOOMK=OPT.zoom/100;vsize();
+window.ZOOMK=OPT.cam/100;vsize();
 /* ---- build 123: everything in the bag keeps the place it is given. Seven across; wide charms take two or three squares ---- */
 function bagLay(L){const on=[],at=[],fit=(q,z)=>{if(q<0||q%7+z>7)return false;for(let k=0;k<z;k++)if(on[q+k])return false;return true},put=(i,q,z)=>{at[i]=q;for(let k=0;k<z;k++)on[q+k]=1},R0=Math.ceil(BAG/7);
 const go=keep=>{on.length=at.length=0;if(keep)L.forEach((it,i)=>{const z=isize(it);if(Number.isInteger(it.bp)&&it.bp<R0*7&&fit(it.bp,z))put(i,it.bp,z)});const rest=L.map((it,i)=>i).filter(i=>at[i]==null).sort((a,b)=>isize(L[b])-isize(L[a])||a-b);for(const i of rest){let q=0;while(!fit(q,isize(L[i])))q++;put(i,q,isize(L[i]))}return Math.max(R0,Math.ceil(on.length/7))};
@@ -6771,6 +6771,10 @@ MOVES.waker=[0,1,2,3,4,5].map(i=>e=>{if(e.sum||!SKR()||!wkOn(e))return old[i%old
 window.CAMX=window.CAMY=0;{const u0=update;update=function(dt){u0(dt);if(!p)return;const e=!inTown&&en.find(e=>e.type=='waker'&&e.tr),c=!inTown&&!e&&WK4.waker3&&corpses.find(c=>c.type=='waker'&&12-c.t<4.6),o=e||c,l=v=>Math.max(-150,Math.min(150,v)),X=o?l((o.x-p.x)*.6):0,b=!o&&!inTown&&en.find(e=>e.type=='waker'&&e.b&&!e.sum&&e.hp>0),Y=o?l((o.y-(e?105:70)-p.y)*.6):b?Math.max(-78,Math.min(0,(b.y-60-p.y)*.42)):0,k=Math.min(1,dt*(o?3:b?1.6:4));CAMX+=(X-CAMX)*k;CAMY+=(Y-CAMY)*k;if(!o&&!b&&Math.abs(CAMX)+Math.abs(CAMY)<.5||inTown)CAMX=CAMY=0}}
 /* the cut: a red crescent that is thickest at the blade and thins out behind it */
 OVER.wkarc=(a,q)=>{const e=a.e||a,u=Math.min(1,q*2.4),al=Math.min(1,(1-q)*2),b0=a.a-1.75,b1=b0+3.5*u,L=Math.min(2.5,3.5*u),N=26,R1=a.r;x.save();x.translate(e.x,e.y-34);x.scale(1,.72);x.globalCompositeOperation='lighter';for(const[c,z,k]of[['#8a100c',38,.55],['#ff3a24',22,.6],['#ffb088',7,.75]]){x.fillStyle=c;x.globalAlpha=al*k;x.beginPath();for(let i=0;i<=N;i++){const b=b1-L*i/N;x[i?'lineTo':'moveTo'](Math.cos(b)*R1,Math.sin(b)*R1)}for(let i=N;i>=0;i--){const b=b1-L*i/N,v=1-i/N,w=z*Math.pow(v,1.4)*Math.min(1,(1-v)*9);x.lineTo(Math.cos(b)*(R1-w),Math.sin(b)*(R1-w))}x.closePath();x.fill()}x.restore();if(SKR()&&q<.6)redFire(1,()=>{for(let i=0;i<5;i++){const b=b1-i*.2;if(b>b0)flamePic(e.x+Math.cos(b)*R1,e.y-24+Math.sin(b)*R1*.72,44-i*5,i*2.3+a.seed,al)}})};
+
+/* ---- build 125: close up everywhere but in the Cathedral. In there the view draws back, further on the way to whoever is waiting: before the stairs, not on them ---- */
+window.PULL=1;{let lw=0;const goal=()=>{if(inTown||practice||!WORLD||!RM)return 1;const o=RM.door;if(wave==6||wave==7){const d=o?Math.hypot(p.x-o.x,p.y-o.y):9e9;return d>1300?.85:.74+.11*Math.max(0,(d-600)/700)}if(wave==19||wave==10)return .74;if(wave==48){const v=(p.y/48-56)/14;return .68+.17*Math.max(0,Math.min(1,v))}return 1};
+const u0=update;update=function(dt){u0(dt);if(!p)return;const g=goal();if(Math.abs(PULL-g)<.0015)PULL=g;else PULL+=(g-PULL)*Math.min(1,dt*1.5)}}
 /*BOOT*/window.LRBOOT=()=>hereBoot();
 
 /*B76END*/

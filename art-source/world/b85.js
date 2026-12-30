@@ -127,7 +127,7 @@ if(k=='eq'){const it=p.eq[i];if(!it)return true;p.eq[i]=null;p.bag.push(it);i=p.
 /* ---- build 119: her new Act 1 bosses. Each comes in shortly before he is met, so nobody carries all four at once; the old one stands in until then ---- */
 {const AT={warden:14,silith:19,varkhul:10,sexton:48},got={},get=k=>{if(got[k])return;got[k]=1;const s=document.createElement('script');s.src='boss_'+k+'.js';s.onload=()=>s.remove();s.onerror=()=>{s.remove();setTimeout(()=>{got[k]=0},9000)};document.head.append(s)};
 let at=0;const u0=update;update=function(dt){u0(dt);const t=performance.now();if(t<at||!p||!run)return;at=t+900;const far=practice||FL,o=ORD(wave);for(const k in AT)if(far||en.some(e=>e.type==k)||!inTown&&o<=ORD(AT[k])&&o>=ORD(AT[k])-1)get(k)}}
-window.ZOOMK=OPT.zoom/100;vsize();
+window.ZOOMK=OPT.cam/100;vsize();
 /* ---- build 123: everything in the bag keeps the place it is given. Seven across; wide charms take two or three squares ---- */
 function bagLay(L){const on=[],at=[],fit=(q,z)=>{if(q<0||q%7+z>7)return false;for(let k=0;k<z;k++)if(on[q+k])return false;return true},put=(i,q,z)=>{at[i]=q;for(let k=0;k<z;k++)on[q+k]=1},R0=Math.ceil(BAG/7);
 const go=keep=>{on.length=at.length=0;if(keep)L.forEach((it,i)=>{const z=isize(it);if(Number.isInteger(it.bp)&&it.bp<R0*7&&fit(it.bp,z))put(i,it.bp,z)});const rest=L.map((it,i)=>i).filter(i=>at[i]==null).sort((a,b)=>isize(L[b])-isize(L[a])||a-b);for(const i of rest){let q=0;while(!fit(q,isize(L[i])))q++;put(i,q,isize(L[i]))}return Math.max(R0,Math.ceil(on.length/7))};

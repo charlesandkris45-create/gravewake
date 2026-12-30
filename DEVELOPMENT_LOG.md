@@ -2,6 +2,14 @@
 
 Newest first. Every build adds an entry.
 
+## Build 125 (APK 117), 29 December 2026: the view draws back in the Cathedral
+
+- Close view again everywhere else. The Cathedral floors are 15% farther back, 26% near the way to a boss and in the Weaver's Web and Skull Throne.
+- The Last Grave draws back from 15% to 32% on the walk up, starting well before the stairs.
+- The Camera setting still works on top of it. 100 is the normal view.
+- Files: `art-source/world/b85.js`, `b86.js`, `lrpatch.py`.
+- Tested at 915x412 and 1912x887 in six Act One areas: no errors, smooth change. Not tested on a real phone.
+
 ## Build 124 (APK 116), 29 December 2026: the Gravewaker, drawn
 
 Branch `gravewaker-three-phases`, made from build 123. The build before it is kept on branch `build-123-safe` and as release `build-115`.
