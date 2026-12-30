@@ -2,6 +2,17 @@
 
 Newest first. Every build adds an entry.
 
+## Build 132 (APK 125), 30 December 2026: more items, more on them
+
+- 66 kinds of gear (was one per slot), each with a small bonus of its own, its own name and, outside weapons and shields, its own picture. Better kinds turn up with level.
+- 14 new bonuses: bosses, wounded enemies, attack speed, chill, leaping lightning, the dead explode, no damage, damage back, life and power per kill, potions, experience, better finds, faster dodge.
+- 27 new one of a kind items (43 now), 4 more legendary powers for each class (8 each), 4 small sets anyone can wear.
+- Magic items are named by their bonuses, rare and legendary ones have made up names.
+- Monsters drop gear a little more often (3.5% to 5%). The merchant has 5 pieces, not 3.
+- Files: `art-source/items/gear.js`, `icons.py`, `pics.json`, `lrpatch.py`. Pictures are the game's own, re-metalled.
+- Old items and saves are untouched.
+- Tested: 6,000 rolled items, every new power on all four classes, damage given and taken, bag, shop, stats. Not tested: a real phone, balance over a full play through.
+
 ## Build 131 (APK 124), 30 December 2026: the view only draws back for Malgrim
 
 - The Cathedral floors, the Weaver's Web and the Skull Throne have the normal close view again.

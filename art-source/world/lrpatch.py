@@ -89,4 +89,10 @@ P=[
 ("w-2*($('hud').offsetLeft+$('hud').offsetWidth+14))),X=w/2-bw/2,Y=64;","w-2*($('hud').offsetLeft+$('hud').offsetWidth+14))),X=w/2-bw/2,Y=32;window.BBAR=performance.now();"),
 ("x.fillText(NAMES[b.type],w/2,Y+30)}","x.fillText(NAMES[b.type],w/2,Y-9)}"),
 ("wrap(msg,w,h*.22);","wrap(msg,w,Math.min(h*.22,window.BBAR>performance.now()-300?74:62));"),
+# build 132: gear (art-source/items)
+("['Magic resist',Math.min(60,m('res')),'%']]};","['Magic resist',Math.min(60,m('res')),'%'],...(window.XSTAT?XSTAT(E):[])]};"),
+("const modE=(E,k)=>E.reduce((a,i)=>a+(i?.mods?.[k]||0),0)","const modE=(E,k)=>E.reduce((a,i)=>a+(i?.mods?.[k]||0)+(i?.im?.[k]||0),0)"),
+("if(e.b||R()<.035*worth(e))for","if(e.b||R()<.05*worth(e))for"),
+("p.stock=[0,1,2].map(()=>item(","p.stock=[0,1,2,3,4].map(()=>item("),
+("if(view=='bag'){const S=statsWith(p.eq);","if(view=='bag'){const S=statsWith(p.eq).filter((r,i)=>i<11||r[1]);"),
 ]
