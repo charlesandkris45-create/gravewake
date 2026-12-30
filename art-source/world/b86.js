@@ -80,7 +80,7 @@ window.CAMX=window.CAMY=0;{const u0=update;update=function(dt){u0(dt);if(!p)retu
 OVER.wkarc=(a,q)=>{const e=a.e||a,u=Math.min(1,q*2.4),al=Math.min(1,(1-q)*2),b0=a.a-1.75,b1=b0+3.5*u,L=Math.min(2.5,3.5*u),N=26,R1=a.r;x.save();x.translate(e.x,e.y-34);x.scale(1,.72);x.globalCompositeOperation='lighter';for(const[c,z,k]of[['#8a100c',38,.55],['#ff3a24',22,.6],['#ffb088',7,.75]]){x.fillStyle=c;x.globalAlpha=al*k;x.beginPath();for(let i=0;i<=N;i++){const b=b1-L*i/N;x[i?'lineTo':'moveTo'](Math.cos(b)*R1,Math.sin(b)*R1)}for(let i=N;i>=0;i--){const b=b1-L*i/N,v=1-i/N,w=z*Math.pow(v,1.4)*Math.min(1,(1-v)*9);x.lineTo(Math.cos(b)*(R1-w),Math.sin(b)*(R1-w))}x.closePath();x.fill()}x.restore();if(SKR()&&q<.6)redFire(1,()=>{for(let i=0;i<5;i++){const b=b1-i*.2;if(b>b0)flamePic(e.x+Math.cos(b)*R1,e.y-24+Math.sin(b)*R1*.72,44-i*5,i*2.3+a.seed,al)}})};
 
 /* ---- build 125: close up everywhere but in the Cathedral. In there the view draws back, further on the way to whoever is waiting: before the stairs, not on them ---- */
-window.PULL=1;{let lw=0;const goal=()=>{if(inTown||practice||!WORLD||!RM)return 1;const o=RM.door;if(wave==6||wave==7){const d=o?Math.hypot(p.x-o.x,p.y-o.y):9e9;return d>1300?.85:.74+.11*Math.max(0,(d-600)/700)}if(wave==19||wave==10)return .74;if(wave==48){const v=(p.y/48-56)/14;return .68+.17*Math.max(0,Math.min(1,v))}return 1};
+window.PULL=1;{let lw=0;const goal=()=>{if(inTown||practice||!WORLD||!RM)return 1;if(wave==48){const v=(p.y/48-56)/14;return .68+.32*Math.max(0,Math.min(1,v))}return 1};
 const u0=update;update=function(dt){u0(dt);if(!p)return;const g=goal();if(Math.abs(PULL-g)<.0015)PULL=g;else PULL+=(g-PULL)*Math.min(1,dt*1.5)}}
 
 /* =====================================================================

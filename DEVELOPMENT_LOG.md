@@ -2,6 +2,12 @@
 
 Newest first. Every build adds an entry.
 
+## Build 131 (APK 124), 30 December 2026: the view only draws back for Malgrim
+
+- The Cathedral floors, the Weaver's Web and the Skull Throne have the normal close view again.
+- The Last Grave starts at the normal view and draws back to 32% on the walk up to Malgrim.
+- Checked at 915x412 and 1912x887 in all five places. Not checked: a real phone.
+
 ## Build 130 (APK 123), 30 December 2026: Lastlight as Charles wants it, names and numbers higher
 
 - Lastlight: the bell forge stands in the top left corner with Nails in front of it, the house by the left edge has its door to the square, the middle is empty but for the fire, benches and everything to do with graves are gone. The stairs out are walked on, he is no longer hidden by them, and the way follows the steps.
