@@ -60,7 +60,7 @@ def quench(t):
 def lastlight(t):
     p=t.put;n1=noise(t.pw,t.ph,150,5);n2=noise(t.pw,t.ph,34,6);EX=2140
     isle=[(190,500),(260,330),(700,290),(1130,270),(1700,290),(2060,330),(2230,470),(2260,820),(2230,1130),(2060,1290),(1700,1370),(1200,1410),(700,1370),(330,1270),(170,1050),(140,760)]
-    road=[[(1960,560),(1760,740),(1480,840),(1200,960)],[(1200,960),(1180,1150),(1190,1400)],[(1200,960),(860,960),(620,930),(430,930)],[(1200,960),(1480,1130),(1750,1150),(1950,1110)],[(860,960),(760,740),(740,660)],[(1200,960),(1150,760),(1120,640)]]
+    road=[[(1960,560),(1760,740),(1480,840),(1200,960)],[(1200,960),(1180,1150),(1190,1400)],[(1200,960),(860,1010),(620,1020),(380,1010)],[(1200,960),(1480,1130),(1750,1150),(1950,1110)],[(860,1010),(780,760),(420,700)],[(1200,960),(1150,760),(1120,640)]]
     d0=t.poly(isle)+(n1-.5)*46+(n2-.5)*26
     g=t.tex('chapel_flagstone',.75);g=t.lay(g,'fractured_flagstone',smooth(170,40,d0+(n1-.5)*150),.75);g=t.lay(g,'rocky_chapel_debris',smooth(58,14,d0+(n2-.5)*44),.7)
     d=np.minimum.reduce([t.line(q) for q in road]);g=t.lay(g,'cobble_path',smooth(92,52,d+(n2-.5)*50+(n1-.5)*36)*.95*smooth(10,60,d0),.62)
@@ -77,17 +77,17 @@ def lastlight(t):
     for i,(x,y,w,f) in enumerate(((70,470,150,0),(2330,540,130,1),(60,1330,150,1),(2320,1340,140,0),(420,170,120,1),(1430,130,110,0),(60,980,110,0))):p('floating_rock_cluster',x,y,w,f,solid=0)
     for x,k,f,w,y in((330,'chapel_wall_straight',0,320,440),(620,'chapel_wall_corner',0,320,455),(1445,'chapel_wall_corner',1,320,455),(1680,'chapel_wall_straight',0,320,430)):p(k,x,y,w,f,li=(0,-60,150,.55,GOLD))
     p('chapel_wall_end',850,470,220,0,li=(0,-200,130,.6,VIO));p('chapel_wall_end',1290,470,220,1,li=(0,-200,130,.6,VIO));p('hanging_chain',935,440,80,solid=0)
-    p('holy_fire_bell_tower',1080,560,440,li=(0,-400,300,1.0,WARM));p('shattered_stained_glass_wall',470,520,380,li=(0,-110,180,.6,VIO))
-    p('abyss_exit_stairs',2060,520,440,solid=[[-.5,-.36,170,-4],[.05,.5,118,-6],[-.5,-.12,300,175]],li=(40,-220,230,.8,VIO))
-    p('knight_training_shelter',760,650,420,li=(0,-50,170,.6,GOLD));p('healer_chapel',1690,650,380,li=(20,-90,190,.75,GOLD));p('bell_smithy',400,900,440,li=(0,-90,240,1.,WARM));p('violet_relic_shop',1960,1080,390,li=(20,-90,180,.7,VIO));p('ruined_chapel_dwelling',330,1240,360,li=(0,-60,140,.6,WARM));p('patched_chapel_shelter',2070,1330,290,li=(40,-70,140,.6,WARM));p('saint_tomb_shrine',1130,1320,300,li=(0,-60,170,.7,GOLD))
-    p('gathering_campfire',1200,960,240,li=(0,-30,250,1.05,WARM),solid=[[-.46,.46,66,2]]);p('violet_waypoint',1480,850,200,li=(0,-40,200,.9,VIO));p('notice_board',1500,1180,140,li=(0,-20,90,.5,GOLD));p('stash_chest',1740,1170,130)
-    p('smith_workbench',670,910,145);p('healer_workbench',1480,660,140);p('chapel_pew',930,930,165);p('chapel_pew',985,1075,165,1);p('chapel_pew',800,1260,160);p('sarcophagus',590,1290,180);p('cracked_headstone',900,760,86);p('stone_cross',985,740,78);p('cracked_headstone',1310,730,80,1);p('stone_cross',1395,740,72);p('cracked_headstone',700,1130,80);p('stone_cross',1650,1310,80);p('cracked_headstone',1760,1320,84);p('broken_saint',1330,1310,120);p('stained_glass_rubble',960,1330,110);p('stained_glass_rubble',2180,700,110);p('crate',2190,1090,92);p('barrel',2140,1140,78);p('barrel',200,900,76);p('bone_pile',1590,1250,86);p('purple_cloth_roll',1785,1050,84);p('brass_lantern',900,1110,66,li=(0,-40,150,.8,GOLD));p('bone_pile',250,680,86)
-    p('candle_stand',1280,610,60,li=(0,-100,120,.7,GOLD));p('candle_stand',900,610,60,li=(0,-100,120,.7,GOLD));p('small_candles',1000,770,64,li=(0,-20,90,.6,GOLD));p('small_candles',560,1000,64,li=(0,-20,100,.6,GOLD));p('holy_brazier',830,1090,84,li=(0,-90,190,.9,WARM));p('violet_lantern',1660,900,66,li=(0,-100,150,.75,VIO));p('iron_torch',1880,620,56,li=(0,-110,160,.8,WARM));p('hanging_lantern',2215,930,100,li=(-20,-60,140,.7,GOLD));p('violet_lantern',220,1080,62,li=(0,-100,130,.7,VIO));p('small_candles',1235,1330,66,li=(0,-20,100,.6,GOLD));p('candle_stand',1610,1130,56,li=(0,-100,110,.6,GOLD))
-    for k,x,y,w,a in(('broken_stone',1000,1160,210,.9),('floor_cracks',1650,1010,230,.9),('puddle',1330,870,180,.9),('rubble_scatter',540,1180,160,.9),('torn_violet_rug',1960,1140,170,.95),('soft_path_edge',1420,1310,210,.8),('floor_cracks',760,840,200,.9),('puddle',1840,800,140,.8),('rubble_scatter',2170,560,140,.9),('broken_stone',270,560,180,.8)):p(k,x,y,w,l=-1,al=a)
-    walk=[[(1905,560),(1880,500),(1990,455),(2085,330),(2085,0),(2195,0),(2195,300),(2100,430),(2060,520),(2030,600)],[(230,520),(1900,480),(2080,560),(2200,620),(2210,1080),(2050,1240),(1700,1320),(1200,1355),(720,1325),(370,1240),(215,1040),(190,760)]]
+    p('holy_fire_bell_tower',1080,560,440,li=(0,-400,300,1.0,WARM))
+    p('abyss_exit_stairs',2060,520,440,nc=1,solid=[[-.5,-.36,170,-4],[.05,.5,118,-6],[-.5,-.12,300,175]],li=(40,-220,230,.8,VIO))
+    p('knight_training_shelter',800,650,410,li=(0,-50,170,.6,GOLD));p('healer_chapel',1690,650,380,li=(20,-90,190,.75,GOLD));p('bell_smithy',385,640,440,li=(0,-90,240,1.,WARM));p('violet_relic_shop',1970,960,390,li=(20,-90,180,.7,VIO));p('ruined_chapel_dwelling',365,960,360,li=(0,-60,140,.6,WARM));p('patched_chapel_shelter',2060,1205,280,li=(40,-70,140,.6,WARM))
+    p('gathering_campfire',1200,960,240,li=(0,-30,250,1.05,WARM),solid=[[-.46,.46,66,2]]);p('violet_waypoint',1480,850,200,li=(0,-40,200,.9,VIO));p('notice_board',1520,1250,140,li=(0,-20,90,.5,GOLD));p('stash_chest',1745,1235,130)
+    p('smith_workbench',600,730,135);p('healer_workbench',1480,660,140);p('stained_glass_rubble',2180,700,110);p('crate',2215,985,88);p('holy_brazier',860,1300,80,li=(0,-90,180,.85,WARM));p('barrel',180,690,72);p('purple_cloth_roll',1760,930,84);p('brass_lantern',575,975,62,li=(0,-40,150,.8,GOLD))
+    p('candle_stand',1280,610,60,li=(0,-100,120,.7,GOLD));p('candle_stand',900,610,60,li=(0,-100,120,.7,GOLD));p('holy_brazier',420,1240,84,li=(0,-90,190,.9,WARM));p('violet_lantern',1690,900,66,li=(0,-100,150,.75,VIO));p('iron_torch',1880,620,56,li=(0,-110,160,.8,WARM));p('hanging_lantern',2215,930,100,li=(-20,-60,140,.7,GOLD));p('violet_lantern',185,980,60,li=(0,-100,130,.7,VIO));p('candle_stand',1610,1190,56,li=(0,-100,110,.6,GOLD))
+    for k,x,y,w,a in(('floor_cracks',1650,1010,230,.9),('puddle',1330,870,180,.9),('rubble_scatter',620,1290,150,.9),('torn_violet_rug',1960,1010,170,.95),('soft_path_edge',1420,1310,210,.8),('floor_cracks',760,840,200,.9),('puddle',1840,800,140,.8),('rubble_scatter',2170,560,140,.9),('broken_stone',270,560,180,.8)):p(k,x,y,w,l=-1,al=a)
+    walk=[[(1880,570),(1885,470),(1925,425),(2085,235),(2085,0),(2195,0),(2195,235),(2150,285),(1995,480),(1990,570)],[(230,520),(1900,480),(2080,560),(2200,620),(2210,1080),(2050,1240),(1700,1320),(1200,1355),(720,1325),(370,1240),(215,1040),(190,760)]]
     t.bake(g,(.70,.64,.84),walk,hole=e)
-    F=dict(ysolde=(1100,625),nails=(430,960),oswin=(760,710),penny=(1870,1120),lull=(1690,715))
-    return EX,(1480,920),dict(stash=(1740,1170),fire=(1200,960),way=(1480,850),board=(1500,1180),tp=(1050,1230)),F,'#b07aff'
+    F=dict(ysolde=(1100,625),nails=(490,682),oswin=(800,715),penny=(1865,1010),lull=(1690,715))
+    return EX,(1480,920),dict(stash=(1745,1235),fire=(1200,960),way=(1480,850),board=(1520,1250),tp=(1050,1230)),F,'#b07aff'
 def make(n,t,A):
     ex,st,S,F,wc=(stillbone,quench,lastlight)[n-1](t)
     fr=t.reach(st)

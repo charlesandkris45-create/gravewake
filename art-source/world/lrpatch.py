@@ -85,4 +85,8 @@ P=[
 ('-(e.wk||0))*.2','-(e.wk||0))*(window.FEELIN?FEELK(.2):.2)'),
 ('if(slow>70){if(++SLOWN>=2)DCAP=1.5}else SLOWN=0','if(slow>36){if(++SLOWN>=2)DCAP=DCAP>1.75?1.75:1.5}else SLOWN=0'),
 ('const sideOf=(a,n)=>',"var BE=null;const sideOf=(a,n)=>{const e=BE;if(!e||e.hd==null||Math.abs(a-e.hd)>.01)return sideOf1(a,n);const v=Math.atan2(Math.cos(a),Math.sin(a))/6.28319*n,k='dq'+n;let d=e[k];if(d==null||Math.abs(((v-d+n/2)%n+n)%n-n/2)>.64)d=e[k]=sideOf1(a,n);return d};const sideOf1=(a,n)=>"),
+# build 130: the boss's name and bar at the very top, clear of his body
+("w-2*($('hud').offsetLeft+$('hud').offsetWidth+14))),X=w/2-bw/2,Y=64;","w-2*($('hud').offsetLeft+$('hud').offsetWidth+14))),X=w/2-bw/2,Y=32;window.BBAR=performance.now();"),
+("x.fillText(NAMES[b.type],w/2,Y+30)}","x.fillText(NAMES[b.type],w/2,Y-9)}"),
+("wrap(msg,w,h*.22);","wrap(msg,w,Math.min(h*.22,window.BBAR>performance.now()-300?74:62));"),
 ]

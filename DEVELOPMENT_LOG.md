@@ -2,6 +2,13 @@
 
 Newest first. Every build adds an entry.
 
+## Build 130 (APK 123), 30 December 2026: Lastlight as Charles wants it, names and numbers higher
+
+- Lastlight: the bell forge stands in the top left corner with Nails in front of it, the house by the left edge has its door to the square, the middle is empty but for the fire, benches and everything to do with graves are gone. The stairs out are walked on, he is no longer hidden by them, and the way follows the steps.
+- The boss's name and bar are at the very top of the screen. Damage numbers start above the head and stand beside each other. Messages sit higher.
+- "Defeat ..." beside the place's name is gone while the boss's bar shows, and otherwise has a line of its own.
+- Checked: every use point in Lastlight, the stairs up and home again by walking, two bosses, ui.js. Not checked: a real phone.
+
 ## Build 129 (APK 122), 30 December 2026: the waypoint screen
 
 - The town he stands in no longer goes missing from the list of towns. All of them keep their places and his own says "You are here". Checked in all four towns at phone size, travelling from each to the next.

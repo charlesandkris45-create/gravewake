@@ -39,9 +39,9 @@ class Town:
         m=Image.new('L',(s.pw//2,s.ph//2));ImageDraw.Draw(m).polygon([(x*K/2,y*K/2) for x,y in P],fill=255);m=np.asarray(m)>0;d=(nd.distance_transform_edt(m)-nd.distance_transform_edt(~m))*2/K
         return np.asarray(Image.fromarray(d.astype(np.float32)).resize((s.pw,s.ph),Image.BILINEAR))
     def lay(s,g,k,mask,sc=.7):return g*(1-mask[...,None])+s.tex(k,sc)*mask[...,None]
-    def put(s,k,x,y,w,f=0,l=0,solid=None,li=None,al=1):
+    def put(s,k,x,y,w,f=0,l=0,solid=None,li=None,al=1,nc=0):
         """k piece, x y foot, w width, f mirrored, l -1 lies on the floor / 0 stands, solid: None as the kit says, 0 never, [..] own boxes in shares of width and steps up"""
-        s.items.append(dict(k=k,x=x,y=y,w=w,f=f,l=l,solid=solid,al=al))
+        s.items.append(dict(k=k,x=x,y=y,w=w,f=f,l=l,solid=solid,al=al,nc=nc))
         if li:s.lights.append((x+li[0],y+li[1],li[2],li[3],li[4]))
     def size(s,o):a=s.M[o['k']];return o['w'],o['w']*a['height']/a['width'],o['w']/a['width']
     def box(s,o):
@@ -90,7 +90,7 @@ class Town:
         im.convert('RGB').resize((1600,1000),Image.LANCZOS).save(f,quality=86)
     def out(s,f,info):
         # the outlines of what stands, small: only their shapes are needed
-        S=[o for o in s.items if o['l']==0];Z=.75;U={}
+        S=[o for o in s.items if o['l']==0 and not o['nc']];Z=.75;U={}
         for o in S:U[o['k']]=max(U.get(o['k'],0),o['w'])
         bx=[];
         for k,w in sorted(U.items(),key=lambda q:-q[1]*s.M[q[0]]['height']/s.M[q[0]]['width']):a=s.M[k];bx.append((k,max(2,round(w*Z)),max(2,round(w*Z*a['height']/a['width']))))
