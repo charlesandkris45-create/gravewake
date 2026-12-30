@@ -202,7 +202,7 @@ const maxHp=()=>Math.round((C.hp+p.lv*10+(eq(1)?.v||0)*4+(eq(2)?.v||0)*3+(eq(6)?
 const power=()=>(10+p.lv*2+(eq(0)?.v||0)*1.5+(eq(5)?.v||0)*.5)*dmgMul(p.eq);
 const leg=i=>p.eq.some(e=>e&&e.leg===i&&e.cl==cls);
 function screen(h){run=0;joy=null;keys={};const m=$('menu');m.className='screen';m.style.display='block';m.innerHTML=h;m.scrollTop=0;return(t,f,off)=>{const b=document.createElement('button');b.innerHTML=t;b.onclick=f;if(off){b.disabled=true;b.style.opacity=.45}m.append(b)}}
-const BUILD='127 (APK 120)';
+const BUILD='128 (APK 121)';
 let pick=null;
 const SPOT={Sorcerer:{box:[160,330,270,355],x:322,y:592,tip:305},Barbarian:{box:[430,195,260,340],x:570,y:460,tip:178},Necromancer:{box:[870,135,265,400],x:1002,y:460,tip:122},Paladin:{box:[1150,320,190,365],x:1243,y:592,tip:302}};
 function menu(){screen('');const m=$('menu');m.className='screen camp';let last;try{last=localStorage.getItem('gw_last')}catch(e){}
@@ -473,8 +473,8 @@ const FASTX=()=>/^\s*fast\s*$/i.test(heroName)?5:1;
 function update(dt){
 for(const k of['atkT','castT','hurtT','leap'])p[k]=(p[k]||0)-dt;p.ghosts=(p.ghosts||[]).filter(g=>(g.t-=dt)>0);msgT-=dt;
 if(p.dying>0){p.dying-=dt;if(p.dying<=0&&!deathGo){p.dying=.001;deathScreen();return}if(p.dying<=0){deathGo=0;if(practice){reset0();town('Practice over. Nothing lost.');return}bank(.5);const where=FL?'floor '+FL.no:zoneN(wave).replace('The ','the ');reset0();town(`You died ${FL?'on':'at'} ${where}. Gear is safe, half your carried gold is lost.`)}return}
-let dx=(keys.d?1:0)-(keys.a?1:0),dy=(keys.s?1:0)-(keys.w?1:0);if(joy){dx=joy.dx/40;dy=joy.dy/40}
-const l=Math.max(1,Math.hypot(dx,dy));p.moving=!!(dx||dy)&&!(p.halt>0&&!inTown);if(dx||dy)p.face=Math.atan2(dy,dx);if(dx)p.left=dx<0;
+let dx=(keys.d?1:0)-(keys.a?1:0),dy=(keys.s?1:0)-(keys.w?1:0);if(joy){dx=joy.dx/40;dy=joy.dy/40}if(window.FEELIN)[dx,dy]=FEELIN(dx,dy,dt);
+const l=Math.max(1,Math.hypot(dx,dy));p.moving=!!(dx||dy)&&!(p.halt>0&&!inTown);if(window.FEELFACE)FEELFACE();else{if(dx||dy)p.face=Math.atan2(dy,dx);if(dx)p.left=dx<0}
 const ox=p.x,oy=p.y,step=()=>p.stride=(p.stride||0)+Math.hypot(p.x-ox,p.y-oy);
 if(inTown){const nx=p.x+dx/l*240*FASTX()*dt,ny=p.y+dy/l*240*FASTX()*dt;if(free(nx,p.y))p.x=nx;if(free(p.x,ny))p.y=ny;step();tpos={x:p.x,y:p.y};spot=spotNear();return}
 const mv=(p.root>0||p.halt>0?0:p.slow>0?85:170)*(1+(DEATH?.55:0)+mod('spd')/100+Math.min(.15,(eq(7)?.v||0)*.002));p.x+=dx/l*mv*FASTX()*dt;p.y+=dy/l*mv*FASTX()*dt;step();
@@ -569,7 +569,7 @@ x.setTransform(d,0,0,d,0,0);x.fillStyle='#14181c';x.fillRect(0,0,w,h);x.imageSmo
 if(inTown){const z=tZ(w,h),cam=tCam;
 x.translate(w/2,h/2);x.scale(z,z);x.translate(-cam(p.x,w/z,tW()),-cam(p.y,h/z,tH()));townScene();
 x.setTransform(d,0,0,d,0,0);note(w,h);$('hp').style.width=$('mp').style.width='100%';return}
-const k=camK(h);x.translate(w/2,h/2);x.scale(k,k);x.translate(-p.x-(window.CAMX||0)+(p.shake>0&&OPT.shake?R()*8-4:0),-p.y-(window.CAMY||0)+(p.shake>0&&OPT.shake?R()*8-4:0));{const q=x.getTransform();x.setTransform(q.a,0,0,q.d,Math.round(q.e),Math.round(q.f))}
+const k=camK(h);x.translate(w/2,h/2);x.scale(k,k);x.translate(-p.x-(window.CAMX||0)+(p.shake>0&&OPT.shake?R()*8-4:0),-p.y-(window.CAMY||0)+(p.shake>0&&OPT.shake?R()*8-4:0));{const q=x.getTransform();const qa=Math.round(q.e),qb=Math.round(q.f);window.CERR=[(q.e-qa)/q.a,(q.f-qb)/q.d];x.setTransform(q.a,0,0,q.d,qa,qb)}
 room();
 for(const z of zones)if(z.noheal)dot(z,z.r,'#e8c76633');for(const c of corpses){if(MF&&(['walker','scrapper','cimp','crawler','stalker'].includes(c.type)||typeof B3!='undefined'&&B3[c.type])){fallen(c);continue}const q=Math.min(1,(12-c.t)*3);mon(c.type,c.x,c.y+c.s*.8,c.ht,c.left,{sy:1-q*.72,al:Math.min(.75,c.t/3)})}
 ground();
@@ -607,7 +607,7 @@ cv.onpointercancel=e=>{if(joy?.id===e.pointerId)joy=null};
 onkeydown=e=>{if(e.target.tagName=='INPUT')return;const k=e.key.toLowerCase(),m=$('menu');
 if(k=='0'&&p&&!inTown){bank(1);practice=false;p.dying=0;reset0();town('Debug: left the dungeon.');return}if((k=='i'||k=='escape')&&m.style.display=='block'&&m.querySelector('.x')){m.style.display='none';run=1;return}if(k=='i'&&run)bag();const mv=moveKey(e);if(mv){keys[mv]=1;joy=null;if(run)e.preventDefault()}if(e.key==' '){e.preventDefault();roll()}if('1234'.includes(e.key)&&!(e.repeat&&p?.vort>0))cast(e.key-1)};onkeyup=e=>{const mv=moveKey(e);if(mv)keys[mv]=0};
 const moveKey=e=>({KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',ArrowUp:'w',ArrowLeft:'a',ArrowDown:'s',ArrowRight:'d'})[e.code]||(k=>'wasd'.includes(k)&&k.length==1?k:'')((e.key||'').toLowerCase());
-function loop(t){if(OPT.fps==30&&t-last<29){requestAnimationFrame(loop);return}const dt=Math.min(.05,(t-last)/1000);last=t;requestAnimationFrame(loop);try{if(run&&!matchMedia('(orientation:portrait) and (max-width:700px)').matches)update(dt)}catch(e){oops(e)}try{if(titleOn)drawTitle();else if(p)draw()}catch(e){cv.width=cv.width;oops(e)}}
+function loop(t){if(OPT.fps==30&&t-last<29){requestAnimationFrame(loop);return}const dt=(window.FEELDT||(v=>v))(Math.min(.05,(t-last)/1000));last=t;requestAnimationFrame(loop);try{if(run&&!matchMedia('(orientation:portrait) and (max-width:700px)').matches)update(dt)}catch(e){oops(e)}try{if(titleOn)drawTitle();else if(p)draw()}catch(e){cv.width=cv.width;oops(e)}}
 const BUGS=new Set();function oops(e){const t=String(e&&e.message||e);if(BUGS.has(t))return;BUGS.add(t);console.error(e);say('Bug caught, game kept going: '+t.slice(0,60))}
 /* ===== sound ===== */
 let AC,master,muted=false;try{muted=localStorage.getItem('gw_mute')=='1'}catch(e){}
@@ -2584,7 +2584,7 @@ if(kind=='idle'){dy+=Math.sin(a)*.014*Math.max(0,f);if(type=='stalker')dx+=Math.
 const sx=Math.round((u-dx)*h+w/2),sy=Math.round((v-dy)*h);if(sx<0||sy<0||sx>=w||sy>=h)continue;const n=(y*c.width+X)*4,m=(sy*w+sx)*4;O.data[n]=S[m];O.data[n+1]=S[m+1];O.data[n+2]=S[m+2];O.data[n+3]=S[m+3];if(kind=='hurt'&&S[m+3]>60){O.data[n]=Math.min(255,S[m]*1.3+90);O.data[n+1]=Math.min(255,S[m+1]*1.1+50);O.data[n+2]=Math.min(255,S[m+2]*1.1+50)}}
 g.putImageData(O,0,0);c.ph=h;c.pad=pad;return MF[key]=c}
 function minion(e,X,Y,ht,left,o){const t=performance.now(),still=e.frz>0;if(e.lx==null){e.lx=e.x;e.ly=e.y;e.st=e.seed*2;e.mt=0}
-if(t-(e.lt||0)>12){const d=Math.hypot(e.x-e.lx,e.y-e.ly);if(d<60){e.st+=d/ht*(e.type=='walker'?1.15:e.type=='crawler'?1.9:1.35);if(d>.12)e.mt=t}e.lx=e.x;e.ly=e.y;e.lt=t}
+if(t-(e.lt||0)>3){const d=Math.hypot(e.x-e.lx,e.y-e.ly);if(d<60){e.st+=d/ht*(e.type=='walker'?1.15:e.type=='crawler'?1.9:1.35);if(d>.12)e.mt=t}e.lx=e.x;e.ly=e.y;e.lt=t}
 let f,kind='idle',N=6,i=Math.floor(t/170+e.seed*3)%6,dx=0,dy=0,sy=1,al=1;
 if(still)i=0;else if(e.atk>0){kind='atk';N=8;const u=1-Math.min(1,e.atk/.4);i=Math.min(7,Math.floor(u*8));const a=aim(e),q=Math.sin(Math.PI*Math.max(0,Math.min(1,(u-.2)/.8)));dx=Math.cos(a)*q*ht*.2;dy=Math.sin(a)*q*ht*.12}
 else if(e.hurt>0){kind='hurt';N=1;i=0;dx=Math.sin(t/18)*2}else if(t-e.mt<140){kind='walk';N=8;i=Math.floor(((e.st%1)+1)%1*8)}
@@ -2860,7 +2860,7 @@ const shadeSheet=n=>{const i=FGI[n];if(!i.width)return null;return FGD[n]||(FGD[
 function halfDark(i){const c=document.createElement('canvas');c.width=Math.ceil(i.width/2);c.height=Math.ceil(i.height/2);const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(i,0,0,i.width/2,i.height/2);g.globalCompositeOperation='source-in';g.fillStyle='#04050a';g.fillRect(0,0,c.width,c.height);return c}
 /* s: size, feet at X,Y */
 function figure(n,r,X,Y,s,al=1,shade=.4){const im=FGI[n];if(!im.width||!r)return;x.save();x.translate(X,Y);if(shade){const d=shadeSheet(n);x.save();x.transform(1,0,-.62,.3,0,0);x.globalAlpha=shade*al;x.drawImage(d,r[0]/2,r[1]/2,r[2]/2,r[3]/2,-r[4]*s,-r[5]*s,r[2]*s,r[3]*s);x.restore()}x.globalAlpha=al;x.drawImage(im,r[0],r[1],r[2],r[3],-r[4]*s,-r[5]*s,r[2]*s,r[3]*s);x.restore()}
-const sideOf=(a,n)=>((Math.round(Math.atan2(Math.cos(a),Math.sin(a))/6.28319*n)%n)+n)%n;
+var BE=null;const sideOf=(a,n)=>{const e=BE;if(!e||e.hd==null||Math.abs(a-e.hd)>.01)return sideOf1(a,n);const v=Math.atan2(Math.cos(a),Math.sin(a))/6.28319*n,k='dq'+n;let d=e[k];if(d==null||Math.abs(((v-d+n/2)%n+n)%n-n/2)>.64)d=e[k]=sideOf1(a,n);return d};const sideOf1=(a,n)=>((Math.round(Math.atan2(Math.cos(a),Math.sin(a))/6.28319*n)%n)+n)%n;
 /* the paladin: sixteen sides. He turns by stepping through them */
 const FIGPX=118;
 function figHero(a,H,al,leap,dy){const t=performance.now(),F=FG.pal,E=(l,n)=>Math.max(0,Math.min(1,1-l/n));if(!FGI.pal.width)return false;
@@ -2935,7 +2935,7 @@ const HFIG={Paladin:'pal',Sorcerer:'sor',Necromancer:'nec',Barbarian:'bar'},ATKQ
 const easeTo=(o,k,want,rate)=>{const t=performance.now(),a=k+'At';if(o[k]==null)o[k]=want;const dt=Math.min(.05,(t-(o[a]||t))/1000);o[a]=t;const d=((want-o[k]+Math.PI)%6.28319+6.28319)%6.28319-Math.PI;return o[k]+=Math.sign(d)*Math.min(Math.abs(d),dt*rate)};
 figHero=function(a,H,al,leap,dy){const n=HFIG[cls],im=FGI[n],t=performance.now(),F=FG[n],E=(l,m)=>Math.max(0,Math.min(1,1-l/m));if(!im||!im.width)return false;
 let want=p.face??1.2;if(a=='atk'||a=='cast'){const T=a=='atk'?p.atkT:p.castT;if(!(p.swT>=T)){const e=inTown?null:ATKE||near(p,a=='atk'?C.range+20:430);p.swA=e?Math.atan2(e.y-p.y,e.x-p.x):mouseLive()?aimAngle():want}p.swT=T;want=p.swA}else p.swT=-1;
-easeTo(p,'hd',want,a=='atk'?26:15);let L=F.idle,i=Math.floor(t/800)%2;if(a=='walk'){L=F.walk;i=Math.floor((p.stride||0)/(H*(n=='sor'||n=='nec'?.1:.125)))%8}if(a=='atk'){L=F.atk;i=ATKQ(E(p.atkT,.4))}
+easeTo(p,'hd',want,a=='atk'?26:window.FEELIN?FEELTURN(want):15);let L=F.idle,i=Math.floor(t/800)%2;if(a=='walk'){L=F.walk;i=Math.floor((p.stride||0)/(H*(n=='sor'||n=='nec'?.1:.125)))%8}if(a=='atk'){L=F.atk;i=ATKQ(E(p.atkT,.4))}
 if(a=='cast'){const q=E(p.castT,.55),swing=n=='pal'?p.sk===0:n=='bar'?p.sk!==2:p.sk===0||p.sk===2;if(bashOn()){L=FG.palb.bash;i=bashIx(q)}else if(n=='pal'&&(p.sk===1||p.sk===4)){L=F.atk;i=q<.6?2:4}else if(swing){L=F.atk;i=ATKQ(q*.95)}else{L=F.cast;i=Math.floor(t/130)%2}}
 if(a=='hurt'){L=F.hurt;i=0}if(a=='die'){L=F.die;i=p.dying>.95?0:1}if(a=='spin'){L=F.atk;i=2;p.hd=t/60%6.28319}
 const s=H*1.1/FIGPX;figure(L===FG.palb?.bash?'palb':n,L[i][sideOf(p.hd,16)],0,-leap+3,s,al,a=='die'?.2:.42*(1-Math.min(.7,leap/H)));
@@ -3038,7 +3038,7 @@ FG.mob={"walker_idle":[[[255,1427,54,88,28,85],[1114,1242,51,91,15,88],[774,950,
 const MOBS=['walker','scrapper','cimp','crawler','stalker'],MOBPX={},MOBSTEP={walker:.105,scrapper:.13,cimp:.1,crawler:.1,stalker:.13},mobScale=(k,ht)=>{const px=MOBPX[k]||(MOBPX[k]=FG.mob[k+'_idle'][0][1][3]);return ht*(k=='crawler'?1.12:k=='cimp'?1.08:1)/px};
 {const m0=minion;minion=function(e,X,Y,ht,left,o){if(!FGI.mob.width||!FG.mob[e.type+'_idle'])return m0(e,X,Y,ht,left,o);const t=performance.now(),still=e.frz>0,k=e.type,F=FG.mob;
 /* how far it has really walked, and which way, smoothed so a nudge does not spin it */
-if(e.lx==null){e.lx=e.x;e.ly=e.y;e.gone=e.seed*40;e.vx1=e.vy1=0;e.mt=0}if(t-(e.lt||0)>12){const dx=e.x-e.lx,dy=e.y-e.ly,d=Math.hypot(dx,dy);if(d<60){e.gone+=d;e.vx1+=(dx-e.vx1)*.16;e.vy1+=(dy-e.vy1)*.16;if(d>.12)e.mt=t}e.lx=e.x;e.ly=e.y;e.lt=t}
+if(e.lx==null){e.lx=e.x;e.ly=e.y;e.gone=e.seed*40;e.vx1=e.vy1=0;e.mt=0}if(t-(e.lt||0)>3){const dx=e.x-e.lx,dy=e.y-e.ly,d=Math.hypot(dx,dy);if(d<60){e.gone+=d;e.vx1+=(dx-e.vx1)*.16;e.vy1+=(dy-e.vy1)*.16;if(d>.12)e.mt=t}e.lx=e.x;e.ly=e.y;e.lt=t}
 const close=D(e,p)<150||e.atk>0,vv=Math.hypot(e.vx1,e.vy1);if(close&&!e.idle)e.dir=aim(e);else if(vv>.22)e.dir=Math.atan2(e.vy1,e.vx1);else if(e.dir==null)e.dir=e.seed*6.28;if(!still)easeTo(e,'hd',e.dir,e.atk>0?16:8);
 let L=F[k+'_idle'],i=Math.floor(t/620+e.seed*3)%2,dx=0,dy=0,al=1;if(still)i=0;else if(e.atk>0){const u=1-Math.min(1,e.atk/.4),q=Math.sin(Math.PI*Math.max(0,Math.min(1,(u-.2)/.8)));L=F[k+'_atk'];i=u<.3?0:u<.62?1:2;dx=Math.cos(e.hd)*q*ht*.2;dy=Math.sin(e.hd)*q*ht*.12}else if(t-e.mt<140||k=='stalker'){L=F[k+'_walk'];i=k=='stalker'&&t-e.mt>=140?Math.floor(t/150+e.seed*5)%8:Math.floor(e.gone/(ht*MOBSTEP[k]))%8;if(k=='stalker'&&t-e.mt>=140)L=F.stalker_idle,i=Math.floor(t/480+e.seed*3)%2}
 if(e.hurt>0&&!still)dx+=Math.sin(t/18)*1.6;let up=0;if(k=='cimp'&&!still)up=3+Math.abs(Math.sin(t/150+e.seed))*5;if(k=='stalker'&&!still)al=.82+.14*Math.sin(t/110+e.seed);
@@ -3070,7 +3070,7 @@ const b3Scale=(k,ht)=>ht*B3Z[k]/FG[B3[k]][k+'_idle'][0][1][3];
 const B3C={};function b3Tint(n,r,col){const o=B3C[col]||(B3C[col]={c:document.createElement('canvas'),k:''}),k=n+r[0]+','+r[1],g=o.g||(o.g=o.c.getContext('2d'));if(o.k!=k){o.k=k;if(o.c.width<r[2]||o.c.height<r[3]){o.c.width=Math.max(o.c.width,r[2]);o.c.height=Math.max(o.c.height,r[3])}g.globalCompositeOperation='source-over';g.clearRect(0,0,o.c.width,o.c.height);g.drawImage(FGI[n],r[0],r[1],r[2],r[3],0,0,r[2],r[3]);g.globalCompositeOperation='source-in';g.fillStyle=col;g.fillRect(0,0,o.c.width,o.c.height)}return o.c}
 function b3Draw(n,r,X,Y,s,{al=1,shade=.4,sx=1,sy=1,lift=0,blink=0,ice=0}={}){const im=FGI[n];x.save();x.translate(X,Y);x.imageSmoothingEnabled=true;if(shade){x.save();x.transform(1,0,-.62,.3,0,0);x.globalAlpha=shade*al*Math.max(.25,1-lift/500);x.drawImage(b3Tint(n,r,'#05030a'),0,0,r[2],r[3],-r[4]*s,-r[5]*s,r[2]*s,r[3]*s);x.restore()}x.translate(0,-lift);x.scale(sx,sy);x.globalAlpha=al;const D=(i,a,b)=>x.drawImage(i,a,b,r[2],r[3],-r[4]*s,-r[5]*s,r[2]*s,r[3]*s);D(im,r[0],r[1]);if(ice){x.globalAlpha=.34;x.globalCompositeOperation='lighter';D(im,r[0],r[1]);x.globalCompositeOperation='source-over'}if(blink){x.globalAlpha=blink;D(b3Tint(n,r,'#fff4e0'),0,0)}x.restore()}
 {const m0=monB;monB=function(e,X,Y,ht,left,o){const k=e.type,n=B3[k];if(!n||!FGI[n].width)return m0(e,X,Y,ht,left,o);const t=performance.now(),F=FG[n],still=e.frz>0,m=e.mv,E2=v=>v*v*(3-2*v),fl=B3FLOAT[k]||0;
-if(e.lx==null){e.lx=e.x;e.ly=e.y;e.gone=0;e.vx1=e.vy1=0;e.mt=0}if(t-(e.lt||0)>12){const dx=e.x-e.lx,dy=e.y-e.ly,d=Math.hypot(dx,dy);if(d<90){e.gone+=d;e.vx1+=(dx-e.vx1)*.16;e.vy1+=(dy-e.vy1)*.16;if(d>.1)e.mt=t}e.lx=e.x;e.ly=e.y;e.lt=t}
+if(e.lx==null){e.lx=e.x;e.ly=e.y;e.gone=0;e.vx1=e.vy1=0;e.mt=0}if(t-(e.lt||0)>3){const dx=e.x-e.lx,dy=e.y-e.ly,d=Math.hypot(dx,dy);if(d<90){e.gone+=d;e.vx1+=(dx-e.vx1)*.16;e.vy1+=(dy-e.vy1)*.16;if(d>.1)e.mt=t}e.lx=e.x;e.ly=e.y;e.lt=t}
 if(e.dash&&Math.hypot(e.vx1,e.vy1)>1)e.dir=Math.atan2(e.vy1,e.vx1);else if(!(m&&m.t>m.w)||e.dir==null)e.dir=aim(e);if(!still)easeTo(e,'hd',e.dir,m?7.5:8);
 let L=F[k+'_idle'],i=still?0:Math.floor(t/330+(e.seed||0)*4)%4,sx=1,sy=o.sy||1,lift=0,charge=0,push=0;const hd=e.hd??1.57;
 if(still){}else if(e.dash){L=F[k+'_walk'];i=Math.floor(t/55)%8;sy*=.96}
@@ -3469,7 +3469,7 @@ let WPN=0;{const f0=townFx;townFx=function(){if(p)wpSign(908,658);f0()}}
 
 /* a phone that cannot keep up at full sharpness is eased down one step. One that can is left alone */
 /* two screen dots to a point is as sharp as this art gets; three costs over twice the work */let DCAP=2;var DPR=()=>Math.min(devicePixelRatio||1,OPT.pic=='sharp'?3:OPT.pic=='fast'?1.5:DCAP);
-{let n=0,slow=0,l=0;const d0=draw;draw=function(){const t=performance.now(),d=t-l;l=t;if(run&&p&&OPT.pic=='auto'&&OPT.fps==60&&DCAP>1.5&&(devicePixelRatio||1)>1.5&&d<400){n++;if(d>23)slow++;if(n>=120){if(slow>70){if(++SLOWN>=2)DCAP=1.5}else SLOWN=0;n=slow=0}}d0()}}
+{let n=0,slow=0,l=0;const d0=draw;draw=function(){const t=performance.now(),d=t-l;l=t;if(run&&p&&OPT.pic=='auto'&&OPT.fps==60&&DCAP>1.5&&(devicePixelRatio||1)>1.5&&d<400){n++;if(d>23)slow++;if(n>=120){if(slow>36){if(++SLOWN>=2)DCAP=DCAP>1.75?1.75:1.5}else SLOWN=0;n=slow=0}}d0()}}
 var SLOWN=0;
 
 /* =====================================================================
@@ -4891,7 +4891,7 @@ if(e.nu=='ram'){zpuff(0,o.x,o.y,1);vShake(.25)}if(e.nu=='hulk'){zpuff(6,o.x,o.y,
 const bstPx={},bstScale=(k,ht)=>ht/(bstPx[k]||(bstPx[k]=FG['b_'+k][k+'_idle'][0][1][3]));
 {const m0=minion;minion=function(e,X,Y,ht,left,o){const k=e.nu,F=k&&FG['b_'+k];if(!F||!FGI['b_'+k]?.width)return m0(e,X,Y,ht,left,o);const B=BST[k],t=performance.now(),still=e.frz>0,n='b_'+k,im=FGI[n],s=bstScale(k,ht);
 if(e.under>0){const u=1-(e.under)/1.25;if(e.under<1.0){x.save();x.globalAlpha=.9;zcrackAt('#7ad8ff',e.x,e.y+4,46,.7,.6);x.restore();return}}
-if(e.lx==null){e.lx=e.x;e.ly=e.y;e.gone=e.seed*40;e.vx1=e.vy1=0;e.mt=0}if(t-(e.lt||0)>12){const dx=e.x-e.lx,dy=e.y-e.ly,d=Math.hypot(dx,dy);if(d<60){e.gone+=d;e.vx1+=(dx-e.vx1)*.16;e.vy1+=(dy-e.vy1)*.16;if(d>.12)e.mt=t}e.lx=e.x;e.ly=e.y;e.lt=t}
+if(e.lx==null){e.lx=e.x;e.ly=e.y;e.gone=e.seed*40;e.vx1=e.vy1=0;e.mt=0}if(t-(e.lt||0)>3){const dx=e.x-e.lx,dy=e.y-e.ly,d=Math.hypot(dx,dy);if(d<60){e.gone+=d;e.vx1+=(dx-e.vx1)*.16;e.vy1+=(dy-e.vy1)*.16;if(d>.12)e.mt=t}e.lx=e.x;e.ly=e.y;e.lt=t}
 const vv=Math.hypot(e.vx1,e.vy1);if(e.cast)e.dir=e.cast.up?aim(e):e.cast.a;else if(e.dash)e.dir=Math.atan2(e.dash.vy,e.dash.vx);else if(!e.idle&&D(e,p)<(B.fly?420:170))e.dir=aim(e);else if(vv>.22)e.dir=Math.atan2(e.vy1,e.vx1);else if(e.dir==null)e.dir=e.seed*6.28;if(!still)easeTo(e,'hd',e.dir,e.cast?14:7);
 let L=F[k+'_idle'],i=Math.floor(t/(B.small?210:300)+e.seed*3)%4,dx=0,dy=0,al=1;if(still)i=0;else if(e.dash){L=F[k+'_atk'];i=L.length>3?2:1}else if(e.cast){const c=e.cast,A=c.A;L=F[k+'_atk'];if(!c.done){i=0;const u=c.w?c.t/c.w:1;dx=-Math.cos(c.a)*6*u+(u>.6?Math.sin(t/22)*1.4:0);dy=-Math.sin(c.a)*4*u}else{const u=A.r?(c.t-c.w)/A.r:1;i=L.length>3?(u<.12?1:u<.5?2:u<.78?3:4):u<.5?1:2;const q=Math.max(0,1-u);dx=Math.cos(c.a)*ht*.10*q;dy=Math.sin(c.a)*ht*.07*q}}
 else if(e.atk>0){const u=1-Math.min(1,e.atk/.4),q=Math.sin(Math.PI*Math.max(0,Math.min(1,(u-.2)/.8)));L=F[k+'_atk'];i=L.length>3?(u<.28?0:u<.40?1:u<.60?2:u<.80?3:4):u<.3?0:u<.62?1:2;dx=Math.cos(e.hd)*q*ht*.16;dy=Math.sin(e.hd)*q*ht*.1}else if(t-e.mt<140){L=F[k+'_walk'];i=Math.floor(e.gone/(ht*B.step)*L.length/6)%L.length}
@@ -4991,9 +4991,9 @@ const bigPose=(e,a,w,hold=0)=>{e.ps={a,w,hold,t:0}};
 {const h0=hazards;hazards=function(dt){h0(dt);for(const e of en)if(e.ps){const A=BIGB[bigK(e)]?.act[e.ps.a];if(!(e.frz>0))e.ps.t+=dt;if(!A||e.ps.t>e.ps.w+e.ps.hold+A[2])e.ps=null}}}
 function bigDraw(k,a,f,hd,X,Y,ht,o={}){const F=FG['B_'+k+'_'+a],n='B_'+k+'_'+a,d8=sideOf(hd,8),half=F[0].length<8||!F[0][5],d=half&&d8>4?8-d8:d8,N=F.length,i=Math.floor(f),u=f-i,s=ht*BIGB[k].z/FG['B_'+k+'_idle'][0][0][3],L=BIGB[k].act[a].length<3,r=F[L?(i%N+N)%N:Math.min(N-1,i)][d];if(d!=d8)o={...o,sx:-(o.sx||1)};b3Draw(n,r,X,Y,s,o);if(u>.04&&a=='idle'&&L)b3Draw(n,F[L?((i+1)%N+N)%N:i+1][d],X,Y,s,{...o,shade:0,blink:0,al:(o.al??1)*Math.min(1,Math.max(0,(u-.2)/.6))})}
 {const m0=monB;monB=function(e,X,Y,ht,left,o){let k=bigK(e),B=BIGB[k];if(!B||!bigOk(k))return m0(e,X,Y,ht,left,o);const t=performance.now(),still=e.frz>0;
-if(e.lx==null){e.lx=e.x;e.ly=e.y;e.gone=0;e.vx1=e.vy1=0;e.mt=0}if(t-(e.lt||0)>12){const dx=e.x-e.lx,dy=e.y-e.ly,d=Math.hypot(dx,dy);if(d<90){e.gone+=d;e.vx1+=(dx-e.vx1)*.16;e.vy1+=(dy-e.vy1)*.16;if(d>.1)e.mt=t}e.lx=e.x;e.ly=e.y;e.lt=t}
+if(e.lx==null){e.lx=e.x;e.ly=e.y;e.gone=0;e.vx1=e.vy1=0;e.mt=0}if(t-(e.lt||0)>3){const dx=e.x-e.lx,dy=e.y-e.ly,d=Math.hypot(dx,dy);if(d<90){e.gone+=d;e.vx1+=(dx-e.vx1)*.16;e.vy1+=(dy-e.vy1)*.16;if(d>.1)e.mt=t}e.lx=e.x;e.ly=e.y;e.lt=t}
 const m=e.ps&&B.act[e.ps.a]?e.ps:null;if(e.dir==null||!m||m.t<m.w*.8&&!m.lock)e.dir=aim(e);if(m?.turn!=null)e.dir=m.turn;if(!still)easeTo(e,'hd',e.dir,m?6:6.5);const hd=e.hd??1.57;
-let a='idle',f=0,push=0,sx=1,sy=o.sy||1;const wq=e.type=='waker'&&e.wchg?(t-e.wchg)/1700:2;const go=t-e.mt<160&&!m;e.wk=(e.wk||0)+((go?1:0)-(e.wk||0))*.2;
+let a='idle',f=0,push=0,sx=1,sy=o.sy||1;const wq=e.type=='waker'&&e.wchg?(t-e.wchg)/1700:2;const go=t-e.mt<160&&!m;e.wk=(e.wk||0)+((go?1:0)-(e.wk||0))*(window.FEELIN?FEELK(.2):.2);
 if(m){a=m.a;const[N,hit1,rec]=B.act[a],T=m.t;let u=T<m.w?hit1*Math.pow(T/m.w,a!='roar'&&a!='cast'?1.25:1):T<m.w+m.hold?hit1+(.10+.08*Math.sin(T*9)):hit1+(m.hold?.14:0)+(1-hit1-(m.hold?.14:0))*Math.min(1,(T-m.w-m.hold)/rec);f=u*(N-1);push=a=='slam'&&T>m.w*.8?ht*.05*Math.max(0,1-Math.abs(T-m.w)/.4):0}
 else if(e.wk>.35&&B.act.walk){a='walk';f=e.gone/(ht*B.step)*B.act.walk[0]}else f=t/1000/B.act.idle[1]*B.act.idle[0]+(e.seed||0);
 if(still)f=Math.floor(f);if(e.hurt>0&&!m&&!still)X+=Math.sin(t/18)*1.2;let heat0=0;if(wq<1){/* one of him comes apart, and the next one stands up out of it */const K0='waker'+((e.wph||2)-1);if(wq<.5){if(bigOk(K0)){k=K0;a=e.wph==2?'cast':'storm'}else a='idle';const N=BIGB[k].act[a][0];f=Math.min(.62,wq*1.5)*(N-1);X+=Math.sin(t/16)*7*wq*2;heat0=wq*2}else{a=e.wph==2?'storm':'roar';const N=BIGB[k].act[a][0],v=(wq-.5)*2;f=(.30+.70*v)*(N-1);const g=1-Math.pow(1-Math.min(1,v*1.7),3);sy*=.35+.65*g;sx=1.25-.25*g;heat0=1-v}}
@@ -6251,9 +6251,9 @@ if(!a.tg&&!p.moving){const dx=a.x-p.x,dy=(a.y-p.y)*1.2,d=Math.hypot(dx,dy)||1,w=
 
 /* ---- the hero runs: he leaves the ground between one foot and the next, so his strides are long instead of quick, and he leans into it ---- */
 const RUN={on:0,up:0,ln:0,v:0,s:0,t:0};
-{const f0=figHero;figHero=function(a,H,...z){const n=HFIG[cls],d=H2[n];RUN.on=0;if(a!='walk'||!d||p.stride==null)return f0(a,H,...z);const t=performance.now(),e=(t-RUN.t)/1000;if(e>.012){const v=Math.max(0,p.stride-RUN.s)/e;RUN.v+=(Math.min(v,500)-RUN.v)*Math.min(1,e*9);RUN.s=p.stride;RUN.t=t}const k=RUN.v>120||e>.3?1:0;if(!k)return f0(a,H,...z);
-const base=(n=='sor'||n=='nec'?.1:.125)*H,step=base/H2STEP[n],G=step*4,A=H*.27,s0=p.stride,L=G+A,h=Math.floor(s0/L),u=s0-h*L;let f;if(u<A){const q=u/A;RUN.up=Math.sin(q*3.1416)*H*.085;f=h*4%8+.02}else{RUN.up=-H*.012*Math.sin(Math.min(1,(u-A)/G*1.6)*3.1416);f=(h*4+(u-A)/step)%8}
-RUN.on=1;RUN.ln=Math.cos(p.hd||0)*.20;p.stride=f*step+.001;try{return f0(a,H,...z)}finally{p.stride=s0;RUN.on=0}};
+{const f0=figHero;figHero=function(a,H,...z){const n=HFIG[cls],d=H2[n];RUN.on=0;if(a!='walk'||!d||p.stride==null)return f0(a,H,...z);const t=performance.now(),e=(t-RUN.t)/1000;if(e>.012){const v=Math.max(0,p.stride-RUN.s)/e;RUN.v+=(Math.min(v,500)-RUN.v)*Math.min(1,e*9);RUN.s=p.stride;RUN.t=t}const k=window.FEELIN?FEELRUN():RUN.v>120||e>.3?1:0;if(!k)return f0(a,H,...z);
+const base=(n=='sor'||n=='nec'?.1:.125)*H,step=base/H2STEP[n],G=step*4,A=H*.27,s0=p.stride,L=RUN.L=G+(RUN.A=A),h=Math.floor(s0/L),u=s0-h*L;let f;if(u<A){const q=u/A;RUN.up=Math.sin(q*3.1416)*H*.085;f=h*4%8+.02}else{RUN.up=-H*.012*Math.sin(Math.min(1,(u-A)/G*1.6)*3.1416);f=(h*4+(u-A)/step)%8}
+RUN.on=1;RUN.ln=Math.cos(p.hd||0)*.20*(window.FEELIN?FEELLEAN():1);p.stride=f*step+.001;try{return f0(a,H,...z)}finally{p.stride=s0;RUN.on=0}};
 const g0=figure;figure=function(n,r,X,Y,s,al,shade){if(!RUN.on||r?.h2!=n)return g0(n,r,X,Y,s,al,shade);x.save();x.translate(X,Y-RUN.up);x.transform(1,0,-RUN.ln,1-.02*Math.abs(Math.sin(p.hd||0)),0,0);try{return g0(n,r,0,0,s,al,shade)}finally{x.restore()}}}
 
 /* =====================================================================
@@ -6924,4 +6924,40 @@ dust(g,W,H,t,34,['#c8d4f0','#ffcf90','#e8d8b0'],.8);g.globalAlpha=1})()}}
 </script>
 <script src="lrkit.js" onerror="LRNO=1"></script>
 <script src="hallkit.js" onerror="LRNO=1"></script>
-<script src="lr.js" onerror="LRBOOT()"></script></body></html>
+<script src="lr.js" onerror="LRBOOT()"></script>
+<script>/*FEEL*/
+/* =====================================================================
+   FEEL: walking and boss motion. No art, damage, hit boxes or attack
+   timing is touched. Loads after the game's own scripts; the small text
+   changes it needs in index.html are in apply.py
+   ===================================================================== */
+/* 1. frame pacing: a browser reports frames a little early or late even when the screen is steady. Moving by those numbers makes the walk shiver, so they are set back on the screen's own beat. What is rounded off is paid back, so the clock never drifts */
+{let P=16.67,debt=0;window.FDT=1/60;window.FEELDT=s=>{const ms=s*1000;let o=ms;if(ms>4&&ms<50){const k=Math.max(1,Math.round(ms/P)),b=ms/k;if(Math.abs(b-P)<P*.35)P+=(b-P)*.04;if(k<4&&Math.abs(ms-k*P)<P*.35){o=k*P;debt+=ms-o;const c=Math.max(-.4,Math.min(.4,debt*.1));o+=c;debt-=c}else debt=0}else debt=0;return window.FDT=o/1000}}
+const FEELK=k=>1-Math.pow(1-k,Math.min(4,FDT*60));/* "a fifth nearer every frame", at any frame rate */
+/* 2. the thumb: full speed after a short push, not after forty pixels. Then a touch of weight: he gathers speed and settles instead of switching on and off */
+const FL2={x:0,y:0,on:0,m:0,off:0,dir:0};
+function FEELIN(dx,dy,dt){let m=Math.hypot(dx,dy);const j=joy&&!joy.mouse;if(j&&m>0){const q=(m*40-4)/18,v=q<=0?0:Math.min(1,.4+.6*q);dx=dx/m*v;dy=dy/m*v;m=v}else if(m>1){dx/=m;dy/=m;m=1}
+ const hold=p.halt>0&&!inTown||p.root>0||p.roll>0;FL2.m=m;FL2.rx=dx;FL2.ry=dy;if(hold){FL2.x=dx;FL2.y=dy;return[dx,dy]}
+ const k=1-Math.exp(-dt/(m>0?.034:.042));FL2.x+=(dx-FL2.x)*k;FL2.y+=(dy-FL2.y)*k;if(Math.hypot(FL2.x-dx,FL2.y-dy)<.03){FL2.x=dx;FL2.y=dy}return[FL2.x,FL2.y]}
+/* he looks where the thumb points at once, also in the middle of a turn */
+function FEELFACE(){const on=FL2.m>0&&p.moving;if(on){p.face=Math.atan2(FL2.ry,FL2.rx);if(FL2.rx)p.left=FL2.rx<0;FL2.dir=Math.cos(p.face);if(!FL2.on&&RUN.L)p.stride=Math.ceil((p.stride||0)/RUN.L)*RUN.L+RUN.A+.01/* the first picture is a foot on the ground */}else{if(FL2.on)FL2.off=performance.now();if(Math.hypot(FL2.x,FL2.y)<.3)p.moving=false}FL2.on=on}
+const FEELRUN=()=>FL2.m>.6&&!(p.slow>0)?1:0,FEELLEAN=()=>.35+.65*Math.min(1,Math.hypot(FL2.x,FL2.y)),
+ FEELTURN=want=>{if(!isFinite(p.hd)){p.hd=want;return 15}const d=Math.abs(((want-p.hd+Math.PI)%6.28319+6.28319)%6.28319-Math.PI);return 11+10*d};
+/* 3. one pose runs into the next: when a walk, a stop or a blow ends, the last picture is gone in under a tenth of a second and not in one frame */
+{let cap=null,last=null,was='',old=null,at=0,M0=null;const f0=figure;figure=function(n,r,X,Y,s,al,shade){if(cap&&!cap.r&&(n==HFIG[cls]||r?.h2==HFIG[cls]))Object.assign(cap,{n,r,X,Y,s,al:al??1,m:M0.inverse().multiply(x.getTransform())});return f0(n,r,X,Y,s,al,shade)};
+const h0=figHero;figHero=function(a,H,...z){if(GHOST||z[0]<.95||!H2[HFIG[cls]])return h0(a,H,...z);const t=performance.now();if(a!=was){old=(a=='idle'||a=='walk')&&/^(idle|walk|atk|cast)$/.test(was)&&t-(last?.t||0)<60?last:null;at=t;was=a}
+ M0=x.getTransform();cap={t,r:null};let v;x.save();if(a=='idle'&&t-FL2.off<190&&!inTown|0){const u=(t-FL2.off)/190;x.transform(1,0,FL2.dir*.055*Math.sin(u*3.1416)*(1-u*.5),1,0,0)}/* the weight comes forward and settles */
+ try{v=h0(a,H,...z)}finally{x.restore()}const c=cap;cap=null;const u=(t-at)/85;if(old&&old.r&&u<1){x.save();const m=old.m;x.transform(m.a,m.b,m.c,m.d,m.e,m.f);const e=1-u;f0(old.n,old.r,old.X,old.Y,old.s,old.al*e*e,0);x.restore()}else old=null;if(c.r)last=c;return v}}
+/* 4. the picture of the world is moved by whole dots so the ground stays sharp. He is not part of the ground: the bit rounded off is given back, or he trembles against the screen */
+{const h0=hero;hero=function(H){const c=window.CERR;if(!c||inTown&&0||GHOST||p.shake>0)return h0(H);x.save();x.translate(c[0],c[1]);try{h0(H)}finally{x.restore()}}}
+/* 5. bosses and great beasts: speed and direction have weight. Same top speed, and a leap, a dash or being thrown is left alone */
+{const t0=think;think=function(e,dt){if(!(e.b||e.nu)||e.dum||dt<=0)return t0(e,dt);const X=e.x,Y=e.y,d0=e.dash;t0(e,dt);if(d0||e.dash||e.kb||e.tr||e.stun>0||!(e.hp>0)){e.fvx=e.fvy=0;return}let vx=(e.x-X)/dt,vy=(e.y-Y)/dt;const L=Math.hypot(vx,vy);if(L>Math.max(260,e.v*3)){e.fvx=e.fvy=0;return}
+ const k=1-Math.exp(-dt/(e.ps||e.cast?.04:L>1?.13:.08));e.fvx=(e.fvx||0)+(vx-(e.fvx||0))*k;e.fvy=(e.fvy||0)+(vy-(e.fvy||0))*k;if(Math.hypot(e.fvx,e.fvy)<2&&L<1)e.fvx=e.fvy=0;e.x=X+e.fvx*dt;e.y=Y+e.fvy*dt}}
+/* 6. and their pictures: a view is kept until the turn is clearly past it, and a change of view or of move melts over a tenth of a second */
+{const m0=monB;monB=function(e,...z){const o=BE;BE=e;e.fm=0;try{return m0(e,...z)}finally{BE=o}};
+const b0=b3Draw;b3Draw=function(n,r,X,Y,s,o={}){const e=BE;if(!e||e.fm||(o.al??1)<.8)return b0(n,r,X,Y,s,o);e.fm=1;const t=performance.now(),k=(e.ps?.a||e.cast&&'c'||(e.wk>.35?'w':'i'))+(e.dq8??'')+(e.dq16!=null?e.dq16>>1:'')+(e.wph||''),L=e.flast;if(e.fkey!==k){e.fold=L&&t-L.t<80&&!e.tr?L:null;e.fat=t;e.fkey=k}const v=b0(n,r,X,Y,s,o),u=(t-e.fat)/(e.ps||e.cast?70:115),q=e.fold;if(q&&u<1&&FG[q.n]&&FGI[q.n]?.width){const w=1-u;b0(q.n,q.r,X,Y,q.s,{...q.o,shade:0,blink:0,al:(q.o.al??1)*w*w})}else e.fold=null;e.flast={n,r,s,o,t};return v}}
+/* 7. a boss's pictures lie on several pages, one or two for each move: only the pages of what he is doing have to be at hand, and no page is larger than an old phone can hold. A picture knows its page */
+const PGOF=new WeakMap();window.PAGED=(n,A)=>{for(const k in A)for(const f of A[k])for(const r of f)PGOF.set(r,n+'#'+r.splice(6,1)[0]);return A};
+window.PAGES=(n,L,go)=>Promise.all(L.map((u,i)=>{const m=new Image();m.src=u;return m.decode().then(()=>{FGI[n+'#'+i]=m},()=>new Promise(r=>{m.onload=()=>{FGI[n+'#'+i]=m;r()}}))})).then(()=>go(L[0]));
+{const b0=b3Draw;b3Draw=function(n,r,...a){return b0(r&&PGOF.get(r)||n,r,...a)}}
+/*FEELEND*/</script></body></html>

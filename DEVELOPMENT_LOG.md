@@ -2,6 +2,14 @@
 
 Newest first. Every build adds an entry.
 
+## Build 128 (APK 121), 30 December 2026: smoother walking, bosses, the Hulk and Act 1's minions
+
+- `art-source/smooth/feel.js` (added after the last script by assemble.py) and small changes in `lrpatch.py`: full speed after a short thumb push, soft starts, stops and turns, the hero no longer trembles, even frame times, weight in the bosses' speed and turning, moves melt into each other.
+- Frames, the rule for every boss, mini boss and minion: standing 8, walking 16, each attack 19 to 21, casting 21, dying 11 to 16. Done: Malgrim, Grave Warden, Silith, Varkhul, the Gravebound Hulk, and the Skeleton, Bone Scrapper, Red Imp, Venom Spider and Shadow Stalker. Still to do: the other bosses, mini bosses, the minions of Acts 2 to 4, and the Necromancer's own.
+- `smooth/make.py` makes the in-between pictures and throws away those where a weapon fades, doubles or is gone (the nearest drawing is shown instead). `split.py` cuts the four great sheets into pages of at most 2048 by 2048, one or two for each move. `pack.py` writes mob_act1.js and bst_hulk.js.
+- Not changed: art, damage, health, reach, hit areas, top speeds, when a hit lands.
+- Checked: thumb push of 20 dots 85 -> 159 steps a second, hero tremble 0.97 -> 0 dots, biggest jerk of a boss 47 -> 8; every boss above in a fight with his own choice of moves; ui.js 30 of 30; gates 6, 7, 48. Not checked: a real phone.
+
 ## Build 127 (APK 120), 30 December 2026: three towns, two boss rooms and two hero screens from ChatGPT's pieces
 
 - Stillbone, Quenchwell and Lastlight are built from the separate pieces (release art-1): 2400 by 1500 steps, exit at the top right. `art-source/hubs/layouts.py` says what stands where; `python3 art-source/hubs/build.py <opened zips>` bakes `hub1..3.js` and writes the walk map, use points and depth outlines into `art-source/world/hubmeta.js`.
