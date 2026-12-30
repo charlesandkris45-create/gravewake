@@ -2,6 +2,15 @@
 
 Newest first. Every build adds an entry.
 
+## Build 127 (APK 120), 30 December 2026: three towns, two boss rooms and two hero screens from ChatGPT's pieces
+
+- Stillbone, Quenchwell and Lastlight are built from the separate pieces (release art-1): 2400 by 1500 steps, exit at the top right. `art-source/hubs/layouts.py` says what stands where; `python3 art-source/hubs/build.py <opened zips>` bakes `hub1..3.js` and writes the walk map, use points and depth outlines into `art-source/world/hubmeta.js`.
+- Each has smith, trainer, trader, healer, stash, waypoint, fire, quest board and the road out. He goes behind what stands nearer (`hubCover`). The old people, talks, shops and quests are unchanged; the quest board is new in these three.
+- The Weaver's Web (19) and the Skull Throne (10) have a real floor of their own (`RM.scn`), standing pieces drawn in depth, and a way on that is shut with silk or iron until the boss is dead. `art-source/hubs/rooms.py` makes them and the two hero screens. The bosses fight as before.
+- The old pictures of the three towns are kept in `art-source/world/towns/old/`.
+- Checked: ui.js 30 of 30; gates 6-19-7-10-48, 49, 20, 36, 9; walking out of each town and home; every use point reached on foot; saves made in build 126. Zone 18's gate check fails the same way in build 126.
+- Not checked: a real phone.
+
 ## Build 126 (APK 119), 30 December 2026: Chris's music
 
 - A song for every place and every kind of boss. The old town, dungeon and boss tunes are gone, so two songs never play at once.

@@ -140,3 +140,90 @@ document.addEventListener('visibilitychange',()=>TAPE.hush(document.hidden));
 if(location.protocol=='file:')setTimeout(()=>{try{audio()}catch(e){}},600);
 return{tick,route,L,join,state:()=>({want,cur:cur&&!cur.over?cur.k:null,storm:storm?1:0,next,open:[...BUF.keys()],mb:Math.round([...BUF.values()].reduce((a,b)=>a+b.length*b.numberOfChannels*4,0)/1048576),busy:Object.keys(BUSY).filter(k=>BUSY[k]),bad:Object.keys(BAD),tape:TAPE.a&&{t:TAPE.a.currentTime,v:TAPE.a.volume,paused:TAPE.a.paused,two:!!TAPE.o}}),TAPE}})();
 music=()=>SONGS.tick();
+
+/* =====================================================================
+   BUILD 127: Stillbone, Quenchwell and Lastlight built from ChatGPT's own
+   pieces, and the Weaver's Web, the Skull Throne and the two hero screens
+   from his Act 1 set. art-source/hubs puts them together: the picture is
+   baked once, and what one can walk on, stand behind and use lies in
+   hubmeta.js (HUBM the towns, RMM the boss rooms)
+   ===================================================================== */
+const bitsOf=t=>{const s=atob(t),o=new Uint8Array(s.length*8);for(let i=0;i<o.length;i++)o[i]=s.charCodeAt(i>>3)>>(7-i%8)&1;return o};
+const cellAt=(H,X,Y)=>{const gw=H.gw||H.w/H.cs|0,i=Math.floor(X/H.cs),j=Math.floor(Y/H.cs);H.c9=H.c9||bitsOf(H.g);return i>=0&&j>=0&&i<gw&&H.c9[j*gw+i]==1};
+/* a file of pictures is asked for once; whoever waits for it is told when it is there, and nobody waits longer than a few seconds */
+const PXS={},pxNeed=(f,go)=>{const o=PXS[f]=PXS[f]||{on:0,w:[],ask:0};if(o.on)return go&&go();if(go){let done=0;const g=()=>{if(!done){done=1;go()}};o.w.push(g);setTimeout(g,6000)}if(o.ask)return;o.ask=1;const s=document.createElement('script');s.src=f+'.js';s.onload=()=>s.remove();s.onerror=()=>{s.remove();setTimeout(()=>o.ask=0,4000)};document.head.append(s)},
+pxHere=(f,L,then)=>Promise.all(L.map(i=>i.decode())).then(()=>{then();const o=PXS[f]=PXS[f]||{w:[]};o.on=1;for(const g of o.w.splice(0))g()}).catch(()=>{if(PXS[f])PXS[f].ask=0});
+
+/* ---- the three towns ---- */
+const HUBI={};window.HUBSET=(n,d)=>{const a=IM(d.pic),b=IM(d.mask);pxHere('hub'+n,[a,b],()=>{TWP[n]=a;HUBI[n]=b;delete TSTR[n]})};
+for(const n of[1,2,3]){const H=HUBM[n],L=TWLIST[n],U=H.s,A=L.S,N=L.N,set=(i,X,Y,nx,ny)=>{A[i][0]=X;A[i][1]=Y;N[i]=[nx,ny]};TEX[n]=[H.ex,110,TEX[n][2]];
+set(0,U.stash[0],U.stash[1]+34,U.stash[0],U.stash[1]-50);set(1,U.fire[0],U.fire[1]+36,U.fire[0],U.fire[1]-60);set(2,U.way[0],U.way[1]+44,U.way[0],U.way[1]-70);
+for(const f of L.T){const q=H.f[f.k=='dog'?(L.T.find(o=>o.k=='dog')==f?'dog':'dog2'):f.k];if(!q)continue;f.x=f.hx=q[0];f.y=f.hy=q[1]+22;if(n>1){const i=A.findIndex(s=>s[2]=='Talk to '+WHO1[f.who][1]);if(i>=0)set(i,f.x,f.y+24,f.x,f.y-45)}}
+if(U.menu){const i=A.findIndex(s=>s[2]=='Open the test menu');if(i>=0)set(i,U.menu[0],U.menu[1]+26,U.menu[0],U.menu[1]-30)}
+A.push([U.board[0],U.board[1]+36,'Read the quest board',()=>questBoard()]);N.push([U.board[0],U.board[1]-60]);if(TWN2[n])TWN2[n].exit=[H.ex-60,H.ex+60,TEX[n][2]]}
+RIBS.length=0;
+{const f0=free;free=function(X,Y){const H=TNOW&&HUBM[TNOW];return H?cellAt(H,X,Y):f0(X,Y)}}
+/* he comes in beside the waypoint, unless he walked in or is sent to a spot that can be stood on. The old towns' places are turned into the new one */
+const HOLDS=[[908,722],[908,720],[908,768],[985,726],[760,890]];
+function hubHome(){const H=HUBM[TNOW];if(!H||WALKIN)return;if(HOLDS.some(([a,b])=>Math.abs(tpos.x-a)<4&&Math.abs(tpos.y-b)<4)||!cellAt(H,tpos.x,tpos.y))tpos={x:H.start[0],y:H.start[1]}}
+const hubTp=()=>{const q=HUBM[TNOW]?.s.tp||[720,760];TPT[0]=q[0];TPT[1]=q[1];TPSPOT[0]=q[0];TPSPOT[1]=q[1]+10};
+{const s0=setTown;setTown=function(n){s0(n);hubTp();if(TNOW)pxNeed('hub'+TNOW)};const w0=twLoad;twLoad=function(n){w0(n);if(n)pxNeed('hub'+n)};const r0=ride;ride=function(n){n?pxNeed('hub'+n,()=>r0(n)):r0(n)}}
+setInterval(()=>{if(!p||titleOn)return;const n=inTown&&!HOLD?TNOW:nTown(wave);if(n)pxNeed('hub'+n);for(const w of[wave,NX(wave),PV(wave)])if(RMK[w]&&!inTown)pxNeed('room_'+RMK[w])},1800);
+{const u0=update;update=function(dt){const n=TNOW;u0(dt);if(n!=1||n!=TNOW||!p||!inTown||!run||moving)return;if(p.y<110&&Math.abs(p.x-TEX[1][0])<80)toWild()}}
+/* what stands nearer than he does is laid over him again: the shapes of those pieces, filled with the finished picture */
+const HCV=document.createElement('canvas');let HTN=0;
+function hubCover(X,Y,hw=62,up=132){const H=HUBM[TNOW],P=TWP[TNOW],M=HUBI[TNOW];if(!H||!P||!M)return;const l=X-hw,t=Y-up,w=hw*2,h=up+16;let g=0;const k=1.25;
+for(const[m,a,b,c,d,y,f]of H.i){if(y<=Y+3||a>l+w||a+c<l||b>t+h||b+d<t)continue;if(!g){HCV.width=w*k;HCV.height=h*k;g=HCV.getContext('2d');g.setTransform(k,0,0,k,-l*k,-t*k)}const q=H.m[m];if(f){g.save();g.translate(a+c,0);g.scale(-1,1);g.drawImage(M,q[0],q[1],q[2],q[3],0,b,c,d);g.restore()}else g.drawImage(M,q[0],q[1],q[2],q[3],a,b,c,d)}
+if(!g)return;const z=P.width/H.w;g.globalCompositeOperation='source-in';g.drawImage(P,l*z,t*z,w*z,h*z,l,t,w,h);const s=x.imageSmoothingEnabled;x.imageSmoothingEnabled=true;x.globalAlpha=.94;x.drawImage(HCV,l,t,w,h);x.globalAlpha=1;x.imageSmoothingEnabled=s}
+{const s0=townScene;townScene=function(){HTN=TNOW?1:0;const s=x.imageSmoothingEnabled;if(HTN){x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high'}try{s0()}finally{HTN=0;x.imageSmoothingEnabled=s}};
+const h0=hero;hero=function(H){h0(H);if(HTN&&inTown)hubCover(p.x,p.y)};const f0=folkFig;folkFig=folkDraw=function(f){f0(f);if(HTN&&inTown&&f.x!=null&&townSees(f.x,f.y-40,90))hubCover(f.x,f.y,44,104)}}
+/* past the right edge only the last steps of the picture go on, so no second gate shows up there */
+{const m0=townMore;townMore=function(P,W,k,f){if(!TNOW||P!==TWP[TNOW])if(!Object.values(TWP).includes(P))return m0(P,W,k,f);const w=P===TWP[3]?6:150,n=P===TWP[3]?110:5;for(let i=0;i<n;i++){x.save();if(i%2)x.translate(w*(i+1)-(i+1),0);else{x.translate(W*2+w*i-1-i,0);x.scale(-1,1)}f(i,W-w,w);x.restore()}}}
+/* fires breathe, embers rise, and each town has its own air */
+{const f0=townFx;townFx=function(){const H=HUBM[TNOW];if(!H)return f0();const t=performance.now(),U=H.s,n=TNOW;if(!TWP[n]){if(HOLD)drawTP(TPT[0],TPT[1]);return}
+H.l.forEach(([X,Y,r,c],i)=>{if(townSees(X,Y,r))glowAt(X,Y,r*.8,c,.07+.035*Math.sin(t/190+i*2)+.025*Math.sin(t/71+i*3))});
+const[fx1,fy]=U.fire;if(townSees(fx1,fy-60,190))for(let i=0;i<12;i++){const u=(t/3100+i/12)%1;x.globalAlpha=(1-u)*.85;x.fillStyle=i%3?'#ff9a4a':'#ffe0a0';x.fillRect(fx1+Math.sin(i*4+t/600)*(8+u*30),fy-34-u*140,2.4,2.4)}
+const[wx,wy]=U.way,on=.22+.10*Math.sin(t/520);if(townSees(wx,wy-40,190)){glowAt(wx,wy-40,120,H.wc,on);for(let i=0;i<10;i++){const u=(t/2600+i/10)%1,a=i*2.4;x.globalAlpha=Math.sin(u*3.14)*.8;x.fillStyle=H.wc;x.fillRect(wx+Math.cos(a)*52,wy-14+Math.sin(a)*16-u*92,2.4,4)}}
+if(n==1){if(U.menu){const[X,Y]=U.menu;if(townSees(X,Y,100)){x.globalAlpha=1;x.fillStyle='#0006';x.beginPath();x.ellipse(X+3,Y+8,30,9,0,0,7);x.fill();spr(x,'n_sgn',X-31,Y-60,1.05);if(Math.hypot(p.x-X,p.y-Y)<120)sayAt('Test menu',X,Y-70)}}const j=TF.find(f=>f.who=='joss');if(j&&townSees(j.x,j.y,60))sayAt('Joss drives you south to Hollowmere',j.x,j.y+34)}
+if(n==2&&townSees(1130,775,260)){x.save();x.globalCompositeOperation='lighter';for(let i=0;i<12;i++){const u=(t/(2600+i%4*500)+i*.377)%1,X=1148+Math.cos(i*2.4)*118*((i*.31)%1),Y=712+Math.sin(i*2.4)*34*((i*.31)%1);x.globalAlpha=Math.sin(u*3.14)*.26;x.strokeStyle='#8ad0e8';x.lineWidth=1.3;x.beginPath();x.ellipse(X,Y,4+u*18,1.8+u*7,0,0,7);x.stroke()}x.restore();for(let i=0;i<6;i++){const u=(t/6200+i*.29)%1;zwisp(1148+Math.cos(i*2.1)*90+u*30,704-u*90,30+u*40,'#c8dce4',.06*Math.sin(u*3.14))}}
+if(n>1)for(let i=0;i<40;i++){const u=(t/(7000+i%5*1300)+i*.618)%1,X=(i*397)%2400+Math.sin(t/1500+i)*24,Y=1480-u*1440;if(!townSees(X,Y,20))continue;x.globalAlpha=Math.sin(u*3.14)*.6;x.fillStyle=n==3?(i%3?'#a07aff':'#ffe0a0'):i%3?'#ff7a3a':'#ffc070';x.fillRect(X,Y,2.2,2.2)}x.globalAlpha=1;
+const[bx,by]=U.board;if(townSees(bx,by,140)&&(p.quests?.some(q=>q.n>=QUESTS[q.id].g)||Math.hypot(p.x-bx,p.y-by)<130))sayAt(p.quests?.some(q=>q.n>=QUESTS[q.id].g)?'Quest board: a reward waits':'Quest board',bx,by-120);
+if(HOLD)drawTP(TPT[0],TPT[1])}}
+
+/* ---- the Weaver's Web and the Skull Throne ---- */
+const RMK={10:'varkhul',19:'silith'},RMI={};window.ROOMSET=(k,d)=>{const a=IM(d.pic),b=IM(d.mask),c=IM(d.gate);pxHere('room_'+k,[a,b,c],()=>{RMI[k]={a,g:c,c:RMM[k].i.map(([X,Y,w,h,l,t])=>{const o=document.createElement('canvas');o.width=w;o.height=h;const g=o.getContext('2d');g.drawImage(b,X,Y,w,h,0,0,w,h);g.globalCompositeOperation='source-in';g.drawImage(a,-l,-t);return o})}})};
+{const e0=enterRoom;enterRoom=function(){e0();const k=!FL&&RM?.arena,S=RMM[k];if(!S||RMK[wave]!=k&&!practice||bossKind(wave)!=2&&!practice)return;pxNeed('room_'+k);
+RM.scn=S;RM.w=S.w;RM.h=S.h;RM.necks=[];RM.door={x:S.door[0],y:S.door[1]};RM.top=S.door[1]-20;RM.gate={...RM.door};RM.back={x:1200,y:1292,dn:1};if(RM.wp){RM.wp.x=S.wp[0];RM.wp.y=S.wp[1]}
+RM.props=S.i.map(([,,w,h,l,t],i)=>({k:'t_s_'+i,rm:k,x:l+w/2,y:t+h-9,z:1/WZ,big:Math.max(w,h)+90,wall:1}));p.x=1200;p.y=1236;p.gx=null;for(const m of mins){m.x=p.x;m.y=p.y}};
+const s0=spawn;spawn=function(){s0();const S=RM?.scn;if(S)for(const e of en)if(e.b){e.x=S.boss[0];e.y=S.boss[1];e.gx=null;fix(e,e.s)}};
+const p0=paintArena;paintArena=function(){if(FL||!RMM[RM.arena]||RMK[wave]!=RM.arena&&!practice)return p0();const c=document.createElement('canvas');c.width=c.height=8;return c};
+const a0=arrive;arrive=function(w,how){a0(w,how);if(RM?.scn&&how=='back'){p.x=RM.door.x;p.y=RM.door.y+(w==19?120:130);p.gx=null;fix(p,14);for(const m of mins){m.x=p.x;m.y=p.y+20;m.gx=null}}};
+const g0=goZone;goZone=function(w,how){return RMK[w]&&!PXS['room_'+RMK[w]]?.on?pxNeed('room_'+RMK[w],()=>g0(w,how)):g0(w,how)}}
+{const s0=sprOf,N=document.createElement('canvas');N.width=N.height=1;sprOf=k=>{if(typeof k!='string'||!k.startsWith('t_s_'))return s0(k);const c=RMI[RM?.arena]?.c[+k.slice(4)];return c?[c,[0,0,c.width,c.height]]:[N,[0,0,1,1]]};
+const p0=prop;prop=function(o){if(!o.rm)return p0(o);const s=x.imageSmoothingEnabled;x.imageSmoothingEnabled=true;p0(o);x.imageSmoothingEnabled=s}}
+{const m0=motes;motes=function(){if(!RM?.scn)m0()};const n0=draw;draw=function(){const S=RM?.scn;if(S&&RM.wp&&RM.wp.x!=S.wp[0]&&!inTown){RM.wp.x=S.wp[0];RM.wp.y=S.wp[1]}n0()}}
+let rmT=0,rmO=null;
+{const r0=arenaRoom;arenaRoom=function(){const S=RM.scn;if(!S)return r0();const t=performance.now(),k=RM.arena,I=RMI[k],see=(X,Y,r)=>Math.abs(X-p.x)<VWK+r&&Math.abs(Y-p.y)<VHK+r+60;x.save();x.fillStyle='#07060b';x.fillRect(p.x-1800,p.y-1300,3600,2600);if(!I){x.restore();return}
+x.imageSmoothingEnabled=true;x.drawImage(I.a,0,0);
+/* the way on: silk or iron in the arch until the boss is dead */
+const[a,b,w,h]=S.arch,key=RM;if(rmO!==key){rmO=key;rmT=open?1:0}if(open&&!rmT)rmT=t;const u=open?rmT==1?1:Math.min(1,(t-rmT)/1000):0;if(u<1){x.save();x.beginPath();x.rect(a,b,w,h);x.clip();if(k=='varkhul')x.drawImage(I.g,a,b-h*u*u,w,h);else{x.globalAlpha=1-u;x.drawImage(I.g,a,b+h*.25*u,w,h)}x.restore()}
+if(u){glowAt(a+w/2,b+h-20,130,'#ffb04a',.34*u+.06*Math.sin(t/300));for(let i=0;i<8;i++){const v=(t/2600+i/8)%1;x.globalAlpha=Math.sin(v*3.14)*.6*u;x.fillStyle='#ffc070';x.fillRect(a+w/2+Math.sin(i*2.3+v*2)*w*.4,b+h-v*120,2,2)}x.globalAlpha=1}
+S.l.forEach(([X,Y,c],i)=>{if(see(X,Y,100))glowAt(X,Y,96,c,.16+.05*Math.sin(t/170+i*2)+.03*Math.sin(t/61+i))});
+for(let i=0;i<26;i++){const v=(t/(5200+i%5*900)+i*.618)%1,X=420+(i*397)%1560+Math.sin(t/1300+i)*20,Y=1060-v*620;if(!see(X,Y,10))continue;x.globalAlpha=Math.sin(v*3.14)*.5;x.fillStyle=k=='varkhul'?(i%3?'#ff8a3a':'#ffd090'):i%3?'#b48aff':'#e8e0f6';x.fillRect(X,Y,2,2)}x.globalAlpha=1;x.restore()}}
+
+/* ---- the two hero screens ---- */
+let SELP=null,MANP=null;window.MENUART=d=>{const a=IM(d.sel),b=IM(d.man);pxHere('menuart',[a,b],()=>{SELP=a;MANP=b;document.head.insertAdjacentHTML('beforeend','<style>.screen.heroes{background:#05060c url('+d.man+') center/cover no-repeat!important}.heroes .plate h2,.heroes .plate p{text-shadow:0 0 6px #000,0 0 10px #000,0 2px 4px #000}.heroes .prev{border-color:transparent!important;border-image:none!important}.heroes .lst{background:#0b0911b8!important;background-clip:padding-box!important}.heroes .skl{background:#0b0911c4!important;background-clip:padding-box!important}</style>')})};pxNeed('menuart');
+/* the picture is wider than the old one and lies with the same feet under the same heroes; past its ends it is turned over and goes dark */
+function campBack(g,X0,Y0,k,W,H){if(!SELP)return false;const w=CH2*SELP.width/SELP.height*k,l=W/2-w/2,h=CH2*k;g.fillStyle='#04070e';g.fillRect(0,0,W,H);if(l>1)for(const s of[-1,1]){g.save();g.translate(s<0?l+.6:l+w-.6,0);g.scale(-1,1);g.drawImage(SELP,s<0?0:-w,Y0,w,h);g.restore()}g.drawImage(SELP,l,Y0,w,h);
+if(l>1)for(const[a,b]of[[0,l*1.6],[W,W-l*1.6]]){const q=g.createLinearGradient(a,0,b,0);q.addColorStop(0,'#04070e');q.addColorStop(1,'#04070e00');g.fillStyle=q;g.fillRect(Math.min(a,b),0,Math.abs(b-a),H)}
+if(Y0>1)for(const[a,b]of[[Y0,Y0+h*.12],[Y0+h,Y0+h*.88]]){const q=g.createLinearGradient(0,a,0,b);q.addColorStop(0,'#04070e');q.addColorStop(1,'#04070e00');g.fillStyle=q;g.fillRect(0,Math.min(a,b),W,Math.abs(b-a))}return true}
+{const l0=campLight;campLight=function(g,fl){if(!SELP)return l0(g,fl)};const f0=campFire;campFire=function(g,t,fl,glow){if(!SELP)return f0(g,t,fl,glow);glow(644,540,230,'#ff7a22',.10+.14*fl);const S=CF2.s;if(S.width){g.save();g.globalCompositeOperation='lighter';for(const[X,Y,z,o,v,m,al]of[[630,556,.24,9,21,-1,.7],[659,556,.22,20,23,1,.7],[644,560,.36,0,20,1,.9]]){const u=(t/1000*v+o)%32,i=Math.floor(u),q=u-i;for(const[j,w]of[[i,1-q],[(i+1)%32,q]]){g.globalAlpha=al*w;g.save();g.translate(X,Y);g.scale(m,1);g.drawImage(S,j%8*224+1,(j>>3)*336+1,222,334,-112*z,-318*z,224*z,336*z);g.restore()}}g.restore()}glow(644,560,90,'#ff5a14',.14+.14*fl,.35)}}
+{const s0=scene,LC={Sorcerer:'#6fa8ff',Barbarian:'#ffa050',Necromancer:'#5fe0a0',Paladin:'#ffd98a'};scene=function(c,n){const N=CAMPNEW[n];if(!MANP||!N)return s0(c,n);const g=c.getContext('2d');let last=0;(function f(){if(!c.isConnected)return;requestAnimationFrame(f);const t=performance.now();if(t-last<30||!N.i.width)return;last=t;
+const r=c.getBoundingClientRect(),D2=Math.min(2,devicePixelRatio||1),W=Math.round(r.width*D2),H=Math.round(r.height*D2);if(!W)return;if(c.width!=W||c.height!=H){c.width=W;c.height=H}const sk=c.parentNode.querySelector('.skl'),free=sk?Math.min(W,(sk.getBoundingClientRect().left-r.left)*D2):W;
+g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,W,H);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
+/* the picture lies behind the whole screen; he stands on the stones it leaves for him */
+const k=Math.max(innerWidth/MANP.width,innerHeight/MANP.height),h=H*.80,z=h/N.i.height*(1+.004*Math.sin(t/900)),w=N.i.width*z,hh=N.i.height*z,cx=(innerWidth/2+(1098-MANP.width/2)*k-r.left)*D2,fy=Math.min(H*.955,(innerHeight/2+(794-MANP.height/2)*k-r.top)*D2),X=Math.max(free*.02,Math.min(cx-w*(N.ax??.5),free*.99-w)),Y=fy-hh,fx2=X+w*(N.ax??.5);let q;
+g.globalCompositeOperation='lighter';q=g.createRadialGradient(fx2,H*.5,0,fx2,H*.5,H*.62);q.addColorStop(0,LC[n]);q.addColorStop(1,LC[n]+'00');g.globalAlpha=.13+.03*Math.sin(t/700);g.fillStyle=q;g.fillRect(0,0,W,H);
+g.globalCompositeOperation='source-over';g.save();g.translate(fx2,fy-H*.005);g.scale(1,.2);q=g.createRadialGradient(0,0,0,0,0,w*.62);q.addColorStop(0,'#000');q.addColorStop(1,'#0000');g.globalAlpha=.85;g.fillStyle=q;g.beginPath();g.arc(0,0,w*.62,0,7);g.fill();g.restore();g.globalAlpha=1;g.drawImage(N.i,X,Y,w,hh);
+if(N.gl){const x1=X+w*N.gl[0],y1=Y+hh*N.gl[1],R1=hh*.2;q=g.createRadialGradient(x1,y1,0,x1,y1,R1);q.addColorStop(0,N.c);q.addColorStop(1,N.c+'00');g.globalCompositeOperation='lighter';g.globalAlpha=(n=='Paladin'?.12:.3)+.1*Math.sin(t/280);g.fillStyle=q;g.fillRect(x1-R1,y1-R1,R1*2,R1*2);g.globalCompositeOperation='source-over'}
+dust(g,W,H,t,34,['#c8d4f0','#ffcf90','#e8d8b0'],.8);g.globalAlpha=1})()}}
