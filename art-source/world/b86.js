@@ -82,3 +82,61 @@ OVER.wkarc=(a,q)=>{const e=a.e||a,u=Math.min(1,q*2.4),al=Math.min(1,(1-q)*2),b0=
 /* ---- build 125: close up everywhere but in the Cathedral. In there the view draws back, further on the way to whoever is waiting: before the stairs, not on them ---- */
 window.PULL=1;{let lw=0;const goal=()=>{if(inTown||practice||!WORLD||!RM)return 1;const o=RM.door;if(wave==6||wave==7){const d=o?Math.hypot(p.x-o.x,p.y-o.y):9e9;return d>1300?.85:.74+.11*Math.max(0,(d-600)/700)}if(wave==19||wave==10)return .74;if(wave==48){const v=(p.y/48-56)/14;return .68+.17*Math.max(0,Math.min(1,v))}return 1};
 const u0=update;update=function(dt){u0(dt);if(!p)return;const g=goal();if(Math.abs(PULL-g)<.0015)PULL=g;else PULL+=(g-PULL)*Math.min(1,dt*1.5)}}
+
+/* =====================================================================
+   BUILD 126: Chris's music. A song for every place and every kind of boss, in songs/, each fetched only when it is needed.
+   It all runs through the Music tap, so Music, Overall and Sound on or off work on it. The old tunes are gone
+   ===================================================================== */
+window.SONGS=(()=>{
+/* file: [length of the loop, loudness]. No length: the whole file. B: as loud as the town was before */
+const B=.128,L={title:[113,1],camp:[58,1.5],town:[0,.861],north_town:[51,1],lastlight:[120,1],lastlight_storm:[40,.8],gloomwood:[140.5,1],dungeon:[0,.861],graveyard:[155,1],volcanic:[100,1],crystal:[45.499501,1],abyss:[147,1],hell:[99.5,1],frozen:[144,1],testroom:[87.309751,1.5],miniboss:[66.5,1],greatboss:[157,1],walkin:[48,1.5],death:[-1,1],victory:[189.000159,1.1],gravewaker:[0,.9]};
+const GREAT=new Set(['varkhul','silith','ignar','morveth','maw','sexton','hroth','waker']),MINI=new Set(['captain','brood','herald','warden','bile','mother','abbot']);
+const BUF=new Map(),BUSY={},BAD={},FADE=1.4;let cur=null,storm=null,want=null,next=null,told=0,beat1=null,walk=0;
+/* ---- which song belongs here and now ---- */
+const dead=()=>!inTown&&p&&(p.dying>0||document.getElementById('deathBox')?.classList.contains('on'));
+const place=w=>w<=5?'gloomwood':w<=10||w==19?'dungeon':w<=18?'graveyard':w<=28?'volcanic':w<=35?'crystal':w<=42?'abyss':w<=48?'hell':w<=60?'frozen':'hell';
+function route(){next=null;if(titleOn)return'title';if(!p||document.body.classList.contains('front'))return p||document.body.classList.contains('front')?'camp':'title';if(dead())return'death';told=0;
+ if(inTown){beat1=null;walk=0;return TNOW==1?'north_town':TNOW==3?'lastlight':'town'}
+ /* the last of them has his own: the way in, the fight, and what comes after */
+ const k=en.find(e=>e.type=='waker'&&e.b&&!e.sum&&e.hp>0);if(k){beat1=RM;next='gravewaker';if(k.sgn||Math.hypot(k.x-p.x,k.y-p.y)<520||k.hp<k.max)k.sgn=1;return k.sgn?'gravewaker':'walkin'}
+ if(beat1){if(beat1===RM)return'victory';beat1=null}
+ let b=null,d=1e9;for(const e of en)if(e.b&&e.hp>0&&!e.sum){const q=Math.hypot(e.x-p.x,e.y-p.y);if(q<d){d=q;b=e}}const near=BOSSNEAR();
+ if(b){const s=GREAT.has(b.type)||!MINI.has(b.type)&&b.b==2?'greatboss':'miniboss';if(near)return s;if(d<1700)next=s}
+ if(LAB||practice&&wave>=62)return'testroom';
+ if(wave==47&&RM?.door){const q=Math.hypot(RM.door.x-p.x,RM.door.y-p.y);if(q<700)walk=1;else if(q>1000)walk=0;if(walk)return'walkin'}else walk=0;
+ return place(wave)}
+/* ---- fetching: the file as a script, for a page inside the app may not read its own files; opened a slice at a time, so that nothing stutters ---- */
+const file=k=>new Promise((ok,no)=>{const s=document.createElement('script');s.src='songs/'+k+'.js';s.onload=()=>{s.remove();const d=window.SONGD?.[k];if(!d)return no();delete SONGD[k];ok(d)};s.onerror=()=>{s.remove();no()};document.head.append(s)});
+async function bytes(t){const n=t.length,out=new Uint8Array(n/4*3-(t.endsWith('==')?2:t.endsWith('=')?1:0)),Q=262144;let o=0;for(let i=0;i<n;i+=Q){const b=atob(t.slice(i,i+Q));for(let j=0;j<b.length;j++)out[o++]=b.charCodeAt(j);if(i+Q<n)await new Promise(r=>setTimeout(r,0))}return out.buffer}
+/* 32000 steps a second hold all there is in them, for a third less memory */
+const open1=b=>new Promise((ok,no)=>{let c=AC;try{const O=window.OfflineAudioContext||window.webkitOfflineAudioContext;c=new O(2,1,32000)}catch(e){}const r=c.decodeAudioData(b,ok,no);r?.catch?.(no)});
+/* the songs run on a little past the turn. That end is laid over the first hundredth of a second, so that the turn cannot tick */
+const join=(k,b)=>{const l=L[k][0];if(l>0&&b.duration>l+.02)for(let c=0;c<b.numberOfChannels;c++){const x=b.getChannelData(c),e=Math.round(l*b.sampleRate),n=Math.round(.012*b.sampleRate);for(let i=0;i<n;i++)x[i]=x[e+i]*(1-i/n)+x[i]*i/n}return b};
+function get(k){const q=BUF.get(k);if(q){BUF.delete(k);BUF.set(k,q);return q}if(BUSY[k]||performance.now()-(BAD[k]??-1e9)<8000)return null;if(Object.keys(BUSY).some(z=>BUSY[z]))return null;BUSY[k]=1;file(k).then(bytes).then(open1).then(b=>{BUSY[k]=0;BUF.set(k,join(k,b));trim()},()=>{BUSY[k]=0;BAD[k]=performance.now()});return null}
+/* two songs are kept open besides what is needed now, no more */
+function trim(){const keep=k=>k==want||k==cur?.k||k==next||k=='lastlight_storm'&&storm;let n=0;for(const k of[...BUF.keys()].reverse())if(!keep(k)&&++n>1)BUF.delete(k)}
+/* ---- playing ---- */
+function start(k,b,f){const s=AC.createBufferSource(),g=AC.createGain(),t=AC.currentTime,[l,v]=L[k];s.buffer=b;if(l>=0){s.loop=true;s.loopStart=0;s.loopEnd=l?Math.min(l,b.duration):b.duration}g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*B,t+f);s.connect(g);g.connect(outBus('music'));s.start(t);const V={k,s,g};s.onended=()=>{V.over=1;try{s.disconnect();g.disconnect()}catch(e){}};return V}
+function end(V,f){if(!V||V.over)return;if(V.tape){TAPE.to=0;return}const t=AC.currentTime,g=V.g.gain;V.over=1;const v=g.value;g.cancelScheduledValues(t);g.setValueAtTime(v,t);g.linearRampToValueAtTime(0,t+f);try{V.s.stop(t+f+.05)}catch(e){}}
+/* the Gravewaker's song is six and a half minutes: it is played off the file. Near its end a second one starts under it, so there is no gap */
+const TAPE={a:null,o:null,v:0,to:0,at:0,mk(){const a=new Audio('songs/gravewaker.mp3');a.preload='auto';a.volume=0;return a},ready(){if(!this.a)this.a=this.mk()},
+ vol(){return muted?0:Math.min(1,.9*OPT.all/100*OPT.music/OPTDEF.music*L.gravewaker[1]*B)},
+ play(a){if(a.paused&&!document.hidden){const r=a.play();r?.catch?.(()=>{})}},
+ go(){this.ready();this.to=1;this.play(this.a)},
+ tick(){if(!this.a)return;const n=performance.now(),dt=Math.min(.3,(n-this.at)/1000);this.at=n;this.v=this.v<this.to?Math.min(this.to,this.v+dt/FADE):Math.max(this.to,this.v-dt/FADE);const a=this.a,V=this.vol()*this.v;if(!this.to&&!this.v){if(next!='gravewaker'){this.drop(this.a);this.drop(this.o);this.a=this.o=null}else if(!a.paused){a.pause();a.currentTime=0;this.drop(this.o);this.o=null}return}
+  if(this.to)this.play(a);const l=a.duration-a.currentTime;if(l<3.2&&!this.o){this.o=a;this.a=this.mk();this.play(this.a)}if(this.o){const q=this.o.duration-this.o.currentTime,u=this.o.ended?0:Math.max(0,Math.min(1,q/3));this.o.volume=V*Math.sqrt(u);this.a.volume=V*Math.sqrt(1-u);if(!u){this.drop(this.o);this.o=null}}else a.volume=V},
+ drop(a){if(!a)return;a.pause();a.removeAttribute('src');a.load()},
+ hush(h){for(const a of[this.a,this.o])if(a){if(h)a.pause();else if(this.to)this.play(a)}}};
+function tick(){if(!AC||document.hidden)return;TAPE.tick();if(AC.state!='running')return;want=muted?null:route();if(next=='gravewaker')TAPE.ready();
+ if(!want){if(cur){end(cur,.3);cur=null}if(storm){end(storm,.3);storm=null}return}
+ if(want=='gravewaker'){if(!cur?.tape){end(cur,FADE);cur={k:want,tape:1};TAPE.go()}}
+ else if(cur?.k!=want){if(want=='death'){if(cur){end(cur,.6);cur=null}if(!told){const b=get('death');if(b){told=1;cur=start('death',b,.05);trim()}}}
+  else{const b=get(want);if(b){end(cur,FADE);cur=start(want,b,cur?FADE:.6);trim()}}}
+ else if(want=='death'&&cur.over)cur={k:'death',over:1};
+ if(want=='lastlight'&&cur?.k=='lastlight'){if(!storm){const b=get('lastlight_storm');if(b)storm=start('lastlight_storm',b,2)}}else if(storm){end(storm,FADE);storm=null}
+ if(next&&next!='gravewaker'&&cur?.k==want)get(next);trim()}
+document.addEventListener('visibilitychange',()=>TAPE.hush(document.hidden));
+/* inside the app the title may sing before the first touch */
+if(location.protocol=='file:')setTimeout(()=>{try{audio()}catch(e){}},600);
+return{tick,route,L,join,state:()=>({want,cur:cur&&!cur.over?cur.k:null,storm:storm?1:0,next,open:[...BUF.keys()],mb:Math.round([...BUF.values()].reduce((a,b)=>a+b.length*b.numberOfChannels*4,0)/1048576),busy:Object.keys(BUSY).filter(k=>BUSY[k]),bad:Object.keys(BAD),tape:TAPE.a&&{t:TAPE.a.currentTime,v:TAPE.a.volume,paused:TAPE.a.paused,two:!!TAPE.o}}),TAPE}})();
+music=()=>SONGS.tick();

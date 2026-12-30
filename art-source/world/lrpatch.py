@@ -45,7 +45,6 @@ P=[
 ("after:'lost',at:10,it:'tobin'","after:'lost',at:5,it:'tobin'"),("who:'odo',at:10,boss:14","who:'odo',at:5,boss:14"),
 ("wave==5?Math.max(0,1-Y/(15*TS))*.8","wave==5&&!RM.wood.kit?Math.max(0,1-Y/(15*TS))*.8"),
 ("?'town':en.some(e=>e.b)?'boss':'dungeon';if(m!=mode)","?'town':BOSSNEAR()?'boss':'dungeon';if(m!=mode)"),
-("?'town':en.some(e=>e.b)?'boss':'dungeon',b=m==","?'town':BOSSNEAR()?'boss':'dungeon',b=m=="),
 ("if(!g){g=el(document.body,'img','drag');g.src=picOf(it)}g.style.left","if(!g){g=el(document.body,'img','drag');g.src=picOf(it);drpShow(m)}g.style.left"),
 ("if(!g)return;g.remove();if(e.type!='pointerup')return;const t=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-k],.doll');","if(!g)return;g.remove();if(e.type!='pointerup')return drpHide();if(drpDone(e,m,key,i,done))return;const t=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-k],.doll');"),
 ("wood=wave<=WOODS||AREA?.kind=='out',","wood=!!window.KITW?.()||(wave<=WOODS||AREA?.kind=='out'),"),

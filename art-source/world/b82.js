@@ -163,11 +163,7 @@ let BGA=0;addEventListener('pointerdown',e=>{const d=e.target.closest?.('.doll.b
 document.head.insertAdjacentHTML('beforeend','<style>.doll.big{touch-action:none;cursor:grab}.doll.big canvas{pointer-events:auto;touch-action:none}</style>');
 
 /* ---- Charles's own music, in town and on the road. The bosses keep theirs ---- */
-{const T={},go=()=>{const s=document.createElement('script');s.src='music.js';s.onerror=()=>setTimeout(go,9000);document.head.append(s)};setTimeout(go,1300);let cur=null,node=null;const LV=.11;
-const get=k=>{if(T[k]!==undefined||!window.MUSB?.[k])return T[k]||null;T[k]=0;const s=atob(MUSB[k].d),b=new Uint8Array(s.length);for(let i=0;i<b.length;i++)b[i]=s.charCodeAt(i);MUSB[k].d=null;AC.decodeAudioData(b.buffer,q=>{T[k]=q},()=>{T[k]=null});return null};
-const stop=()=>{if(!node)return;const{s,g}=node,t=AC.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+1.4);s.stop(t+1.5);node=null;cur=null};
-const m0=music;music=function(){if(!AC||AC.state!='running')return;if(muted){return}const m=!p||inTown||!run&&$('menu').className.includes('camp')?'town':en.some(e=>e.b)?'boss':'dungeon',b=m=='boss'?null:get(m);if(m=='boss'||!b){if(m=='boss')stop();if(m!='boss'&&window.MUSB)return;return m0()}
-mode=m;if(cur==m)return;stop();const s=AC.createBufferSource(),g=AC.createGain(),t=AC.currentTime;s.buffer=b;s.loop=true;s.loopStart=MUSB[m].a;s.loopEnd=Math.min(b.duration,MUSB[m].b);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(LV,t+1.6);s.connect(g);g.connect(outBus('music'));s.start(t,MUSB[m].a);node={s,g};cur=m}}
+/* since build 126 the music is in b86.js, one song for every place */
 
 /* ---- the Earthshaker: the ground itself heaves, rolls outward in waves and settles again ---- */
 let QKC=null;function quakeFx(){anim('quake',{x:p.x,y:p.y+10,r:250,d:1.7});anim('stdust',{x:p.x,y:p.y+10,d:1.5,s:.62});for(let i=0;i<4;i++)vLater(.12+i*.26,null,()=>{const a=R()*6.283,r=60+R()*120;throwRocks(p.x+Math.cos(a)*r,p.y+Math.sin(a)*r*.65,3,null,60);vShake(.30-.05*i)});vShake(.45);snd('split',{v:1.05,gap:300})}

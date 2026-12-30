@@ -2,6 +2,18 @@
 
 Newest first. Every build adds an entry.
 
+## Build 126 (APK 119), 30 December 2026: Chris's music
+
+- A song for every place and every kind of boss. The old town, dungeon and boss tunes are gone, so two songs never play at once.
+- Songs are in `app/src/main/assets/songs/`, one file each, fetched only when needed. At most about 75 MB of sound is open at a time.
+- The player and the rules for what plays where are at the end of `art-source/world/b86.js` (`SONGS`). `SONGS.state()` tells what is playing.
+- Boss music still starts only near the boss (`BOSSNEAR`). The Gravewaker's walk-in song also plays by the way out of the last part of Hell (zone 47), because his own room is small.
+- The Weaver's Web plays the Cathedral song, since it lies between the two Cathedral floors.
+- The Gravewaker's song is long, so it is played straight off the file, with a second one started under its end.
+- Songs come from Chris's build v104 (`art-source/world/music/chris/pack.py`). Left out: Valkorath's song and "rift".
+- Tested: every place and boss, fades, loops, Music, Overall, Sound on and off, background, from file and over http. Not tested: a real phone, iPhone browsers.
+- Known: the walking test of zone 14 sometimes does not get through its gate. Build 125 does the same.
+
 ## Build 125 (APK 117), 29 December 2026: the view draws back in the Cathedral
 
 - Close view again everywhere else. The Cathedral floors are 15% farther back, 26% near the way to a boss and in the Weaver's Web and Skull Throne.
