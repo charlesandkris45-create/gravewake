@@ -8,6 +8,13 @@ for f in sorted(glob.glob(D+'/hero_*_run*.js')):
     for k in SKIP[os.path.basename(f)[5:8]]:
         for r in d['fr'][k]:im[r[1]:r[1]+r[3],r[0]:r[0]+r[2]]=0
     b=cv2.imencode('.webp',im,[cv2.IMWRITE_WEBP_QUALITY,74])[1];d['img']='data:image/webp;base64,'+base64.b64encode(b).decode();open(f,'w').write(s[:i]+json.dumps(d,separators=(',',':'))+')')
+# the bosses' and the regular enemies' sheets, a little harder too
+import re
+for n in('mob_act1','mob_snow','boss_sexton','boss_silith','boss_varkhul','boss_warden','boss_captain','bst_hulk'):
+    f=f'{D}/{n}.js';s=open(f).read()
+    def press(q):
+        im=cv2.imdecode(np.frombuffer(base64.b64decode(q[1]),np.uint8),-1);b=base64.b64encode(cv2.imencode('.webp',im,[cv2.IMWRITE_WEBP_QUALITY,72])[1]).decode();return 'data:image/webp;base64,'+(b if len(b)<len(q[1]) else q[1])
+    open(f,'w').write(re.sub(r'data:image/webp;base64,([A-Za-z0-9+/=]+)',press,s))
 m=D+'/songs/gravewaker.mp3'
 if os.path.getsize(m)>9e6:subprocess.run(['ffmpeg','-v','error','-y','-i',m,'-b:a','112k','/tmp/gw_small.mp3'],check=True);os.replace('/tmp/gw_small.mp3',m)
 t=sum(os.path.getsize(os.path.join(a,x)) for a,_,c in os.walk(D) for x in c);print('total',t,'room left',268435456-t)

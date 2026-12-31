@@ -2,6 +2,15 @@
 
 Newest first. Every build adds an entry.
 
+## Build 145 (APK 138), 31 December 2026: new attacks for the bosses and the regular enemies
+
+- From ChatGPT's boss and enemy pack: attacks with 12 drawings for each of 8 sides, where the game had 3 to 6. Blended to 21 frames. Malgrim, Varkhul, Silith, the Gravebound Hulk, Skeleton, Bone Scrapper, Red Imp, Venom Spider, Shadow Stalker, and in Act 2 the Frozen Walker and the Grave Wolf.
+- New walks, 12 drawings blended to 16: Silith, Skeleton, Bone Scrapper, Red Imp, Venom Spider, Shadow Stalker.
+- Kept as they were, because the new art was weaker: the Grave Warden (his swing is small and the shield jumps from side to side), the walks of Varkhul and the Hulk, the Wolf's death (he ends up lying awake). Malgrim's walk is only approved for two sides, and the rest of the Act 2 art in the pack is not finished for all sides. Nothing new came for the Captain of Bones.
+- Not changed: damage, reach, speed, when a blow counts. Each new sheet is set to the size, footing and tone he already had.
+- Made by `art-source/bosses/attack12.py` and `mobs12.py`; `mob_snow.js` is new and fetched once Act 2 is loaded.
+- Checked: each of them fought and filmed in the game, old and new side by side for the Hulk. Not checked: a real phone.
+
 ## Build 144 (APK 137), 31 December 2026: running is a little faster
 
 - Charles asked for a little more speed. Out in the wild all four heroes go 190 dots a second instead of 170, about 12% faster. Move speed from gear comes on top as before. A slowed hero and the pace in town (240) are unchanged. The steps follow by themselves.

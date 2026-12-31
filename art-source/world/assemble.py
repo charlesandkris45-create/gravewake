@@ -302,6 +302,7 @@ s=s.replace("const BUILD='140 (APK 133)'","const BUILD='141 (APK 134)'")
 s=s.replace("const BUILD='141 (APK 134)'","const BUILD='142 (APK 135)'")
 s=s.replace("const BUILD='142 (APK 135)'","const BUILD='143 (APK 136)'")
 s=s.replace("const BUILD='143 (APK 136)'","const BUILD='144 (APK 137)'")
+s=s.replace("const BUILD='144 (APK 137)'","const BUILD='145 (APK 138)'")
 s=s.replace("p.slow>0?85:170)*(1+(DEATH","p.slow>0?85:190)*(1+(DEATH")# he runs a little faster; slowed is as it was
 s=s.replace("pre=='sk'?m.ht/84:m.ht/F[pre+'_idle'][0][1][3]*({sw:1.55,gb:1.25,","al=='skel'?m.ht/84:m.ht/F[pre+'_idle'][0][1][3]*({gb:1.25,")# put back below
 # where the new looks of the spells take over from the old
@@ -534,6 +535,8 @@ i=s.index('/* ---- the hero runs: he leaves the ground');j=s.index('finally{x.re
 i=s.rindex('/* ====',0,s.index('BUILD 105: open hands'));s=s[:i]+RJ+s[i:]
 q="g.drawImage(d.im,B[0],B[1],B[2],B[3],0,0,B[2],B[3])}}else{const[G,c,X,Y,t,sx,sy]=T";assert s.count(q)==1;s=s.replace(q,q.replace('d.im','R2&&k=="b"?R2.im:d.im'))
 for a,b in(("function palCut(d,r,st){","function palCut(d,r,st,R2){"),("const B=d.rec[b[o]];add(","const B=R2&&!o?R2.R:d.rec[b[o]];add("),("g.drawImage(d.im,R[0],R[1],R[2],R[3],0,0,R[2],R[3]);g.restore()}","g.drawImage(R.im||d.im,R[0],R[1],R[2],R[3],0,0,R[2],R[3]);g.restore()}"),("if(b[o]>=0){const B=d.rec[b[o]];g.translate(","if(b[o]>=0){const B=R2&&!o?R2.R:d.rec[b[o]];g.translate(")):assert s.count(a)==1,(s.count(a),a);s=s.replace(a,b)
+# the Frozen Walker's and the Grave Wolf's blows, fetched once Act 2 is there
+s=s.replace('</body></html>',"\n<script>/*FEEL*/{let n=0;const go=()=>{if(!A2.ok)return setTimeout(go,900);const q=document.createElement('script');q.src='mob_snow.js';q.onload=()=>q.remove();q.onerror=()=>{q.remove();if(n++<4)setTimeout(go,9000)};document.head.append(q)};setTimeout(go,3000)}/*FEELEND*/</script></body></html>")
 s=s.replace('</body></html>','\n<script>/*FEEL*/\n'+open(R+'art-source/smooth/feel.js').read()+'/*FEELEND*/</script></body></html>')
 s=s.replace('</body></html>','\n<script>/*GATE*/\n'+open(R+'art-source/smooth/pace.js').read()+open(R+'art-source/portal/portal.js').read().replace('/*GATE*/null',open(R+'art-source/portal/pics.json').read())+'/*GATEEND*/</script></body></html>')
 BR=R+'art-source/skills/'
