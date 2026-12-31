@@ -4,14 +4,15 @@ import sys,re,os,json
 ARG=sys.argv[:];sys.argv=ARG[:3];from attack12 import *
 def clean(x,y,f0,walk):
     so=(solid(x)+solid(y))/2;gh=(ghost(x)+ghost(y))/2;return solid(f0)>=so*(.95 if walk else .92) and ghost(f0)-gh<=so*.10 and pale(f0)<=max(pale(x),pale(y))+.6 and reach(f0)>=min(reach(x),reach(y))*.95
-def make(c,rest,old,want,walk,lim=1.2):
+def make(c,rest,old,want,walk,lim=1.2,mir={},even=False):
     """c: the sheet's entry; rest, old: pictures (premade canvases) of his standing and his old move, for size, place and tone"""
     S=Image.open(PACK+'/'+c['file']).convert('RGBA');w,h=c['cell_width'],c['cell_height'];D=[];tone=[];Z=[];Q=[]
     for d in range(8):
-        v=[np.asarray(S.crop((j*w,d*h,(j+1)*w,(d+1)*h))) for j in range(12)];Q.append(v)
+        e=mir.get(d,d);v=[np.asarray(S.crop((j*w,e*h,(j+1)*w,(e+1)*h))) for j in range(12)];v=[q[:,::-1] for q in v] if d in mir else v;Q.append(v)
         A0=[np.asarray(q) for q in (old[d] if walk else [rest[d]])];ho=np.median([box(q)[3]-box(q)[1] for q in A0]);hn=np.median([box(q)[3]-box(q)[1] for q in (v if walk else v[:1])]);Z.append(min(1.12,max(.9,ho/hn)))
         q=v[0];o=np.asarray(rest[d]);a,b=o[...,3]>200,q[...,3]>200;tone.append([[o[a][:,j].mean(),o[a][:,j].std(),q[b][:,j].mean(),q[b][:,j].std()] for j in range(3)])
     T=np.array(tone).mean(0);gain=np.clip(T[:,1]/T[:,3],1/lim,lim);bias=T[:,0]-T[:,2]*gain
+    if even:gain[:]=gain.mean();bias[:]=(T[:,0]-T[:,2]*gain).mean()
     for d in range(8):
         v=[np.asarray(Image.fromarray(q).resize((round(w*Z[d]),round(h*Z[d])),Image.LANCZOS)) for q in Q[d]];A0=[np.asarray(q) for q in (old[d] if walk else [rest[d]])];B=v if walk else v[:1]
         X=round(np.median([body(q) for q in A0])-np.median([body(q) for q in B]));Y=round(np.median([box(q)[3] for q in A0])-np.median([box(q)[3] for q in B]));R=[]
@@ -78,12 +79,12 @@ const m0=minion;minion=function(e,X,Y,ht,...z){const k=e.type;if(!MOBN||!A2.ok||
 if(!MOBPX[k])MOBPX[k]=FG.mob[k+'_idle'][0][1][3];const F=FG.mob,o=F[k+'_atk'],i=FGI.mob,d=FGD.mob;F[k+'_atk']=Array(3).fill(A[k][pick(AT[k],v)]);FGI.mob=I;FGD.mob=D;try{return m0(e,X,Y,ht,...z)}finally{F[k+'_atk']=o;FGI.mob=i;FGD.mob=d}}};im.src='@I@'})();
 '''.replace('@A@',json.dumps(G,separators=(',',':'))).replace('@T@',json.dumps(AT)).replace('@I@',u)
     open(A+'mob_snow.js','w').write(t);print('  mob_snow',size,len(t)//1024,'KB')
-def silith():
-    f=A+'boss_silith.js';s=open(f).read();L0=len(s);pg=re.findall(r'"(data:image/\w+;base64,[A-Za-z0-9+/=]+)"',s);P=[op(p.split(',')[1]) for p in pg];i=re.search(r'\{"\w+_idle":',s).start();G,n=json.JSONDecoder().raw_decode(s[i:])
-    rest=[on(P[r[6]],r) for r in G['silith_idle'][0]];F,at=make(entry('Queen_Silith_walk'),rest,[[on(P[fr[d][6]],fr[d]) for fr in G['silith_walk']] for d in range(8)],16,True);cut={};R=cutout(F,cut)
-    use={r[6] for v in G['silith_walk'] for r in v};keep=[p for p in range(len(pg)) if p not in use];ren={p:j for j,p in enumerate(keep)};nw=[pg[p] for p in keep]
+def bosswalk(K,NM,mir={},even=False):
+    f=A+f'boss_{K}.js';s=open(f).read();L0=len(s);pg=re.findall(r'"(data:image/\w+;base64,[A-Za-z0-9+/=]+)"',s);P=[op(p.split(',')[1]) for p in pg];i=re.search(r'\{"\w+_idle":',s).start();G,n=json.JSONDecoder().raw_decode(s[i:])
+    rest=[on(P[r[6]],r) for r in G[K+'_idle'][0]];F,at=make(entry(NM+'_walk'),rest,[[on(P[fr[d][6]],fr[d]) for fr in G[K+'_walk']] for d in range(8)],16,True,1.2,mir,even);cut={};R=cutout(F,cut)
+    use={r[6] for v in G[K+'_walk'] for r in v};keep=[p for p in range(len(pg)) if p not in use];ren={p:j for j,p in enumerate(keep)};nw=[pg[p] for p in keep]
     for a in G:
-        if a!='silith_walk':G[a]=[[[*r[:6],ren[r[6]]] for r in v] for v in G[a]]
+        if a!=K+'_walk':G[a]=[[[*r[:6],ren[r[6]]] for r in v] for v in G[a]]
     X=Y=hh=0;C=[{}];pos={}
     for k in sorted(cut,key=lambda k:-k[0][0]):
         gh,gw=k[0][:2]
@@ -92,8 +93,11 @@ def silith():
         C[-1][k]=cut[k];X+=gw+2;hh=max(hh,gh)
     for c in C:
         _,q,u=sheet(c,2048,82);pos.update({k:(*v,len(nw)) for k,v in q.items()});nw.append(u)
-    G['silith_walk']=[[[*pos[q][:2],q[0][1],q[0][0],x,y,pos[q][2]] for q,x,y in v] for v in R];t=s[i+n:];q0=t.index('[',t.index('PAGES('));t=t[:q0]+json.dumps(nw)+t[t.index('],p=>')+1:]
+    G[K+'_walk']=[[[*pos[q][:2],q[0][1],q[0][0],x,y,pos[q][2]] for q,x,y in v] for v in R];t=s[i+n:];q0=t.index('[',t.index('PAGES('));t=t[:q0]+json.dumps(nw)+t[t.index('],p=>')+1:]
     a="L.walk[(e.dash||m&&m.t>=m.w?Math.floor(t/55*W/8):Math.floor((e.gone||0)/(ht*B3ST[K])*W/8))%W]";assert t.count(a)==1
     t=t.replace(a,"L.walk[(v=>{let i=15;while(i&&WP[i]>v+1e-6)i--;return i})(((e.dash||m&&m.t>=m.w?t/55:(e.gone||0)/(ht*B3ST[K]))%8)*1.5)]").replace('im.onload=()=>{const L={};','const WP='+json.dumps(at)+';/* where each walking picture lies among the twelve drawings */\nim.onload=()=>{const L={};',1)
-    open(f,'w').write(s[:i]+json.dumps(G,separators=(',',':'))+t);print('  silith walk',L0//1024,'->',len(s[:i]+t)//1024,'KB +map')
-if __name__=='__main__':act1();snow();silith()
+    open(f,'w').write(s[:i]+json.dumps(G,separators=(',',':'))+t);print('  ',K,'walk',L0//1024,'->',len(s[:i]+t)//1024,'KB +map')
+if __name__=='__main__':
+    act1();snow();bosswalk('silith','Queen_Silith')
+    # Malgrim holds the lantern in the hand towards us when he faces right; the two sheets that swap his hands are taken from the other side
+    bosswalk('sexton','Malgrim',{1:7,2:6},True)

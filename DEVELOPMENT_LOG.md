@@ -2,6 +2,12 @@
 
 Newest first. Every build adds an entry.
 
+## Build 146 (APK 139), 31 December 2026: Malgrim's new walk
+
+- Malgrim walks with the full eight-way walk from ChatGPT's pack: 12 drawings blended to 16 pictures. The pack calls it an older draft and only the front and right as approved; Charles said to use it if it looked done, and it does.
+- Facing right and front-right the sheet has the shovel and the lantern in the other hands than his standing, attack and bell pictures. Those two sides are the left ones turned round, so nothing swaps when he stops or strikes.
+- Speed, damage and timing are unchanged.
+
 ## Build 145 (APK 138), 31 December 2026: new attacks for the bosses and the regular enemies
 
 - From ChatGPT's boss and enemy pack: attacks with 12 drawings for each of 8 sides, where the game had 3 to 6. Blended to 21 frames. Malgrim, Varkhul, Silith, the Gravebound Hulk, Skeleton, Bone Scrapper, Red Imp, Venom Spider, Shadow Stalker, and in Act 2 the Frozen Walker and the Grave Wolf.
