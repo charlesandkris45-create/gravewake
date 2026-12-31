@@ -116,4 +116,8 @@ P=[
 ('const colorOf=i=>i.uniq?UCOL:', "const colorOf=i=>i.uniq?UNQ[i.uniq]?.my?'#ff4a5a':UCOL:"),
 (":i.uniq?UCOL:i.set?'#4be37a':['#e8e8e8'", ":i.uniq?UNQ[i.uniq]?.my?'#ff4a5a':UCOL:i.set?'#4be37a':['#e8e8e8'"),
 ('(it.uniq||R()<.3))mkUniq(it)', '(it.uniq||R()<.5))mkUniq(it)'),
+("['gear','Gear'],['story','Story']]", "['gear','Gear'],['uniq','Uniques'],['story','Story']]"),
+("if(tmTab=='story'){const g=H('Put the story at');", "if(tmTab=='uniq')TMUQ(H,B,does,E,bd);if(tmTab=='story'){const g=H('Put the story at');"),
+("['rift','cinder','tooth','drown','thorn','crown','stag']", "['rift','cinder','tooth','thorn','crown','stag']"),
+("['ember','twin','storm','dawn','digger','butcher','wyrm','ash','stride']", "['twin','storm','dawn','digger','butcher','wyrm','ash','stride']"),
 ]

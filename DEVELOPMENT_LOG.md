@@ -2,6 +2,12 @@
 
 Newest first. Every build adds an entry.
 
+## Build 135 (APK 128), 31 December 2026: the test menu knows the new items
+
+- New tab Uniques: every mythic, every unique by place, the six small sets, a bag full of random finds, take everything off. One tap puts it on.
+- The two chest buttons no longer hand out items that were cut. The settings wheel no longer covers the last tab.
+- Checked: all 103 buttons pressed, the real hero comes back as he was. Not checked: a real phone.
+
 ## Build 134 (APK 127), 31 December 2026: 86 uniques and 8 mythics
 
 - Grok's list, checked against the game: 55 new one of a kind items (86 drop now) and 8 mythics. `art-source/items/grok.js`.
