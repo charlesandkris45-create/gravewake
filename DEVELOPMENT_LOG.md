@@ -2,6 +2,14 @@
 
 Newest first. Every build adds an entry.
 
+## Build 137 (APK 130), 31 December 2026: learn each skill, drag, and double tap
+
+- The Barbarian's new skill screen takes drags again: a skill onto a button, or one button onto another to swap them. Tapping still works.
+- Two quick taps on an upgrade learn it, in the skill trees and in Fury. One tap still opens its card.
+- Skills are grey until a point is spent on them. A new hero starts with one point and nothing equipped, and picks. A learned skill goes on the first empty button.
+- Barbarians from before keep the skills they used or built on, paid from their own points. Having everything takes 113 points.
+- Checked: old saves of three kinds, touch and mouse drags, swapping, letting go outside, a plain tap, double taps on every upgrade of a path and in Fury, menus 30 of 30. Not checked: a real phone.
+
 ## Build 136 (APK 129), 31 December 2026: the Barbarian's new skill trees
 
 - A new skill screen from Charles's handoff (art, layout and rules): all 15 skills on the left, one tree a skill on the right, the four buttons and the dodge along the bottom. `art-source/skills/` (`data.js` names and words, `barb.js` what they do, `ui.js` the screen, `make.py` cuts the art, `Skill_System.txt` the rules).
