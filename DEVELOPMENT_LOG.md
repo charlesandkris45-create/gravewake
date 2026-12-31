@@ -2,6 +2,17 @@
 
 Newest first. Every build adds an entry.
 
+## Build 141 (APK 134), 31 December 2026: Charles's complete skill artwork
+
+- Every Barbarian and Paladin skill picture is new: 30 skills, 240 upgrades, the 16 Fury and Faith upgrades and the 8 pairs of skills. Each has a picture of its own now; nothing is borrowed. The round fight buttons have the new pictures too.
+- The full set is in `art-source/skills/src_icons/`, all 588, with `icons.json` saying which is which. The Necromancer's and the Sorcerer's are there too, ready for their trees; they are not in the game yet.
+- `icons.py` makes them ready (`icons_bar.json`, `icons_pal.json`): the square frame comes off, the whole painting stays, the sides fade out. Pictures go by place in the tree, so `data.js` and `paldata.js` no longer name them. `make.py` and `palpics.py` are only used for the wall behind.
+- Tapping an upgrade shows its painting large on the card. Tree tiles are taller, the strip behind the names is lighter, greyed pictures are easier to see, and a closed path has the painted lock.
+- The Paladin's plates are red with gold banners, as in the approved picture.
+- Not used: the pack's separate frames and path pieces (the approved pictures have thin borders, which the screen already has) and its dodge pictures (the same painting, smaller).
+- No skill, number or rule changed.
+- Checked: every picture against its upgrade by name, menus 30 of 30, all the Barbarian and Paladin checks, old saves, screens at 667 and 915 wide. Not checked: a real phone.
+
 ## Build 140 (APK 133), 31 December 2026: skill pictures in files of their own
 
 - `skbar.js` and `skpal.js` hold the skill screen's pictures, made by `assemble.py`. The page had grown to over 600 pictures inside it, which could stop other people from opening the browser copy. Nothing in the game changes.

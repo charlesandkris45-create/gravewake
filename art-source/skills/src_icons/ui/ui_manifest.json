@@ -1,0 +1,72 @@
+{
+  "state_layers": {
+    "locked": {
+      "art_opacity": 0.55,
+      "frame": "frame_locked.png",
+      "badge": "lock_badge.png"
+    },
+    "available": {
+      "art_opacity": 1,
+      "frame": "frame_available.png"
+    },
+    "unlocked": {
+      "art_opacity": 1,
+      "frame": "frame_unlocked.png",
+      "badge": "unlocked_badge.png"
+    }
+  },
+  "capstone_frames": {
+    "barbarian": "capstone_barbarian.png",
+    "paladin": "capstone_paladin.png",
+    "necromancer": "capstone_necromancer.png",
+    "sorcerer": "capstone_sorcerer.png"
+  },
+  "panel_nine_slice": {
+    "file": "panel_frame_9slice.png",
+    "insets": {
+      "left": 72,
+      "right": 72,
+      "top": 72,
+      "bottom": 72
+    },
+    "center": "background_stone.png"
+  },
+  "connector_tile": {
+    "size": 64,
+    "pivot": [
+      32,
+      32
+    ],
+    "rotate_degrees": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "art_only": true,
+    "shapes": [
+      "straight",
+      "corner",
+      "tee",
+      "cross",
+      "end"
+    ]
+  },
+  "note": "Use UI overlays independently of the illustrated 128px icons. Layout is data-driven; connector art never introduces prerequisites.",
+  "backgrounds": {
+    "stone": "background_stone.png",
+    "parchment": "background_parchment.png",
+    "iron": "background_black_iron.png",
+    "leather": "background_red_leather.png"
+  },
+  "approved_decorations": {
+    "left_column": "approved_gothic_column_left.png",
+    "right_column": "approved_gothic_column_right.png"
+  },
+  "dodge_icons": {
+    "barbarian": "dodge_barbarian.png",
+    "paladin": "dodge_paladin.png",
+    "necromancer": "dodge_necromancer.png",
+    "sorcerer": "dodge_sorcerer.png"
+  }
+}

@@ -11,7 +11,7 @@ const NOPIC={ic:{},sq:{}},PB=window.SKART?.bar||NOPIC,PP=window.SKART?.pal||NOPI
 BNAMES={bcleave:'cleave',leap:'leap',dswing:'double_swing',whirl:'whirlwind',split:'earthsplitter',howl:'howl',ishout:'iron_shout',roar:'battle_roar',bcall:'bloodcall',whorn:'war_horn',blust:'bloodlust',frenz:'frenzy',unstop:'unstoppable',ramp:'rampage',zerk:'berserk'},COMBAT=['bcleave','leap','dswing','whirl','split'],
 BOPEN={bcleave:1,howl:1,blust:1,leap:2,ishout:4,frenz:6,dswing:8,roar:10,unstop:12,whirl:14,bcall:16,ramp:18,split:20,whorn:22,zerk:24},
 DEF={[B]:{ids:Object.keys(BNAMES),names:BNAMES,tree:BTREE,all:BFURY,syn:BSYN,open:BOPEN,pk:PB,nm:'Fury'},[PAL]:{ids:Object.keys(POPEN),names:{},tree:PTREE,all:PFAITH,syn:PSYN,open:POPEN,pk:PP,nm:'Faith',th:'gold'}};
-DEF[PAL].ids=['slam','zeal','charge','cleave','judge','hammer','bolt','holy','ward','fist','light','fire','cold','might','retri'];for(const k of DEF[PAL].ids){DEF[PAL].names[k]='n_'+k;SKIC['P_'+k]=PP.sq[k];SKD[k].ic='P_'+k}
+DEF[PAL].ids=['slam','zeal','charge','cleave','judge','hammer','bolt','holy','ward','fist','light','fire','cold','might','retri'];for(const d of Object.values(DEF)){for(const k of d.ids){d.names[k]=k;d.tree[k].forEach((t,i)=>t[2]=k+'_'+i)}d.all.forEach((t,i)=>t[2]='all_'+i)}for(const k of DEF[PAL].ids){SKIC['P_'+k]=PP.sq[k];SKD[k].ic='P_'+k}
 let CD=null,IDS=[],FULLN={},TR={},ALLT=[],SYNS=[],OPEN={},PK=PB;
 const on0=()=>{const d=DEF[cls];if(!d)return false;if(d!==CD){CD=d;IDS=d.ids;FULLN=d.names;TR=d.tree;ALLT=d.all;SYNS=d.syn;OPEN=d.open;PK=d.pk}return true},on=()=>on0()&&p?.st,
 bits=v=>{let n=0;for(;v;v>>=1)n+=v&1;return n},own=(id,b)=>(p.st.bt?.[id]||0)>>b&1,eqd=id=>!!(on()&&(LAB||p.st.bar.includes(id))),N=(id,b)=>!!(on()&&own(id,b)&&eqd(id)),F=b=>!!(on()&&(p.st.bf||0)>>b&1),
@@ -25,7 +25,7 @@ window.BTFULL=()=>{if(!on0()||!p.st)return false;p.st.bt={};for(const k of IDS)p
 /* the level each skill opens at. One he already has stays his */
 const open=id=>hasK(id)||p.lv>=OPEN[id];
 const learnK=id=>{if(hasK(id)||!open(id)||skPoints()<1)return false;p.st.bk=(p.st.bk||0)|1<<IDS.indexOf(id);const i=p.st.bar.indexOf(null);if(i>=0&&!p.st.bar.includes(id))p.st.bar[i]=id;skBar();save();sfx('level');return true};
-for(const k of DEF[B].ids){SKIC['B_'+k]=PB.sq[BNAMES[k]];SKD[k].ic='B_'+k}
+for(const k of DEF[B].ids){SKIC['B_'+k]=PB.sq[k];SKD[k].ic='B_'+k}
 /* what he may take next: '' when he can, or why not */
 const why=(id,b)=>{const h=k=>own(id,k);if(h(b))return'have';if(!open(id))return'Opens at level '+OPEN[id];if(!hasK(id))return'Learn '+SKD[id].n+' first';if((b==A||b==A2)&&(h(D1)))return'other';if((b==D1||b==D2)&&h(A))return'other';if((b==A||b==D1)&&!(h(C1)||h(C2)||h(C3)))return'Take one of the top three first';if(b==A2&&!h(A)||b==D2&&!h(D1))return'Take '+TR[id][b-1][0]+' first';if(b==TOP&&!(h(A)&&h(A2)||h(D1)&&h(D2)))return'Finish one path first';return skPoints()<1?'No points left':''};
 const pathCost=()=>LAB?0:10*p.lv,treeCost=()=>LAB?0:20*p.lv;
