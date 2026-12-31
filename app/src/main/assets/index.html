@@ -210,7 +210,7 @@ const maxHp=()=>Math.round((C.hp+p.lv*10+(eq(1)?.v||0)*4+(eq(2)?.v||0)*3+(eq(6)?
 const power=()=>(10+p.lv*2+(eq(0)?.v||0)*1.5+(eq(5)?.v||0)*.5)*dmgMul(p.eq);
 const leg=i=>p.eq.some(e=>e&&e.leg===i&&e.cl==cls);
 function screen(h){run=0;joy=null;keys={};const m=$('menu');m.className='screen';m.style.display='block';m.innerHTML=h;m.scrollTop=0;return(t,f,off)=>{const b=document.createElement('button');b.innerHTML=t;b.onclick=f;if(off){b.disabled=true;b.style.opacity=.45}m.append(b)}}
-const BUILD='143 (APK 136)';
+const BUILD='144 (APK 137)';
 let pick=null;
 const SPOT={Sorcerer:{box:[160,330,270,355],x:322,y:592,tip:305},Barbarian:{box:[430,195,260,340],x:570,y:460,tip:178},Necromancer:{box:[870,135,265,400],x:1002,y:460,tip:122},Paladin:{box:[1150,320,190,365],x:1243,y:592,tip:302}};
 function menu(){screen('');const m=$('menu');m.className='screen camp';let last;try{last=localStorage.getItem('gw_last')}catch(e){}
@@ -485,7 +485,7 @@ let dx=(keys.d?1:0)-(keys.a?1:0),dy=(keys.s?1:0)-(keys.w?1:0);if(joy){dx=joy.dx/
 const l=Math.max(1,Math.hypot(dx,dy));p.moving=!!(dx||dy)&&!(p.halt>0&&!inTown);if(window.FEELFACE)FEELFACE();else{if(dx||dy)p.face=Math.atan2(dy,dx);if(dx)p.left=dx<0}
 const ox=p.x,oy=p.y,step=()=>p.stride=(p.stride||0)+Math.hypot(p.x-ox,p.y-oy);
 if(inTown){const nx=p.x+dx/l*240*FASTX()*dt,ny=p.y+dy/l*240*FASTX()*dt;if(free(nx,p.y))p.x=nx;if(free(p.x,ny))p.y=ny;step();tpos={x:p.x,y:p.y};spot=spotNear();return}
-const mv=(p.root>0||p.halt>0?0:p.slow>0?85:170)*(1+(DEATH?.55:0)+mod('spd')/100+Math.min(.15,(eq(7)?.v||0)*.002));p.x+=dx/l*mv*FASTX()*dt;p.y+=dy/l*mv*FASTX()*dt;step();
+const mv=(p.root>0||p.halt>0?0:p.slow>0?85:190)*(1+(DEATH?.55:0)+mod('spd')/100+Math.min(.15,(eq(7)?.v||0)*.002));p.x+=dx/l*mv*FASTX()*dt;p.y+=dy/l*mv*FASTX()*dt;step();
 cds=cds.map(c=>c-dt);p.r=Math.min(100,p.r+C.rg*dt);p.buff-=dt;p.spin-=dt;p.ham-=dt;p.atk-=dt;
 const want=atkWants(),t=ATKE||(want?near(p,C.range):null);if(want&&!t&&p.atk<=0&&!(p.spin>0))airSwing();
 if(t&&p.atk<=0){p.atk=.55;p.atkT=.4;p.left=t.x<p.x;if(C.range>100)shoot(Math.atan2(t.y-p.y,t.x-p.x),power(),{basic:1});else if(cls=='Barbarian')barbSwing(Math.atan2(t.y-p.y,t.x-p.x),t);else{const at={x:t.x,y:t.y-t.ht*.4};spark(at,cls=='Barbarian'?'slash':'crescent',cls=='Barbarian'?90:70);spark(at,cls=='Barbarian'?'burst':'star',36);hit(t,power()*1.2)}if(cls=='Barbarian')p.r=Math.min(100,p.r+14);if(cls=='Paladin')p.r=Math.min(100,p.r+4)}

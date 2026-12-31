@@ -2,6 +2,10 @@
 
 Newest first. Every build adds an entry.
 
+## Build 144 (APK 137), 31 December 2026: running is a little faster
+
+- Charles asked for a little more speed. Out in the wild all four heroes go 190 dots a second instead of 170, about 12% faster. Move speed from gear comes on top as before. A slowed hero and the pace in town (240) are unchanged. The steps follow by themselves.
+
 ## Build 143 (APK 136), 31 December 2026: the heroes run
 
 - All four heroes have running pictures of their own, 16 directions, with a weapon and with empty hands: the corrected Barbarian and Paladin, and the Necromancer and Sorcerer of the first pack. The walk is as it was.
