@@ -19,7 +19,14 @@ def square(f):return uri(inside(load(f),.085).resize((144,144),Image.LANCZOS).fi
 def framed(f):return uri(load(f).resize((112,112),Image.LANCZOS),86)
 ROLE=['common_1','common_2','common_3','specialization_a','followup_a','specialization_b','followup_b','capstone']
 HERO={'bar':('Barbarian','bcleave:cleave leap:leap dswing:double_swing whirl:whirlwind split:earthsplitter howl:howl ishout:iron_shout roar:battle_roar bcall:bloodcall whorn:war_horn blust:bloodlust frenz:frenzy unstop:unstoppable ramp:rampage zerk:berserk'),
-'pal':('Paladin','slam:aegis_slam zeal:zeal charge:charge cleave:holy_cleave judge:judgment hammer:blessed_hammer bolt:holy_bolt holy:consecrate ward:divine_shield fist:heaven_s_fist light:holy_light_aura fire:holy_fire_aura cold:holy_cold_aura might:might_aura retri:retribution_aura')}
+'pal':('Paladin','slam:aegis_slam zeal:zeal charge:charge cleave:holy_cleave judge:judgment hammer:blessed_hammer bolt:holy_bolt holy:consecrate ward:divine_shield fist:heaven_s_fist light:holy_light_aura fire:holy_fire_aura cold:holy_cold_aura might:might_aura retri:retribution_aura'),
+'nec':('Necromancer','bspear:bone_spear pnova:poison_nova bwall:bone_wall orain:ossuary_rain cexp:corpse_explosion rskel:raise_skeleton smage:skeleton_mage golem:golem hound:grave_hound revive:revive amp:amplify_damage weak:weaken gaze:hollow_gaze decrep:decrepify pact:grave_pact'),
+'sor':('Sorcerer','fball:fireball fwall:fire_wall fhydra:fire_hydra fnova:fire_nova meteor:meteor ibolt:ice_bolt farmor:frozen_armour ihydra:ice_hydra orb:frozen_orb blizz:blizzard cbolt:charged_bolt tele:teleport lhydra:lightning_hydra chain:chain_lightning tstorm:thunderstorm')}
+def dye(im,m):
+    """turn the red cloth and plates to another colour and leave the stone and the candles alone"""
+    import numpy as np
+    a=np.asarray(im).astype(float);r,g,b=a[...,0],a[...,1],a[...,2];k=np.clip((r-np.maximum(g,b)*1.35-6)/22,0,1)*np.clip((1.55-(g+1)/(b+1))/.35,0,1)
+    return Image.fromarray(np.stack([a[...,i]*(1-k)+k*r*m[i] for i in range(3)],-1).clip(0,255).astype('uint8'))
 ALL=json.load(open(S+'icons.json'));ALL=ALL['icons'] if isinstance(ALL,dict) else ALL
 def path(e):h,_,r=e['file'].split('/',2);return S+h+'/'+r
 if __name__=='__main__':
@@ -44,4 +51,10 @@ if __name__=='__main__':
             for x0,x1,y1 in((230,332,140),(1340,1446,170)):
                 bx=tuple(round(v*k) for v in(x0,0,x1,y1));a.paste(g.crop(bx),bx[:2])
             bg=uri(a,80)
+        if n=='nec':bg,plq=uri(dye(img(bg),(.16,.62,.34)),80),uri(dye(img(plq),(.12,.5,.28)),82)
+        if n=='sor':
+            a=img(bg);v=dye(a,(.62,.34,1.05));z=dye(a,(.2,.24,.85));k=a.width/1672
+            for x0,x1,y1 in((230,332,140),(1340,1446,170)):
+                bx=tuple(round(q*k) for q in(x0,0,x1,y1));z.paste(v.crop(bx),bx[:2])
+            bg,plq=uri(z,80),uri(dye(img(plq),(.2,.24,.8)),82)
         json.dump({'ic':ic,'sq':sq,'bg':bg,'plq':plq},open(H+f'icons_{n}.json','w'));json.dump(names,open(f'/tmp/names_{n}.json','w'));print(n,len(ic),len(sq),os.path.getsize(H+f'icons_{n}.json'))

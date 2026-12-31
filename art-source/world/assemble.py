@@ -13,7 +13,7 @@ s=re.sub(r'\n<script>/\*FEEL\*/.*?/\*FEELEND\*/</script>','',s,flags=re.S)
 s=re.sub(r'\n<script>/\*GEAR\*/.*?/\*GEAREND\*/</script>','',s,flags=re.S)
 s=re.sub(r'\n<script>/\*GATE\*/.*?/\*GATEEND\*/</script>','',s,flags=re.S)
 s=re.sub(r'\n<script>/\*BARB\*/.*?/\*BARBEND\*/</script>','',s,flags=re.S)
-s=re.sub(r'\n<script src="skbar.js"></script><script src="skpal.js"></script>','',s)
+s=re.sub(r'\n(<script src="sk(bar|pal|nec|sor).js"></script>)+','',s)
 s=re.sub(r'<script>/\*BMP\*/.*?/\*BMPEND\*/</script>\n','',s,flags=re.S)
 for a,b in[LRT]+LRP[::-1]:s=s.replace(b,a)
 # three big sheets live in sheets.js so the page itself stays small; they are put back in here while it is being worked on
@@ -299,6 +299,7 @@ s=s.replace("const BUILD='137 (APK 130)'","const BUILD='138 (APK 131)'")
 s=s.replace("const BUILD='138 (APK 131)'","const BUILD='139 (APK 132)'")
 s=s.replace("const BUILD='139 (APK 132)'","const BUILD='140 (APK 133)'")
 s=s.replace("const BUILD='140 (APK 133)'","const BUILD='141 (APK 134)'")
+s=s.replace("const BUILD='141 (APK 134)'","const BUILD='142 (APK 135)'")
 s=s.replace("pre=='sk'?m.ht/84:m.ht/F[pre+'_idle'][0][1][3]*({sw:1.55,gb:1.25,","al=='skel'?m.ht/84:m.ht/F[pre+'_idle'][0][1][3]*({gb:1.25,")# put back below
 # where the new looks of the spells take over from the old
 for a,b in(("function auraFx(A,front){","function auraFx(A,front){if(window.AURA2&&AURA2(A,front,auL,auraPic))return;"),("boom(at,'soul',58,0,.3);bones(","chips(s.x,s.y-12,8,['#efe6c8','#a59a7c','#6a6048'],.8,4);bones("),("if(b?.scream>0){const q=1-b.scream/.75","if(b?.scream>0&&window.SCRSK&&SCRSK(1-b.scream/.75));else if(b?.scream>0){const q=1-b.scream/.75"),(":m.ht/F[pre+'_idle'][0][1][3],r=",":m.ht/F[pre+'_idle'][0][1][3]*({gb:1.25,sm:1.55,hd:1.3}[pre]||1),r="),("Bone is toughest, blood heals you","Mud is toughest, blood heals you"),("if(s.kind=='spear'){x.save()","if(s.kind=='spear'){if(window.BSPEAR&&BSPEAR(X,Y,a))return true;x.save()"),("else if(b.kind=='spear'){glowAt(","else if(b.kind=='spear'&&window.BSPEAR&&BSPEAR(b.x,Y,b.a));else if(b.kind=='spear'){glowAt("),("if(m.rk)return ragged(m,A2);","if(m.rk)return ragged(m,A2);if(window.BWALL&&BWALL(m,A2))return;"),("if(a.st=='spin'){x.save();x.globalCompositeOperation='lighter';x.translate(a.x,a.y-16)","if(a.st=='spin'&&window.TORN&&TORN(a.x,a.y+20,.80,1,.95));else if(a.st=='spin'){x.save();x.globalCompositeOperation='lighter';x.translate(a.x,a.y-16)"),("x.globalAlpha=(1-k/17)*.85;x.strokeStyle=k<3?'#fff':c;x.lineWidth=13*(1-k/20)","x.globalAlpha=(1-k/17)*.5;x.strokeStyle=k<3?'#fff2dc':c;x.lineWidth=7*(1-k/20)")):
@@ -528,9 +529,9 @@ s=s.replace('</body></html>','\n<script>/*FEEL*/\n'+open(R+'art-source/smooth/fe
 s=s.replace('</body></html>','\n<script>/*GATE*/\n'+open(R+'art-source/smooth/pace.js').read()+open(R+'art-source/portal/portal.js').read().replace('/*GATE*/null',open(R+'art-source/portal/pics.json').read())+'/*GATEEND*/</script></body></html>')
 BR=R+'art-source/skills/'
 # the skill pictures are files of their own, so the page stays small enough to be shown to everyone
-for n,q in(('bar','icons_bar'),('pal','icons_pal')):open(R+'app/src/main/assets/sk'+n+'.js','w').write('(window.SKART=window.SKART||{}).'+n+'='+open(BR+q+'.json').read()+';')
-s=s.replace('</body></html>','\n<script src="skbar.js"></script><script src="skpal.js"></script></body></html>')
-s=s.replace('</body></html>','\n<script>/*BARB*/\n'+open(BR+'barb.js').read().replace('/*DATA*/',open(BR+'data.js').read()+open(BR+'paldata.js').read()).replace('/*PAL*/',open(BR+'pal.js').read()).replace('/*UI*/',open(BR+'ui.js').read())+'/*BARBEND*/</script></body></html>')
+for n,q in(('bar','icons_bar'),('pal','icons_pal'),('nec','icons_nec'),('sor','icons_sor')):open(R+'app/src/main/assets/sk'+n+'.js','w').write('(window.SKART=window.SKART||{}).'+n+'='+open(BR+q+'.json').read()+';')
+s=s.replace('</body></html>','\n<script src="skbar.js"></script><script src="skpal.js"></script><script src="sknec.js"></script><script src="sksor.js"></script></body></html>')
+s=s.replace('</body></html>','\n<script>/*BARB*/\n'+open(BR+'barb.js').read().replace('/*DATA*/',open(BR+'data.js').read()+open(BR+'paldata.js').read()+open(BR+'necdata.js').read()+open(BR+'sordata.js').read()).replace('/*PAL*/',open(BR+'pal.js').read()).replace('/*NEC*/',open(BR+'nec.js').read()).replace('/*SOR*/',open(BR+'sor.js').read()).replace('/*UI*/',open(BR+'ui.js').read())+'/*BARBEND*/</script></body></html>')
 s=s.replace('<script>','<script>/*BMP*/\n'+open(R+'art-source/smooth/bmp.js').read()+'/*BMPEND*/</script>\n<script>',1)
 for a in("Math.abs(X-p.x)<760&&Math.abs(Y-p.y)<520","Math.abs(X-p.x)>900||Math.abs(Y-p.y)>640"):s=s.replace(a,re.sub(r"(760|900)",lambda m:"Math.max("+m[0]+",VWK+110)",re.sub(r"(520|640)",lambda m:"Math.max("+m[0]+",VHK+170)",a)))
 open(f,'w').write(s);print('b52',len(s)/1e6)

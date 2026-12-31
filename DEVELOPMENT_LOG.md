@@ -2,6 +2,16 @@
 
 Newest first. Every build adds an entry.
 
+## Build 142 (APK 135), 31 December 2026: the Necromancer's and the Sorcerer's skill trees
+
+- Both have the new skill screen now, green for the Necromancer and violet for the Sorcerer, with all of Charles's pictures: 15 skills each, 8 upgrades a skill, 8 Essence or Mana upgrades and 4 pairs of skills. All four heroes use the same tree now.
+- The words are in `art-source/skills/necdata.js` and `sordata.js`, what they do is in `nec.js` and `sor.js`. `icons.py` makes the pictures (`sknec.js`, `sksor.js`).
+- Three skills are open at level 1, the rest open one by one up to level 24. Old saves keep the skills they had learned and get every other point back.
+- The golem's bone, blood or iron is picked on its card. Summons go when their skill is taken off the buttons.
+- Changed with Charles, because the game has no enemy resource, accuracy or crafting materials: Sapped makes cursed enemies attack 15% slower, Clumsy makes 15% of their blows miss, and Rich Pickings gives a 20% chance of a health orb when a cursed enemy dies (walk over it: 10% life).
+- Made to fit the game: Bone Spear already goes through everyone, so "Pierce +1" is a wider spear. "Hits give more Essence" and "Mana" are up to 2 a second, since those heroes' hits gave little or none. Undying Horde is 30% more life, because the revived have no timer. Ring of Bone closes in one cast.
+- Checked: all 30 skills plain, with the three powers and down both paths; pairs, kills, deaths of summons, old saves, new heroes, menus 30 of 30, the Barbarian and the Paladin again, bosses. Not checked: a real phone, and balance over a whole game.
+
 ## Build 141 (APK 134), 31 December 2026: Charles's complete skill artwork
 
 - Every Barbarian and Paladin skill picture is new: 30 skills, 240 upgrades, the 16 Fury and Faith upgrades and the 8 pairs of skills. Each has a picture of its own now; nothing is borrowed. The round fight buttons have the new pictures too.

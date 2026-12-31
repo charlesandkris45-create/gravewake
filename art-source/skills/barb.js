@@ -6,12 +6,12 @@
    p.st.bt[skill] = the nodes he has, a bit each. p.st.bf = Fury, the same
    ===================================================================== */
 {/*DATA*/
-const NOPIC={ic:{},sq:{}},PB=window.SKART?.bar||NOPIC,PP=window.SKART?.pal||NOPIC,B='Barbarian',PAL='Paladin',me=()=>cls==B&&p?.st,tn=()=>performance.now(),C1=0,C2=1,C3=2,A=3,A2=4,D1=5,D2=6,TOP=7,
+const NOPIC={ic:{},sq:{}},PB=window.SKART?.bar||NOPIC,PP=window.SKART?.pal||NOPIC,PN=window.SKART?.nec||NOPIC,PS=window.SKART?.sor||NOPIC,B='Barbarian',PAL='Paladin',NEC='Necromancer',SOR='Sorcerer',me=()=>cls==B&&p?.st,tn=()=>performance.now(),C1=0,C2=1,C3=2,A=3,A2=4,D1=5,D2=6,TOP=7,
 /* everything that differs from hero to hero. The one being played is laid out in the names below it */
 BNAMES={bcleave:'cleave',leap:'leap',dswing:'double_swing',whirl:'whirlwind',split:'earthsplitter',howl:'howl',ishout:'iron_shout',roar:'battle_roar',bcall:'bloodcall',whorn:'war_horn',blust:'bloodlust',frenz:'frenzy',unstop:'unstoppable',ramp:'rampage',zerk:'berserk'},COMBAT=['bcleave','leap','dswing','whirl','split'],
 BOPEN={bcleave:1,howl:1,blust:1,leap:2,ishout:4,frenz:6,dswing:8,roar:10,unstop:12,whirl:14,bcall:16,ramp:18,split:20,whorn:22,zerk:24},
-DEF={[B]:{ids:Object.keys(BNAMES),names:BNAMES,tree:BTREE,all:BFURY,syn:BSYN,open:BOPEN,pk:PB,nm:'Fury'},[PAL]:{ids:Object.keys(POPEN),names:{},tree:PTREE,all:PFAITH,syn:PSYN,open:POPEN,pk:PP,nm:'Faith',th:'gold'}};
-DEF[PAL].ids=['slam','zeal','charge','cleave','judge','hammer','bolt','holy','ward','fist','light','fire','cold','might','retri'];for(const d of Object.values(DEF)){for(const k of d.ids){d.names[k]=k;d.tree[k].forEach((t,i)=>t[2]=k+'_'+i)}d.all.forEach((t,i)=>t[2]='all_'+i)}for(const k of DEF[PAL].ids){SKIC['P_'+k]=PP.sq[k];SKD[k].ic='P_'+k}
+DEF={[B]:{ids:Object.keys(BNAMES),names:BNAMES,tree:BTREE,all:BFURY,syn:BSYN,open:BOPEN,pk:PB,nm:'Fury'},[PAL]:{ids:Object.keys(POPEN),names:{},tree:PTREE,all:PFAITH,syn:PSYN,open:POPEN,pk:PP,nm:'Faith',th:'gold'},[NEC]:{ids:Object.keys(NTREE),names:{},tree:NTREE,all:NALL,syn:NSYN,open:NOPEN,pk:PN,nm:'Essence',th:'grave'},[SOR]:{ids:Object.keys(STREE),names:{},tree:STREE,all:SALL,syn:SSYN,open:SOPEN,pk:PS,nm:'Mana',th:'arc'}};
+DEF[PAL].ids=['slam','zeal','charge','cleave','judge','hammer','bolt','holy','ward','fist','light','fire','cold','might','retri'];for(const d of Object.values(DEF)){for(const k of d.ids){d.names[k]=k;d.tree[k].forEach((t,i)=>t[2]=k+'_'+i)}d.all.forEach((t,i)=>t[2]='all_'+i)}for(const[c,q]of[[PAL,'P_'],[NEC,'N_'],[SOR,'S_']])for(const k of DEF[c].ids){SKIC[q+k]=DEF[c].pk.sq[k];SKD[k].ic=q+k}
 let CD=null,IDS=[],FULLN={},TR={},ALLT=[],SYNS=[],OPEN={},PK=PB;
 const on0=()=>{const d=DEF[cls];if(!d)return false;if(d!==CD){CD=d;IDS=d.ids;FULLN=d.names;TR=d.tree;ALLT=d.all;SYNS=d.syn;OPEN=d.open;PK=d.pk}return true},on=()=>on0()&&p?.st,
 bits=v=>{let n=0;for(;v;v>>=1)n+=v&1;return n},own=(id,b)=>(p.st.bt?.[id]||0)>>b&1,eqd=id=>!!(on()&&(LAB||p.st.bar.includes(id))),N=(id,b)=>!!(on()&&own(id,b)&&eqd(id)),F=b=>!!(on()&&(p.st.bf||0)>>b&1),
@@ -39,7 +39,9 @@ const sync=()=>{const d=SKD.whirl,c=me()&&own('whirl',C2)&&eqd('whirl')?25.5:30;
 {const t0=skTrainer;skTrainer=function(m,el,done){if(!on())return t0(m,el,done);const n=skPoints(),sp=spent(),c=sp*15;el(m,'button','wide',`Skill trees (${n} point${n==1?'':'s'} to spend)`,()=>treeScreen(trainer));el(m,'button','wide',sp?`Take back all ${sp} points (${c} gold)`:'No points spent yet',()=>{p.gold-=c;p.st.bt={};p.st.bf=p.st.bk=0;p.st.bar=p.st.bar.map(k=>IDS.includes(k)?null:k);skBar();save();done('Every point is yours to spend again.')},!sp||p.gold<c)}}
 
 /* ---- what the nodes are made of ---- */
-let softP=()=>1,HS='',ZB=[],CR=[],SH2=[],PU=[],MP=null,LAND=0,ICD={},CAPH={},crAt=0,skAt=0;
+let softP=()=>1,HS='',ZB=[],CR=[],SH2=[],PU=[],MP=null,LAND=0,ICD={},CAPH={},crAt=0,skAt=0,ORBS=[],CK=1;
+/* everything a cast sets going carries the skill's name, so its upgrades know their own work */
+const tag=(id,fn)=>{const n=LT.length,k=sh.length,S=new Set(mins);const v=AS(id,fn);for(const l of LT.slice(n))l.f={...(l.f||{}),bk:id};for(const s of sh.slice(k))s.fx={...(s.fx||{}),bk:id};return v};
 const AS=(id,fn)=>{const o=HS;HS=id;try{return fn()}finally{HS=o}},L8=(t,id,fn)=>vLater(t,{bk:id},()=>AS(id,fn)),ready=(k,s)=>{if(ICD[k]>tn())return false;ICD[k]=tn()+s*1000;return true},
 heal=v=>{if(p.hp>0)p.hp=Math.min(maxHp(),p.hp+maxHp()*v)},
 /* healing that may only run so fast */hcap=(k,v,m)=>{const t=tn(),c=CAPH[k]||(CAPH[k]={t,v:m});c.v=Math.min(m,c.v+(t-c.t)/1000*m);c.t=t;const g=Math.min(v,c.v);if(g>0){c.v-=g;heal(g)}},
@@ -50,7 +52,7 @@ slow=(e,k,s)=>{if(e.b)k=Math.min(k,.2);const t=tn();e.slK=e.slT>t?Math.max(e.slK
 tempo=(k,s)=>{if(!ready('tempo'+k,1.5))return;p.st.bar.forEach((id,i)=>{if(!id||id==k||!(cds[i]>0))return;const c=SKD[id].cd||0,n=Math.max(Math.min(cds[i],c*.3),cds[i]-s);cds[i]=n;SKCD[id]=tn()+n*1000})},
 pull=(o,r,t,v)=>PU.push({o,r,t,v}),away=(e,v)=>{if(!e.b)knock(e,Math.atan2(e.y-p.y,e.x-p.x),v)};
 /* damage that simply runs: it cannot crit and sets nothing off */
-function raw(e,d,id){if(!(e.hp>0)||e.inv>0||e.under>0||e.idle&&e.b)return;d*=soft(e,id);if(e.shield>0){const a=Math.min(e.shield,d);e.shield-=a;d-=a}e.hp-=TM.one&&tmIs?1e9:d;window.LCRIT=false;fx.push({x:e.x+R()*16-8,y:e.y-e.s,txt:Math.max(1,Math.round(d)),c:cls==PAL?'#ffc84a':'#ff6a5a',t:.4});if(e.hp<=0)AS(id,()=>die(e))}
+function raw(e,d,id){if(!(e.hp>0)||e.inv>0||e.under>0||e.idle&&e.b)return;d*=soft(e,id);if(e.shield>0){const a=Math.min(e.shield,d);e.shield-=a;d-=a}e.hp-=TM.one&&tmIs?1e9:d;window.LCRIT=false;fx.push({x:e.x+R()*16-8,y:e.y-e.s,txt:Math.max(1,Math.round(d)),c:{[PAL]:'#ffc84a',[NEC]:'#8ae06a',[SOR]:'#ffa050'}[cls]||'#ff6a5a',t:.4});if(e.hp<=0)AS(id,()=>die(e))}
 const soft=(e,id)=>{if(cls!=B)return softP(e,id);let k=1;if(e.bcT>tn())k+=.25;if(e.bcN)k+=.1*e.bcN;if(e.fear>0&&N('howl',A))k+=.2;return k},
 dot2=(e,k,w,t,sl)=>{if(e.hp>0)(e.dts||(e.dts={}))[k]={w,t,sl,k:.5}},
 zone=o=>{if(ZB.length>70)ZB.shift();ZB.push({age:0,T:o.t,s:R()*99,...o})},
@@ -139,12 +141,14 @@ en=en.filter(e=>e.hp>0)}}
 
 /* ---- pictures ---- */
 /* one worn splash of blood and one burnt pit, painted once */
-let SPL=null;function splash(){SPL={};for(const[k,C]of[['blood',['#2a0406','#5a0a0c','#8a1412','#c42a1c']],['pit',['#0a0605','#1c100b','#3a2014','#6a3a1c']],['fire',['#120604','#3a1206','#7a2408','#c8480f']],['gold',['#140c04','#4a2c08','#8a5410','#c8822a']]]){const c=document.createElement('canvas');c.width=c.height=192;const g=c.getContext('2d');let sd=k.length*977;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;C.forEach((q,i)=>{const n=26-i*4;for(let j=0;j<n;j++){const a=rn()*6.283,r=Math.sqrt(rn())*(74-i*13),w=5+rn()*(20-i*4),X=96+Math.cos(a)*r,Y=96+Math.sin(a)*r,G=g.createRadialGradient(X,Y,0,X,Y,w);G.addColorStop(0,q);G.addColorStop(.6,q+'cc');G.addColorStop(1,q+'00');g.fillStyle=G;g.fillRect(X-w,Y-w,w*2,w*2)}});for(let i=0;i<240;i++){g.fillStyle=C[rn()*4|0]+'aa';const a=rn()*6.283,r=60+rn()*32;g.fillRect(96+Math.cos(a)*r,96+Math.sin(a)*r,1+rn()*3,1+rn()*2)}SPL[k]=c}}
+let SPL=null;function splash(){SPL={};for(const[k,C]of[['blood',['#2a0406','#5a0a0c','#8a1412','#c42a1c']],['pit',['#0a0605','#1c100b','#3a2014','#6a3a1c']],['fire',['#120604','#3a1206','#7a2408','#c8480f']],['gold',['#140c04','#4a2c08','#8a5410','#c8822a']],['bone',['#17150f','#4a4434','#8a8068','#c8bd9a']],['frost',['#0c1a2a','#2a5a80','#6aa8d0','#d8f0ff']]]){const c=document.createElement('canvas');c.width=c.height=192;const g=c.getContext('2d');let sd=k.length*977;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;C.forEach((q,i)=>{const n=26-i*4;for(let j=0;j<n;j++){const a=rn()*6.283,r=Math.sqrt(rn())*(74-i*13),w=5+rn()*(20-i*4),X=96+Math.cos(a)*r,Y=96+Math.sin(a)*r,G=g.createRadialGradient(X,Y,0,X,Y,w);G.addColorStop(0,q);G.addColorStop(.6,q+'cc');G.addColorStop(1,q+'00');g.fillStyle=G;g.fillRect(X-w,Y-w,w*2,w*2)}});for(let i=0;i<240;i++){g.fillStyle=C[rn()*4|0]+'aa';const a=rn()*6.283,r=60+rn()*32;g.fillRect(96+Math.cos(a)*r,96+Math.sin(a)*r,1+rn()*3,1+rn()*2)}SPL[k]=c}}
 const zdraw=z=>{if(z.age<0)return;if(!SPL)splash();const g=Math.min(1,z.age*6)*Math.min(1,z.t*1.6);x.save();x.globalAlpha=g*(z.k=='blood'?.82:.9);x.translate(z.x,z.y);x.scale(1,.62);x.rotate(z.s);const w=z.r*(z.k=='blood'?2.9:2.5)*(.7+.3*Math.min(1,z.age*5));x.drawImage(SPL[z.k],-w/2,-w/2,w,w);x.restore();if(z.k=='gold'){glowAt(z.x,z.y-8,z.r*1.25,'#ffc040',.34*g);for(let i=0;i<5;i++){const a=i*2.4+z.s,r=z.r*(.2+.6*((i*.37)%1));flameAt(z.x+Math.cos(a)*r,z.y+4+Math.sin(a)*r*.6,17+(i*7%5)*3,z.s+i,g*.8)}}if(z.k=='fire'){glowAt(z.x,z.y-10,z.r*1.2,'#ff6a1a',.3*g);for(let i=0;i<9;i++){const a=i*2.4+z.s,r=z.r*(.2+.72*((i*.37)%1));flameAt(z.x+Math.cos(a)*r,z.y+4+Math.sin(a)*r*.6,24+(i*7%5)*5,z.s+i,g*.9)}}};
 const cdraw=c=>{const P=c.P,n=P.length;if(n<2)return;const g=Math.min(1,c.t*1.4),j=(i,k)=>{const v=Math.sin((i+1)*127.1+c.s*31.7+k*9)*43758.5;return((v-Math.floor(v))*2-1)*13*(i&&i<n-1?1:0)};x.save();x.lineCap='round';x.lineJoin='round';const hot=c.lava&&c.age<4;for(const[w,col,al]of[[17,'#0a0605',.55],[10,'#050303',.95],[hot?6:3,hot?'#d8480c':'#8a1810',hot?.95:.75],[hot?2.4:1,hot?'#ffc860':'#ff5a30',hot?.95:.6]]){x.globalAlpha=al*g;x.strokeStyle=col;x.lineWidth=w*c.wd;x.beginPath();P.forEach((o,i)=>x[i?'lineTo':'moveTo'](o.x+j(i,0),o.y+j(i,2)*.6));x.stroke();if(w>2){for(let i=2;i<n-1;i+=2){const a=Math.sin(i*7.7+c.s)*3,L=13+6*Math.sin(i*3.1);x.lineWidth=w*c.wd*.45;x.beginPath();x.moveTo(P[i].x+j(i,0),P[i].y+j(i,2)*.6);x.lineTo(P[i].x+Math.cos(a)*L*1.6,P[i].y+Math.sin(a)*L);x.stroke()}}}x.restore();if(hot)for(let i=1;i<n;i+=2)flameAt(P[i].x+j(i,0),P[i].y+5,19+6*Math.sin(i*2.3),i+c.s,g*Math.min(1,4-c.age)*.85)};
 {const g0=ground;ground=function(){if(!inTown&&(ZB.length||CR.length)){for(const c of CR)cdraw(c);for(const z of ZB)zdraw(z)}g0()};
 const H0=hero;hero=function(H){const L=!inTown&&SH2.length?SH2:0,dr=f=>{if(L)for(const q of L)if(Math.sin(q.a)>0==f&&q.x!=null){glowAt(q.x,q.y-24,26,'#ff3a20',.4);spr2(ART2.bone,q.x,q.y-24,34,q.a*3,Math.min(1,q.t*3))}};dr(false);if(!inTown&&cls==B&&p?.fbT>0)glowAt(p.x,p.y-H*.4,H*.9,'#ffb030',.3);H0(H);dr(true)}}
 
 /*PAL*/
+/*NEC*/
+/*SOR*/
 /*UI*/
 }
