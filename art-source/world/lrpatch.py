@@ -120,4 +120,12 @@ P=[
 ("if(tmTab=='story'){const g=H('Put the story at');", "if(tmTab=='uniq')TMUQ(H,B,does,E,bd);if(tmTab=='story'){const g=H('Put the story at');"),
 ("['rift','cinder','tooth','drown','thorn','crown','stag']", "['rift','cinder','tooth','thorn','crown','stag']"),
 ("['ember','twin','storm','dawn','digger','butcher','wyrm','ash','stride']", "['twin','storm','dawn','digger','butcher','wyrm','ash','stride']"),
+# build 136: the Barbarian's own trees (art-source/skills)
+("skBase=id=>p.st?.r?.[id]||0,gearSk=", "skBase=id=>window.BT?.on()?BT.base(id):p.st?.r?.[id]||0,gearSk="),
+("skSpent=()=>Object.values(p.st.r)", "skSpent=()=>window.BT?.on()?BT.spent():Object.values(p.st.r)"),
+("const skOpen=id=>{for(", "const skOpen=id=>{if(window.BT?.on())return true;for("),
+("const upOf=(id,k)=>{const v=", "const upOf=(id,k)=>{if(window.BT?.on())return BT.up(id,k);const v="),
+("upWait=id=>!!(p?.st&&", "upWait=id=>!window.BT?.on()&&!!(p?.st&&"),
+("for(const k of SKALL())p.st.r[k]=10;p.bonus=Math.max(", "if(!window.BTFULL?.())for(const k of SKALL())p.st.r[k]=10;p.bonus=Math.max("),
+("for(const k of SKALL())p.st.r[k]=10;p.bonus=skSpent()", "if(!window.BTFULL?.())for(const k of SKALL())p.st.r[k]=10;p.bonus=skSpent()"),
 ]

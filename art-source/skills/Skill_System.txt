@@ -1,0 +1,588 @@
+**Gravewake — Final Corrected Skill System**
+
+**Global Rules**
+
+Skill points are spent 1 per node. Each individual skill tree contains exactly 8 available nodes: 3 common power upgrades, Specialization A, Specialization A follow-up, Specialization B, Specialization B follow-up, and 1 shared capstone.
+
+Because specializations are mutually exclusive, a player can purchase a maximum of 6 nodes per tree (3 common + 1 specialization + 1 follow-up + 1 capstone).
+
+The capstone requires the chosen specialization and its matching follow-up. It functions correctly with either branch.
+
+Individual skill-tree bonuses only function while that skill is equipped in one of the 4 active slots. Shared passive tree bonuses remain permanently active after purchase.
+
+Auras, summons, buffs, and passive-style skills from the 15-skill roster occupy one of the 4 equipped slots. Unequipping a skill removes its effects, associated summons, and tree bonuses. Invested points are retained when swapping equipped skills. Players can equip 4 skills plus dodge.
+
+Specializations can be reset for a scaling gold cost. Full tree resets are available.
+
+Crowd control has reduced effect on bosses: hard CC (stun, fear, freeze) is immune; slows are capped at 20% effectiveness.
+
+Cooldown reduction stacks additively to a maximum of 40%. Resource refunds stack to a maximum of 40%. Kill-triggered cooldown reductions have a 1.5s internal cooldown per skill and cannot reduce a cooldown below 30% of its base value.
+
+Percentages are additive unless stated as multiplicative.
+
+**Shared Passive Trees**
+
+**Barbarian — Fury**
+- Rage on Hit: +15% Rage generation from hits.
+- Rage on Kill: +8 Rage on kill.
+- High Rage Damage: Up to +20% damage at maximum Rage.
+- Combat Momentum: +12% move speed for 3s after a Combat skill.
+- Warcry Length: +25% warcry duration.
+- Kill Tempo: Kills reduce equipped skill cooldowns by 0.3s (1.5s internal cooldown).
+- Blood Fuel: +3% life on kill.
+- Early Unstoppable: Unstoppable activates at 60% Rage.
+
+**Paladin — Faith**
+- Faith on Hit: +12% Faith generation from hits.
+- Faith on Kill: +10 Faith on kill.
+- Undead Bane: +18% damage to undead.
+- Holy Recovery: +20% healing received.
+- Aura Power: +15% aura effect strength.
+- Holy Tempo: Holy skill use reduces other cooldowns by 0.25s (1.5s internal).
+- Shielded Soul: Small barrier at 40% life (12s cooldown).
+- Aura Stride: +10% move speed while an aura is active.
+
+**Necromancer — Essence**
+- Essence on Hit: +12% Essence generation from hits.
+- Corpse Essence: +6 Essence when consuming a corpse.
+- Minion Might: +15% minion damage.
+- Minion Vitality: +20% minion life.
+- Curse Length: +25% curse duration.
+- Corpse Harvest: +15% corpse drop chance.
+- Death Pact: +4% life when a minion dies (1s internal cooldown).
+- Grave Step: +10% move speed near minions or corpses.
+
+**Sorcerer — Mana**
+- Mana on Hit: +8% Mana generation from hits.
+- Mana on Kill: +12 Mana on kill.
+- Elemental Focus: +12% elemental damage.
+- Swift Casting: +15% cooldown reduction.
+- Hydra Mastery: +25% hydra duration.
+- Blink Momentum: +15% move speed for 2s after Teleport.
+- High Mana Power: Up to +15% damage at maximum Mana.
+- Arcane Speed: +10% cast speed.
+
+**Cross-Skill Synergies**
+
+**Barbarian**
+- Split Crescent: Cleave + Earthsplitter. Cleave on an Earthsplitter crack gains +30% range and +20% damage.
+- Spinning Impact: Leap + Whirlwind. Leap during Whirlwind becomes a full-circle slam.
+- Red Chorus: Battle Roar + Bloodcall. Bloodcall heals +25% while Battle Roar is active.
+- Horn Rampage: War Horn + Rampage. Kills during War Horn grant +15% move speed for 3s.
+
+**Paladin**
+- Shielded Zeal: Zeal + Divine Shield. Zeal hits during Divine Shield generate +20% Faith and have 15% stun chance.
+- Consecrated Charge: Charge + Consecrate. Charging through Consecrate leaves a 4s burning trail and heals 5% life.
+- Judgment’s Light: Judgment + Holy Bolt. Holy Bolt against a marked enemy fires 2 extra bolts at 60% damage.
+- Aura Slam: Aegis Slam + any aura. Slam releases a pulse of the active aura’s effect at 50% strength.
+
+**Necromancer**
+- Explosive Harvest: Corpse Explosion + Raise Skeleton. Corpse Explosion kills have 25% chance to raise 1 skeleton (max 2 per cast).
+- Cursed Rain: Ossuary Rain + Amplify Damage. Ossuary Rain applies Amplify Damage for 3s.
+- Wall of the Dead: Bone Wall + Corpse Explosion. Detonating a Bone Wall with Corpse Explosion deals +40% damage.
+- Pact Hounds: Grave Hound + Grave Pact. Hounds heal you for 2% life on hit against Grave Pact enemies (0.5s internal).
+
+**Sorcerer**
+- Meteor Wall: Meteor + Fire Wall. Meteor impact on Fire Wall causes the wall to erupt for 2x damage once.
+- Frozen Chain: Chain Lightning + Ice Bolt. Chain Lightning against chilled enemies gains +2 bounces.
+- Hydra Storm: Thunderstorm + any Hydra. Thunderstorm bolts prioritize hydra targets and deal +25% damage to them.
+- Blink Nova: Teleport + Fireball. Teleport arrival releases a 1.2x Fireball explosion. (Element follows last non-Teleport cast if Fireball is not equipped; otherwise physical burst.)
+
+**Barbarian Trees**
+
+**Cleave**  
+Common: +18% damage. +25% width. +20% Rage generation.  
+Specialization A: Blood Crescent — leaves a 3s trail dealing 1.2x damage.  
+Follow-up A: Hemorrhage — trail applies 4s bleed dealing 0.4x per second.  
+Specialization B: Bone Cutter — applies 25% armor reduction for 5s.  
+Follow-up B: Shatter — 10% chance to apply a permanent 10% armor reduction stack (max 2 stacks, bosses max 1).  
+Capstone: Reaping Swing — kill fires one free Cleave at 65% damage (4s internal cooldown).
+
+**Leap**  
+Common: +20% damage. +0.4s stun. +20% radius.  
+Specialization A: Crater — 4s pit dealing 0.7x per second and slowing 30%.  
+Follow-up A: Aftershock — pit erupts after 2s for 1.5x.  
+Specialization B: Second Leap — second jump available within 3s at 70% effectiveness.  
+Follow-up B: Meteor Landing — landing burns ground for 4s at 0.8x per second.  
+Capstone: Gravefall — non-boss enemies killed by landing explode for 1.4x.
+
+**Double Swing**  
+Common: +18% damage. +15% attack speed. +15% Rage.  
+Specialization A: Reaping Arc — third cut at 1.8x if both hits connect.  
+Follow-up A: Executioner — third cut deals +40% to enemies under 35% life.  
+Specialization B: Bleed — 5s bleed dealing 0.5x per second.  
+Follow-up B: Deep Wound — bleed slows 20%.  
+Capstone: Cross Reap — full combo radius +30%.
+
+**Whirlwind**  
+Common: +20% damage. −15% Rage cost. +12% move speed while spinning.  
+Specialization A: Bone Storm — kills add a 2s shard dealing 0.5x.  
+Follow-up A: Ossuary — shards last 3.5s and pierce 1 enemy.  
+Specialization B: Gathering Speed — +8% speed per second up to +24%.  
+Follow-up B: Blood Spin — heal 1% life per second at max speed (capped 6% per second).  
+Capstone: Cyclone — light pull on non-bosses.
+
+**Earthsplitter**  
+Common: +22% damage. +30% length. +20% width.  
+Specialization A: Deep Fissure — pulls non-bosses for 2s.  
+Follow-up A: Abyss — pulled enemies take 0.6x per second.  
+Specialization B: Three Cracks — two additional cracks at 60% length.  
+Follow-up B: Lava Cracks — cracks burn for 0.7x per second for 4s.  
+Capstone: World Split — recast detonates crack for 2.5x (6s internal cooldown).
+
+**Howl**  
+Common: +1s duration. +25% radius. −15% cooldown.  
+Specialization A: Broken Nerve — feared enemies take +20% damage.  
+Follow-up A: Shattered Will — non-boss feared enemies attack each other for 1.2s.  
+Specialization B: Heavy Legs — feared move speed −25%.  
+Follow-up B: Daunt — fear duration +30% on enemies below 50% life.  
+Capstone: Terror — killing a feared enemy spreads 1.2s fear (no chain, bosses immune).
+
+**Iron Shout**  
+Common: +6% damage reduction. +4s duration. 8% max life barrier on cast.  
+Specialization A: Iron Echo — 1.6x shockwave on expire.  
+Follow-up A: Iron Ring — shockwave grants 4s barrier equal to 10% max life.  
+Specialization B: Shared Iron — allies gain 50% of the reduction.  
+Follow-up B: Iron Thorns — attackers take 0.6x damage while active.  
+Capstone: Unbreakable — immune to stun and slow (boss displace still works).
+
+**Battle Roar**  
+Common: +8% damage taken by enemies. +2s duration. +20% radius.  
+Specialization A: Blood Mark — kills extend duration +1s (max +4s).  
+Follow-up A: Red Mark — marked kills restore +6 Rage.  
+Specialization B: Battle Speed — +15% attack speed.  
+Follow-up B: Second Wind — extensions also heal 2% life.  
+Capstone: War Brand — marked non-bosses explode for 1.2x on death (no chain).
+
+**Bloodcall**  
+Common: +25% heal. +20% radius. −15% cooldown.  
+Specialization A: Shared Wound — 40% of heal becomes 6s barrier.  
+Follow-up A: Vitae — barrier grants +10% attack speed.  
+Specialization B: Shared Blood — heals allies for 50%.  
+Follow-up B: Corpse Sap — +10% heal per nearby corpse (max +40%).  
+Capstone: Blood Tide — 25% of heal value dealt as damage to nearby enemies (cannot crit).
+
+**War Horn**  
+Common: +5% to all bonuses. +3s duration. −10% cooldown.  
+Specialization A: Final Blast — +50% attack speed for 3s on expire.  
+Follow-up A: Last Stand — Final Blast also grants +12% damage reduction.  
+Specialization B: War Host — minions gain 60% of bonuses.  
+Follow-up B: Host Knockdown — pulse knocks non-bosses back on cast.  
+Capstone: Horn of Ruin — kills reduce other equipped cooldowns by 0.4s (1.5s internal, cannot go below 30% base).
+
+**Bloodlust**  
+Common: +15% Rage on hit. +25% Rage on crit. Affects skills.  
+Specialization A: Open Vein — crits generate +40% Rage.  
+Follow-up A: Hemorrhage — crit kills restore 12 Rage (1s internal).  
+Specialization B: Red Mist — +30% Rage generation below 40% life.  
+Follow-up B: Boiling Over — excess Rage above max grants +10% damage for 4s.  
+Capstone: Endless Fury — Rage generation cannot be reduced by enemies.
+
+**Frenzy**  
+Common: +8% max attack speed bonus. Lingers 1.5s. +10% move speed at high Rage.  
+Specialization A: Relentless — decay time +2s.  
+Follow-up A: Unending — can exceed cap by 10% for 3s.  
+Specialization B: Fast Feet — move speed bonus +8%.  
+Follow-up B: Fifth Blow — every 5th hit at high speed is a crit.  
+Capstone: Blood Frenzy — hits at max speed heal 0.8% life (capped 6% per second).
+
+**Unstoppable**  
+Common: Activates 15% earlier. +5% damage reduction. +10% move speed.  
+Specialization A: Through Them — collision deals 0.6x per second and shoves non-bosses.  
+Follow-up A: Juggernaut — collision damage scales +2% per 10 Rage.  
+Specialization B: Shrug It Off — +20% slow resistance.  
+Follow-up B: Iron Will — +6% damage reduction.  
+Capstone: Immovable — +25% damage reduction from frontal attacks.
+
+**Rampage**  
+Common: +4 Rage on kill. +2% life on kill. +10% move speed for 2s after kill.  
+Specialization A: Blood Trail — 2s trail dealing 0.7x.  
+Follow-up A: Red Path — trail slows 20%.  
+Specialization B: Blood Rush — elite/boss kills grant +50% Rage and heal.  
+Follow-up B: Big Game — Blood Rush bonuses +25%.  
+Capstone: Slaughter — consecutive kills within 4s grant +8% to all Rampage effects per stack (max 4). Resets on heavy damage.
+
+**Berserk**  
+Common: +25% damage. +20% radius. −15% cooldown.  
+Specialization A: Empty the Vein — refund 25% Rage on kill.  
+Follow-up A: Second Wind — refund 40% on 2+ kills.  
+Specialization B: Beyond Pain — +30% damage below 40% life.  
+Follow-up B: Drag In — pulls non-bosses before blast.  
+Capstone: Final Berserk — 3+ kills reduces cooldown by 40% (12s internal cooldown). Bosses count as 2 kills.
+
+**Paladin Trees**
+
+**Aegis Slam**  
+Common: +18% damage. +0.3s stun. +20% knockback.  
+Specialization A: Aftershock — second slam at 60% damage after 0.6s.  
+Follow-up A: Crushed — +30% damage to stunned enemies.  
+Specialization B: Shield Up — +25% block chance for 4s.  
+Follow-up B: Reinforced Guard — block also grants 5% damage reduction.  
+Capstone: All Round — full circle slam. Outer edge stun −0.3s.
+
+**Zeal**  
+Common: +15% damage per hit. +12% attack speed. +15% Faith.  
+Specialization A: Sweeping Blows — each hit cleaves for 40% damage.  
+Follow-up A: Devotion — heal 1.5% life per hit (capped 8% per cast).  
+Specialization B: Burning Blows — adds 0.6x holy fire.  
+Follow-up B: Sacred Fire — burning enemies take +10% holy damage.  
+Capstone: Tireless — at 70%+ Faith, gains 1 extra hit (3s internal).
+
+**Charge**  
+Common: +20% damage. +25% distance. Knocks aside +2 enemies.  
+Specialization A: Holy Path — leaves 3s burning trail at 0.6x per second.  
+Follow-up A: Impact — final hit +40% damage.  
+Specialization B: Long Charge — +30% distance.  
+Follow-up B: Momentum — Charge grants +15% move speed for 2s.  
+Capstone: Second Charge — free follow-up Charge at 55% distance/damage (8s internal).
+
+**Holy Cleave**  
+Common: +20% damage. +20% radius. +12% Faith.  
+Specialization A: Long Reach — +30% range.  
+Follow-up A: Mercy — kills heal 4% life.  
+Specialization B: Backswing — reverse cut at 70% damage.  
+Follow-up B: Dual Arc — both cuts apply a 2s slow.  
+Capstone: Blinding — flash slows non-bosses 25% for 2s (bosses 10%).
+
+**Judgment**  
+Common: +18% landing damage. +1.5s duration. +8% mark bonus.  
+Specialization A: Long Judgment — +2s duration.  
+Follow-up A: Enduring Mark — mark persists 2s after zone ends.  
+Specialization B: Wide Judgment — +30% area.  
+Follow-up B: Two Swords — second zone at 60% size.  
+Capstone: Final Verdict — zone explodes for 2.2x on expire (does not re-mark).
+
+**Blessed Hammer**  
+Common: +15% damage. +1 hammer. +15% size.  
+Specialization A: Heavy Hammers — −20% speed, +35% damage.  
+Follow-up A: Burst of Light — final hammer explodes for 1.4x.  
+Specialization B: Stunning Hammers — 20% stun chance.  
+Follow-up B: Radiant Impact — stunned enemies take +15% damage for 3s.  
+Capstone: More Hammers — extra spiral at 65% damage.
+
+**Holy Bolt**  
+Common: +18% damage. +20% vs undead. +15% speed.  
+Specialization A: Three Bolts — fires 3.  
+Follow-up A: Volley — bolts spread wider.  
+Specialization B: Piercing Light — pierces 2 enemies.  
+Follow-up B: Healing Light — hitting undead heals 2% life (capped 6% per cast).  
+Capstone: Bursting Light — on hit, releases 2 bolts at 50% damage (no further burst).
+
+**Consecrate**  
+Common: +20% burn/heal. +1.5s duration. +20% radius.  
+Specialization A: Wide Ground — +30% area.  
+Follow-up A: Sanctified Ground — enemies inside take +10% holy damage.  
+Specialization B: Walks With You — zone follows at 40% move speed.  
+Follow-up B: Heavy Ground — burn +25%.  
+Capstone: Deep Healing — +30% heal and 4% max life barrier per second (barrier max 20% max life).
+
+**Divine Shield**  
+Common: +20% absorb. +2s duration. −10% cooldown.  
+Specialization A: Parting Light — explodes for 1.8x on break/expire.  
+Follow-up A: Radiant Burst — explosion heals 5% life.  
+Specialization B: Strong Shield — +25% absorb.  
+Follow-up B: Blessed Recovery — 2% life regen per second while active.  
+Capstone: Lasting Shield — kills refresh +1s (max +3s, 1s internal).
+
+**Heaven’s Fist**  
+Common: +20% slam damage. +2 bolts. +15% radius.  
+Specialization A: Two Fists — second slam after 0.8s at 70%.  
+Follow-up A: Flattened — +0.4s stun.  
+Specialization B: More Bolts — +3 bolts.  
+Follow-up B: Seeking Bolts — bolts lightly home.  
+Capstone: Hallowed — bolts heal 1.5% life each (capped 8% per cast).
+
+**Holy Light aura**  
+Common: +20% heal rate. +15% undead damage. +10% radius.  
+Specialization A: Warm Light — +25% heal.  
+Follow-up A: Sustaining Light — heal continues 2s after leaving aura.  
+Specialization B: Blinding Light — 15% blind chance.  
+Follow-up B: Far Light — +25% radius.  
+Capstone: Last Hope — below 30% life, heal pulse for 25% life (40s cooldown).
+
+**Holy Fire aura**  
+Common: +20% damage. +20% radius. +10% duration.  
+Specialization A: Wide Fire — +25% radius.  
+Follow-up A: Spreading Flames — burn jumps once to nearby enemy.  
+Specialization B: Hot Fire — +30% damage, −15% radius.  
+Follow-up B: Scorched Earth — enemies take +12% fire damage.  
+Capstone: Funeral Pyre — kills leave 3s burning patch at 0.5x (no stack).
+
+**Holy Cold aura**  
+Common: +8% slow. +20% radius. +10% duration.  
+Specialization A: Wide Cold — +25% radius.  
+Follow-up A: Chilling Wind — slow lingers 1.5s.  
+Specialization B: Bitter Cold — +12% slow.  
+Follow-up B: Brittle — chilled take +10% physical damage.  
+Capstone: Frozen Breath — 12% freeze chance for 1s on non-bosses.
+
+**Might aura**  
+Common: +4% damage. +10% radius. +5% attack speed.  
+Specialization A: Strength — +6% damage.  
+Follow-up A: Overwhelming Might — damage bonus +5% below 40% life.  
+Specialization B: Speed — +8% attack speed.  
+Follow-up B: Swift Strikes — attack speed bonus applies to movement.  
+Capstone: Precision — +7% critical chance.
+
+**Retribution aura**  
+Common: +20% reflect. +15% radius. +10% thorns.  
+Specialization A: Spreading Wrath — reflect chains once at 50%.  
+Follow-up A: Wrathful Chain — chain range +30%.  
+Specialization B: Harsh Wrath — +25% reflect.  
+Follow-up B: Iron Skin — +5% damage reduction.  
+Capstone: Stunning Wrath — 12% stun chance on reflect vs non-bosses (0.4s).
+
+**Necromancer Trees**
+
+**Bone Spear**  
+Common: +18% damage. +1 pierce. +15% speed.  
+Specialization A: Three Spears — fires 3.  
+Follow-up A: Bone Volley — spears spread in a cone.  
+Specialization B: Splinters — breaks into 3 fragments on hit.  
+Follow-up B: Rise Again — fragments have 20% chance to spawn a 4s bone spike.  
+Capstone: Boomerang — returns for 55% damage (no splinter on return).
+
+**Poison Nova**  
+Common: +20% damage. +1s duration. +20% radius.  
+Specialization A: Lingering Cloud — cloud remains 3s.  
+Follow-up A: Toxic Residue — cloud slows 15%.  
+Specialization B: Plague — spreads to 1 nearby enemy on death.  
+Follow-up B: From the Dead — corpses emit small nova.  
+Capstone: Melt Armour — poisoned enemies take +12% damage from all sources.
+
+**Bone Wall**  
+Common: +25% health. +1.5s duration. +1 max wall.  
+Specialization A: Hedge of Thorns — 0.5x damage per second to touchers.  
+Follow-up A: Thorny End — wall explodes for 1.2x on expire.  
+Specialization B: Thick Bone — +40% health.  
+Follow-up B: Shatter — explodes for 1.8x when destroyed.  
+Capstone: Ring of Bone — place up to 4 walls in a circle (uses charges).
+
+**Ossuary Rain**  
+Common: +20% damage. +20% area. −10% cooldown.  
+Specialization A: Wide Rain — +25% area.  
+Follow-up A: Bone Shower — +1 extra burst.  
+Specialization B: Crippling Rain — slows 25%.  
+Follow-up B: Second Rain — fires twice.  
+Capstone: Marrow — fragments remain 4s dealing 0.4x and slowing 15%.
+
+**Corpse Explosion**  
+Common: +18% damage. +1 corpse. +15% radius.  
+Specialization A: Chain Reaction — can trigger up to 3 additional corpses.  
+Follow-up A: Bigger Blast — +20% radius on chained explosions.  
+Specialization B: Foul Gas — leaves 3s poison cloud.  
+Follow-up B: Noxious Cloud — cloud slows 15%.  
+Capstone: Harvest — each explosion restores 3 Essence (max 12 per cast).
+
+**Raise Skeleton**  
+Common: +15% damage. +1 skeleton. +20% life.  
+Specialization A: More Bones — +2 skeletons.  
+Follow-up A: Bone Legion — skeletons gain +10% attack speed.  
+Specialization B: Hard Bones — +35% life.  
+Follow-up B: Blood Tithe — skeletons heal you 1% on hit (0.4s internal per skeleton).  
+Capstone: Last Gift — skeletons explode for 1.3x on death (no new skeletons).
+
+**Skeleton Mage**  
+Common: +18% damage. +1 bolt. +15% range.  
+Specialization A: Two Bolts — fires 2.  
+Follow-up A: Arcane Barrage — every 4th cast fires 3.  
+Specialization B: Grave Cold — bolts slow 20%.  
+Follow-up B: Third Mage — +1 mage.  
+Capstone: Soul Blast — every 5th bolt pierces and deals 1.8x.
+
+**Golem**  
+Common: +20% damage. +25% life. +15% size.  
+Specialization A: Heavy Hands — +25% attack damage.  
+Follow-up A: Crushing Blows — attacks have 15% stun chance.  
+Specialization B: Giant — +30% life and size.  
+Follow-up B: Never Rests — +15% attack speed.  
+Capstone: Twin — second golem at 45% stats (only one Twin).
+
+**Grave Hound**  
+Common: +15% damage. +1 hound. +15% speed.  
+Specialization A: Bigger Pack — +2 hounds.  
+Follow-up A: Pack Hunter — hounds gain +10% damage when together.  
+Specialization B: Poison Bite — applies 3s poison.  
+Follow-up B: Howl — hounds grant other minions +10% damage for 4s.  
+Capstone: Bone Shards — attacks release fragments dealing 0.4x.
+
+**Revive**  
+Common: +15% damage. +20% life. +10% speed.  
+Specialization A: One More — +1 revived.  
+Follow-up A: Undying Horde — revived last +30% longer.  
+Specialization B: Stronger — +25% damage.  
+Follow-up B: Frenzied — +20% attack speed.  
+Capstone: Burst — explode for 1.4x on death (no chain revive).
+
+**Amplify Damage**  
+Common: +8% damage taken. +2s duration. +20% radius.  
+Specialization A: Contagion — spreads on death.  
+Follow-up A: Rapid Spread — spread range +40%.  
+Specialization B: Wide Curse — +25% radius.  
+Follow-up B: Heavy Curse — +6% damage taken.  
+Capstone: Blood Price — heal 1.5% of damage dealt to cursed (capped 8% per second).
+
+**Weaken**  
+Common: +8% enemy damage reduction. +2s duration. +20% radius.  
+Specialization A: Trembling — −15% enemy attack speed.  
+Follow-up A: Shaking Blows — 10% chance for enemy attacks to fumble.  
+Specialization B: Wide Curse — +25% radius.  
+Follow-up B: Clumsy — −10% enemy accuracy.  
+Capstone: Sapped — cursed enemies generate 20% less resource.
+
+**Hollow Gaze**  
+Common: +3% loot chance. +2s duration. +15% radius.  
+Specialization A: Careless — +2% loot chance.  
+Follow-up A: Greedy Eyes — elites have higher chance.  
+Specialization B: Wide Curse — +25% radius.  
+Follow-up B: Rich Pickings — +1% chance for rare materials.  
+Capstone: Last Drops — 8% chance on hit to drop a small life or Essence orb (diminishing returns after 5 orbs per minute).
+
+**Decrepify**  
+Common: +10% slow. +1.5s duration. +20% radius.  
+Specialization A: Brittle — −15% armor.  
+Follow-up A: Fragile Bones — physical damage +10% against them.  
+Specialization B: Wide Curse — +25% radius.  
+Follow-up B: Held Fast — +8% slow.  
+Capstone: Wither — 0.4x damage per second.
+
+**Grave Pact**  
+Common: +1s duration. +20% radius. −10% cooldown.  
+Specialization A: Long Pact — +1.5s duration.  
+Follow-up A: Enduring Hatred — effect lingers 1s after curse ends.  
+Specialization B: Wide Curse — +25% radius.  
+Follow-up B: Bitter End — +20% effect on enemies below 40% life.  
+Capstone: Hatred — cursed non-bosses take +15% damage from other enemies.
+
+**Sorcerer Trees**
+
+**Fireball**  
+Common: +18% damage. +20% radius. +15% speed.  
+Specialization A: Burning Ground — 3s patch at 0.6x per second.  
+Follow-up A: Great Fireball — +25% size and damage.  
+Specialization B: Three Fireballs — fires 3.  
+Follow-up B: Ember Spread — fireballs spread on impact.  
+Capstone: Embers — leaves 3 seeking embers at 0.5x (no further effects).
+
+**Fire Wall**  
+Common: +20% damage per second. +25% length. +1.5s duration.  
+Specialization A: Long Wall — +30% length.  
+Follow-up A: Extended Burn — duration +2s.  
+Specialization B: Walking Fire — wall follows you.  
+Follow-up B: Slow Burn — +20% damage, −10% move speed on wall.  
+Capstone: White Heat — center deals +35% damage.
+
+**Fire Hydra**  
+Common: +18% damage. +2s duration. +1 max hydra.  
+Specialization A: Bigger Blasts — +25% shot size and damage.  
+Follow-up A: Explosive Nest — hydra death leaves 2s fire patch.  
+Specialization B: Double Spit — fires 50% faster.  
+Follow-up B: Rapid Nest — attack speed bonus +10%.  
+Capstone: Old Hydra — +20% damage and +3s duration.
+
+**Fire Nova**  
+Common: +20% damage. +20% radius. −10% cooldown.  
+Specialization A: Second Ring — second nova after 0.7s at 60%.  
+Follow-up A: Echoing Flames — second ring larger.  
+Specialization B: Ignite — burn duration +2s.  
+Follow-up B: Shockwave — knocks non-bosses back.  
+Capstone: Warmth — heals 4% life on cast.
+
+**Meteor**  
+Common: +20% impact. +20% burn area. Faster fall.  
+Specialization A: Meteor Shower — 3 smaller meteors.  
+Follow-up A: Shower Density — +1 meteor.  
+Specialization B: Crater — larger 5s burn.  
+Follow-up B: Shattered — impact releases 4 fragments.  
+Capstone: Impact — weak pull on non-bosses before explosion.
+
+**Ice Bolt**  
+Common: +18% damage. +8% slow. +15% speed.  
+Specialization A: Three Bolts — fires 3.  
+Follow-up A: Ice Volley — wider spread.  
+Specialization B: Piercing Ice — pierces 2.  
+Follow-up B: Shatter — breaks into 3 shards on hit.  
+Capstone: Deep Freeze — 18% chance to freeze non-bosses 1s.
+
+**Frozen Armour**  
+Common: +6% damage reduction. +4s duration. Stronger chill on hit.  
+Specialization A: Cold Air — chills nearby enemies.  
+Follow-up A: Freezing Aura — chill strength +10%.  
+Specialization B: Thick Ice — +8% damage reduction.  
+Follow-up B: Ice Burst — when hit, 1.2x ice explosion (3s internal).  
+Capstone: Cold Blood — attacks apply 15% slow while active.
+
+**Ice Hydra**  
+Common: +18% damage. +10% slow. +2s duration.  
+Specialization A: Deep Cold — +12% slow.  
+Follow-up A: Frozen Nest — hydra death leaves slowing patch.  
+Specialization B: Piercing Ice — shots pierce.  
+Follow-up B: Crystal Shards — pierce creates small shards.  
+Capstone: Old Hydra — +20% damage and +3s duration.
+
+**Frozen Orb**  
+Common: +15% shard damage. +2 shards. +1.5s duration.  
+Specialization A: Twin Orbs — two orbs.  
+Follow-up A: Orbiting Pair — orbs last +1s.  
+Specialization B: Hanging Orb — orb remains stationary +2s.  
+Follow-up B: Deep Freeze Shards — shards have 10% freeze chance.  
+Capstone: Great Burst — ends with 2.2x explosion (shards do not create orbs).
+
+**Blizzard**  
+Common: +18% damage. +1.5s duration. +20% area.  
+Specialization A: Long Winter — +2s duration.  
+Follow-up A: Endless Chill — slow lingers 2s.  
+Specialization B: Wide Winter — +25% area.  
+Follow-up B: Hard Frost — +10% slow.  
+Capstone: Hailstones — shards deal +25% damage.
+
+**Charged Bolt**  
+Common: +18% damage. +2 sparks. +15% speed.  
+Specialization A: More Sparks — +2 sparks.  
+Follow-up A: Spark Storm — sparks last +0.5s.  
+Specialization B: Hungry Sparks — sparks seek.  
+Follow-up B: Fork — 25% chance to split.  
+Capstone: Stunning Sparks — 12% stun chance vs non-bosses (0.3s).
+
+**Teleport**  
+Common: −0.5s cooldown. +20% distance. 0.3s safety on arrival.  
+Specialization A: Storm Step — 1.4x lightning burst on arrival.  
+Follow-up A: Charged Arrival — burst chains once.  
+Specialization B: Frost Step — ice burst that slows 25%.  
+Follow-up B: Frozen Landing — slow lasts +1s.  
+Capstone: Afterimage — leaves a copy that explodes for 1.5x after 2s (only one active).
+
+**Lightning Hydra**  
+Common: +18% damage. +1 chain. +2s duration.  
+Specialization A: Longer Arcs — +1 chain.  
+Follow-up A: Static Nest — hydra death releases a shock.  
+Specialization B: Stunning Arcs — 15% stun chance.  
+Follow-up B: Overcharged — chains deal +10% per jump.  
+Capstone: Old Hydra — +20% damage and +3s duration.
+
+**Chain Lightning**  
+Common: +18% damage. +2 bounces. +15% range.  
+Specialization A: Longer Chain — +2 bounces.  
+Follow-up A: Extended Arc — jump range +20%.  
+Specialization B: Stunning Chain — 15% stun chance.  
+Follow-up B: Overload — final bounce +40% damage.  
+Capstone: Full Circle — returns dealing 50% damage and restoring 8 Mana (no re-chain).
+
+**Thunderstorm**  
+Common: +18% damage. +3s duration. +20% strike rate.  
+Specialization A: Twin Bolts — fires 2 bolts.  
+Follow-up A: Dual Strike — second bolt deals 70%.  
+Specialization B: Quick Storm — +25% strike rate.  
+Follow-up B: Long Storm — +2s duration.  
+Capstone: Heart of the Storm — prioritizes lowest-health enemy.
+
+**Revision Summary**
+- Removed all “prep” placeholders and replaced them with unique named upgrades and defined effects.
+- Corrected all specialization → follow-up connections as specified.
+- Updated global rules so maximum purchasable nodes per tree is 6, capstone requires matching path, and unequipped skill bonuses do not function.
+- Fixed synergies to require two specific equipped skills and removed nonexistent skill references.
+- Added internal cooldowns, stack limits, per-cast caps, and boss protections across relevant skills.
+- Clarified numerical values where previously vague.
+
+**Structural Validation**
+All 60 skills contain exactly 8 available nodes. Maximum 6 purchasable per tree. 32 shared passives. 16 synergies. No placeholders remain. All branch connections are explicit. The system is ready for artwork and implementation.

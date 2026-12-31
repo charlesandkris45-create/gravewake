@@ -2,6 +2,19 @@
 
 Newest first. Every build adds an entry.
 
+## Build 136 (APK 129), 31 December 2026: the Barbarian's new skill trees
+
+- A new skill screen from Charles's handoff (art, layout and rules): all 15 skills on the left, one tree a skill on the right, the four buttons and the dodge along the bottom. `art-source/skills/` (`data.js` names and words, `barb.js` what they do, `ui.js` the screen, `make.py` cuts the art, `Skill_System.txt` the rules).
+- Each tree: three powers, two paths (one of them), what follows, and a last power. A point a node, six at most. A tree works only while its skill is on a button. Changing path costs 10 gold a level, taking a tree back 20 a level. The trainer still takes everything back.
+- The Fury tree (8, always on) and the four pairs of skills that work together. Bloodlust, Frenzy, Unstoppable and Rampage take a button now.
+- All 15 skills are there from the start. Ranks are gone, so a skill's strength grows by itself with level, a rank every four levels to 10; gear still adds.
+- Old Barbarians: every point comes back, the buttons stay, and an "always on" skill he had goes on an empty button.
+- Cooldown nodes stop at 40% in all, but gear that already gives more keeps it. Slows on bosses stop at 20%.
+- Not as written: Battle Roar's Second Wind was tied to the other path, so it heals 2% for each marked kill. Endless Fury has nothing to stop yet: no enemy slows Rage.
+- 12 of the 120 upgrades came with a picture of their own. The rest borrow from the same art until they are made.
+- The other three heroes keep their old trees for now.
+- Checked: every active skill with no nodes, the three powers and both paths, the passives and Fury in a fight, four Act 1 bosses, an old save, buying, changing path, taking back, equipping, screens from 740 to 1912 wide, menus 30 of 30. Not checked: a real phone, balance over a full game.
+
 ## Build 135 (APK 128), 31 December 2026: the test menu knows the new items
 
 - New tab Uniques: every mythic, every unique by place, the six small sets, a bag full of random finds, take everything off. One tap puts it on.
