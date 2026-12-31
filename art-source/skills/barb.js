@@ -6,7 +6,7 @@
    p.st.bt[skill] = the nodes he has, a bit each. p.st.bf = Fury, the same
    ===================================================================== */
 {/*DATA*/
-const PB=/*BPICS*/{},PP=/*PPICS*/{},B='Barbarian',PAL='Paladin',me=()=>cls==B&&p?.st,tn=()=>performance.now(),C1=0,C2=1,C3=2,A=3,A2=4,D1=5,D2=6,TOP=7,
+const NOPIC={ic:{},sq:{}},PB=window.SKART?.bar||NOPIC,PP=window.SKART?.pal||NOPIC,B='Barbarian',PAL='Paladin',me=()=>cls==B&&p?.st,tn=()=>performance.now(),C1=0,C2=1,C3=2,A=3,A2=4,D1=5,D2=6,TOP=7,
 /* everything that differs from hero to hero. The one being played is laid out in the names below it */
 BNAMES={bcleave:'cleave',leap:'leap',dswing:'double_swing',whirl:'whirlwind',split:'earthsplitter',howl:'howl',ishout:'iron_shout',roar:'battle_roar',bcall:'bloodcall',whorn:'war_horn',blust:'bloodlust',frenz:'frenzy',unstop:'unstoppable',ramp:'rampage',zerk:'berserk'},COMBAT=['bcleave','leap','dswing','whirl','split'],
 BOPEN={bcleave:1,howl:1,blust:1,leap:2,ishout:4,frenz:6,dswing:8,roar:10,unstop:12,whirl:14,bcall:16,ramp:18,split:20,whorn:22,zerk:24},

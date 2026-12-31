@@ -2,6 +2,10 @@
 
 Newest first. Every build adds an entry.
 
+## Build 140 (APK 133), 31 December 2026: skill pictures in files of their own
+
+- `skbar.js` and `skpal.js` hold the skill screen's pictures, made by `assemble.py`. The page had grown to over 600 pictures inside it, which could stop other people from opening the browser copy. Nothing in the game changes.
+
 ## Build 139 (APK 132), 31 December 2026: the Paladin's skill trees
 
 - The same screen as the Barbarian's, in gold: 15 trees, the 8 Faith upgrades (always on) and four pairs of skills. `art-source/skills/paldata.js` (names and words), `pal.js` (what they do), `palpics.py` (cuts the art). `barb.js` holds what the heroes share.
