@@ -2,6 +2,13 @@
 
 Newest first. Every build adds an entry.
 
+## Build 138 (APK 131), 31 December 2026: the Barbarian's skills open by level
+
+- Cleave, Howl and Bloodlust are open at level 1, Leap at 2, then one more every two levels, Berserk last at 24. A skill still costs a point to learn. `OPEN` in `art-source/skills/barb.js`.
+- A closed skill is grey with a lock and its level. When one opens the game says so, and it glows on the skill screen until it is tapped.
+- A skill a hero already has stays his, whatever his level. No cap on levels or on skills. At level 99 he gets 14 more points, so he can learn everything (113); still one path a tree.
+- Checked: a new hero, levelling up, level 99 with every tree full, old saves, taps, drags, menus 30 of 30. Not checked: a real phone.
+
 ## Build 137 (APK 130), 31 December 2026: learn each skill, drag, and double tap
 
 - The Barbarian's new skill screen takes drags again: a skill onto a button, or one button onto another to swap them. Tapping still works.

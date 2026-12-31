@@ -14,10 +14,14 @@ bits=v=>{let n=0;for(;v;v>>=1)n+=v&1;return n},own=(id,b)=>(p.st.bt?.[id]||0)>>b
 const rankOf=()=>Math.min(10,1+Math.floor(p.lv/4));
 window.BTXT=()=>BTREE;window.BT={on:()=>cls==B,base:id=>p.st?.bk==null?p.st?.bt==null?p.st?.r?.[id]||0:+IDS.includes(id):IDS.includes(id)&&hasK(id)?(SKD[id].pas&&!eqd(id)?0:rankOf()):0,spent,up:(id,k)=>id=='leap'&&!k&&N('leap',D1)?1:-1};
 window.BTFULL=()=>{if(cls!=B||!p.st)return false;p.st.bt={};for(const k of IDS)p.st.bt[k]=1<<C1|1<<C2|1<<C3|1<<A|1<<A2|1<<TOP;p.st.bf=255;p.st.bk=(1<<IDS.length)-1;return true};
-const learnK=id=>{if(hasK(id)||skPoints()<1)return false;p.st.bk=(p.st.bk||0)|1<<IDS.indexOf(id);const i=p.st.bar.indexOf(null);if(i>=0&&!p.st.bar.includes(id))p.st.bar[i]=id;skBar();save();sfx('level');return true};
+/* no cap. Whoever reaches level 99 gets the last 14 points too, enough for all there is (113) */
+{const k0=skPoints;skPoints=function(){return k0()+(me()&&p.lv>=99?14:0)}}
+/* the level each skill opens at. One he already has stays his */
+const OPEN={bcleave:1,howl:1,blust:1,leap:2,ishout:4,frenz:6,dswing:8,roar:10,unstop:12,whirl:14,bcall:16,ramp:18,split:20,whorn:22,zerk:24},open=id=>hasK(id)||p.lv>=OPEN[id];
+const learnK=id=>{if(hasK(id)||!open(id)||skPoints()<1)return false;p.st.bk=(p.st.bk||0)|1<<IDS.indexOf(id);const i=p.st.bar.indexOf(null);if(i>=0&&!p.st.bar.includes(id))p.st.bar[i]=id;skBar();save();sfx('level');return true};
 for(const k of IDS){SKIC['B_'+k]=PK.sq[FULLN[k]];SKD[k].ic='B_'+k}
 /* what he may take next: '' when he can, or why not */
-const why=(id,b)=>{const h=k=>own(id,k);if(h(b))return'have';if(!hasK(id))return'Learn '+SKD[id].n+' first';if((b==A||b==A2)&&(h(D1)))return'other';if((b==D1||b==D2)&&h(A))return'other';if((b==A||b==D1)&&!(h(C1)||h(C2)||h(C3)))return'Take one of the top three first';if(b==A2&&!h(A)||b==D2&&!h(D1))return'Take '+BTREE[id][b-1][0]+' first';if(b==TOP&&!(h(A)&&h(A2)||h(D1)&&h(D2)))return'Finish one path first';return skPoints()<1?'No points left':''};
+const why=(id,b)=>{const h=k=>own(id,k);if(h(b))return'have';if(!open(id))return'Opens at level '+OPEN[id];if(!hasK(id))return'Learn '+SKD[id].n+' first';if((b==A||b==A2)&&(h(D1)))return'other';if((b==D1||b==D2)&&h(A))return'other';if((b==A||b==D1)&&!(h(C1)||h(C2)||h(C3)))return'Take one of the top three first';if(b==A2&&!h(A)||b==D2&&!h(D1))return'Take '+BTREE[id][b-1][0]+' first';if(b==TOP&&!(h(A)&&h(A2)||h(D1)&&h(D2)))return'Finish one path first';return skPoints()<1?'No points left':''};
 const pathCost=()=>LAB?0:10*p.lv,treeCost=()=>LAB?0:20*p.lv;
 
 /* ---- his save: old points come back, and what he used stays on his buttons ---- */
@@ -100,6 +104,8 @@ v=s0(v*(1-Math.min(.75,r)));if(v>maxHp()*.2)p.rmN=0;return v};
 const t0=think;think=function(e,dt){let k=0;if(e.slT>tn())k=e.slK;if(e.fear>0&&N('howl',D1))k=Math.max(k,.25);if(!k||!me())return t0(e,dt);if(e.fear>0)e.fear-=dt*k;t0(e,dt*(1-k))};
 const r0=reset0;reset0=function(){r0();ZB=[];CR=[];SH2=[];PU=[];ICD={};CAPH={};if(p)p.cmT=p.boT=p.fbT=p.vtT=p.rmT=p.rmS=p.rmB=p.rmN=p.hrT=p.f5c=p.fzH=p.fzO=p.wsT=0}}
 
+/* a new level says which skill has opened */
+{const u0=update;update=function(dt){const l=p?.lv,h=p;u0(dt);if(p!==h||!me()||LAB||!(p.lv>l))return;if(l<99&&p.lv>=99)return say('Level 99. You have 14 more points, enough to learn it all');const n=IDS.filter(k=>OPEN[k]>l&&OPEN[k]<=p.lv&&!hasK(k));if(n.length){p.st.nw=[...new Set([...(p.st.nw||[]),...n])];say(`Level ${p.lv}. ${n.map(k=>SKD[k].n).join(' and ')} can be learned now`);save()}}}
 /* ---- moment by moment ---- */
 {const u0=update;update=function(dt){if(!me()||inTown||!run||p.dying>0)return u0(dt);if(MP!=RM){MP=RM;ZB=[];CR=[];SH2=[];PU=[]}
 const at=p.atk,ish=p.ish,horn=p.horn;LAND=0;if(p.spin>0){p.wsT=(p.wsT||0)+dt;if(N('whirl',D1))p.tick=(p.tick||0)-dt*Math.min(.24,.08*p.wsT)}
