@@ -2,6 +2,17 @@
 
 Newest first. Every build adds an entry.
 
+## Build 139 (APK 132), 31 December 2026: the Paladin's skill trees
+
+- The same screen as the Barbarian's, in gold: 15 trees, the 8 Faith upgrades (always on) and four pairs of skills. `art-source/skills/paldata.js` (names and words), `pal.js` (what they do), `palpics.py` (cuts the art). `barb.js` holds what the heroes share.
+- Pictures: his 15 skills and a few upgrades from the second pack, the rest from the first (71 of 75 upgrades and 14 shared). Look-alikes were swapped for clearer ones where there was one. Holy Cold's gold was turned to blue. The four that are missing borrow others: Walks With You, Heavy Ground, Deep Healing, Lasting Shield.
+- Auras take a button. One is on at a time; press another aura's button to change. The old aura button is gone for him.
+- He starts with one point and nothing equipped, and skills open by level: Aegis Slam, Blessed Hammer and Holy Light at 1, the last at 24.
+- Old Paladins: every point comes back, the skills on his buttons stay, and his aura goes on an empty button if he has one.
+- Made to fit the game: Charge's "knocks aside two more" is a wider charge; Might's reach is for plain swings; Retribution's reach is for its chains; Sustaining Light heals on after a change of aura; blinded enemies miss for 2 seconds; a block stops the whole hit.
+- The Necromancer and the Sorcerer keep their old trees for now.
+- Checked: every skill and aura with no upgrades, the powers and both paths, pairs, blocking, four Act 1 bosses, old saves, the test room, the Barbarian again, menus 30 of 30. Not checked: a real phone, balance over a full game.
+
 ## Build 138 (APK 131), 31 December 2026: the Barbarian's skills open by level
 
 - Cleave, Howl and Bloodlust are open at level 1, Leap at 2, then one more every two levels, Berserk last at 24. A skill still costs a point to learn. `OPEN` in `art-source/skills/barb.js`.
