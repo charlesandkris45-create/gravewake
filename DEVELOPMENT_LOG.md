@@ -2,6 +2,16 @@
 
 Newest first. Every build adds an entry.
 
+## Build 143 (APK 136), 31 December 2026: the heroes run
+
+- All four heroes have running pictures of their own, 16 directions, with a weapon and with empty hands: the corrected Barbarian and Paladin, and the Necromancer and Sorcerer of the first pack. The walk is as it was.
+- He runs from 120 dots a second and walks again under 95, by how fast he really moves. The feet keep their place when the walk becomes the run, and the pictures go by the ground he covers, so a planted foot stays put and a faster hero has a quicker step.
+- The old lean and stretch are gone, also the small lean when he stops.
+- The sheets had one weapon painted in, and the game's light and outline. `art-source/run/build_run.py` lifts the weapon out and takes the light off again, so the weapon and shield he really wears are in his hands. Nothing of the hero is redrawn.
+- Left out: in some in-between pictures the legs have melted together. Pictures 5 and 13 of the Barbarian and Paladin, and 1, 3, 5, 9, 11 and 13 of the Necromancer, are passed over. The Sorcerer uses all 16.
+- Code: `art-source/run/run.js`. Pictures: `hero_*_run.js` and `hero_*_run_empty.js`, fetched only for the hero who is played.
+- Checked: four heroes slowed, at half stick, normal, raised and top speed: right gait, no flicker between the two. Other weapons, no shield, bare hands, blows, spells, rolls, town, menus. As smooth as build 142. Not checked: a real phone.
+
 ## Build 142 (APK 135), 31 December 2026: the Necromancer's and the Sorcerer's skill trees
 
 - Both have the new skill screen now, green for the Necromancer and violet for the Sorcerer, with all of Charles's pictures: 15 skills each, 8 upgrades a skill, 8 Essence or Mana upgrades and 4 pairs of skills. All four heroes use the same tree now.

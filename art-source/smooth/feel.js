@@ -12,13 +12,12 @@ function FEELIN(dx,dy,dt){let m=Math.hypot(dx,dy);const j=joy&&!joy.mouse;if(j&&
  const hold=p.halt>0&&!inTown||p.root>0||p.roll>0;FL2.m=m;FL2.rx=dx;FL2.ry=dy;if(hold){FL2.x=dx;FL2.y=dy;return[dx,dy]}
  const k=1-Math.exp(-dt/(m>0?.034:.042));FL2.x+=(dx-FL2.x)*k;FL2.y+=(dy-FL2.y)*k;if(Math.hypot(FL2.x-dx,FL2.y-dy)<.03){FL2.x=dx;FL2.y=dy}return[FL2.x,FL2.y]}
 /* he looks where the thumb points at once, also in the middle of a turn */
-function FEELFACE(){const on=FL2.m>0&&p.moving;if(on){p.face=Math.atan2(FL2.ry,FL2.rx);if(FL2.rx)p.left=FL2.rx<0;FL2.dir=Math.cos(p.face);if(!FL2.on&&RUN.L)p.stride=Math.ceil((p.stride||0)/RUN.L)*RUN.L+RUN.A+.01/* the first picture is a foot on the ground */}else{if(FL2.on)FL2.off=performance.now();if(Math.hypot(FL2.x,FL2.y)<.3)p.moving=false}FL2.on=on}
-const FEELRUN=()=>FL2.m>.6&&!(p.slow>0)?1:0,FEELLEAN=()=>.35+.65*Math.min(1,Math.hypot(FL2.x,FL2.y)),
- FEELTURN=want=>{if(!isFinite(p.hd)){p.hd=want;return 15}const d=Math.abs(((want-p.hd+Math.PI)%6.28319+6.28319)%6.28319-Math.PI);return 11+10*d};
+function FEELFACE(){const on=FL2.m>0&&p.moving;if(on){p.face=Math.atan2(FL2.ry,FL2.rx);if(FL2.rx)p.left=FL2.rx<0;FL2.dir=Math.cos(p.face);if(!FL2.on)RUN.snap=1}else{if(FL2.on)FL2.off=performance.now();if(Math.hypot(FL2.x,FL2.y)<.3)p.moving=false}FL2.on=on}
+const FEELTURN=want=>{if(!isFinite(p.hd)){p.hd=want;return 15}const d=Math.abs(((want-p.hd+Math.PI)%6.28319+6.28319)%6.28319-Math.PI);return 11+10*d};
 /* 3. one pose runs into the next: when a walk, a stop or a blow ends, the last picture is gone in under a tenth of a second and not in one frame */
 {let cap=null,last=null,was='',old=null,at=0,M0=null;const f0=figure;figure=function(n,r,X,Y,s,al,shade){if(cap&&!cap.r&&(n==HFIG[cls]||r?.h2==HFIG[cls]))Object.assign(cap,{n,r,X,Y,s,al:al??1,m:M0.inverse().multiply(x.getTransform())});return f0(n,r,X,Y,s,al,shade)};
 const h0=figHero;figHero=function(a,H,...z){if(GHOST||z[0]<.95||!H2[HFIG[cls]])return h0(a,H,...z);const t=performance.now();if(a!=was){old=(a=='idle'||a=='walk')&&/^(idle|walk|atk|cast)$/.test(was)&&t-(last?.t||0)<60?last:null;at=t;was=a}
- M0=x.getTransform();cap={t,r:null};let v;x.save();if(a=='idle'&&t-FL2.off<190&&!inTown|0){const u=(t-FL2.off)/190;x.transform(1,0,FL2.dir*.055*Math.sin(u*3.1416)*(1-u*.5),1,0,0)}/* the weight comes forward and settles */
+ M0=x.getTransform();cap={t,r:null};let v;x.save();
  try{v=h0(a,H,...z)}finally{x.restore()}const c=cap;cap=null;const u=(t-at)/85;if(old&&old.r&&u<1){x.save();const m=old.m;x.transform(m.a,m.b,m.c,m.d,m.e,m.f);const e=1-u;f0(old.n,old.r,old.X,old.Y,old.s,old.al*e*e,0);x.restore()}else old=null;if(c.r)last=c;return v}}
 /* 4. the picture of the world is moved by whole dots so the ground stays sharp. He is not part of the ground: the bit rounded off is given back, or he trembles against the screen */
 {const h0=hero;hero=function(H){const c=window.CERR;if(!c||inTown&&0||GHOST||p.shake>0)return h0(H);x.save();x.translate(c[0],c[1]);try{h0(H)}finally{x.restore()}}}

@@ -210,7 +210,7 @@ const maxHp=()=>Math.round((C.hp+p.lv*10+(eq(1)?.v||0)*4+(eq(2)?.v||0)*3+(eq(6)?
 const power=()=>(10+p.lv*2+(eq(0)?.v||0)*1.5+(eq(5)?.v||0)*.5)*dmgMul(p.eq);
 const leg=i=>p.eq.some(e=>e&&e.leg===i&&e.cl==cls);
 function screen(h){run=0;joy=null;keys={};const m=$('menu');m.className='screen';m.style.display='block';m.innerHTML=h;m.scrollTop=0;return(t,f,off)=>{const b=document.createElement('button');b.innerHTML=t;b.onclick=f;if(off){b.disabled=true;b.style.opacity=.45}m.append(b)}}
-const BUILD='142 (APK 135)';
+const BUILD='143 (APK 136)';
 let pick=null;
 const SPOT={Sorcerer:{box:[160,330,270,355],x:322,y:592,tip:305},Barbarian:{box:[430,195,260,340],x:570,y:460,tip:178},Necromancer:{box:[870,135,265,400],x:1002,y:460,tip:122},Paladin:{box:[1150,320,190,365],x:1243,y:592,tip:302}};
 function menu(){screen('');const m=$('menu');m.className='screen camp';let last;try{last=localStorage.getItem('gw_last')}catch(e){}
@@ -6069,15 +6069,15 @@ const METSET={Worldbreaker:'ember',Bloodstorm:'ember',Dawnbringer:'gold',Sunforg
 window.metalOf=i=>!i?'steel':METUNQ[i.uniq]||METSET[i.set]||['steel','blue','gold','ember'][i.rar||0]||'steel';
 const gearOf=n=>n=='rp'?'scythe':(p?.eq?wpLook(p.eq[0]):wpOwn(n))+(n=='pal'?'/'+(p?.eq?.[9]?metalOf(p.eq[9]):p?.eq?.length>9?'none':'steel'):'');/* what he holds is the thing itself, the same picture for every hero; nothing worn, nothing held */
 /* body, sword arm, sword and shield, laid in the order the frame asks for; the weapons are turned and stretched, never mirrored */
-function palCut(d,r,st){const b=r.b,bar=!!d.ag;/* the barbarian has one weapon, and his axe may be turned over */const[sm,hm]=st.split('/'),S=sm!='none'&&WPIM.width?WPD.r[sm]:null,E=bar?0:d.rec[d.item[(b[16]?'shield_back_':'shield_front_')+(hm=='none'?'steel':hm)]],T=[[S,S?[S[4],S[5]]:0,b[8],b[9],b[10]*Math.PI/180,bar?b[12]:1,sm.startsWith('axe')||sm.startsWith('sword')?b[11]:1]];if(!bar)T.push([E,d.hg,b[12],b[13],b[14]*Math.PI/180,b[15],1]);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const add=(X,Y)=>{x0=Math.min(x0,X);y0=Math.min(y0,Y);x1=Math.max(x1,X);y1=Math.max(y1,Y)};
-for(const o of[0,4])if(b[o]>=0){const B=d.rec[b[o]];add(b[o+2],b[o+3]);add(b[o+2]+B[2],b[o+3]+B[3])}for(const[G,g,X,Y,t,sx,sy]of T)if(G)for(const[u,v]of[[0,0],[G[2],0],[0,G[3]],[G[2],G[3]]]){const a=(u-g[0])*sx,c=(v-g[1])*sy;add(X+a*Math.cos(t)-c*Math.sin(t),Y+a*Math.sin(t)+c*Math.cos(t))}
+function palCut(d,r,st,R2){const b=r.b,bar=!!d.ag;/* the barbarian has one weapon, and his axe may be turned over */const[sm,hm]=st.split('/'),S=sm!='none'&&WPIM.width?WPD.r[sm]:null,E=bar?0:d.rec[d.item[(b[16]?'shield_back_':'shield_front_')+(hm=='none'?'steel':hm)]],T=[[S,S?[S[4],S[5]]:0,b[8],b[9],b[10]*Math.PI/180,bar?b[12]:1,sm.startsWith('axe')||sm.startsWith('sword')?b[11]:1]];if(!bar)T.push([E,d.hg,b[12],b[13],b[14]*Math.PI/180,b[15],1]);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const add=(X,Y)=>{x0=Math.min(x0,X);y0=Math.min(y0,Y);x1=Math.max(x1,X);y1=Math.max(y1,Y)};
+for(const o of[0,4])if(b[o]>=0){const B=R2&&!o?R2.R:d.rec[b[o]];add(b[o+2],b[o+3]);add(b[o+2]+B[2],b[o+3]+B[3])}for(const[G,g,X,Y,t,sx,sy]of T)if(G)for(const[u,v]of[[0,0],[G[2],0],[0,G[3]],[G[2],G[3]]]){const a=(u-g[0])*sx,c=(v-g[1])*sy;add(X+a*Math.cos(t)-c*Math.sin(t),Y+a*Math.sin(t)+c*Math.cos(t))}
 x0=Math.floor(x0)-1;y0=Math.floor(y0)-1;const w=Math.ceil(x1)+1-x0,h=Math.ceil(y1)+1-y0,q=document.createElement('canvas');q.width=w;q.height=h;const g=q.getContext('2d');g.imageSmoothingQuality='high';
-for(const k of b[bar?13:17]){if(k=='h'&&hm=='none'||k=='s'&&!S)continue;g.save();if(k=='b'||k=='a'){const o=k=='b'?0:4;if(b[o]>=0){const B=d.rec[b[o]];g.translate(b[o+2]-x0,b[o+3]-y0);if(b[o+1]){g.translate(B[2],0);g.scale(-1,1)}g.drawImage(d.im,B[0],B[1],B[2],B[3],0,0,B[2],B[3])}}else{const[G,c,X,Y,t,sx,sy]=T[k=='s'?0:1];g.translate(X-x0,Y-y0);g.rotate(t);g.scale(sx,sy);g.drawImage(k=='s'?WPIM:d.im,G[0],G[1],G[2],G[3],-c[0],-c[1],G[2],G[3])}g.restore()}
+for(const k of b[bar?13:17]){if(k=='h'&&hm=='none'||k=='s'&&!S)continue;g.save();if(k=='b'||k=='a'){const o=k=='b'?0:4;if(b[o]>=0){const B=R2&&!o?R2.R:d.rec[b[o]];g.translate(b[o+2]-x0,b[o+3]-y0);if(b[o+1]){g.translate(B[2],0);g.scale(-1,1)}g.drawImage(R2&&k=="b"?R2.im:d.im,B[0],B[1],B[2],B[3],0,0,B[2],B[3])}}else{const[G,c,X,Y,t,sx,sy]=T[k=='s'?0:1];g.translate(X-x0,Y-y0);g.rotate(t);g.scale(sx,sy);g.drawImage(k=='s'?WPIM:d.im,G[0],G[1],G[2],G[3],-c[0],-c[1],G[2],G[3])}g.restore()}
 return{st,im:q,dark:halfDark(q),r:[0,0,w,h,-x0,-y0],tip:[0,0]}}
 function h2Cut(r){const n=r.h2,d=H2[n],st=gearOf(n);let c=H2C.get(r);if(c&&c.st==st)return c;H2C.delete(r);if(H2C.size>200)H2C.delete(H2C.keys().next().value);if(n=='pal'||n=='bar'){H2C.set(r,c=palCut(d,r,st));return c}
 const b=r.b,B=d.rec[b[0]],G=st!='none'&&WPIM.width?WPD.r[st]:null,t=b[10]*Math.PI/180;/* room for the body and for the staff, whichever way it leans */
 let x0=b[2],y0=b[3],x1=x0+B[2],y1=y0+B[3];const g0=G?G[4]:d.grip[0],gy=G?G[5]:d.grip[1],gx=G&&b[11]?G[2]-g0:g0;if(G)for(const[u,v]of[[0,0],[G[2],0],[0,G[3]],[G[2],G[3]]]){const X=b[8]+(u-gx)*Math.cos(t)-(v-gy)*Math.sin(t),Y=b[9]+(u-gx)*Math.sin(t)+(v-gy)*Math.cos(t);x0=Math.min(x0,X);y0=Math.min(y0,Y);x1=Math.max(x1,X);y1=Math.max(y1,Y)}
-x0=Math.floor(x0)-1;y0=Math.floor(y0)-1;const w=Math.ceil(x1)+1-x0,h=Math.ceil(y1)+1-y0,q=document.createElement('canvas');q.width=w;q.height=h;const g=q.getContext('2d'),part=(i,f,X,Y)=>{const R=d.rec[i];g.save();g.translate(X-x0,Y-y0);if(f){g.translate(R[2],0);g.scale(-1,1)}g.drawImage(d.im,R[0],R[1],R[2],R[3],0,0,R[2],R[3]);g.restore()},
+x0=Math.floor(x0)-1;y0=Math.floor(y0)-1;const w=Math.ceil(x1)+1-x0,h=Math.ceil(y1)+1-y0,q=document.createElement('canvas');q.width=w;q.height=h;const g=q.getContext('2d'),part=(i,f,X,Y)=>{const R=d.rec[i];g.save();g.translate(X-x0,Y-y0);if(f){g.translate(R[2],0);g.scale(-1,1)}g.drawImage(R.im||d.im,R[0],R[1],R[2],R[3],0,0,R[2],R[3]);g.restore()},
 staff=()=>{if(!G)return;g.save();g.translate(b[8]-x0,b[9]-y0);g.rotate(t);if(b[11])g.scale(-1,1);g.drawImage(WPIM,G[0],G[1],G[2],G[3],-g0,-gy,G[2],G[3]);g.restore()};
 if(b[12])staff();part(b[0],b[1],b[2],b[3]);if(!b[12])staff();if(b[4]>=0)part(b[4],b[5],b[6],b[7]);
 const ty=G?16-gy:0;c={st,im:q,dark:halfDark(q),r:[0,0,w,h,-x0,-y0],tip:[b[8]-ty*Math.sin(t),b[9]+ty*Math.cos(t)]};H2C.set(r,c);return c}
@@ -6257,12 +6257,16 @@ const tgWant=(m,q)=>{let n=0;for(const o of mins)if(o!=m&&o.tg==q&&o.hp>0)n++;if
 for(let i=0;i<L.length;i++){const a=L[i],ra=ALLYK[a.al].s;for(let j=i+1;j<L.length;j++){const b=L[j],dx=b.x-a.x,dy=(b.y-a.y)*1.25,d=Math.hypot(dx,dy)||1,w=(ra+ALLYK[b.al].s)*1.55;if(d<w){const k=Math.min(w-d,140*dt)*.5;push(a,-dx/d*k,-dy/d*k);push(b,dx/d*k,dy/d*k)}}
 if(!a.tg&&!p.moving){const dx=a.x-p.x,dy=(a.y-p.y)*1.2,d=Math.hypot(dx,dy)||1,w=54+ra;if(d<w)push(a,dx/d*Math.min(w-d,110*dt),dy/d*Math.min(w-d,110*dt))}}}}
 
-/* ---- the hero runs: he leaves the ground between one foot and the next, so his strides are long instead of quick, and he leans into it ---- */
-const RUN={on:0,up:0,ln:0,v:0,s:0,t:0};
-{const f0=figHero;figHero=function(a,H,...z){const n=HFIG[cls],d=H2[n];RUN.on=0;if(a!='walk'||!d||p.stride==null)return f0(a,H,...z);const t=performance.now(),e=(t-RUN.t)/1000;if(e>.012){const v=Math.max(0,p.stride-RUN.s)/e;RUN.v+=(Math.min(v,500)-RUN.v)*Math.min(1,e*9);RUN.s=p.stride;RUN.t=t}const k=window.FEELIN?FEELRUN():RUN.v>120||e>.3?1:0;if(!k)return f0(a,H,...z);
-const base=(n=='sor'||n=='nec'?.1:.125)*H,step=base/H2STEP[n],G=step*4,A=H*.27,s0=p.stride,L=RUN.L=G+(RUN.A=A),h=Math.floor(s0/L),u=s0-h*L;let f;if(u<A){const q=u/A;RUN.up=Math.sin(q*3.1416)*H*.085;f=h*4%8+.02}else{RUN.up=-H*.012*Math.sin(Math.min(1,(u-A)/G*1.6)*3.1416);f=(h*4+(u-A)/step)%8}
-RUN.on=1;RUN.ln=Math.cos(p.hd||0)*.20*(window.FEELIN?FEELLEAN():1);p.stride=f*step+.001;try{return f0(a,H,...z)}finally{p.stride=s0;RUN.on=0}};
-const g0=figure;figure=function(n,r,X,Y,s,al,shade){if(!RUN.on||r?.h2!=n)return g0(n,r,X,Y,s,al,shade);x.save();x.translate(X,Y-RUN.up);x.transform(1,0,-RUN.ln,1-.02*Math.abs(Math.sin(p.hd||0)),0,0);try{return g0(n,r,0,0,s,al,shade)}finally{x.restore()}}}
+/* ---- walking and running go by how fast he really moves: from 120 dots a second he runs, under 95 he walks. The feet keep their place in the round when the one becomes the other ---- */
+const RUN={on:0,go:0,v:0,s:0,t:0,q:0,snap:0};
+{const f0=figHero;figHero=function(a,H,...z){const n=HFIG[cls],d=H2[n];RUN.on=0;if(!d||GHOST)return f0(a,H,...z);const S=window.RUNSET?.(n);if(a!='walk'||p.stride==null){RUN.go=0;return f0(a,H,...z)}
+const t=performance.now(),e=(t-RUN.t)/1000,m=Math.max(0,p.stride-RUN.s),s0=p.stride,ST=(n=='sor'||n=='nec'?.1:.125)*H/H2STEP[n];
+if(e>.25||m>400){RUN.v=0;RUN.t=t}else if(e>.004){RUN.v+=(Math.min(m/e,900)-RUN.v)*(1-Math.exp(-e*16));RUN.t=t}
+RUN.go=RUN.v>(RUN.go?95:120)?1:0;const run2=RUN.go&&S?1:0;
+if(RUN.snap){RUN.q=Math.ceil(RUN.q*2-.02)/2;RUN.snap=0}/* the first picture is a foot on the ground */
+else if(m<400)RUN.q+=m/(run2?RUNC(n)*H:ST*8);RUN.q%=1;RUN.s=s0;
+p.stride=(Math.floor(RUN.q*8)%8+.5)*ST;const w=d.fr.walk;if(run2){RUN.f=RUNPIC(n,RUN.q);d.fr.walk=Array(8).fill(S[RUN.f])}RUN.on=run2;
+try{return f0(a,H,...z)}finally{d.fr.walk=w;p.stride=s0;RUN.on=0}}}
 
 /* =====================================================================
    SOUND: real recordings (all public domain, art-source/world/sounds),
@@ -6538,6 +6542,29 @@ const L=d.firstChild,B=(t,f)=>{const b=document.createElement('button');b.textCo
 {const s0=statsScreen;statsScreen=function(back){s0(back);const L=document.querySelector('#menu .sheet .who2');if(!L)return;const b=document.createElement('button');b.textContent='Stat limits';b.onclick=()=>capsScreen(back);L.insertBefore(b,L.querySelector('button'))}}
 /* Meteor Storm: every star that lands goes off like a shell (its blast had changed its name, and the sound never heard of it) */
 ANS.mblast=a=>STORM&&a.pal=='fire'&&snd('rock'+(1+(Math.random()*3|0)),{v:1.05,gap:110,o:a,r:.12});
+/* =====================================================================
+   BUILD 143: the heroes run
+   A picture of the run is a body without a weapon. What he wears is put in his hand as in the walk, moved with his chest.
+   ===================================================================== */
+(()=>{const F={bar:1,pal:1,nec:1,sor:1},R={},P=new Map(),WK={};
+/* how much ground each picture covers: a foot that is down stays where it is, and in the air he flies further. 0 is a picture that is passed over, because the legs in it have run together: 5 and 13 of the armoured two, and six of the Necromancer's */
+const W={bar:[1,1,1.1,1.5,2.7,0,3.1,2.4],pal:[1,1,1.1,1.5,2.7,0,3.1,2.4],nec:[2,0,2.6,0,2.7,0,3.1,2.4],sor:[1,1,1.1,1.5,1.7,1.5,2.7,2.3]},SUM=25.6,AT={};for(const n in W){let s=0;AT[n]=[];for(let i=0;i<16;i++){AT[n].push(s);s+=W[n][i%8]}}
+window.RUNC=n=>SUM*(n=='sor'||n=='nec'?.0515:.0545);/* ground for one whole round, in heights of his own */
+window.HERO2R=(n,k,d)=>{const im=new Image();im.onload=()=>{d.im=im;d.img=0;(R[n]=R[n]||{})[k]=d;for(const r of[...H2C.keys()])if(r.run&&r.h2==n)H2C.delete(r);try{createImageBitmap(im).then(b=>d.im=b).catch(()=>{})}catch(e){}};im.src=d.img};
+const ask={},need=(n,k)=>{const f='hero_'+n+'_run'+(k=='e'?'_empty':'')+'.js';if(ask[f])return;ask[f]=1;const s=document.createElement('script');s.src=f;s.onerror=()=>setTimeout(()=>ask[f]=0,5000);document.head.append(s)};
+/* open hands when there is nothing to hold */
+const kind=(n,g)=>g=='none'||g=='none/none'?'e':'w';
+window.RUNSET=n=>{if(!F[n]||!H2[n])return null;const k=kind(n,gearOf(n));if(!R[n]?.[k]){need(n,k);return null}let S=P.get(n);if(!S){WK[n]=H2[n].fr.walk;S=Array.from({length:16},(_,f)=>Array.from({length:16},(_,r)=>{const q=[0,0,90,130,45,125];q.h2=n;q.run=1;q.f=f;q.row=r;return q}));P.set(n,S)}return S};
+window.RUNPIC=(n,q)=>{const u=q*SUM;let f=15;while(AT[n][f]>u||!W[n][f%8])f--;return f};
+const h0=h2Cut;h2Cut=function(r){if(!r.run)return h0(r);const n=r.h2,d=H2[n],g=gearOf(n),k=kind(n,g),e=R[n]?.[k];if(!e)return h0(WK[n][r.f>>1][r.row]);let c=H2C.get(r);if(c&&c.st==g)return c;H2C.delete(r);while(H2C.size>300)H2C.delete(H2C.keys().next().value);
+const mage=n=='nec'||n=='sor',[X,Y,w,h,ox,oy,ax,ay,bx,by]=e.fr[r.f][r.row],A=WK[n][r.f>>1][r.row].b,b=A.slice(),rec={R:[X,Y,w,h],im:e.im};b[1]=0;b[2]=ox;b[3]=oy;
+/* between two steps the hand is half way from the one to the other, and the weapon goes with it */
+let mx=ax,my=ay,da=0;if(r.f&1){const B=WK[n][((r.f>>1)+1)%8][r.row].b;mx=(ax+bx+B[8]-A[8])/2;my=(ay+by+B[9]-A[9])/2;const t=((B[10]-A[10]+540)%360+360)%360-180;if(Math.abs(t)<40)da=t/2;else{mx=ax;my=ay}}
+b[6]+=mx;b[7]+=my;b[8]+=mx;b[9]+=my;b[10]+=da;if(n=='pal'){b[12]+=ax;b[13]+=ay}
+if(k=='e'){b[4]=-1}
+if(mage){/* staff, body and hand as in the walk, only the body is another */const z=d.rec.slice(),e2=[X,Y,w,h];e2.im=e.im;z.push(e2);b[0]=z.length-1;const o=r.b;r.b=b;H2[n]={...d,rec:z};try{return h0(r)}finally{r.b=o;H2[n]=d}}
+c=palCut(d,{b},g,rec);H2C.set(r,c);return c}
+})();
 /* =====================================================================
    BUILD 105: open hands, no swaying tufts
    ===================================================================== */
@@ -7238,13 +7265,12 @@ function FEELIN(dx,dy,dt){let m=Math.hypot(dx,dy);const j=joy&&!joy.mouse;if(j&&
  const hold=p.halt>0&&!inTown||p.root>0||p.roll>0;FL2.m=m;FL2.rx=dx;FL2.ry=dy;if(hold){FL2.x=dx;FL2.y=dy;return[dx,dy]}
  const k=1-Math.exp(-dt/(m>0?.034:.042));FL2.x+=(dx-FL2.x)*k;FL2.y+=(dy-FL2.y)*k;if(Math.hypot(FL2.x-dx,FL2.y-dy)<.03){FL2.x=dx;FL2.y=dy}return[FL2.x,FL2.y]}
 /* he looks where the thumb points at once, also in the middle of a turn */
-function FEELFACE(){const on=FL2.m>0&&p.moving;if(on){p.face=Math.atan2(FL2.ry,FL2.rx);if(FL2.rx)p.left=FL2.rx<0;FL2.dir=Math.cos(p.face);if(!FL2.on&&RUN.L)p.stride=Math.ceil((p.stride||0)/RUN.L)*RUN.L+RUN.A+.01/* the first picture is a foot on the ground */}else{if(FL2.on)FL2.off=performance.now();if(Math.hypot(FL2.x,FL2.y)<.3)p.moving=false}FL2.on=on}
-const FEELRUN=()=>FL2.m>.6&&!(p.slow>0)?1:0,FEELLEAN=()=>.35+.65*Math.min(1,Math.hypot(FL2.x,FL2.y)),
- FEELTURN=want=>{if(!isFinite(p.hd)){p.hd=want;return 15}const d=Math.abs(((want-p.hd+Math.PI)%6.28319+6.28319)%6.28319-Math.PI);return 11+10*d};
+function FEELFACE(){const on=FL2.m>0&&p.moving;if(on){p.face=Math.atan2(FL2.ry,FL2.rx);if(FL2.rx)p.left=FL2.rx<0;FL2.dir=Math.cos(p.face);if(!FL2.on)RUN.snap=1}else{if(FL2.on)FL2.off=performance.now();if(Math.hypot(FL2.x,FL2.y)<.3)p.moving=false}FL2.on=on}
+const FEELTURN=want=>{if(!isFinite(p.hd)){p.hd=want;return 15}const d=Math.abs(((want-p.hd+Math.PI)%6.28319+6.28319)%6.28319-Math.PI);return 11+10*d};
 /* 3. one pose runs into the next: when a walk, a stop or a blow ends, the last picture is gone in under a tenth of a second and not in one frame */
 {let cap=null,last=null,was='',old=null,at=0,M0=null;const f0=figure;figure=function(n,r,X,Y,s,al,shade){if(cap&&!cap.r&&(n==HFIG[cls]||r?.h2==HFIG[cls]))Object.assign(cap,{n,r,X,Y,s,al:al??1,m:M0.inverse().multiply(x.getTransform())});return f0(n,r,X,Y,s,al,shade)};
 const h0=figHero;figHero=function(a,H,...z){if(GHOST||z[0]<.95||!H2[HFIG[cls]])return h0(a,H,...z);const t=performance.now();if(a!=was){old=(a=='idle'||a=='walk')&&/^(idle|walk|atk|cast)$/.test(was)&&t-(last?.t||0)<60?last:null;at=t;was=a}
- M0=x.getTransform();cap={t,r:null};let v;x.save();if(a=='idle'&&t-FL2.off<190&&!inTown|0){const u=(t-FL2.off)/190;x.transform(1,0,FL2.dir*.055*Math.sin(u*3.1416)*(1-u*.5),1,0,0)}/* the weight comes forward and settles */
+ M0=x.getTransform();cap={t,r:null};let v;x.save();
  try{v=h0(a,H,...z)}finally{x.restore()}const c=cap;cap=null;const u=(t-at)/85;if(old&&old.r&&u<1){x.save();const m=old.m;x.transform(m.a,m.b,m.c,m.d,m.e,m.f);const e=1-u;f0(old.n,old.r,old.X,old.Y,old.s,old.al*e*e,0);x.restore()}else old=null;if(c.r)last=c;return v}}
 /* 4. the picture of the world is moved by whole dots so the ground stays sharp. He is not part of the ground: the bit rounded off is given back, or he trembles against the screen */
 {const h0=hero;hero=function(H){const c=window.CERR;if(!c||inTown&&0||GHOST||p.shake>0)return h0(H);x.save();x.translate(c[0],c[1]);try{h0(H)}finally{x.restore()}}}

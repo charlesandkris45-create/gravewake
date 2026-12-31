@@ -300,6 +300,7 @@ s=s.replace("const BUILD='138 (APK 131)'","const BUILD='139 (APK 132)'")
 s=s.replace("const BUILD='139 (APK 132)'","const BUILD='140 (APK 133)'")
 s=s.replace("const BUILD='140 (APK 133)'","const BUILD='141 (APK 134)'")
 s=s.replace("const BUILD='141 (APK 134)'","const BUILD='142 (APK 135)'")
+s=s.replace("const BUILD='142 (APK 135)'","const BUILD='143 (APK 136)'")
 s=s.replace("pre=='sk'?m.ht/84:m.ht/F[pre+'_idle'][0][1][3]*({sw:1.55,gb:1.25,","al=='skel'?m.ht/84:m.ht/F[pre+'_idle'][0][1][3]*({gb:1.25,")# put back below
 # where the new looks of the spells take over from the old
 for a,b in(("function auraFx(A,front){","function auraFx(A,front){if(window.AURA2&&AURA2(A,front,auL,auraPic))return;"),("boom(at,'soul',58,0,.3);bones(","chips(s.x,s.y-12,8,['#efe6c8','#a59a7c','#6a6048'],.8,4);bones("),("if(b?.scream>0){const q=1-b.scream/.75","if(b?.scream>0&&window.SCRSK&&SCRSK(1-b.scream/.75));else if(b?.scream>0){const q=1-b.scream/.75"),(":m.ht/F[pre+'_idle'][0][1][3],r=",":m.ht/F[pre+'_idle'][0][1][3]*({gb:1.25,sm:1.55,hd:1.3}[pre]||1),r="),("Bone is toughest, blood heals you","Mud is toughest, blood heals you"),("if(s.kind=='spear'){x.save()","if(s.kind=='spear'){if(window.BSPEAR&&BSPEAR(X,Y,a))return true;x.save()"),("else if(b.kind=='spear'){glowAt(","else if(b.kind=='spear'&&window.BSPEAR&&BSPEAR(b.x,Y,b.a));else if(b.kind=='spear'){glowAt("),("if(m.rk)return ragged(m,A2);","if(m.rk)return ragged(m,A2);if(window.BWALL&&BWALL(m,A2))return;"),("if(a.st=='spin'){x.save();x.globalCompositeOperation='lighter';x.translate(a.x,a.y-16)","if(a.st=='spin'&&window.TORN&&TORN(a.x,a.y+20,.80,1,.95));else if(a.st=='spin'){x.save();x.globalCompositeOperation='lighter';x.translate(a.x,a.y-16)"),("x.globalAlpha=(1-k/17)*.85;x.strokeStyle=k<3?'#fff':c;x.lineWidth=13*(1-k/20)","x.globalAlpha=(1-k/17)*.5;x.strokeStyle=k<3?'#fff2dc':c;x.lineWidth=7*(1-k/20)")):
@@ -525,6 +526,12 @@ s=re.sub(r"(TOWN=IM\(')data:image/webp;base64,[A-Za-z0-9+/=]+'",lambda m:m[1]+op
 s=s.replace("for(const f of FOLK)if(f.bg.width)x.drawImage(f.bg,f.bx,f.by);","")
 for a,b in LRP+[LRT]:assert s.count(a)==1,(s.count(a),a[:80]);s=s.replace(a,b)
 s=s.replace('</body></html>','\n<script>/*GEAR*/\n'+open(R+'art-source/items/gear.js').read().replace('/*GROK*/',open(R+'art-source/items/grok.js').read()).replace('/*PICS*/{}',open(R+'art-source/items/pics.json').read())+'/*GEAREND*/</script></body></html>')
+# the running heroes: their own pictures, no lean and no stretch
+RJ,RS=open(R+'art-source/run/run.js').read().split('/*SPLIT*/')
+i=s.index('/* ---- the hero runs: he leaves the ground');j=s.index('finally{x.restore()}}}',i)+len('finally{x.restore()}}}');s=s[:i]+RS.strip()+s[j:]
+i=s.rindex('/* ====',0,s.index('BUILD 105: open hands'));s=s[:i]+RJ+s[i:]
+q="g.drawImage(d.im,B[0],B[1],B[2],B[3],0,0,B[2],B[3])}}else{const[G,c,X,Y,t,sx,sy]=T";assert s.count(q)==1;s=s.replace(q,q.replace('d.im','R2&&k=="b"?R2.im:d.im'))
+for a,b in(("function palCut(d,r,st){","function palCut(d,r,st,R2){"),("const B=d.rec[b[o]];add(","const B=R2&&!o?R2.R:d.rec[b[o]];add("),("g.drawImage(d.im,R[0],R[1],R[2],R[3],0,0,R[2],R[3]);g.restore()}","g.drawImage(R.im||d.im,R[0],R[1],R[2],R[3],0,0,R[2],R[3]);g.restore()}"),("if(b[o]>=0){const B=d.rec[b[o]];g.translate(","if(b[o]>=0){const B=R2&&!o?R2.R:d.rec[b[o]];g.translate(")):assert s.count(a)==1,(s.count(a),a);s=s.replace(a,b)
 s=s.replace('</body></html>','\n<script>/*FEEL*/\n'+open(R+'art-source/smooth/feel.js').read()+'/*FEELEND*/</script></body></html>')
 s=s.replace('</body></html>','\n<script>/*GATE*/\n'+open(R+'art-source/smooth/pace.js').read()+open(R+'art-source/portal/portal.js').read().replace('/*GATE*/null',open(R+'art-source/portal/pics.json').read())+'/*GATEEND*/</script></body></html>')
 BR=R+'art-source/skills/'
