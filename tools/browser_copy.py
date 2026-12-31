@@ -1,0 +1,13 @@
+# A browser copy may hold 256 MiB in all. The phone app keeps full quality; for the browser the running pictures are pressed
+# a little harder, the ones never shown are blanked, and the one song that is a whole mp3 file is made smaller.
+# use: python3 tools/browser_copy.py FOLDER   (a copy of app/src/main/assets, changed in place)
+import sys,glob,json,base64,subprocess,os,cv2,numpy as np
+D=sys.argv[1];SKIP={'bar':(5,13),'pal':(5,13),'nec':(1,3,5,9,11,13),'sor':()}
+for f in sorted(glob.glob(D+'/hero_*_run*.js')):
+    s=open(f).read();i=s.index('{');d=json.loads(s[i:-1]);im=cv2.imdecode(np.frombuffer(base64.b64decode(d['img'].split(',')[1]),np.uint8),-1)
+    for k in SKIP[os.path.basename(f)[5:8]]:
+        for r in d['fr'][k]:im[r[1]:r[1]+r[3],r[0]:r[0]+r[2]]=0
+    b=cv2.imencode('.webp',im,[cv2.IMWRITE_WEBP_QUALITY,74])[1];d['img']='data:image/webp;base64,'+base64.b64encode(b).decode();open(f,'w').write(s[:i]+json.dumps(d,separators=(',',':'))+')')
+m=D+'/songs/gravewaker.mp3'
+if os.path.getsize(m)>9e6:subprocess.run(['ffmpeg','-v','error','-y','-i',m,'-b:a','112k','/tmp/gw_small.mp3'],check=True);os.replace('/tmp/gw_small.mp3',m)
+t=sum(os.path.getsize(os.path.join(a,x)) for a,_,c in os.walk(D) for x in c);print('total',t,'room left',268435456-t)
