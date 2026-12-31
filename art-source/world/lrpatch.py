@@ -95,4 +95,18 @@ P=[
 ("if(e.b||R()<.035*worth(e))for","if(e.b||R()<.05*worth(e))for"),
 ("p.stock=[0,1,2].map(()=>item(","p.stock=[0,1,2,3,4].map(()=>item("),
 ("if(view=='bag'){const S=statsWith(p.eq);","if(view=='bag'){const S=statsWith(p.eq).filter((r,i)=>i<11||r[1]);"),
+# build 133: no hitches, no sign, steady buttons
+('window.BSTSET=(k,d)=>{const i=IM(d.p);i.decode().then(()=>{', 'window.BSTSET=(k,d)=>{BMPOF(d.p).then(i=>{'),
+('try{const c=whiteOf(i);x.save();x.globalAlpha=.004;x.drawImage(i,0,0,2,2,0,0,1,1);x.drawImage(c,0,0,2,2,0,0,1,1);x.restore()}catch(e){}BGOT[k]=2', "warm2(FGD['b_'+k]);BGOT[k]=2"),
+('x.drawImage(c?im:whiteOf(im),r[0],r[1],r[2],r[3],px-r[4]*s,py-up-r[5]*s,r[2]*s,r[3]*s)', 'c?x.drawImage(im,r[0],r[1],r[2],r[3],px-r[4]*s,py-up-r[5]*s,r[2]*s,r[3]*s):x.drawImage(whitePart(im,r),0,0,r[2],r[3],px-r[4]*s,py-up-r[5]*s,r[2]*s,r[3]*s)'),
+('if(m?.width&&!WHITE.has(m)&&', 'if(0/*mobw*/&&'),
+('window.MOBSET=(k,d)=>{const i=IM(d.p);i.decode().then(()=>{', 'window.MOBSET=(k,d)=>{BMPOF(d.p).then(i=>{'),
+('window.GREATSET=(k,a,d)=>{const i=IM(d.p);i.decode().then(()=>{', 'window.GREATSET=(k,a,d)=>{BMPOF(d.p).then(i=>{'),
+("const r=$('hud').getBoundingClientRect(),k=[r.right,r.bottom,inTown,innerHeight].join();if(k!=was)", "const tk=performance.now(),k0=[inTown,innerHeight,innerWidth,run].join();if(tk<(hud.nx||0)&&k0==hud.k0)return;hud.nx=tk+400;hud.k0=k0;const r=$('hud').getBoundingClientRect(),k=[r.right,r.bottom,inTown,innerHeight].join();if(k!=was)"),
+("const open=$('menu').style.display=='block'||OPTON||titleOn||moving||", "const open=run||$('menu').style.display=='block'||OPTON||titleOn||moving||"),
+('if(!WORLD||inTown||wave!=10||practice||!RM.door&&!RM.arena)return;', 'return;/*nosign*/'),
+('#hud .top{flex-wrap:wrap}', '#hud .top{flex-wrap:nowrap}#left{position:absolute;top:calc(100% - 1px);left:66px}'),
+('const i=IM(d.p);i.decode().then(()=>{i.zk=1/d.k;', 'BMPOF(d.p).then(i=>{i.zk=1/d.k;'),
+('window.GLOOM=d=>{im.src=d.p;im.decode().then(()=>{im.zk=1/d.k;', 'window.GLOOM=d=>{BMPOF(d.p).then(im=>{im.zk=1/d.k;'),
+('const im=IM(d.p),G=Object.entries(d.g).map(([k,u])=>[k,IM(u)]);Promise.all([im,...G.map(g=>g[1])].map(i=>i.decode())).then(()=>{im.zk=1;', 'const G=Object.entries(d.g).map(([k,u])=>[k,IM(u)]);Promise.all([BMPOF(d.p),...G.map(g=>g[1].decode())]).then(([im])=>{im.zk=1;'),
 ]

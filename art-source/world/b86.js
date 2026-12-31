@@ -155,7 +155,7 @@ const PXS={},pxNeed=(f,go)=>{const o=PXS[f]=PXS[f]||{on:0,w:[],ask:0};if(o.on)re
 pxHere=(f,L,then)=>Promise.all(L.map(i=>i.decode())).then(()=>{then();const o=PXS[f]=PXS[f]||{w:[]};o.on=1;for(const g of o.w.splice(0))g()}).catch(()=>{if(PXS[f])PXS[f].ask=0});
 
 /* ---- the three towns ---- */
-const HUBI={};window.HUBSET=(n,d)=>{const a=IM(d.pic),b=IM(d.mask);pxHere('hub'+n,[a,b],()=>{TWP[n]=a;HUBI[n]=b;delete TSTR[n]})};
+const HUBI={};window.HUBSET=(n,d)=>{const O=[];pxHere('hub'+n,[{decode:()=>Promise.all([d.pic,d.mask].map(BMPOF)).then(r=>O.push(...r))}],()=>{const[a,b]=O;TWP[n]=a;HUBI[n]=b;delete TSTR[n]})};
 for(const n of[1,2,3]){const H=HUBM[n],L=TWLIST[n],U=H.s,A=L.S,N=L.N,set=(i,X,Y,nx,ny)=>{A[i][0]=X;A[i][1]=Y;N[i]=[nx,ny]};TEX[n]=[H.ex,110,TEX[n][2]];
 set(0,U.stash[0],U.stash[1]+34,U.stash[0],U.stash[1]-50);set(1,U.fire[0],U.fire[1]+36,U.fire[0],U.fire[1]-60);set(2,U.way[0],U.way[1]+44,U.way[0],U.way[1]-70);
 for(const f of L.T){const q=H.f[f.k=='dog'?(L.T.find(o=>o.k=='dog')==f?'dog':'dog2'):f.k];if(!q)continue;f.x=f.hx=q[0];f.y=f.hy=q[1]+22;if(n>1){const i=A.findIndex(s=>s[2]=='Talk to '+WHO1[f.who][1]);if(i>=0)set(i,f.x,f.y+24,f.x,f.y-45)}}
@@ -191,7 +191,7 @@ const[bx,by]=U.board;if(townSees(bx,by,140)&&(p.quests?.some(q=>q.n>=QUESTS[q.id
 if(HOLD)drawTP(TPT[0],TPT[1])}}
 
 /* ---- the Weaver's Web and the Skull Throne ---- */
-const RMK={10:'varkhul',19:'silith'},RMI={};window.ROOMSET=(k,d)=>{const a=IM(d.pic),b=IM(d.mask),c=IM(d.gate);pxHere('room_'+k,[a,b,c],()=>{RMI[k]={a,g:c,c:RMM[k].i.map(([X,Y,w,h,l,t])=>{const o=document.createElement('canvas');o.width=w;o.height=h;const g=o.getContext('2d');g.drawImage(b,X,Y,w,h,0,0,w,h);g.globalCompositeOperation='source-in';g.drawImage(a,-l,-t);return o})}})};
+const RMK={10:'varkhul',19:'silith'},RMI={};window.ROOMSET=(k,d)=>{const O=[];pxHere('room_'+k,[{decode:()=>Promise.all([d.pic,d.mask,d.gate].map(BMPOF)).then(r=>O.push(...r))}],()=>{const[a,b,c]=O;RMI[k]={a,g:c,c:RMM[k].i.map(([X,Y,w,h,l,t])=>{const o=document.createElement('canvas');o.width=w;o.height=h;const g=o.getContext('2d');g.drawImage(b,X,Y,w,h,0,0,w,h);g.globalCompositeOperation='source-in';g.drawImage(a,-l,-t);return o})}})};
 {const e0=enterRoom;enterRoom=function(){e0();const k=!FL&&RM?.arena,S=RMM[k];if(!S||RMK[wave]!=k&&!practice||bossKind(wave)!=2&&!practice)return;pxNeed('room_'+k);
 RM.scn=S;RM.w=S.w;RM.h=S.h;RM.necks=[];RM.door={x:S.door[0],y:S.door[1]};RM.top=S.door[1]-20;RM.gate={...RM.door};RM.back={x:1200,y:1292,dn:1};if(RM.wp){RM.wp.x=S.wp[0];RM.wp.y=S.wp[1]}
 RM.props=S.i.map(([,,w,h,l,t],i)=>({k:'t_s_'+i,rm:k,x:l+w/2,y:t+h-9,z:1/WZ,big:Math.max(w,h)+90,wall:1}));p.x=1200;p.y=1236;p.gx=null;for(const m of mins){m.x=p.x;m.y=p.y}};

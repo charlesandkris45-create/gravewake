@@ -2,6 +2,14 @@
 
 Newest first. Every build adds an entry.
 
+## Build 133 (APK 126), 30 December 2026: a new town portal, and less lag
+
+- Town portal: a gate of stone and bone (from the Skull Throne art) comes up out of the ground with grave mist turning in it, and sinks when you return. He stands before or behind it properly in all four towns, and it has a clear spot in each. `art-source/portal/`.
+- Lag: the big picture sheets (Act 1 scenery, woods, halls, monsters, bosses, towns, boss rooms) are opened off the game's own thread and kept open, one at a time (`art-source/smooth/bmp.js`, `pace.js`, `lr.js`). Boss pages are opened one place early and closed again later. The Captain of Bones is on six pages now, not one sheet of 3000 by 4614. No more white copies of whole sheets for the hit flash.
+- The buttons under the name plate stay put: the line under it no longer pushes them.
+- The stone sign by the Skull Throne's way out is gone.
+- Checked: portal in all four towns and in the field, five Act 1 bosses fought, menus 30 of 30, an old save, frame times before and after on a slowed computer. Not checked: a real phone.
+
 ## Build 132 (APK 125), 30 December 2026: more items, more on them
 
 - 66 kinds of gear (was one per slot), each with a small bonus of its own, its own name and, outside weapons and shields, its own picture. Better kinds turn up with level.

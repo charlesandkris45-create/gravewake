@@ -30,5 +30,5 @@ const h0=figHero;figHero=function(a,H,...z){if(GHOST||z[0]<.95||!H2[HFIG[cls]])r
 const b0=b3Draw;b3Draw=function(n,r,X,Y,s,o={}){const e=BE;if(!e||e.fm||(o.al??1)<.8)return b0(n,r,X,Y,s,o);e.fm=1;const t=performance.now(),k=(e.ps?.a||e.cast&&'c'||(e.wk>.35?'w':'i'))+(e.dq8??'')+(e.dq16!=null?e.dq16>>1:'')+(e.wph||''),L=e.flast;if(e.fkey!==k){e.fold=L&&t-L.t<80&&!e.tr?L:null;e.fat=t;e.fkey=k}const v=b0(n,r,X,Y,s,o),u=(t-e.fat)/(e.ps||e.cast?70:115),q=e.fold;if(q&&u<1&&FG[q.n]&&FGI[q.n]?.width){const w=1-u;b0(q.n,q.r,X,Y,q.s,{...q.o,shade:0,blink:0,al:(q.o.al??1)*w*w})}else e.fold=null;e.flast={n,r,s,o,t};return v}}
 /* 7. a boss's pictures lie on several pages, one or two for each move: only the pages of what he is doing have to be at hand, and no page is larger than an old phone can hold. A picture knows its page */
 const PGOF=new WeakMap();window.PAGED=(n,A)=>{for(const k in A)for(const f of A[k])for(const r of f)PGOF.set(r,n+'#'+r.splice(6,1)[0]);return A};
-window.PAGES=(n,L,go)=>Promise.all(L.map((u,i)=>{const m=new Image();m.src=u;return m.decode().then(()=>{FGI[n+'#'+i]=m},()=>new Promise(r=>{m.onload=()=>{FGI[n+'#'+i]=m;r()}}))})).then(()=>go(L[0]));
+/* PAGES: pace.js */
 {const b0=b3Draw;b3Draw=function(n,r,...a){return b0(r&&PGOF.get(r)||n,r,...a)}}
