@@ -58,9 +58,9 @@ nine:{n:'Belt of Nine Lives',s:6,m:{hp:1.5,rollc:1.8,dodge:1.2},pow:'Your dodge 
 ghost:{n:'Ghostwalkers',s:7,m:{spd:1.4,dodge:1.5,cdr:1},pow:'For 2 seconds after you dodge, you run 45% faster'},
 root:{n:'Rootbreaker Greaves',s:7,m:{hp:1.5,armor:1.5,spd:1},pow:'Nothing can slow you or hold you still'}});
 Object.assign(WPUNQ,{moon:'axe_blue',oath:'sword_gold',widow:'sword_blue',harvest:'axe_ember',whisper:'skull',shard:'crystal'});
-const uqFits=u=>{const f=UNQ[u].f;return!f||(f==1)==(cls=='Paladin'||cls=='Barbarian')};
-{const m0=mkUniq;mkUniq=function(it,u){if(!u&&!it.uniq&&it.s!=9){const L=Object.keys(UNQ).filter(k=>UNQ[k].s==it.s&&uqFits(k));u=L[R()*L.length|0]}m0(it,u);if(it.uniq){delete it.bt;delete it.im;delete it.nm;if(it.s===0)delete it.wk}return it};
-const n0=newUniq;newUniq=function(u){if(!uqFits(u)){const L=Object.keys(UNQ).filter(uqFits);u=L[R()*L.length|0]}return n0(u)}}
+const uqFits=u=>{const q=UNQ[u],f=q.f;return!q.old&&(!f||(f==3?cls=='Necromancer':(f==1)==(cls=='Paladin'||cls=='Barbarian')))};
+{const m0=mkUniq;mkUniq=function(it,u){if(!u&&!it.uniq&&it.s!=9){const A=Object.keys(UNQ).filter(k=>UNQ[k].s==it.s&&uqFits(k)),M=A.filter(k=>UNQ[k].my),L=M.length&&lvNow()>=18&&R()<.08?M:A.filter(k=>!UNQ[k].my);u=L[R()*L.length|0]}m0(it,u);if(it.uniq){delete it.bt;delete it.im;delete it.nm;if(it.s===0)delete it.wk}return it};
+const n0=newUniq;newUniq=function(u){if(!uqFits(u)){const L=Object.keys(UNQ).filter(k=>uqFits(k)&&!UNQ[k].my);u=L[R()*L.length|0]}return n0(u)}}
 
 /* ---- four more powers for each class ---- */
 CL.Sorcerer.leg.push('Chilled and frozen enemies take 35% more damage','One in seven hits brings down a small meteor','Your dodge leaves a burst of frost behind','Each kill gives back 8 Mana');
@@ -86,7 +86,7 @@ leap2=(e,n,w)=>{const o={x:e.x,y:e.y};later2(.03,()=>{let a=o;const L=inReach(o,
 burst2=(o,kind,c,r,w,f)=>{o={x:o.x,y:o.y};later2(.06,()=>{boom({x:o.x,y:o.y-14},kind,r*1.7,0,.4);ring2(o,r,c);for(const q of inReach(o,r)){if(f)f(q);hit(q,w)}})},
 soul2=(e,w)=>{const o={x:e.x,y:e.y};later2(.12,()=>{const q=inReach(o,280).filter(a=>!a.idle).sort((a,b)=>D(o,a)-D(o,b))[0];if(!q)return;anim('zap',{x:o.x,y:o.y-20,x2:q.x,y2:q.y-20,d:.3});boom({x:q.x,y:q.y-18},'soul',110,0,.4);hit(q,w)})},
 low2=()=>1-Math.max(0,Math.min(1,p.hp/maxHp())),near2=()=>{if(every('near',200))G2.near=inReach(p,190).filter(e=>!e.idle).length;return G2.near||0},rolled2=s=>now3()-G2.rolled<s*1000,
-aspd2=E=>Math.min(60,modE(E,'aspd')+(E.some(i=>i?.uniq=='quick')?30:0)+(setE(E,'Crowkin')>=2?15:0));
+aspd2=E=>Math.min(75,aspX(E)+modE(E,'aspd')+(E.some(i=>i?.uniq=='quick')?30:0)+(setE(E,'Crowkin')>=2?15:0));
 {const h0=hit;hit=function(e,d){if(!p?.eq||inTown||!(e.hp>0)||e.inv>0||PR2>1)return h0(e,d);const m=mod;let k=1;const lost=low2();
 if(e.b)k+=m('boss')/100;if(e.max&&e.hp<e.max/2)k+=m('wound')/100;if(e.max&&e.hp>=e.max&&has('widow'))k+=.75;if(has('harvest')&&now3()<G2.harvT)k+=Math.min(.4,G2.harv*.04);if(has('last'))k+=.6*lost;if(has('blood'))k+=.35;if(has('miser'))k+=Math.min(.3,(p.gold||0)/1e5);if(has('pack'))k+=Math.min(.4,near2()*.05);if(rolled2(3)){if(has('sand'))k+=.45;if(st2('Nightstalker',3))k+=.4}
 if(cls=='Sorcerer'&&leg(4)&&(e.frz>0||e.cold>now3()))k+=.35;if(cls=='Barbarian'&&leg(4))k+=.5*lost;if(cls=='Necromancer'&&leg(5))k+=Math.min(.4,mins.filter(q=>q.hp>0).length*.05);if(cls=='Paladin'&&leg(7)&&(e.b||UNDEAD[e.type]))k+=.3;
@@ -119,4 +119,5 @@ const XS=[['Damage to bosses','boss','%'],['Damage to wounded','wound','%'],['At
 window.XSTAT=E=>XS.map(([n,k,u,c])=>[n,k=='aspd'?aspd2(E):Math.min(c||1e9,modE(E,k)),u]);
 {const s0=statRows;statRows=function(){const T=s0(),S=statsWith(p.eq),X=XS.map(([n,k,u])=>[n,S.find(r=>r[0]==n)[1],u]).filter(a=>a[1]),a=aspd2(p.eq);for(const r of T[0][1])if(r[0]=='Attack speed'&&a){r[1]=(1/.55*(1+a/100)).toFixed(1)+' a second';r[3]='+'+a+'%'}if(X.length)T.push(['From your gear',X.map(([n,v,u])=>[n,v+u,'0'+u,'+'+v+u,''])]);return T}}
 {const c0=capRows;capRows=function(){const S=statsWith(p.eq),g=n=>S.find(r=>r[0]==n)[1];return[...c0(),['Attack speed bonus',g('Attack speed bonus')+'%','60%',''],['Chance to take no damage',g('Chance to take no damage')+'%','35%',''],['Faster dodge',g('Faster dodge')+'%','60%','']]}}
-window.GEAR2={uqFits,SMALL,BASE}}
+/*GROK*/
+window.GEAR2={uqFits,SMALL,BASE,G3}}

@@ -2,6 +2,15 @@
 
 Newest first. Every build adds an entry.
 
+## Build 134 (APK 127), 31 December 2026: 86 uniques and 8 mythics
+
+- Grok's list, checked against the game: 55 new one of a kind items (86 drop now) and 8 mythics. `art-source/items/grok.js`.
+- 12 older ones no longer drop or come from the alchemist: Moonreaver, The Giant's Fists, The Last Ember, Helm of the Last Stand, The Red Harvest, Ghostwalkers, Heart of the Pit, The Miser's Loop, Rootbreaker Greaves, Quickhand Wraps, Widowmaker, Mail of the Drowned King. Whoever has one keeps it, and it still works.
+- Mythics: red, from level 18, one worn at a time. Putting on a second sends the first to the bag.
+- Half of the legendary drops that are not part of a set are one of a kind now (was three in ten).
+- Changed from the list so names and rules fit: Gravedigger's Grip keeps its name (Gravecaller is a set), Corpsehand Claws, The Sexton's Signet, Blood of the Pit; The Butcher's Touch kills under 10%; Brimstone Loop works again after a visit to town.
+- Checked: 36,000 items rolled, every new item's power tried, one mythic at a time, five Act 1 bosses, an old save, menus 30 of 30. Not checked: a real phone, balance over a full game.
+
 ## Build 133 (APK 126), 30 December 2026: a new town portal, and less lag
 
 - Town portal: a gate of stone and bone (from the Skull Throne art) comes up out of the ground with grave mist turning in it, and sinks when you return. He stands before or behind it properly in all four towns, and it has a clear spot in each. `art-source/portal/`.

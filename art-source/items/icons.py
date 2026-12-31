@@ -31,7 +31,16 @@ B={1:[(1,'tan'),(1,'iron'),(1,'bone'),(1,'night'),(1,'blood'),(1,'gold')],2:[(2,
 Q=dict(saint=(1,'gold',None,'ffd880'),mirror=(1,'pale',None,'c8dcff'),plague=(1,'grave',None,'7ae03a'),veil=(2,'pale',None,'9ab0ff'),last=('stag','blood',None,'ff4a2a'),seer=('crown','ash','sapp','5aa0ff'),
 blood=(3,'blood','ruby','ff2a2a'),winter=(3,'frost','pale','9adcff'),miser=(3,'gold','amber','ffc83a'),pack=(3,'ash','emer','6aff8a'),heart=(4,'blood','ruby','ff3a3a'),sand=(4,'gold','amber','ffb84a'),choir=(4,'grave','emer','5affa0'),
 quick=(5,'pale',None,'e0e8ff'),static=(5,'frost',None,'5ab8ff'),giant=(5,'rust',None,'ff8a3a'),flask=(6,'frost',None,'4ad0ff'),chain=(6,'ash',None,'b0a0ff'),nine=(6,'blood',None,'ff6a6a'),ghost=(7,'frost',None,'a0e8ff'),root=(7,'grave',None,'8ae05a'))
-O={};S=Image.new('RGBA',(96*12,96*6),(34,34,46,255));n=0
+# build 134: Grok's list
+Q.update(wplate=(1,'frost',None,'9ab8ff'),tabard=(1,'blood',None,'ff5a4a'),forge=(1,'rust',None,'ff7a2a'),cryptw=(1,'bone',None,'c8e08a'),harness=(1,'night',None,'ff3a5a'),chapel=(1,'gold',None,'fff0b0'),shroud=(1,'ash',None,'8a5aff'),
+halo=('crown','gold','pale','ffe8a0'),cowl=(2,'grave',None,'7ae05a'),acrown=('crown','rust','ruby','ff7a2a'),bell=(2,'ash',None,'c0d0e8'),bargain=(2,'blood',None,'ff2a2a'),howl=(2,'frost',None,'a0dcff'),hcrown=('stag','jet',None,'ff5a1a'),
+price=(3,'rust','ruby','ff4a3a'),twing=(3,'ash','pale','b0c8e0'),cloop=(3,'rust','amber','ff8a2a'),vsig=(3,'jet','void','a04aff'),tithe=(3,'gold','emer','ffd86a'),sign=(3,'bone','emer','a0e05a'),ipact=(3,'blood','amber','ff5a1a'),bloop=(3,'iron','amber','ff9a3a'),
+hward=(4,'gold','ruby','ffd0a0'),pitw=(4,'rust','amber','ff6a1a'),relic=(4,'bone','sapp','8ab8ff'),brim=(4,'blood','amber','ff8a2a'),cage=(4,'ash','emer','6affa0'),wlock=(4,'frost','sapp','8ad8ff'),pitb=(4,'jet','ruby','ff2a3a'),
+claws=(5,'bone',None,'b8e07a'),fists=(5,'night',None,'7ab0ff'),touch=(5,'blood',None,'ff3a3a'),agrip=(5,'rust',None,'ff6a1a'),phant=(5,'frost',None,'c0d8ff'),
+eflask=(6,'gold',None,'5ab8ff'),noose=(6,'tan',None,'c8b080'),wsash=(6,'rust',None,'ff7a2a'),nine9=(6,'iron',None,'ffe07a'),abyss=(6,'night',None,'9a4aff'),magma=(6,'blood',None,'ff8a1a'),
+gwalk=(7,'bone',None,'a8d86a'),cstride=(7,'rust',None,'ff7a2a'),silent=(7,'jet',None,'9aa8c0'),hellm=(7,'blood',None,'ff4a2a'),wmarch=(7,'pale',None,'b0c0ff'),emberw=(7,'gold',None,'ff9a3a'),
+hcr=('crown','jet','ruby','ff1a3a'),bpact=(4,'gold','ruby','ff3a1a'),gking=(1,'jet',None,'5aff8a'),abarg=(3,'jet','ruby','ff2a2a'),wrel=(7,'night',None,'ff3a6a'),pcage=(5,'jet',None,'ff2a4a'),secho=(6,'jet',None,'4affc0'))
+O={};S=Image.new('RGBA',(96*12,96*11),(34,34,46,255));n=0
 for k,a in[(f'{s}.{i}',a) for s in B for i,a in enumerate(B[s])]+list(Q.items()):
     O[k],im=make(*a);S.alpha_composite(im,(n%12*96,n//12*96));n+=1
 json.dump(O,open(R+'art-source/items/pics.json','w'));S.save('/tmp/pics.png');print(n,sum(map(len,O.values())))

@@ -109,4 +109,11 @@ P=[
 ('const i=IM(d.p);i.decode().then(()=>{i.zk=1/d.k;', 'BMPOF(d.p).then(i=>{i.zk=1/d.k;'),
 ('window.GLOOM=d=>{im.src=d.p;im.decode().then(()=>{im.zk=1/d.k;', 'window.GLOOM=d=>{BMPOF(d.p).then(im=>{im.zk=1/d.k;'),
 ('const im=IM(d.p),G=Object.entries(d.g).map(([k,u])=>[k,IM(u)]);Promise.all([im,...G.map(g=>g[1])].map(i=>i.decode())).then(()=>{im.zk=1;', 'const G=Object.entries(d.g).map(([k,u])=>[k,IM(u)]);Promise.all([BMPOF(d.p),...G.map(g=>g[1].decode())]).then(([im])=>{im.zk=1;'),
+# build 134: Grok's list
+('const crit=R()<.05+', 'const crit=window.LCRIT=window.FCRIT>0||R()<.05+'),
+('const w=slotFor(it),old=p.eq[w];p.eq[w]=it;if(it.set)', "const w=slotFor(it);if(window.MYOK&&!MYOK(it,w))return done('Only one mythic at a time, and your bag is too full to swap them.');const old=p.eq[w];p.eq[w]=it;if(it.set)"),
+("p.bag.splice(i,1);if(old)p.bag.push(old);done('Equipped.')", "p.bag.splice(p.bag.indexOf(it),1);if(old)p.bag.push(old);done('Equipped.')"),
+('const colorOf=i=>i.uniq?UCOL:', "const colorOf=i=>i.uniq?UNQ[i.uniq]?.my?'#ff4a5a':UCOL:"),
+(":i.uniq?UCOL:i.set?'#4be37a':['#e8e8e8'", ":i.uniq?UNQ[i.uniq]?.my?'#ff4a5a':UCOL:i.set?'#4be37a':['#e8e8e8'"),
+('(it.uniq||R()<.3))mkUniq(it)', '(it.uniq||R()<.5))mkUniq(it)'),
 ]
