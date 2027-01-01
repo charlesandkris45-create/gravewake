@@ -10,7 +10,7 @@ for f in sorted(glob.glob(D+'/hero_*_run*.js')):
     b=cv2.imencode('.webp',im,[cv2.IMWRITE_WEBP_QUALITY,74])[1];d['img']='data:image/webp;base64,'+base64.b64encode(b).decode();open(f,'w').write(s[:i]+json.dumps(d,separators=(',',':'))+')')
 # the bosses' and the regular enemies' sheets, a little harder too
 import re
-for n in('mob_act1','mob_snow','boss_sexton','boss_silith','boss_varkhul','boss_warden','boss_captain','bst_hulk'):
+for n in('mob_act1','mob_snow','boss_sexton','boss_silith','boss_varkhul','boss_warden','boss_captain','boss_morveth','big_waker1','big_waker2','big_waker3','big_ignar','bst_hulk'):
     f=f'{D}/{n}.js';s=open(f).read()
     def press(q):
         im=cv2.imdecode(np.frombuffer(base64.b64decode(q[1]),np.uint8),-1);b=base64.b64encode(cv2.imencode('.webp',im,[cv2.IMWRITE_WEBP_QUALITY,72])[1]).decode();return 'data:image/webp;base64,'+(b if len(b)<len(q[1]) else q[1])

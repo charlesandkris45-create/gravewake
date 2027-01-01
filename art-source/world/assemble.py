@@ -306,6 +306,7 @@ s=s.replace("const BUILD='144 (APK 137)'","const BUILD='145 (APK 138)'")
 s=s.replace("const BUILD='145 (APK 138)'","const BUILD='146 (APK 139)'")
 s=s.replace("const BUILD='146 (APK 139)'","const BUILD='147 (APK 140)'")
 s=s.replace("const BUILD='147 (APK 140)'","const BUILD='148 (APK 141)'")
+s=s.replace("const BUILD='148 (APK 141)'","const BUILD='149 (APK 142)'")
 s=s.replace("p.slow>0?85:170)*(1+(DEATH","p.slow>0?85:190)*(1+(DEATH")# he runs a little faster; slowed is as it was
 s=s.replace("pre=='sk'?m.ht/84:m.ht/F[pre+'_idle'][0][1][3]*({sw:1.55,gb:1.25,","al=='skel'?m.ht/84:m.ht/F[pre+'_idle'][0][1][3]*({gb:1.25,")# put back below
 # where the new looks of the spells take over from the old

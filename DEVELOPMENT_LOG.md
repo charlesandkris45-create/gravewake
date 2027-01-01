@@ -2,6 +2,15 @@
 
 Newest first. Every build adds an entry.
 
+## Build 149 (APK 142), 1 January 2027: a new Morveth
+
+- All new drawings from Grok. She glides, robe and cloak moving: 16 pictures. A blow has 21, a spell 19, her fall 16. The old art had 8, 3, 1 and 2.
+- Poses are cut off the sheets, moved and blended by `art-source/bosses/morveth.py`; `boss_morveth.js` is fetched one place before her room. Until it is there she shows her old drawings.
+- Her two straight back views use the same drawings as the back-right view, turned round for the left.
+- Speed, damage, reach and timing are unchanged.
+- The browser copy presses the last boss's sheets harder, to make room.
+- Checked on a computer: eight ways, each move, a fight and her fall. Not tried on a real phone.
+
 ## Build 148 (APK 141), 31 December 2026: new rooms for Morveth and Hroth
 
 - The Frozen Star and The Stand are laid again out of Grok's new pieces: black ice with crystal veins, an ice throne, an old king frozen in a block and a cave mouth; snow with old blood, a bone hut, a rack of skulls, tusks, a beast's skull and a campfire that burns. `art-source/rooms2/build.py` puts them together; the old pictures are kept as `fig/old_lair*`.

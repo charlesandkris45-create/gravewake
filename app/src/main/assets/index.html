@@ -210,7 +210,7 @@ const maxHp=()=>Math.round((C.hp+p.lv*10+(eq(1)?.v||0)*4+(eq(2)?.v||0)*3+(eq(6)?
 const power=()=>(10+p.lv*2+(eq(0)?.v||0)*1.5+(eq(5)?.v||0)*.5)*dmgMul(p.eq);
 const leg=i=>p.eq.some(e=>e&&e.leg===i&&e.cl==cls);
 function screen(h){run=0;joy=null;keys={};const m=$('menu');m.className='screen';m.style.display='block';m.innerHTML=h;m.scrollTop=0;return(t,f,off)=>{const b=document.createElement('button');b.innerHTML=t;b.onclick=f;if(off){b.disabled=true;b.style.opacity=.45}m.append(b)}}
-const BUILD='148 (APK 141)';
+const BUILD='149 (APK 142)';
 let pick=null;
 const SPOT={Sorcerer:{box:[160,330,270,355],x:322,y:592,tip:305},Barbarian:{box:[430,195,260,340],x:570,y:460,tip:178},Necromancer:{box:[870,135,265,400],x:1002,y:460,tip:122},Paladin:{box:[1150,320,190,365],x:1243,y:592,tip:302}};
 function menu(){screen('');const m=$('menu');m.className='screen camp';let last;try{last=localStorage.getItem('gw_last')}catch(e){}
@@ -6711,7 +6711,7 @@ function drpHide(){DRZ?.remove();DRZ=null}
 function drpDone(e,m,k,i,done){const z=DRZ?.r;drpHide();const r=m.getBoundingClientRect(),X=e.clientX,Y=e.clientY,out=X<r.left-4||X>r.right+4||Y<r.top-4||Y>r.bottom+4||X<6||Y<6||X>innerWidth-7||Y>innerHeight-7,on=z&&X>=z.left&&X<=z.left+z.width&&Y>=z.top&&Y<=z.top+z.height;if(!out&&!on||view!='bag')return false;if(inTown){done('You can drop things once you are out of town.');return true}
 if(k=='eq'){const it=p.eq[i];if(!it)return true;p.eq[i]=null;p.bag.push(it);i=p.bag.length-1;p.hp=Math.min(p.hp,maxHp())}else if(k!='bag')return false;const n=nameOf(p.bag[i]);dropItem(i);sfx('drop');done(n+' dropped on the floor.');return true}
 /* ---- build 119: her new Act 1 bosses. Each comes in shortly before he is met, so nobody carries all four at once; the old one stands in until then ---- */
-{const AT={warden:14,silith:19,varkhul:10,sexton:48},got={},get=k=>{if(got[k])return;got[k]=1;const s=document.createElement('script');s.src='boss_'+k+'.js';s.onload=()=>s.remove();s.onerror=()=>{s.remove();setTimeout(()=>{got[k]=0},9000)};document.head.append(s)};
+{const AT={warden:14,silith:19,varkhul:10,sexton:48,morveth:35},got={},get=k=>{if(got[k])return;got[k]=1;const s=document.createElement('script');s.src='boss_'+k+'.js';s.onload=()=>s.remove();s.onerror=()=>{s.remove();setTimeout(()=>{got[k]=0},9000)};document.head.append(s)};
 let at=0;const u0=update;update=function(dt){u0(dt);const t=performance.now();if(t<at||!p||!run)return;at=t+900;const far=practice||FL,o=ORD(wave);for(const k in AT)if(far||en.some(e=>e.type==k)||!inTown&&o<=ORD(AT[k])&&o>=ORD(AT[k])-1)get(k)}}
 window.ZOOMK=OPT.cam/100;vsize();
 /* ---- build 123: everything in the bag keeps the place it is given. Seven across; wide charms take two or three squares ---- */
