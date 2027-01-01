@@ -65,7 +65,7 @@ i=s.index("function* hallPaint(){");j=s.index("/* ---- the Last Grave, put toget
 def q(o,n,c=1):
     global h
     assert h.count(o)==c,(h.count(o),o[:90]);h=h.replace(o,n)
-q("const HW=wave,Wd=RM.wood,m=Wd.kit,T=m.hall,","const HW=wave,Wd=RM.wood,m=Wd.kit,T=m.hall,A1=T=='c';if(!A1){rNeed(T);yield*kwait(T);RM.noKit=RKS[T]?0:T;if(!RKS[T]){RM.bg=NIL;yield*shapesG();return}}const th=TH(m),IMG=th.im(),HM=th.m,TT=th.t,AW=th.AW,wn=t=>A1?'wall_'+t:'wall',vn2=t=>A1?'win_'+t:'win',an=t=>A1?'arch_'+t:'arch',")
+q("const HW=wave,Wd=RM.wood,m=Wd.kit,T=m.hall,","const HW=wave,Wd=RM.wood,m=Wd.kit,T=m.hall,A1=T=='c';if(!A1){rNeed(T);yield*kwait(T);RM.noKit=RKS[T]?0:T;if(!RKS[T]){RM.bg=document.createElement('canvas');RM.bg.width=RM.bg.height=1;RM.props=RM.props||[];yield*shapesG();return}}const th=TH(m),IMG=th.im(),HM=th.m,TT=th.t,AW=th.AW,wn=t=>A1?'wall_'+t:'wall',vn2=t=>A1?'win_'+t:'win',an=t=>A1?'arch_'+t:'arch',")
 q("g.createPattern(TH2[k],'repeat')","g.createPattern(TT[k]||TH2[k],'repeat')")
 q("A=k=>HK.m[k]","A=k=>HM[k]")
 h=h.replace("ATLH,","IMG,").replace("[IMG,...Object.values(TH2)]","[ATLH,...Object.values(TH2)]")

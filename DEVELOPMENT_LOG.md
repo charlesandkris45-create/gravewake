@@ -2,6 +2,13 @@
 
 Newest first. Every build adds an entry.
 
+## Build 150 (APK 143), 1 January 2027: all the monsters of Act 2, drawn anew
+- Sixteen new monsters from Grok's pictures, cut and given movement by `art-source/bosses/act2mobs.py` (16 walk, 13 attack, 11 death frames, five ways drawn and the left turned round; bosses 19 attack and 19 call frames). One file each, `a2_*.js`, fetched a place early and let go of when far (`art-source/world/b87.js`).
+- Snow: Frozen Trapper, Dead Soldier, Snow Witch, Grave Wolf, Antlered Stalker, Rime Troll. Crystal: Crystal Miner, Headless Guard, Cave Bat, Shellback Centipede, Mirror Shroud, Shardback.
+- Bosses: Ashmaw, the Broodmother, the Abbot and Hroth. Their moves, speed, health and damage are as they were.
+- The old drawings stay as a stand-in until a new one has loaded.
+- Mended: if the art of a hall came in late, going into it stopped with an error (`NIL` in `lr.js`).
+
 ## Build 149 (APK 142), 1 January 2027: a new Morveth
 
 - All new drawings from Grok. She glides, robe and cloak moving: 16 pictures. A blow has 21, a spell 19, her fall 16. The old art had 8, 3, 1 and 2.
