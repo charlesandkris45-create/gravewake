@@ -2,6 +2,10 @@
 
 Newest first. Every build adds an entry.
 
+## Build 153 (APK 146), 1 January 2027: less lag in the towns, less memory in Act 2
+- Act 2, 3 and 4 towns: what stands in front of each person was cut out anew for everybody, every frame (4 to 6 new pictures a frame). Cuts are now kept (`hubCover` in `art-source/world/b90.js`). The whole town was also drawn with the dearest smoothing; now the cheap one, with no difference to see.
+- Act 1's monsters, all but the skeleton, are let go of away from Act 1 and fetched again in good time (`A1REST` in `mob_act1.js`), about 75 MB. Act 2 monsters are freed at once when left behind.
+
 ## Build 152 (APK 145), 1 January 2027: less lag in crowds and boss fights
 - The worst of it was a fault: when a phone could not keep up, the game lowered its sharpness to 1.75 or 1.5, which is not a whole number of dots, so the check never matched and the whole drawing surface was made anew every frame. The same happened on the title and with Picture set to Fast. Now it is rounded.
 - A hit no longer makes a new picture for the white flash, nor a boss a new one for each shadow (`silOf`, one small sheet each). Sparks, glows, damage numbers and bits of ice are drawn from ready-made pictures (`art-source/world/b89.js`).

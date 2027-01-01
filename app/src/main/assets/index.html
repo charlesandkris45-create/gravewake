@@ -210,7 +210,7 @@ const maxHp=()=>Math.round((C.hp+p.lv*10+(eq(1)?.v||0)*4+(eq(2)?.v||0)*3+(eq(6)?
 const power=()=>(10+p.lv*2+(eq(0)?.v||0)*1.5+(eq(5)?.v||0)*.5)*dmgMul(p.eq);
 const leg=i=>p.eq.some(e=>e&&e.leg===i&&e.cl==cls);
 function screen(h){run=0;joy=null;keys={};const m=$('menu');m.className='screen';m.style.display='block';m.innerHTML=h;m.scrollTop=0;return(t,f,off)=>{const b=document.createElement('button');b.innerHTML=t;b.onclick=f;if(off){b.disabled=true;b.style.opacity=.45}m.append(b)}}
-const BUILD='152 (APK 145)';
+const BUILD='153 (APK 146)';
 let pick=null;
 const SPOT={Sorcerer:{box:[160,330,270,355],x:322,y:592,tip:305},Barbarian:{box:[430,195,260,340],x:570,y:460,tip:178},Necromancer:{box:[870,135,265,400],x:1002,y:460,tip:122},Paladin:{box:[1150,320,190,365],x:1243,y:592,tip:302}};
 function menu(){screen('');const m=$('menu');m.className='screen camp';let last;try{last=localStorage.getItem('gw_last')}catch(e){}
@@ -6081,7 +6081,7 @@ x0=Math.floor(x0)-1;y0=Math.floor(y0)-1;const w=Math.ceil(x1)+1-x0,h=Math.ceil(y
 staff=()=>{if(!G)return;g.save();g.translate(b[8]-x0,b[9]-y0);g.rotate(t);if(b[11])g.scale(-1,1);g.drawImage(WPIM,G[0],G[1],G[2],G[3],-g0,-gy,G[2],G[3]);g.restore()};
 if(b[12])staff();part(b[0],b[1],b[2],b[3]);if(!b[12])staff();if(b[4]>=0)part(b[4],b[5],b[6],b[7]);
 const ty=G?16-gy:0;c={st,im:q,dark:halfDark(q),r:[0,0,w,h,-x0,-y0],tip:[b[8]-ty*Math.sin(t),b[9]+ty*Math.cos(t)]};H2C.set(r,c);return c}
-{const f0=figure;figure=function(n,r,X,Y,s,al,shade){if(!r?.h2||!H2[r.h2])return f0(n,r,X,Y,s,al,shade);const c=h2Cut(r),o=FGI[n],k=FGD[n];H2T=[X+c.tip[0]*s/2,Y+c.tip[1]*s/2];const q=x.imageSmoothingEnabled,u=x.imageSmoothingQuality;FGI[n]=c.im;FGD[n]=c.dark;x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';try{return f0(n,c.r,X,Y,s/2,al,shade)}finally{if(o)FGI[n]=o;else delete FGI[n];FGD[n]=k;x.imageSmoothingEnabled=q;x.imageSmoothingQuality=u}}}
+{const f0=figure;figure=function(n,r,X,Y,s,al,shade){if(!r?.h2||!H2[r.h2])return f0(n,r,X,Y,s,al,shade);const c=h2Cut(r),o=FGI[n],k=FGD[n];H2T=[X+c.tip[0]*s/2,Y+c.tip[1]*s/2];const q=x.imageSmoothingEnabled,u=x.imageSmoothingQuality;FGI[n]=c.im;FGD[n]=c.dark;x.imageSmoothingEnabled=true;x.imageSmoothingQuality='low';try{return f0(n,c.r,X,Y,s/2,al,shade)}finally{if(o)FGI[n]=o;else delete FGI[n];FGD[n]=k;x.imageSmoothingEnabled=q;x.imageSmoothingQuality=u}}}
 /* how far he goes on one picture of the walk: as far as the foot on the ground travels under him, so it stays where it was put */
 const H2STEP={nec:.1/.103,sor:.1/.101,pal:.125/.108,bar:.125/.108};
 {const f0=figHero;figHero=function(a,H,...z){const n=HFIG[cls];h2Need(n);const d=H2[n];if(!d)return f0(a,H,...z);if(n=='nec')h2Need('rp');const F=FG[n],s=p.stride,B=FG.palb;FG[n]=d.fr;if(B&&d.fr.bash)FG.palb={bash:d.fr.bash};if(a=='walk'&&s!=null)p.stride=s*H2STEP[n];try{const v=f0(a,H,...z);/* the light of a shot sits on the head of the staff */if(a=='atk'&&H2T&&C.range>100){const q=Math.max(0,Math.min(1,1-p.atkT/.4));if(q>.3&&q<.8)glowAt(H2T[0],H2T[1],H*.27,n=='nec'?'#54e08a':'#8a9cff',.8*Math.sin((q-.3)*6.28))}return v}finally{FG[n]=F;FG.palb=B;p.stride=s}}}
@@ -6901,7 +6901,7 @@ const HCV=document.createElement('canvas');let HTN=0;
 function hubCover(X,Y,hw=62,up=132){const H=HUBM[TNOW],P=TWP[TNOW],M=HUBI[TNOW];if(!H||!P||!M)return;const l=X-hw,t=Y-up,w=hw*2,h=up+16;let g=0;const k=1.25;
 for(const[m,a,b,c,d,y,f]of H.i){if(y<=Y+3||a>l+w||a+c<l||b>t+h||b+d<t)continue;if(!g){HCV.width=w*k;HCV.height=h*k;g=HCV.getContext('2d');g.setTransform(k,0,0,k,-l*k,-t*k)}const q=H.m[m];if(f){g.save();g.translate(a+c,0);g.scale(-1,1);g.drawImage(M,q[0],q[1],q[2],q[3],0,b,c,d);g.restore()}else g.drawImage(M,q[0],q[1],q[2],q[3],a,b,c,d)}
 if(!g)return;const z=P.width/H.w;g.globalCompositeOperation='source-in';g.drawImage(P,l*z,t*z,w*z,h*z,l,t,w,h);const s=x.imageSmoothingEnabled;x.imageSmoothingEnabled=true;x.globalAlpha=.94;x.drawImage(HCV,l,t,w,h);x.globalAlpha=1;x.imageSmoothingEnabled=s}
-{const s0=townScene;townScene=function(){HTN=TNOW?1:0;const s=x.imageSmoothingEnabled;if(HTN){x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high'}try{s0()}finally{HTN=0;x.imageSmoothingEnabled=s}};
+{const s0=townScene;townScene=function(){HTN=TNOW?1:0;const s=x.imageSmoothingEnabled;if(HTN){x.imageSmoothingEnabled=true;x.imageSmoothingQuality='low'}try{s0()}finally{HTN=0;x.imageSmoothingEnabled=s}};
 const h0=hero;hero=function(H){h0(H);if(HTN&&inTown)hubCover(p.x,p.y)};const f0=folkFig;folkFig=folkDraw=function(f){f0(f);if(HTN&&inTown&&f.x!=null&&townSees(f.x,f.y-40,90))hubCover(f.x,f.y,44,104)}}
 /* past the right edge only the last steps of the picture go on, so no second gate shows up there */
 {const m0=townMore;townMore=function(P,W,k,f){if(!TNOW||P!==TWP[TNOW])if(!Object.values(TWP).includes(P))return m0(P,W,k,f);const w=P===TWP[3]?6:150,n=P===TWP[3]?110:5;for(let i=0;i<n;i++){x.save();if(i%2)x.translate(w*(i+1)-(i+1),0);else{x.translate(W*2+w*i-1-i,0);x.scale(-1,1)}f(i,W-w,w);x.restore()}}}
@@ -6976,7 +6976,7 @@ A2D=[[0,0],[1,0],[2,0],[3,0],[4,0],[3,1],[2,1],[1,1]];
 window.A2ART=(n,d)=>{BMPOF(d.p).then(i=>{const m={};for(const a in d.m)m[a]=d.m[a].map(f=>A2D.map(([k,fl])=>{const r=f[k].slice();if(fl)r.fl=1;return r}));A2F[n]={m,i,ok:1,h:m.walk[0][1][3]};FGI['a2_'+n]=i;if(A2F[n].then)A2F[n].then()}).catch(()=>{delete A2F[n]})};
 const a2Get=n=>{if(A2F[n])return;A2F[n]={ok:0};const s=document.createElement('script');s.src='a2_'+n+'.js';s.onload=()=>s.remove();s.onerror=()=>{s.remove();setTimeout(()=>delete A2F[n],9000)};document.head.append(s)},
 a2Set=w=>w>=49&&w<=60?'snow':w>=29&&w<=35?'crys':'',a2Boss=w=>({52:'ashmaw',32:'brood',56:'abbot',60:'hroth'})[w];
-setInterval(()=>{if(!p||titleOn)return;const w=inTown&&!HOLD?(TNOW==1?49:0):window.ARNW||wave,need=new Set;for(const q of[w,NX(w),PV(w)]){const s=a2Set(q);if(q==w||!a2Set(w)||s==a2Set(w))for(const n of A2W[s]||[])need.add(n);if(a2Boss(q))need.add(a2Boss(q))}if(!inTown)for(const e of en){const n=a2Of(e);if(n)need.add(n)}for(const n of need)if(!A2F[n]){a2Get(n);break}for(const n in A2F)if(A2F[n].ok&&!need.has(n)){delete A2F[n];delete FGI['a2_'+n];delete FGD['a2_'+n]}},450);
+setInterval(()=>{if(!p||titleOn)return;const w=inTown&&!HOLD?(TNOW==1?49:0):window.ARNW||wave,need=new Set;for(const q of[w,NX(w),PV(w)]){const s=a2Set(q);if(q==w||!a2Set(w)||s==a2Set(w))for(const n of A2W[s]||[])need.add(n);if(a2Boss(q))need.add(a2Boss(q))}if(!inTown)for(const e of en){const n=a2Of(e);if(n)need.add(n)}for(const n of need)if(!A2F[n]){a2Get(n);break}for(const n in A2F)if(A2F[n].ok&&!need.has(n)){const im=A2F[n].i;if(FGI['a2b_'+n])FGI['a2b_'+n]={width:0};setTimeout(()=>im.close?.(),300);delete A2F[n];delete FGI['a2_'+n];delete FGD['a2_'+n]}},450);
 /* who is who here: the snow's own five, the crystal's own five, the two beasts and the four bosses */
 function a2Of(e){if(e.b||B3[e.type]&&A2B[e.type])return A2B[e.type]||'';if(e.nu)return A2N[e.nu]||'';if(e.lair&&A2B[e.type])return A2B[e.type];const s=MSET=='crys'?'crys':!MSET&&MOBN==1?'snow':'';return s?A2T[s][e.type]||'':''}
 const a2Fig=(n,r,X,Y,s,al,sh)=>{if(!r.fl)return figure(n,r,X,Y,s,al,sh);x.save();x.translate(2*X,0);x.scale(-1,1);figure(n,r,X,Y,s,al,sh);x.restore()};
@@ -7041,6 +7041,17 @@ const NUMC=new Map();function numSet(big,c){const k=big+c;let q=NUMC.get(k);if(q
 let NUMN=0;const numCount=()=>{NUMN=0;for(const f of fx)if(f.vx==null&&f.txt!=null&&!f.big)NUMN++;NUMN-=SLOWPIC()?14:26};
 function drawNum(f,X,Y){const t=String(f.txt);if(!/^\d+!?$/.test(t))return 0;if(!f.big&&NUMN-->0)return 1;const q=numSet(f.big?1:0,f.c),D=[...t].map(d=>d=='!'?10:+d);let w=0;for(const d of D)w+=q.W[d];X-=w/2;const s=x.imageSmoothingEnabled;x.imageSmoothingEnabled=true;for(const d of D){x.drawImage(q.e,d*q.cw*q.z,0,q.cw*q.z,q.h*q.z,X-4,Y-q.b,q.cw,q.h);X+=q.W[d]}x.imageSmoothingEnabled=s;return 1}
 window.LAGOK=1;
+/* =====================================================================
+   BUILD 153: LESS LAG IN THE TOWNS, and less held in memory
+   ===================================================================== */
+/* what stands in front of somebody in a town used to be cut out anew for everybody, every frame. Now a cut is kept until he has gone some way */
+const HCUT=new Map();let HCUTT=0;
+hubCover=function(X,Y,hw=62,up=132){const H=HUBM[TNOW],P=TWP[TNOW],M=HUBI[TNOW];if(!H||!P||!M)return;if(HCUTT!=TNOW){HCUT.clear();HCUTT=TNOW}const l=X-hw,t=Y-up,w=hw*2,h=up+16,G=32,gl=Math.floor(l/G)*G,gt=Math.floor(t/G)*G,W2=Math.ceil(w/G+1)*G,H2=Math.ceil(h/G+1)*G,k=1.25,ids=[];let near=0;
+for(let i=0;i<H.i.length;i++){const[,a,b,c,d,y]=H.i[i];if(y<=Y+3||a>gl+W2||a+c<gl||b>gt+H2||b+d<gt)continue;ids.push(i);if(a<=l+w&&a+c>=l&&b<=t+h&&b+d>=t)near=1}
+if(!near)return;const key=gl+','+gt+','+W2+','+H2+','+ids;let c=HCUT.get(key);if(!c){if(HCUT.size>=36){const o=HCUT.keys().next().value;HCUT.delete(o)}c=document.createElement('canvas');c.width=W2*k;c.height=H2*k;const g=c.getContext('2d');g.setTransform(k,0,0,k,-gl*k,-gt*k);for(const i of ids){const[m,a,b,cw,d,,f]=H.i[i],q=H.m[m];if(f){g.save();g.translate(a+cw,0);g.scale(-1,1);g.drawImage(M,q[0],q[1],q[2],q[3],0,b,cw,d);g.restore()}else g.drawImage(M,q[0],q[1],q[2],q[3],a,b,cw,d)}const z=P.width/H.w;g.globalCompositeOperation='source-in';g.drawImage(P,gl*z,gt*z,W2*z,H2*z,gl,gt,W2,H2)}else HCUT.delete(key);HCUT.set(key,c);
+const s=x.imageSmoothingEnabled,al=x.globalAlpha;x.imageSmoothingEnabled=true;x.globalAlpha=.94;x.drawImage(c,(l-gl)*k,(t-gt)*k,w*k,h*k,l,t,w,h);x.globalAlpha=al;x.imageSmoothingEnabled=s};
+/* the first act's monsters are let go of while he is in another, and fetched again in good time */
+setInterval(()=>{if(!p||titleOn||!window.A1REST)return;const one=w=>!cold60(w)&&!mthOf(w);A1REST(inTown&&!HOLD?TNOW!=0:!one(wave)&&!one(NX(wave))&&!one(PV(wave)))},2500);
 /*BOOT*/window.LRBOOT=()=>hereBoot();
 
 /*B76END*/
