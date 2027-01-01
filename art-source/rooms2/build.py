@@ -66,7 +66,7 @@ def star():
     stand('pillar',-142.5,120,14,-20,4);stand('ice',-37.5,120,14,20,4)
     stand('crysA',-163,92,26,-14,44);stand('ice',-17,92,26,14,44,1)
     # the sides
-    stand('cave',180,215,62,-30,40);stand('pillar',0,170,52,34,40);stand('crysA',196,92,20,-16,8);stand('ice',-15,110,22,16,10);stand('bones',168,96,26,-8,24);stand('crysA',13,110,26,12,26)
+    stand('pillar',180,170,52,-34,40,1);stand('pillar',0,170,52,34,40);stand('crysA',196,92,20,-16,8);stand('ice',-15,110,22,16,10);stand('bones',168,96,26,-8,24);stand('crysA',13,110,26,12,26)
     # the front stays low, so nothing hides the fight
     for deg,n,w,o,dy,f in[(38,'crysA',96,16,70,0),(48,'ice',104,18,66,0),(58,'bones',92,20,60,0),(66,'crysA',88,18,66,1),(74,'ice',84,18,58,1),(82,'crysA',70,10,58,0),(98,'ice',78,10,50,0),(106,'crysA',84,18,62,0),(114,'bones',90,20,58,1),(122,'ice',100,20,64,1),(132,'crysA',98,18,70,1),(142,'ice',92,16,60,0),(22,'ice',80,22,40,1),(158,'crysA',84,22,46,0)]:stand(n,deg,w,o,0,dy,f,.86)
     for p_ in sorted(P,key=lambda q:q[0]):put(cv,p_[1],p_[2],p_[0],p_[3],p_[4],p_[5],p_[6])

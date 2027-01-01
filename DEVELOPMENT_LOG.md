@@ -2,6 +2,9 @@
 
 Newest first. Every build adds an entry.
 
+## Build 151 (APK 144), 1 January 2027: the ice cave is the way out of the Frozen Star
+- The ice cave that stood against the left wall, and led nowhere, is now the gate at the top of Morveth's room, in place of the stone one (`art-source/world/b88.js`). Ice fills its mouth until she falls. A pillar stands where it was.
+
 ## Build 150 (APK 143), 1 January 2027: all the monsters of Act 2, drawn anew
 - Sixteen new monsters from Grok's pictures, cut and given movement by `art-source/bosses/act2mobs.py` (16 walk, 13 attack, 11 death frames, five ways drawn and the left turned round; bosses 19 attack and 19 call frames). One file each, `a2_*.js`, fetched a place early and let go of when far (`art-source/world/b87.js`).
 - Snow: Frozen Trapper, Dead Soldier, Snow Witch, Grave Wolf, Antlered Stalker, Rime Troll. Crystal: Crystal Miner, Headless Guard, Cave Bat, Shellback Centipede, Mirror Shroud, Shardback.
