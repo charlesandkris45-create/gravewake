@@ -3,6 +3,26 @@ import os,json,base64
 import subprocess,re
 import os
 R=os.path.dirname(os.path.abspath(__file__))+'/../../';f=R+'app/src/main/assets/index.html';s=open(f).read()
+# ---- build 152: less lag (the new ways of drawing are in b89.js) ----
+LAG152=(
+ # the drawing surface is set to whole dots. With a part of a dot it never matched, and the whole screen was made anew every frame
+ ("if(cv.width!=w*d){cv.width=w*d}if(cv.height!=h*d)cv.height=h*d;","{const a=Math.round(w*d),b=Math.round(h*d);if(cv.width!=a)cv.width=a;if(cv.height!=b)cv.height=b}",1),
+ ("if(cv.width!=w*d)cv.width=w*d;if(cv.height!=h*d)cv.height=h*d;","{const a=Math.round(w*d),b=Math.round(h*d);if(cv.width!=a)cv.width=a;if(cv.height!=b)cv.height=b}/*t*/",None),
+ ("cv.width==innerWidth*DPR()","cv.width==Math.round(innerWidth*DPR())",None),
+ ("const glowAt=(X,Y,r,c,al)=>{","const glowAt=(X,Y,r,c,al)=>{if(c[0]=='#'&&c.length==7&&window.LAGOK)return glowSpr(X,Y,r,c,al);",1),
+ ("function icicle(l){","function icicle(l){if(window.ICI)return ICI(l);",1),
+ ("for(const f of fx){x.strokeStyle=x.fillStyle=f.c;if(f.vx!=null)mote(f);else if","drawMotes();numCount();for(const f of fx){if(f.vx!=null)continue;x.strokeStyle=x.fillStyle=f.c;if",1),
+ ("x.strokeText(f.txt,f.x,Y);x.fillText(f.txt,f.x,Y)}else{x.beginPath()","if(!drawNum(f,f.x,Y)){x.strokeText(f.txt,f.x,Y);x.fillText(f.txt,f.x,Y)}}else{x.beginPath()",1),
+ ("whitePart(FGI.mob,r),0,0,r[2],r[3]","...silOf('mob',FGI.mob,r,'#fff4e0')",1),
+ ("whitePart(im,r),0,0,r[2],r[3]","...silOf(n,im,r,'#fff4e0')",2),
+ ("D(b3Tint(n,r,'#fff4e0'),0,0)","x.drawImage(...silOf(n,im,r,'#fff4e0'),-r[4]*s,-r[5]*s,r[2]*s,r[3]*s)",1),
+ ("x.drawImage(b3Tint(n,r,'#05030a'),0,0,r[2],r[3],","x.drawImage(...silOf(n,im,r,'#05030a'),",1),
+ # when a phone cannot keep up, give way sooner and a little further
+ ("DCAP>1.5&&(devicePixelRatio||1)>1.5&&d<400","DCAP>1.25&&(devicePixelRatio||1)>1.25&&d<400",1),
+ ("if(n>=120){if(slow>36){if(++SLOWN>=2)DCAP=DCAP>1.75?1.75:1.5}","if(n>=70){if(slow>22){if(++SLOWN>=2){DCAP=DCAP>1.6?1.6:DCAP>1.4?1.4:1.25;SLOWN=0}}",1),
+)
+# this file works on the page it made last time, so its own changes come off first
+for a,b,n in LAG152[::-1]:s=s.replace(b,a)
 s=s.replace('x.drawImage(whitePart(FGI.mob,r),0,0,r[2],r[3],px-r[4]*s','x.drawImage(whiteOf(FGI.mob),r[0],r[1],r[2],r[3],px-r[4]*s')
 # the new Act 1 maps (lr.js, lrkit.js) and the text changes they need: taken out first, put back last
 import sys as _s
@@ -110,7 +130,7 @@ rs("x.drawImage(TOWN,0,0,TWN,1024)","x.drawImage(townPic(),0,0,TWN,1024)")
 rs("UI[k]||QFACE[{elder","UI[k]||QFACE[k]||QFACE[{elder")
 rs("add('Act One boss: '","add('Act Two boss: '+NAMES.hroth,()=>a2Need(()=>{TESTB='hroth';try{enter(76,true)}finally{TESTB=''}}));add('Act One boss: '")
 A='\n/*B51START*/\n';Z='\n/*B51END*/\n';i=s.rindex(e)
-s=s[:i].rstrip('\n')+A+open(R+'art-source/world/b51.js').read()+Z+'\n/*B52START*/\n'+open(R+'art-source/world/b52.js').read()+'\n/*B52END*/\n/*B53START*/\n'+open(R+'art-source/world/b53.js').read()+'\n/*B53END*/\n/*B54START*/\n'+open(R+'art-source/world/b54.js').read()+'\n/*B54END*/\n/*B55START*/\n'+open(R+'art-source/world/b55.js').read()+'\n/*B55END*/\n/*B56START*/\n'+open(R+'art-source/world/b56.js').read()+'\n/*B56END*/\n/*B57START*/\n'+open(R+'art-source/world/b57.js').read()+'\n/*B57END*/\n/*B58START*/\n'+open(R+'art-source/world/b58.js').read()+'\n/*B58END*/\n/*B59START*/\n'+open(R+'art-source/world/b59.js').read()+'\n/*B59END*/\n/*B60START*/\n'+open(R+'art-source/world/b60.js').read()+'\n/*B60END*/\n/*B61START*/\n'+open(R+'art-source/world/b61.js').read()+'\n/*B61END*/\n/*B62START*/\n'+open(R+'art-source/world/b62.js').read()+'\n/*B62END*/\n/*B63START*/\n'+open(R+'art-source/world/b63.js').read()+'\n/*B63END*/\n/*B64START*/\n'+open(R+'art-source/world/b64.js').read()+'\n/*B64END*/\n/*B65START*/\n'+open(R+'art-source/world/b65.js').read()+'\n/*B65END*/\n/*B66START*/\n'+open(R+'art-source/world/b66.js').read()+'\n/*B66END*/\n/*B67START*/\n'+open(R+'art-source/world/b67.js').read()+'\n/*B67END*/\n/*B68START*/\n'+open(R+'art-source/world/b68.js').read()+'\n/*B68END*/\n/*B69START*/\n'+open(R+'art-source/world/b69.js').read()+'\n/*B69END*/\n/*B70START*/\n'+open(R+'art-source/world/b70.js').read()+'\n/*B70END*/\n/*B71START*/\n'+open(R+'art-source/world/b71.js').read()+'\n/*B71END*/\n/*B72START*/\n'+open(R+'art-source/world/b72.js').read()+'\n/*B72END*/\n/*B73START*/\n'+open(R+'art-source/world/b73.js').read()+'\n/*B73END*/\n/*B74START*/\n'+open(R+'art-source/world/b74.js').read()+'\n/*B74END*/\n/*B75START*/\n'+open(R+'art-source/world/b75.js').read()+'\n/*B75END*/\n/*B76START*/\n'+open(R+'art-source/world/b76.js').read()+'\n'+open(R+'art-source/world/b77.js').read()+open(R+'art-source/world/b78.js').read()+open(R+'art-source/world/b79.js').read()+open(R+'art-source/world/b80.js').read()+open(R+'art-source/world/b81.js').read()+open(R+'art-source/world/b82.js').read()+open(R+'art-source/world/b83.js').read()+open(R+'art-source/world/b84.js').read()+open(R+'art-source/world/b85.js').read()+open(R+'art-source/world/hubmeta.js').read()+open(R+'art-source/world/b86.js').read()+open(R+'art-source/world/b87.js').read()+open(R+'art-source/world/b88.js').read().replace('@STARGATE@',__import__('base64').b64encode(open(R+'art-source/rooms2/star_gate.webp','rb').read()).decode())+open(R+'art-source/world/boot.js').read()+'\n/*B76END*/\n'+s[i:]
+s=s[:i].rstrip('\n')+A+open(R+'art-source/world/b51.js').read()+Z+'\n/*B52START*/\n'+open(R+'art-source/world/b52.js').read()+'\n/*B52END*/\n/*B53START*/\n'+open(R+'art-source/world/b53.js').read()+'\n/*B53END*/\n/*B54START*/\n'+open(R+'art-source/world/b54.js').read()+'\n/*B54END*/\n/*B55START*/\n'+open(R+'art-source/world/b55.js').read()+'\n/*B55END*/\n/*B56START*/\n'+open(R+'art-source/world/b56.js').read()+'\n/*B56END*/\n/*B57START*/\n'+open(R+'art-source/world/b57.js').read()+'\n/*B57END*/\n/*B58START*/\n'+open(R+'art-source/world/b58.js').read()+'\n/*B58END*/\n/*B59START*/\n'+open(R+'art-source/world/b59.js').read()+'\n/*B59END*/\n/*B60START*/\n'+open(R+'art-source/world/b60.js').read()+'\n/*B60END*/\n/*B61START*/\n'+open(R+'art-source/world/b61.js').read()+'\n/*B61END*/\n/*B62START*/\n'+open(R+'art-source/world/b62.js').read()+'\n/*B62END*/\n/*B63START*/\n'+open(R+'art-source/world/b63.js').read()+'\n/*B63END*/\n/*B64START*/\n'+open(R+'art-source/world/b64.js').read()+'\n/*B64END*/\n/*B65START*/\n'+open(R+'art-source/world/b65.js').read()+'\n/*B65END*/\n/*B66START*/\n'+open(R+'art-source/world/b66.js').read()+'\n/*B66END*/\n/*B67START*/\n'+open(R+'art-source/world/b67.js').read()+'\n/*B67END*/\n/*B68START*/\n'+open(R+'art-source/world/b68.js').read()+'\n/*B68END*/\n/*B69START*/\n'+open(R+'art-source/world/b69.js').read()+'\n/*B69END*/\n/*B70START*/\n'+open(R+'art-source/world/b70.js').read()+'\n/*B70END*/\n/*B71START*/\n'+open(R+'art-source/world/b71.js').read()+'\n/*B71END*/\n/*B72START*/\n'+open(R+'art-source/world/b72.js').read()+'\n/*B72END*/\n/*B73START*/\n'+open(R+'art-source/world/b73.js').read()+'\n/*B73END*/\n/*B74START*/\n'+open(R+'art-source/world/b74.js').read()+'\n/*B74END*/\n/*B75START*/\n'+open(R+'art-source/world/b75.js').read()+'\n/*B75END*/\n/*B76START*/\n'+open(R+'art-source/world/b76.js').read()+'\n'+open(R+'art-source/world/b77.js').read()+open(R+'art-source/world/b78.js').read()+open(R+'art-source/world/b79.js').read()+open(R+'art-source/world/b80.js').read()+open(R+'art-source/world/b81.js').read()+open(R+'art-source/world/b82.js').read()+open(R+'art-source/world/b83.js').read()+open(R+'art-source/world/b84.js').read()+open(R+'art-source/world/b85.js').read()+open(R+'art-source/world/hubmeta.js').read()+open(R+'art-source/world/b86.js').read()+open(R+'art-source/world/b87.js').read()+open(R+'art-source/world/b88.js').read().replace('@STARGATE@',__import__('base64').b64encode(open(R+'art-source/rooms2/star_gate.webp','rb').read()).decode())+open(R+'art-source/world/b89.js').read()+open(R+'art-source/world/boot.js').read()+'\n/*B76END*/\n'+s[i:]
 s=s.replace("const BUILD='50 (APK 43)'","const BUILD='51 (APK 44)'")
 s=s.replace("const BUILD='51 (APK 44)'","const BUILD='52 (APK 45)'")
 def r3(a,b):
@@ -309,6 +329,7 @@ s=s.replace("const BUILD='147 (APK 140)'","const BUILD='148 (APK 141)'")
 s=s.replace("const BUILD='148 (APK 141)'","const BUILD='149 (APK 142)'")
 s=s.replace("const BUILD='149 (APK 142)'","const BUILD='150 (APK 143)'")
 s=s.replace("const BUILD='150 (APK 143)'","const BUILD='151 (APK 144)'")
+s=s.replace("const BUILD='151 (APK 144)'","const BUILD='152 (APK 145)'")
 s=s.replace("p.slow>0?85:170)*(1+(DEATH","p.slow>0?85:190)*(1+(DEATH")# he runs a little faster; slowed is as it was
 s=s.replace("pre=='sk'?m.ht/84:m.ht/F[pre+'_idle'][0][1][3]*({sw:1.55,gb:1.25,","al=='skel'?m.ht/84:m.ht/F[pre+'_idle'][0][1][3]*({gb:1.25,")# put back below
 # where the new looks of the spells take over from the old
@@ -552,4 +573,5 @@ s=s.replace('</body></html>','\n<script src="skbar.js"></script><script src="skp
 s=s.replace('</body></html>','\n<script>/*BARB*/\n'+open(BR+'barb.js').read().replace('/*DATA*/',open(BR+'data.js').read()+open(BR+'paldata.js').read()+open(BR+'necdata.js').read()+open(BR+'sordata.js').read()).replace('/*PAL*/',open(BR+'pal.js').read()).replace('/*NEC*/',open(BR+'nec.js').read()).replace('/*SOR*/',open(BR+'sor.js').read()).replace('/*UI*/',open(BR+'ui.js').read())+'/*BARBEND*/</script></body></html>')
 s=s.replace('<script>','<script>/*BMP*/\n'+open(R+'art-source/smooth/bmp.js').read()+'/*BMPEND*/</script>\n<script>',1)
 for a in("Math.abs(X-p.x)<760&&Math.abs(Y-p.y)<520","Math.abs(X-p.x)>900||Math.abs(Y-p.y)>640"):s=s.replace(a,re.sub(r"(760|900)",lambda m:"Math.max("+m[0]+",VWK+110)",re.sub(r"(520|640)",lambda m:"Math.max("+m[0]+",VHK+170)",a)))
+for a,b,n in LAG152:k=s.count(a);assert k==n if n else k,(k,a);s=s.replace(a,b)
 open(f,'w').write(s);print('b52',len(s)/1e6)

@@ -2,6 +2,12 @@
 
 Newest first. Every build adds an entry.
 
+## Build 152 (APK 145), 1 January 2027: less lag in crowds and boss fights
+- The worst of it was a fault: when a phone could not keep up, the game lowered its sharpness to 1.75 or 1.5, which is not a whole number of dots, so the check never matched and the whole drawing surface was made anew every frame. The same happened on the title and with Picture set to Fast. Now it is rounded.
+- A hit no longer makes a new picture for the white flash, nor a boss a new one for each shadow (`silOf`, one small sheet each). Sparks, glows, damage numbers and bits of ice are drawn from ready-made pictures (`art-source/world/b89.js`).
+- At most 190 sparks and 26 ordinary numbers at a time (90 and 14 when the phone is struggling). Critical numbers always show.
+- Sharpness gives way sooner and further when needed (2, 1.6, 1.4, 1.25).
+
 ## Build 151 (APK 144), 1 January 2027: the ice cave is the way out of the Frozen Star
 - The ice cave that stood against the left wall, and led nowhere, is now the gate at the top of Morveth's room, in place of the stone one (`art-source/world/b88.js`). Ice fills its mouth until she falls. A pillar stands where it was.
 
