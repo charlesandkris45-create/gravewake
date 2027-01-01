@@ -34,6 +34,7 @@ from lrpatch import P as LRP
 LRT=('</script></body></html>','</script>\n<script src="lrkit.js" onerror="LRNO=1"></script>\n<script src="hallkit.js" onerror="LRNO=1"></script>\n<script src="lr.js" onerror="LRBOOT()"></script></body></html>')
 s=re.sub(r'\n<script>/\*FEEL\*/.*?/\*FEELEND\*/</script>','',s,flags=re.S)
 s=re.sub(r'\n<script>/\*GEAR\*/.*?/\*GEAREND\*/</script>','',s,flags=re.S)
+s=re.sub(r'\n<script>/\*VFX\*/.*?/\*VFXEND\*/</script>','',s,flags=re.S)
 s=re.sub(r'\n<script>/\*GATE\*/.*?/\*GATEEND\*/</script>','',s,flags=re.S)
 s=re.sub(r'\n<script>/\*BARB\*/.*?/\*BARBEND\*/</script>','',s,flags=re.S)
 s=re.sub(r'\n(<script src="sk(bar|pal|nec|sor).js"></script>)+','',s)
@@ -334,6 +335,7 @@ s=s.replace("const BUILD='149 (APK 142)'","const BUILD='150 (APK 143)'")
 s=s.replace("const BUILD='150 (APK 143)'","const BUILD='151 (APK 144)'")
 s=s.replace("const BUILD='151 (APK 144)'","const BUILD='152 (APK 145)'")
 s=s.replace("const BUILD='152 (APK 145)'","const BUILD='153 (APK 146)'")
+s=s.replace("const BUILD='153 (APK 146)'","const BUILD='154 (APK 147)'")
 s=s.replace("p.slow>0?85:170)*(1+(DEATH","p.slow>0?85:190)*(1+(DEATH")# he runs a little faster; slowed is as it was
 s=s.replace("pre=='sk'?m.ht/84:m.ht/F[pre+'_idle'][0][1][3]*({sw:1.55,gb:1.25,","al=='skel'?m.ht/84:m.ht/F[pre+'_idle'][0][1][3]*({gb:1.25,")# put back below
 # where the new looks of the spells take over from the old
@@ -578,4 +580,8 @@ s=s.replace('</body></html>','\n<script>/*BARB*/\n'+open(BR+'barb.js').read().re
 s=s.replace('<script>','<script>/*BMP*/\n'+open(R+'art-source/smooth/bmp.js').read()+'/*BMPEND*/</script>\n<script>',1)
 for a in("Math.abs(X-p.x)<760&&Math.abs(Y-p.y)<520","Math.abs(X-p.x)>900||Math.abs(Y-p.y)>640"):s=s.replace(a,re.sub(r"(760|900)",lambda m:"Math.max("+m[0]+",VWK+110)",re.sub(r"(520|640)",lambda m:"Math.max("+m[0]+",VHK+170)",a)))
 for a,b,n in LAG152:k=s.count(a);assert k==n if n else k,(k,a);s=s.replace(a,b)
+# the new looks of the skills (build 154). A picture that made way for a new one is not drawn
+a,b="if(a.t>=0&&L[a.k])","if(a.t>=0&&!a.vh&&L[a.k])"
+if b not in s:assert s.count(a)==1,s.count(a);s=s.replace(a,b)
+s=s.replace('</body></html>','\n<script>/*VFX*/\n'+open(R+'art-source/vfx/vfx.js').read()+'/*VFXEND*/</script></body></html>')
 open(f,'w').write(s);print('b52',len(s)/1e6)
