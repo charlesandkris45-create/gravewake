@@ -210,7 +210,7 @@ const maxHp=()=>Math.round((C.hp+p.lv*10+(eq(1)?.v||0)*4+(eq(2)?.v||0)*3+(eq(6)?
 const power=()=>(10+p.lv*2+(eq(0)?.v||0)*1.5+(eq(5)?.v||0)*.5)*dmgMul(p.eq);
 const leg=i=>p.eq.some(e=>e&&e.leg===i&&e.cl==cls);
 function screen(h){run=0;joy=null;keys={};const m=$('menu');m.className='screen';m.style.display='block';m.innerHTML=h;m.scrollTop=0;return(t,f,off)=>{const b=document.createElement('button');b.innerHTML=t;b.onclick=f;if(off){b.disabled=true;b.style.opacity=.45}m.append(b)}}
-const BUILD='155 (APK 148)';
+const BUILD='156 (APK 149)';
 let pick=null;
 const SPOT={Sorcerer:{box:[160,330,270,355],x:322,y:592,tip:305},Barbarian:{box:[430,195,260,340],x:570,y:460,tip:178},Necromancer:{box:[870,135,265,400],x:1002,y:460,tip:122},Paladin:{box:[1150,320,190,365],x:1243,y:592,tip:302}};
 function menu(){screen('');const m=$('menu');m.className='screen camp';let last;try{last=localStorage.getItem('gw_last')}catch(e){}
@@ -3050,7 +3050,7 @@ if(e.lx==null){e.lx=e.x;e.ly=e.y;e.gone=e.seed*40;e.vx1=e.vy1=0;e.mt=0}if(t-(e.l
 const close=D(e,p)<150||e.atk>0,vv=Math.hypot(e.vx1,e.vy1);if(close&&!e.idle)e.dir=aim(e);else if(vv>.22)e.dir=Math.atan2(e.vy1,e.vx1);else if(e.dir==null)e.dir=e.seed*6.28;if(!still)easeTo(e,'hd',e.dir,e.atk>0?16:8);
 let L=F[k+'_idle'],i=Math.floor(t/620+e.seed*3)%2,dx=0,dy=0,al=1;if(still)i=0;else if(e.atk>0){const u=1-Math.min(1,e.atk/.4),q=Math.sin(Math.PI*Math.max(0,Math.min(1,(u-.2)/.8)));L=F[k+'_atk'];i=u<.3?0:u<.62?1:2;dx=Math.cos(e.hd)*q*ht*.2;dy=Math.sin(e.hd)*q*ht*.12}else if(t-e.mt<140||k=='stalker'){L=F[k+'_walk'];i=k=='stalker'&&t-e.mt>=140?Math.floor(t/150+e.seed*5)%8:Math.floor(e.gone/(ht*MOBSTEP[k]))%8;if(k=='stalker'&&t-e.mt>=140)L=F.stalker_idle,i=Math.floor(t/480+e.seed*3)%2}
 if(e.hurt>0&&!still)dx+=Math.sin(t/18)*1.6;let up=0;if(k=='cimp'&&!still)up=3+Math.abs(Math.sin(t/150+e.seed))*5;if(k=='stalker'&&!still)al=.82+.14*Math.sin(t/110+e.seed);
-const r=L[i][sideOf(e.hd??1.57,8)],s=mobScale(k,ht),px=X+dx,py=Y+dy;x.save();if(up)x.translate(0,0);figure('mob',r,px,py-up,s,al,k=='stalker'?.2:.38);
+const r=(L[i]||L[0])[sideOf(e.hd??1.57,8)],s=mobScale(k,ht),px=X+dx,py=Y+dy;x.save();if(up)x.translate(0,0);figure('mob',r,px,py-up,s,al,k=='stalker'?.2:.38);
 if(still){x.globalAlpha=.34;x.globalCompositeOperation='lighter';x.drawImage(FGI.mob,r[0],r[1],r[2],r[3],px-r[4]*s,py-up-r[5]*s,r[2]*s,r[3]*s);x.globalCompositeOperation='source-over'}
 if(e.hurt>.07&&!(e.flAt&&t-e.flAt>90&&t-e.flAt<420)){if(!e.flAt||t-e.flAt>420)e.flAt=t;x.globalAlpha=.62;x.drawImage(...silOf('mob',FGI.mob,r,'#fff4e0'),px-r[4]*s,py-up-r[5]*s,r[2]*s,r[3]*s)}x.restore()};
 const d0=die;die=function(e){const n=corpses.length;d0(e);for(let i=Math.min(n,corpses.length-1);i>=0&&i<corpses.length;i++){const c=corpses[i];if(c.hd==null&&Math.hypot(c.x-e.x,c.y-e.y)<2)c.hd=e.hd??aim(e)}};
@@ -5674,8 +5674,8 @@ const homeOf=k=>ROAD.filter(w=>BOSSAT(w)==k).pop();
 const putBoss=k=>pick(nm(k),()=>{const w=homeOf(k),big=k=='waker'?'waker1':k;bring(w,()=>!BIGB[big]||bigOk(big),()=>{const e=at(w,()=>foe(k,bossKind(w),C_,C_-190));if(p.y<C_+20)Object.assign(p,{x:C_,y:C_+150,gx:null});add1(e,w);boss={e,t0:0};sfx('boom');say(NAMES[k])})});
 const PACK=[['Skeletons and walkers','Gloomwood',8,''],['The frozen dead','The north',52,''],['Cinder dead','The ash',22,'burn'],['Crystal dead','The far side',31,'crys'],['The hollow','The deep',38,'void'],['The damned','Hell',45,'hell']];
 const putPack=(P,n)=>pick(P[0],()=>bring(P[2],()=>!P[3]||MGOT[P[3]]?.ok,()=>{const T=['walker','scrapper','cimp','crawler','stalker'];for(let i=0;i<n;i++)add1(at(P[2],()=>foe(T[i%5],0,...spotAt(i,n))),P[2])}));
-const BW={hulk:11,golem:22,imp:22,ash:25,hound:25,scorp:31,watcher:38,ram:45,yeti:52};
-const putBeast=k=>pick(BST[k].n,()=>bring(BW[k],()=>BGOT[k]==2,()=>{const e=at(BW[k],()=>foe('walker',0,...spotAt(0,1)));add1(bstTurn(e,k),BW[k])}));
+const BW={hulk:11,golem:22,imp:22,ash:25,hound:25,reaper:22,ember:22,widow:23,slave:26,slag:27,scorp:31,watcher:38,ram:45,yeti:52};
+const putBeast=k=>pick(BST[k].n,()=>bring(BW[k],()=>BGOT[k]==2,()=>{const e=at(BW[k],()=>foe('walker',0,...spotAt(0,1)));add1((window.BSTASK=1,e=>{window.BSTASK=0;return e})(bstTurn(e,k)),BW[k])}));
 const putElite=t=>pick(t+' elite',()=>bring(8,()=>1,()=>{const e=at(8,()=>foe('walker',0,...spotAt(0,1)));let q=null;for(let i=0;i<400&&!q;i++){const c=Object.assign({},e);elite(c,1);if(c.elite==t)q=c}add1(q||e,8)}));
 /* a straw man on a post: never dies, never hits back, never moves, and takes no extra from holy blows */
 let DPIC=null;function dumPic(){if(DPIC)return DPIC;const c=document.createElement('canvas');c.width=44;c.height=54;const g=c.getContext('2d'),B=(X,Y,w,h,q)=>{g.fillStyle=q;g.fillRect(X,Y,w,h)},O2=(X,Y,w,h,q)=>{B(X-1,Y-1,w+2,h+2,'#17100b');B(X,Y,w,h,q)};
@@ -6970,19 +6970,19 @@ t.insertBefore(h,[...t.querySelectorAll('button')].find(b=>TNAMES.indexOf(b.text
    of when he is far away. Until one is there, the old drawing stands in.
    Five ways are kept; the left is the right turned round
    ===================================================================== */
-const A2F={},A2W={snow:['trapper','soldier','witch','wolf','antler','troll'],crys:['miner','guard','bat','centipede','shroud','shardback']},A2T={snow:{walker:'trapper',scrapper:'soldier',cimp:'witch',crawler:'wolf',stalker:'antler'},crys:{walker:'miner',scrapper:'guard',cimp:'bat',crawler:'centipede',stalker:'shroud'}},A2N={yeti:'troll',scorp:'shardback'},A2B={mother:'ashmaw',brood:'brood',abbot:'abbot',hroth:'hroth'},
-/* how tall beside what the game calls its height, and how far one round of steps takes it */A2Z={trapper:1.06,soldier:1.04,witch:1.08,wolf:1.14,antler:1.14,troll:1.06,miner:1.02,guard:1.14,bat:1.12,centipede:1.06,shroud:1.14,shardback:1.32,ashmaw:1.06,brood:1.0,abbot:1.12,hroth:1.0},A2G={trapper:.62,soldier:.72,witch:.5,wolf:1.0,antler:.74,troll:.66,miner:.64,guard:.66,bat:.6,centipede:.55,shardback:.55,ashmaw:.86,brood:.62,hroth:.72},
+const A2F={},A2W={snow:['trapper','soldier','witch','wolf','antler','troll'],crys:['miner','guard','bat','centipede','shroud','shardback'],/* Act 3: the burned city, then the forge */city:['golem','ash','imp','hound','reaper','ember','widow'],forge:['golem','ash','imp','hound','slave','slag'],hell:['ash','imp','hound']},A2T={snow:{walker:'trapper',scrapper:'soldier',cimp:'witch',crawler:'wolf',stalker:'antler'},crys:{walker:'miner',scrapper:'guard',cimp:'bat',crawler:'centipede',stalker:'shroud'}},A2N={yeti:'troll',scorp:'shardback',golem:'golem',ash:'ash',imp:'imp',hound:'hound',slave:'slave',reaper:'reaper',ember:'ember',slag:'slag',widow:'widow'},A2B={mother:'ashmaw',brood:'brood',abbot:'abbot',hroth:'hroth',herald:'herald',ignar:'ignar'},A2FL={shroud:1,widow:1,abbot:1,herald:1},
+/* how tall beside what the game calls its height, and how far one round of steps takes it */A2Z={trapper:1.06,soldier:1.04,witch:1.08,wolf:1.14,antler:1.14,troll:1.06,miner:1.02,guard:1.14,bat:1.12,centipede:1.06,shroud:1.14,shardback:1.32,ashmaw:1.06,brood:1.0,abbot:1.12,hroth:1.0,golem:1.06,ash:1.14,imp:1.22,hound:1.1,slave:1.05,reaper:1.06,ember:1.1,slag:1.12,widow:1.1,herald:1.12,ignar:1.06},A2G={trapper:.62,soldier:.72,witch:.5,wolf:1.0,antler:.74,troll:.66,miner:.64,guard:.66,bat:.6,centipede:.55,shardback:.55,ashmaw:.86,brood:.62,hroth:.72,golem:.62,ash:.66,imp:.75,hound:.98,slave:.46,reaper:.74,ember:.53,slag:.7,ignar:.64},
 A2D=[[0,0],[1,0],[2,0],[3,0],[4,0],[3,1],[2,1],[1,1]];
 window.A2ART=(n,d)=>{BMPOF(d.p).then(i=>{const m={};for(const a in d.m)m[a]=d.m[a].map(f=>A2D.map(([k,fl])=>{const r=f[k].slice();if(fl)r.fl=1;return r}));A2F[n]={m,i,ok:1,h:m.walk[0][1][3]};FGI['a2_'+n]=i;if(A2F[n].then)A2F[n].then()}).catch(()=>{delete A2F[n]})};
 const a2Get=n=>{if(A2F[n])return;A2F[n]={ok:0};const s=document.createElement('script');s.src='a2_'+n+'.js';s.onload=()=>s.remove();s.onerror=()=>{s.remove();setTimeout(()=>delete A2F[n],9000)};document.head.append(s)},
-a2Set=w=>w>=49&&w<=60?'snow':w>=29&&w<=35?'crys':'',a2Boss=w=>({52:'ashmaw',32:'brood',56:'abbot',60:'hroth'})[w];
-setInterval(()=>{if(!p||titleOn)return;const w=inTown&&!HOLD?(TNOW==1?49:0):window.ARNW||wave,need=new Set;for(const q of[w,NX(w),PV(w)]){const s=a2Set(q);if(q==w||!a2Set(w)||s==a2Set(w))for(const n of A2W[s]||[])need.add(n);if(a2Boss(q))need.add(a2Boss(q))}if(!inTown)for(const e of en){const n=a2Of(e);if(n)need.add(n)}for(const n of need)if(!A2F[n]){a2Get(n);break}for(const n in A2F)if(A2F[n].ok&&!need.has(n)){const im=A2F[n].i;if(FGI['a2b_'+n])FGI['a2b_'+n]={width:0};setTimeout(()=>im.close?.(),300);delete A2F[n];delete FGI['a2_'+n];delete FGD['a2_'+n]}},450);
+a2Set=w=>w>=49&&w<=60?'snow':w>=29&&w<=35?'crys':w>=20&&w<=24?'city':w>=25&&w<=28?'forge':w>=43&&w<=47||w==61?'hell':'',a2Kin=s=>s=='city'||s=='forge'?'burn':s,a2Boss=w=>({52:'ashmaw',32:'brood',56:'abbot',60:'hroth',24:'herald',28:'ignar'})[w];
+setInterval(()=>{if(!p||titleOn)return;const w=inTown&&!HOLD?(TNOW==1?49:TNOW==2?20:0):window.ARNW||wave,need=new Set;for(const q of[w,NX(w),PV(w)]){const s=a2Set(q);if(q==w||!a2Set(w)||a2Kin(s)==a2Kin(a2Set(w)))for(const n of A2W[s]||[])need.add(n);if(a2Boss(q))need.add(a2Boss(q))}if(!inTown)for(const e of en){const n=a2Of(e);if(n)need.add(n)}for(const n of need)if(!A2F[n]){a2Get(n);break}for(const n in A2F)if(A2F[n].ok&&!need.has(n)){const im=A2F[n].i;if(FGI['a2b_'+n])FGI['a2b_'+n]={width:0};setTimeout(()=>im.close?.(),300);delete A2F[n];delete FGI['a2_'+n];delete FGD['a2_'+n]}},320);
 /* who is who here: the snow's own five, the crystal's own five, the two beasts and the four bosses */
 function a2Of(e){if(e.b||B3[e.type]&&A2B[e.type])return A2B[e.type]||'';if(e.nu)return A2N[e.nu]||'';if(e.lair&&A2B[e.type])return A2B[e.type];const s=MSET=='crys'?'crys':!MSET&&MOBN==1?'snow':'';return s?A2T[s][e.type]||'':''}
 const a2Fig=(n,r,X,Y,s,al,sh)=>{if(!r.fl)return figure(n,r,X,Y,s,al,sh);x.save();x.translate(2*X,0);x.scale(-1,1);figure(n,r,X,Y,s,al,sh);x.restore()};
 const a2At=(L,v)=>L[Math.max(0,Math.min(L.length-1,Math.round(v)))];
 /* ---- the small ones and the two beasts ---- */
-{const m0=minion;minion=function(e,X,Y,ht,left,o){const N=!e.b&&a2Of(e),A=N&&A2F[N];if(!A?.ok||e.under>0||e.al)return m0(e,X,Y,ht,left,o);const t=performance.now(),F=A.m,still=e.frz>0,s=ht*A2Z[N]/A.h,n='a2_'+N,im=A.i,fl=N=='shroud',sd=e.seed||0;
+{const m0=minion;minion=function(e,X,Y,ht,left,o){const N=!e.b&&a2Of(e),A=N&&A2F[N];if(!A?.ok||e.under>0||e.al)return m0(e,X,Y,ht,left,o);const t=performance.now(),F=A.m,still=e.frz>0,s=ht*A2Z[N]/A.h,n='a2_'+N,im=A.i,fl=A2FL[N],sd=e.seed||0;
 if(e.lx==null){e.lx=e.x;e.ly=e.y;e.gone=sd*40;e.vx1=e.vy1=0;e.mt=0}if(t-(e.lt||0)>3){const dx=e.x-e.lx,dy=e.y-e.ly,d=Math.hypot(dx,dy);if(d<60){e.gone+=d;e.vx1+=(dx-e.vx1)*.16;e.vy1+=(dy-e.vy1)*.16;if(d>.12)e.mt=t}e.lx=e.x;e.ly=e.y;e.lt=t}
 const vv=Math.hypot(e.vx1,e.vy1);if(e.cast)e.dir=e.cast.up?aim(e):e.cast.a;else if(e.dash)e.dir=Math.atan2(e.dash.vy,e.dash.vx);else if(!e.idle&&D(e,p)<(e.nu?170:150)||e.atk>0)e.dir=aim(e);else if(vv>.22)e.dir=Math.atan2(e.vy1,e.vx1);else if(e.dir==null)e.dir=sd*6.28;if(!still)easeTo(e,'hd',e.dir,e.cast?14:e.atk>0?16:8);
 let R,dx=0,dy=0,sy=1,up=0;/* the two most blended pictures are passed over, so a blow snaps */const hd=e.hd??1.57,K=F.atk,at=K.map((f,i)=>K[i==4?5:i==9?8:i==10?11:i]),E=at.length-1;
@@ -6997,12 +6997,12 @@ const r=R[sideOf(hd,8)],px=X+dx,py=Y+dy;x.save();if(sy!=1){x.translate(0,py);x.s
 const over=(a,c)=>{x.save();if(r.fl){x.translate(2*px,0);x.scale(-1,1)}x.globalAlpha=a;if(c){x.globalCompositeOperation=c;x.drawImage(im,r[0],r[1],r[2],r[3],px-r[4]*s,py-up-r[5]*s,r[2]*s,r[3]*s)}else x.drawImage(...silOf(n,im,r,'#fff4e0'),px-r[4]*s,py-up-r[5]*s,r[2]*s,r[3]*s);x.restore()};
 if(still)over(.34,'lighter');if(e.cast&&!e.cast.done&&e.cast.w>.4&&!still)over(.18*Math.min(1,e.cast.t/e.cast.w),'lighter');if(e.hurt>.07&&!(e.flAt&&t-e.flAt>90&&t-e.flAt<420)){if(!e.flAt||t-e.flAt>420)e.flAt=t;over(.42)}x.restore()};
 const d0=die;die=function(e){const N=!e.b&&a2Of(e),n=corpses.length;d0(e);if(N)for(let i=Math.max(0,Math.min(n,corpses.length)-1);i<corpses.length;i++){const c=corpses[i];if(c&&!c.a2&&c.type==e.type&&Math.hypot(c.x-e.x,c.y-e.y)<2){c.a2=N;if(c.hd==null)c.hd=e.hd??aim(e)}}};
-const f0=fallen;fallen=function(c){const A=c.a2&&A2F[c.a2];if(!A?.ok)return f0(c);const u=12-c.t,a=c.hd??(c.left?0:3.1),sl=Math.min(1,u*3.4),back=(1-(1-sl)**2)*c.ht*.14,L=A.m.die,r=a2At(L,u/.52*(L.length-1))[sideOf(a,8)];a2Fig('a2_'+c.a2,r,c.x-Math.cos(a)*back,c.y+c.s*.8-Math.sin(a)*back*.7,c.ht*A2Z[c.a2]/A.h,Math.min(c.a2=='shroud'?.85:.96,c.t/3),u<.3?.25:.06)}}
+const f0=fallen;fallen=function(c){const A=c.a2&&A2F[c.a2];if(!A?.ok)return f0(c);const u=12-c.t,a=c.hd??(c.left?0:3.1),sl=Math.min(1,u*3.4),back=(1-(1-sl)**2)*c.ht*.14,L=A.m.die,r=a2At(L,u/.52*(L.length-1))[sideOf(a,8)];a2Fig('a2_'+c.a2,r,c.x-Math.cos(a)*back,c.y+c.s*.8-Math.sin(a)*back*.7,c.ht*A2Z[c.a2]/A.h,Math.min(A2FL[c.a2]?.85:.96,c.t/3),u<.3?.25:.06)}}
 /* ---- the bosses keep the game's own way of moving them; only the drawings are handed to it ---- */
 {const b0=b3Draw;b3Draw=function(n,r,X,Y,s,o){if(!r.fl)return b0(n,r,X,Y,s,o);x.save();x.translate(2*X,0);x.scale(-1,1);try{b0(n,r,X,Y,s,o)}finally{x.restore()}};
 const OLD={},wear2=k=>{const N=A2B[k],A=A2F[N],n='a2b_'+N;if(!A?.ok){if(B3[k]==n)B3[k]=OLD[k];return 0}if(B3[k]!=n){OLD[k]=B3[k];B3[k]=n}if(FGI[n]!=A.i){FGI[n]=A.i;const g=A.m.walk[0];FG[n]={[k+'_idle']:[g,g,g,g],[k+'_walk']:Array(8).fill(g),[k+'_atk']:[g,g,g],[k+'_call']:[g],[k+'_die']:[g,g]};A.g=g;try{const c=MS[k],r=g[1];if(c?.getContext){c.width=r[2];c.height=r[3];c.getContext('2d').drawImage(A.i,r[0],r[1],r[2],r[3],0,0,r[2],r[3])}}catch(e){}}return A},Z0={...B3Z};
 /* the game sizes a boss by his first picture, so that picture never changes height while he moves */
-const m0=monB;monB=function(e,X,Y,ht,left,o){const k=e.type,A=A2B[k]&&wear2(k);if(!A){if(A2B[k])B3Z[k]=Z0[k];return m0(e,X,Y,ht,left,o)}B3Z[k]=A2Z[A2B[k]];const t=performance.now(),F=FG[B3[k]],L=A.m,m=e.mv,E=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)},fl=k=='abbot',sd=e.seed||0;
+const m0=monB;monB=function(e,X,Y,ht,left,o){const k=e.type,A=A2B[k]&&wear2(k);if(!A){if(A2B[k])B3Z[k]=Z0[k];return m0(e,X,Y,ht,left,o)}B3Z[k]=A2Z[A2B[k]];const t=performance.now(),F=FG[B3[k]],L=A.m,m=e.mv,E=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)},fl=A2FL[A2B[k]],sd=e.seed||0;
 if(!(e.frz>0)){const W=fl?L.walk[Math.floor(t/70+sd*16)&15]:e.dash||m&&m.t>=m.w?L.walk[Math.floor(t/26)&15]:L.walk[Math.floor((e.gone||0)/(ht*A2G[A2B[k]])*16)&15];F[k+'_walk'].fill(W);const I=fl?L.walk[Math.floor(t/120+sd*16)&15]:L.atk[0];F[k+'_idle'].fill(I);if(!fl)o={...o,sy:(o?.sy||1)*(1+.012*Math.sin(t/480+sd*9))};
 if(m){const q=Math.min(1,m.t/m.w),s=(m.t-m.w)/.42,go=1-.07/m.w,N=L.atk.length-1,C=L.call.length-1;const a=m.pose=='rush'?7*E(q/.7):s<0?q<go?7*E(q/(.72*go)):7+2*(q-go)/(1-go):s<.4?9+3*s/.4:12+(N-12)*E((s-.4)/.85),c=m.pose=='jump'?6:s<0?q<.55?5*E(q/.55):5+(t/60%8):s<.35?13:13+(C-13)*E((s-.35)/.6);
 F[k+'_atk'].fill(a2At(L.atk,(a=>a==7?6:a==8?9:a)(Math.round(a))));F[k+'_call'][0]=a2At(L.call,c)}else F[k+'_atk'].fill(L.atk[0])}
@@ -7052,6 +7052,25 @@ if(!near)return;const key=gl+','+gt+','+W2+','+H2+','+ids;let c=HCUT.get(key);if
 const s=x.imageSmoothingEnabled,al=x.globalAlpha;x.imageSmoothingEnabled=true;x.globalAlpha=.94;x.drawImage(c,(l-gl)*k,(t-gt)*k,w*k,h*k,l,t,w,h);x.globalAlpha=al;x.imageSmoothingEnabled=s};
 /* the first act's monsters are let go of while he is in another, and fetched again in good time */
 setInterval(()=>{if(!p||titleOn||!window.A1REST)return;const one=w=>!cold60(w)&&!mthOf(w);A1REST(inTown&&!HOLD?TNOW!=0:!one(wave)&&!one(NX(wave))&&!one(PV(wave)))},2500);
+/* =====================================================================
+   BUILD 156: THE MONSTERS OF ACT THREE, drawn anew, and five more of them.
+   The drawing itself is in b87.js beside Act Two's
+   ===================================================================== */
+/* his old pictures were six great sheets; he is one of the others now */delete BIGB.ignar;
+/* nor are the old beasts fetched any more where there is a new drawing */{const b0=bstLoad;bstLoad=k=>{if(A2N[k])BGOT[k]=2;else b0(k)}}
+Object.assign(BST,{slave:{n:'a Forge Slave',ht:106,hp:1.75,dm:1.15,v:.62,s:21,step:.14,small:1},reaper:{n:'a Chain Reaper',ht:104,hp:1.05,dm:1,v:.86,s:17,step:.16,small:1},ember:{n:'an Ember Witch',ht:80,hp:.7,dm:.8,v:.8,s:15,step:.14,base:'scrapper',small:1},slag:{n:'a Slag Crawler',ht:64,hp:1.35,dm:1.05,v:.78,s:21,step:.2,base:'scrapper',small:1},widow:{n:'an Ash Widow',ht:98,hp:.85,dm:1,v:.95,s:16,step:.16,small:1}});
+Object.assign(BATK,{
+/* the anvil comes down */slave:[{near:0,far:124,cd:2.9,w:.68,r:.5,go(e,a){const o=bAt(e,a,58);bMark(e,o.x,o.y,80,.68,1.3,'ignar0')},hit(e,a){const o=bAt(e,a,58);anim('shock',{x:o.x,y:o.y+8,r:104,c:'#ff8a3a',dust:1,d:.45});vShake(.2);sfx('boom')}}],
+/* near, a slash; further off, the hook, and it drags you in */reaper:[{near:0,far:100,cd:2.2,w:.40,r:.35,go(e,a){const o=bAt(e,a,48);bMark(e,o.x,o.y,58,.40,1.1,'waker9')},hit(e,a){anim('cleave',{x:e.x,y:e.y-28,r:80,a:a-2.2,red:1,d:.30});sfx('swing')}},
+{near:130,far:330,cd:6.4,w:.6,r:.6,go(){sfx('swing')},hit(e){const a=aim(e);bAll('waker9',()=>bolt(e,a,400,'#c8a080',{hook:e,r:11,t:.85,pull:e,dmg:e.dmg*.5}))}}],
+/* coals out of her cage */ember:[{near:90,far:360,cd:3.3,w:.42,r:.35,go(){},hit:BATK.imp[0].hit},
+{near:0,far:120,cd:4,w:.5,r:.4,go(e,a){},hit(e,a){bAll('ignar2',()=>{for(const i of[-.34,0,.34])bolt({x:e.x,y:e.y-8,dmg:e.dmg*.8},a+i,230,'#ff7a30',{r:8})});e.away=1;sfx('cast')}}],
+/* a bite, or a mouthful of fire */slag:[{near:0,far:96,cd:2.5,w:.46,r:.35,go(e,a){const o=bAt(e,a,50);bMark(e,o.x,o.y,56,.46,1.2,'waker9')},hit(e,a){e.dash={vx:Math.cos(a)*300,vy:Math.sin(a)*300,t:.12,dm:.3};sfx('hit')}},BATK.hound[1]],
+/* she is on you before you have turned round */widow:[{near:0,far:96,cd:2.1,w:.38,r:.35,go(e,a){const o=bAt(e,a,46);bMark(e,o.x,o.y,56,.38,1.1,'waker9')},hit(e,a){anim('cleave',{x:e.x,y:e.y-26,r:72,a:a-2.2,red:1,d:.28});sfx('swing')}},
+{near:110,far:300,cd:4.6,w:.5,r:.25,go(){},hit(e,a){e.dash={vx:Math.cos(a)*520,vy:Math.sin(a)*520,t:.36,dm:1};sfx('magic')}}]});
+/* in Act 3 some of the old four give way to the new five: in the city one lot, in the forge the other */
+{const b0=bstTurn;bstTurn=function(e,k){if(!practice&&!window.BSTASK){const s=a2Set(wave),q=Math.random();if(s=='city')k=k=='ash'?q<.26?'reaper':q<.48?'widow':k:k=='imp'&&q<.42?'ember':k;else if(s=='forge')k=k=='ash'&&q<.38?'slave':k=='hound'&&q<.55?'slag':k}return b0(e,k)}}
+{const d0=die;die=function(e){d0(e);if(e.b||!e.nu)return;const k=e.nu;if(k=='slave'||k=='slag'){zpuff(0,e.x,e.y,.9);chips(e.x,e.y-20,9,['#5a4a40','#ff8a3a','#2a2220'],.9,6)}else if(k=='ember')anim('mblast',{x:e.x,y:e.y-20,w:70,d:.42});else if(k=='widow')zpuff(0,e.x,e.y-16,.9)}}
 /*BOOT*/window.LRBOOT=()=>hereBoot();
 
 /*B76END*/

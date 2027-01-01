@@ -1,4 +1,4 @@
-"""The sixteen monsters of Act 2 out of Grok's drawings: python3 act2mobs.py <folder for the .js files> [names]
+"""The sixteen monsters of Act 2, and the eleven of Act 3, out of Grok's drawings: python3 act2mobs.py <folder for the .js files> [names]
 Five ways are kept (front, front right, right, back right, back); the game turns them round for the left.
 Legs are cut at hip, knee and ankle and stepped; many-legged ones get a wave through their legs; robes sway."""
 import os,sys,json,io,base64,numpy as np,cv2
@@ -15,14 +15,19 @@ _s={}
 def key(f,c,r,cols,rows):
     """magenta out, black kept: how much more red and blue than green there is, against the floor's own"""
     if f not in _s:
-        a=np.asarray(Image.open(D+f).convert('RGB'),float);_s[f]=(a,np.median(np.concatenate([a[3:10].reshape(-1,3),a[-10:-3].reshape(-1,3)]),0))
-    a,b=_s[f];H,W=a.shape[:2];x0,x1,y0,y1=int(c*W/cols),int((c+1)*W/cols),int(r*H/rows),int((r+1)*H/rows);X0,X1,Y0,Y1=max(0,x0-50),min(W,x1+50),max(0,y0-40),min(H,y1+40);q=a[Y0:Y1,X0:X1];R,G,B=q[...,0],q[...,1],q[...,2]
-    k=(np.minimum(R,B)-G)/(min(b[0],b[2])-b[1]);al=1-np.clip((k-.06)/.62,0,1);sat=(R-G)/np.maximum(R,1);al[(sat>.62)&(R>46)&(k>.14)]=0
-    col=(q-(1-al)[...,None]*b)/np.maximum(al,.15)[...,None];col=np.clip(col,0,255);g=col[...,1];col[...,0]=np.minimum(col[...,0],g*1.35+8);col[...,2]=np.minimum(col[...,2],g*1.35+10)
-    solid=al>.5;L,n=N.label(solid);cx,cy=(x0+x1)/2-X0,(y0+y1)/2-Y0;keep=np.zeros(al.shape,bool)
+        a=np.asarray(Image.open((D if os.path.exists(D+f) else HERE+'act3_sheets/')+f).convert('RGB'),float);_s[f]=(a,np.median(np.concatenate([a[3:10].reshape(-1,3),a[-10:-3].reshape(-1,3)]),0))
+    a,b=_s[f];H,W=a.shape[:2];me=M.get(f[:-4],{});ys=me.get('ys');x0,x1=int(c*W/cols),int((c+1)*W/cols);y0,y1=(int(ys[r]*H),int(ys[r+1]*H)) if ys else (int(r*H/rows),int((r+1)*H/rows));X0,X1,Y0,Y1=max(0,x0-50),min(W,x1+50),max(0,y0-(0 if ys else 40)),min(H,y1+(0 if ys else 40));q=a[Y0:Y1,X0:X1];R,G,B=q[...,0],q[...,1],q[...,2]
+    k=(np.minimum(R,B)-G)/(min(b[0],b[2])-b[1]);al=1-np.clip((k-.06)/.62,0,1);sat=(R-G)/np.maximum(R,1);al[(sat>.62)&(R>46)&(k>(.3 if M.get(f[:-4],{}).get('warm') else .14))]=0
+    col=(q-(1-al)[...,None]*b)/np.maximum(al,.15)[...,None];col=np.clip(col,0,255);g=col[...,1]
+    if M.get(f[:-4],{}).get('warm'):
+        # fire and lava keep their red; only what the floor shines through loses it
+        col[...,0]=np.where(k>.07,np.minimum(col[...,0],np.maximum(g*2.6+12,60)),col[...,0]);col[...,2]=np.minimum(col[...,2],g*1.05+8)
+        if me['warm']==2:e=(k>.07)[...,None];col=np.where(e,g[...,None]*np.array([1.05,1,1.06]),col)
+    else:col[...,0]=np.minimum(col[...,0],g*1.35+8);col[...,2]=np.minimum(col[...,2],g*1.35+10)
+    fine=me.get('fine');al=np.clip(al*1.7,0,1) if fine else al;solid=al>(.3 if fine else .5);L,n=N.label(solid);cx,cy=(x0+x1)/2-X0,(y0+y1)/2-Y0;keep=np.zeros(al.shape,bool)
     for i,s in enumerate(N.find_objects(L),1):
         m=L[s]==i;h,w=m.shape
-        if m.sum()<60 or h<=3 or w<=3:continue
+        if m.sum()<(14 if fine else 60) or h<=3 or w<=3:continue
         if abs((s[1].start+s[1].stop)/2-cx)<(x1-x0)*.5 and abs((s[0].start+s[0].stop)/2-cy)<(y1-y0)*.5:keep[s]|=m
     al=al*N.binary_dilation(keep);y=np.nonzero(keep.any(1))[0];x=np.nonzero(keep.any(0))[0];sl=(slice(y[0],y[-1]+1),slice(x[0],x[-1]+1));al=al[sl];return np.dstack([col[sl]*al[...,None],al*255]).astype(np.float32)
 over=lambda a,b:b+a*(1-b[...,3:]/255)
@@ -90,6 +95,12 @@ def step(a,b,t):
 def mid(a,b,k):return [a if a is b else step(a,b,i/k) for i in range(1,k)]
 def squash(f,sy,rot=0,dx=0,sx=1):
     a=np.radians(rot);R=np.array([[np.cos(a),-np.sin(a)],[np.sin(a),np.cos(a)]])@np.diag([sx,sy]);c=np.array([S/2,FY]);return warp(f,np.column_stack([R,c-R@c+np.array([dx,0])]))
+def swing(im,z,ox,oy):
+    """an arm and what it holds, turned about the shoulder: for a blow seen from behind that was not drawn"""
+    P=[(z['p'][j]+ox,z['p'][j+1]+oy) for j in range(0,len(z['p']),2)];yy,xx=np.mgrid[0:S,0:S].astype(np.float32);D=[dist(xx,yy,a,b) for a,b in zip(P,P[1:])];g=lambda q,k:cv2.GaussianBlur((np.min([e[0]/(w*(k if j==len(D)-1 else 1.25 if j and k>2 else 1)) for j,(e,w) in enumerate(zip(D,q))],0)<1).astype(np.float32),(0,0),1.2)[...,None];m=g(z['w'],1.15);A=im*m;B=im*(1-g(z['w'],2.1));L,n=N.label(B[...,3]>40);B=B*np.isin(L,[0]+[i+1 for i,v in enumerate(N.sum(np.ones_like(L),L,range(1,n+1))) if v>400])[...,None];c=np.array(P[0]);F=[]
+    for a,sy,rot in z['a']:
+        t=np.radians(a);R=np.array([[np.cos(t),-np.sin(t)],[np.sin(t),np.cos(t)]]);q=warp(A,np.column_stack([R,c-R@c]));F.append(squash(over(B,q) if z.get('back') else over(q,B),sy,rot))
+    return F
 W5=['S','SE','E','NE','N']
 # st standing, pu drawn back, hi the blow, de dead, ca the call: (column,row,turned round). legs: hip knee ankle toe width
 M=json.load(open(HERE+'act2mobs.json'))
@@ -109,6 +120,7 @@ def build(name,out):
         elif m['kind']=='crawl':F=per.get(q) or crawl(st,d,m['wave'],m.get('amp',8),m.get('low',.5));per[q]=F
         else:F=per.get(q) or sway(st,m.get('amp',1),m.get('from',.3));per[q]=F
         R['walk'][d]=F;pu=P(m['pu'][i])[0] if m['pu'][i] else squash(st,.93,0,0,1.04);hi=P(m['hi'][i],m.get('up',0))[0] if m['hi'][i] else squash(st,1.07,0,0,.97);a=per.get(('a',str([m['st'][i],m['pu'][i],m['hi'][i]])))
+        if a is None and m.get('swing',{}).get(str(i)):a=swing(st,m['swing'][str(i)],ox,oy);per[('a',str([m['st'][i],m['pu'][i],m['hi'][i]]))+(i,)]=a
         if a is None:
             if boss:p2=squash(pu,1.02,0,0,.99);h2=squash(hi,.98,0,0,1.01);q=lambda v:squash(st,v,0,0,2-v if v<1 else 1);a=[st,q(.975),q(.95),q(.925)]+mid(q(.925),pu,2)+[pu,p2,squash(pu,1.03,0,0,.985)]+mid(pu,hi,2)+[squash(hi,1.04),h2,squash(hi,1.01),hi]+mid(hi,st,3)+[q(.95),q(.98),q(1.01),st]
             else:a=[st]+mid(st,pu,2)+[pu,squash(pu,1.02)]+mid(pu,hi,2)+[hi,squash(hi,.975,0,0,1.01),hi]+mid(hi,st,5)+[st]
@@ -137,7 +149,7 @@ def build(name,out):
             F=R[a][d];box=None
             if a=='walk':U=np.max([f[...,3] for f in F],0)>24;y=np.nonzero(U.any(1))[0];x=np.nonzero(U.any(0))[0];box=(int(x[0]-2),int(y[0]-2),int(x[-1]+3),int(y[-1]+3))
             for i,f in enumerate(F):J[a][i][j]=ready(f,box)
-    for W in(2048,):
+    for W in(m.get('W',2048),):
         pos={};x=y=rh=0
         for k in sorted(uniq,key=lambda k:-uniq[k][0].height):
             o=uniq[k][0]

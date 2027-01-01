@@ -2,6 +2,12 @@
 
 Newest first. Every build adds an entry.
 
+## Build 156 (APK 149), 1 January 2027: all the monsters of Act 3, drawn anew, and five new ones
+- From Grok's pictures (`art-source/bosses/act3_sheets`), cut and moved by the same `act2mobs.py` as Act 2: 16 walk, 13 attack (bosses 19, and 19 for the call), 11 for the fall, five ways drawn and the left turned round.
+- Ignar, the Ashen Herald, the Lava Golem, Cinder Imp, Ashbone Knight and Cinder Hound: moves, speed, health and damage as they were. The imp, knight and hound of Act 4 wear the new look too.
+- New: Chain Reaper (his hook drags you in), Ember Witch (throws coals) and Ash Widow (rushes you) in the burned city, areas 20 to 24; Forge Slave (anvil slam) and Slag Crawler (bite and fire breath) in the forge, 25 to 28. They take the place of some of the old four, so the crowds are no bigger. `art-source/world/b91.js`.
+- The seven old files nobody loads any more are kept in `art-source/old_art`. Ignar's alone held about 95 MB of pictures in memory.
+
 ## Build 155 (APK 148), 1 January 2027: the skill art of build 154 taken out again
 - He did not like the new skill art and hydras, so the game is as it was in build 153; only the build number differs. Build 154 (commit 4da287a) still has the art and its code, if it is ever wanted.
 
