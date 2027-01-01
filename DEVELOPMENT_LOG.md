@@ -2,15 +2,6 @@
 
 Newest first. Every build adds an entry.
 
-## Build 154 (APK 147), 1 January 2027: new art for every skill, and new hydras
-- All four of his effect packs are in: 15 skills a hero, their hits and blocks, and the three new hydras (8 ways, 12 standing and 12 attack frames). Only looks changed: damage, reach, cost and timing are as they were.
-- The code is `art-source/vfx/vfx.js` (the table `LOOK` says what each skill shows and which old picture makes way). His sheets are in `art-source/vfx/src`; `art-source/vfx/pack.py` cuts them into `vfx_*.js`. Only the hero being played is loaded (7 to 10 MB open), and a hydra only when its skill is on a button. Until they are there the old looks are used.
-- Kept from before: the curse circles on the ground, the storm cloud, the falling snow, Judgment's seal. The Necromancer's helpers in the pack are the same pictures the game has, so they were not touched.
-- Of the Barbarian's Fury rings only one shows at a time, and faintly, so he can be seen.
-- Not used: the ending of a curse, the second corpse blast.
-- Checked on a computer: every skill cast and looked at, and a fight with each hero, no errors, same speed as build 153. Not tried on a real phone.
-- The browser copy has only 2 MB of room left.
-
 ## Build 153 (APK 146), 1 January 2027: less lag in the towns, less memory in Act 2
 - Act 2, 3 and 4 towns: what stands in front of each person was cut out anew for everybody, every frame (4 to 6 new pictures a frame). Cuts are now kept (`hubCover` in `art-source/world/b90.js`). The whole town was also drawn with the dearest smoothing; now the cheap one, with no difference to see.
 - Act 1's monsters, all but the skeleton, are let go of away from Act 1 and fetched again in good time (`A1REST` in `mob_act1.js`), about 75 MB. Act 2 monsters are freed at once when left behind.
