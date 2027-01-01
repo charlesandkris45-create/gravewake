@@ -2,6 +2,14 @@
 
 Newest first. Every build adds an entry.
 
+## Build 148 (APK 141), 31 December 2026: new rooms for Morveth and Hroth
+
+- The Frozen Star and The Stand are laid again out of Grok's new pieces: black ice with crystal veins, an ice throne, an old king frozen in a block and a cave mouth; snow with old blood, a bone hut, a rack of skulls, tusks, a beast's skull and a campfire that burns. `art-source/rooms2/build.py` puts them together; the old pictures are kept as `fig/old_lair*`.
+- Floor shape, doors, torches, waypoint and the bosses' moves are unchanged.
+- Grok's floor marking for the Frozen Star was left out, because it came out as a Star of David.
+- The other 15 places of Act 2 were left alone: the new map pack holds the same art the game has, in plainer layouts.
+- Checked: both fights with every kind of move, at phone size, 17 to 22 ms a frame on the computer, no errors, and the way out of both. Not tried on a real phone.
+
 ## Build 147 (APK 140) - December 31, 2026
 
 - Malgrim's steps are quicker. He took long slow steps because he moved at 50 and covered .88 of his height in a full round. He now moves at 66 (about a third faster) with a round of .72, so his legs turn over about 60% faster. His attacks are the same.
