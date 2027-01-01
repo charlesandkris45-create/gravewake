@@ -2,6 +2,9 @@
 
 Newest first. Every build adds an entry.
 
+## Build 155 (APK 148), 1 January 2027: the skill art of build 154 taken out again
+- He did not like the new skill art and hydras, so the game is as it was in build 153; only the build number differs. Build 154 (commit 4da287a) still has the art and its code, if it is ever wanted.
+
 ## Build 153 (APK 146), 1 January 2027: less lag in the towns, less memory in Act 2
 - Act 2, 3 and 4 towns: what stands in front of each person was cut out anew for everybody, every frame (4 to 6 new pictures a frame). Cuts are now kept (`hubCover` in `art-source/world/b90.js`). The whole town was also drawn with the dearest smoothing; now the cheap one, with no difference to see.
 - Act 1's monsters, all but the skeleton, are let go of away from Act 1 and fetched again in good time (`A1REST` in `mob_act1.js`), about 75 MB. Act 2 monsters are freed at once when left behind.
