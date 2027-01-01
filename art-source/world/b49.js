@@ -5,9 +5,9 @@
    ===================================================================== */
 
 /* ---- Malgrim. The Gravewaker waits for the last act ---- */
-GREATS[48]='sexton';NAMES.sexton='Malgrim, the Gravedigger Priest';KIND.sexton=[1.35,50,1.05,250];
+GREATS[48]='sexton';NAMES.sexton='Malgrim, the Gravedigger Priest';KIND.sexton=[1.35,66,1.05,250];
 TH.sexton={c:'#a8f0d0',d:'#0d1a14',g:'#3fd0a0'};CHIP.sexton=['#6a4a2c','#3a2a1c','#a8f0d0'];VOID.sexton='#050403';
-B3.sexton='g_sexton';B3Z.sexton=1.08;B3ST.sexton=.11;B3SINK.push('sexton');UNDEAD.sexton=1;
+B3.sexton='g_sexton';B3Z.sexton=1.08;B3ST.sexton=.09;B3SINK.push('sexton');UNDEAD.sexton=1;
 MS.sexton=document.createElement('canvas');MS.sexton.width=MS.sexton.height=1;FGI.g_sexton.addEventListener('load',()=>{const r=FG.g_sexton.sexton_idle[0][0],c=MS.sexton;c.width=r[2];c.height=r[3];c.getContext('2d').drawImage(FGI.g_sexton,r[0],r[1],r[2],r[3],0,0,r[2],r[3])});
 ARENAS.sexton={shape:outline([[-.44,-.98],[.44,-.98],[.86,-.46],[.8,-.3],[.52,1],[-.52,1],[-.8,-.3],[-.86,-.46]]),name:'The Last Grave'};
 {const graves=(e,n,k)=>{for(let i=0;i<n;i++){const a=i*6.283/n+R(),r=i?150+R()*70:0,X=p.x+Math.cos(a)*r,Y=p.y+Math.sin(a)*r*.8;later(e,i*.12,()=>circle(e,X,Y,72,1,1.1,()=>{if(k&&en.length<9){const m=foe(R()<.5?'scrapper':'walker',0,X,Y);m.sum=1;m.wait2=.5;fix(m,m.s);en.push(m)}}))}};

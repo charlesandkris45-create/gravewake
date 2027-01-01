@@ -2,6 +2,11 @@
 
 Newest first. Every build adds an entry.
 
+## Build 147 (APK 140) - December 31, 2026
+
+- Malgrim's steps are quicker. He took long slow steps because he moved at 50 and covered .88 of his height in a full round. He now moves at 66 (about a third faster) with a round of .72, so his legs turn over about 60% faster. His attacks are the same.
+- Tested: fought in his own room for 20 seconds (walks, seven attacks, summons, no errors). Not tried on a real phone.
+
 ## Build 146 (APK 139), 31 December 2026: Malgrim's new walk
 
 - Malgrim walks with the full eight-way walk from ChatGPT's pack: 12 drawings blended to 16 pictures. The pack calls it an older draft and only the front and right as approved; Charles said to use it if it looked done, and it does.

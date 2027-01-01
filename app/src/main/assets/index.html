@@ -210,7 +210,7 @@ const maxHp=()=>Math.round((C.hp+p.lv*10+(eq(1)?.v||0)*4+(eq(2)?.v||0)*3+(eq(6)?
 const power=()=>(10+p.lv*2+(eq(0)?.v||0)*1.5+(eq(5)?.v||0)*.5)*dmgMul(p.eq);
 const leg=i=>p.eq.some(e=>e&&e.leg===i&&e.cl==cls);
 function screen(h){run=0;joy=null;keys={};const m=$('menu');m.className='screen';m.style.display='block';m.innerHTML=h;m.scrollTop=0;return(t,f,off)=>{const b=document.createElement('button');b.innerHTML=t;b.onclick=f;if(off){b.disabled=true;b.style.opacity=.45}m.append(b)}}
-const BUILD='146 (APK 139)';
+const BUILD='147 (APK 140)';
 let pick=null;
 const SPOT={Sorcerer:{box:[160,330,270,355],x:322,y:592,tip:305},Barbarian:{box:[430,195,260,340],x:570,y:460,tip:178},Necromancer:{box:[870,135,265,400],x:1002,y:460,tip:122},Paladin:{box:[1150,320,190,365],x:1243,y:592,tip:302}};
 function menu(){screen('');const m=$('menu');m.className='screen camp';let last;try{last=localStorage.getItem('gw_last')}catch(e){}
@@ -3937,9 +3937,9 @@ FG.g_sexton={"sexton_idle":[[[937,526,115,229,64,203],[1132,0,138,245,57,209],[1
    ===================================================================== */
 
 /* ---- Malgrim. The Gravewaker waits for the last act ---- */
-GREATS[48]='sexton';NAMES.sexton='Malgrim, the Gravedigger Priest';KIND.sexton=[1.35,50,1.05,250];
+GREATS[48]='sexton';NAMES.sexton='Malgrim, the Gravedigger Priest';KIND.sexton=[1.35,66,1.05,250];
 TH.sexton={c:'#a8f0d0',d:'#0d1a14',g:'#3fd0a0'};CHIP.sexton=['#6a4a2c','#3a2a1c','#a8f0d0'];VOID.sexton='#050403';
-B3.sexton='g_sexton';B3Z.sexton=1.08;B3ST.sexton=.11;B3SINK.push('sexton');UNDEAD.sexton=1;
+B3.sexton='g_sexton';B3Z.sexton=1.08;B3ST.sexton=.09;B3SINK.push('sexton');UNDEAD.sexton=1;
 MS.sexton=document.createElement('canvas');MS.sexton.width=MS.sexton.height=1;FGI.g_sexton.addEventListener('load',()=>{const r=FG.g_sexton.sexton_idle[0][0],c=MS.sexton;c.width=r[2];c.height=r[3];c.getContext('2d').drawImage(FGI.g_sexton,r[0],r[1],r[2],r[3],0,0,r[2],r[3])});
 ARENAS.sexton={shape:outline([[-.44,-.98],[.44,-.98],[.86,-.46],[.8,-.3],[.52,1],[-.52,1],[-.8,-.3],[-.86,-.46]]),name:'The Last Grave'};
 {const graves=(e,n,k)=>{for(let i=0;i<n;i++){const a=i*6.283/n+R(),r=i?150+R()*70:0,X=p.x+Math.cos(a)*r,Y=p.y+Math.sin(a)*r*.8;later(e,i*.12,()=>circle(e,X,Y,72,1,1.1,()=>{if(k&&en.length<9){const m=foe(R()<.5?'scrapper':'walker',0,X,Y);m.sum=1;m.wait2=.5;fix(m,m.s);en.push(m)}}))}};
