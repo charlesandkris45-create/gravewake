@@ -2,6 +2,26 @@
 
 Newest first. Every build adds an entry.
 
+## Build 159 (APK 152), 2 January 2027: the Barbarian in the new painted body
+- The Barbarian is drawn from the new sheets: five ways of standing, and walks to the south, the south-east, the east and the north-west. The other ways are those pictures turned round. North, where there is no walk, he keeps the north stand and steps with a small bob. `art-source/barb_new`, packed by `art-source/world/pack_barb_new.py`.
+- A blow, a hurt and a fall use the nearest new picture, with the old lunge and flash, so he does not change back to the old drawing in a fight. The bag, the attack button, the roll and the Ancients use the new body too.
+- The old Barbarian is still in the game. `BARNEW=0` puts him back. Nothing of the fight is changed: no speed, damage, health or reach.
+
+## Build 158 (APK 151), 2 January 2027: a smoother Lantern Road, a trial Barbarian, and a cheaper crowd
+- The Lantern Road is drawn smooth: grass, trees, rocks and the like, without moving a path or a wall. The town is left as it was. `art-source/world/b93.js`.
+- The Barbarian is a trial of the same smooth, higher picture: every way he faces, and his walk, run and attack. The old sheets stay in the game, and in `art-source/old_art/barbarian_build157`. `BARHI=0` puts the old drawing back.
+- A crowded fight costs less again. The light map is smaller, fewer lights are stamped, and the weather waits while the crowd is thick. The look of the dark and the pools of light stays.
+- Nothing of the fight is changed: no speed, damage, health or reach. Picture: Fast still skips the dear drawing.
+
+## Build 157 (APK 150), 2 January 2027: a darker, smoother look, nearer Diablo II
+- The world is lit as it is drawn. The hero carries a pool of light; torches, fires, spells and dropped things throw coloured, flickering light; the rest of the room falls into shade. Soft shadows sit under whoever stands. `art-source/world/b92.js`.
+- Each land has its own colour and weather: warm dust in town, green fog in the Gloomwood, cold snow in the ice, embers in Hell, ash in the abyss. Fog banks, a vignette, and a cheap bloom on the bright places.
+- Sprites and ground are drawn with smoothing, so the picture is no longer chunky. Picture: Fast keeps the old cheap drawing and skips the light map, bloom and weather.
+- A blow flashes; a critical blow also pales the glass gold for a moment and shakes a little harder. A hit he takes reddens the edge of the glass. A kill throws a short burst; a boss that falls shakes the ground. Critical numbers glow. Loot beams are taller, with a ring on the ground and sparks on the rare, and each drop throws its own coloured light. The fall of loot, a chest and a pickup have a fuller sound. Taking an item or gold sparks at his feet. Life and mana are orbs of liquid in a metal rim, with the numbers still shown; the life orb pulses when he is badly hurt. Skill buttons, the bag, potions, the roll, the boss bar and the map sit in warmer metal. The bag, shops, item cards and the talk box are darker stone and gold. Dust motes drift in the light he carries.
+- Nothing of the fight is changed: no speed, damage, health or reach. The heroes, monsters and bosses keep the drawings they had.
+- A slow phone drops bloom and the finer light map by itself, as sharpness already did. Fast still means Fast.
+- Checked on a computer at phone size: town, a fight in the Gloomwood, the Captain of Bones. Frame times written beside the pictures. Not tried on a real phone.
+
 ## Build 156 (APK 149), 1 January 2027: all the monsters of Act 3, drawn anew, and five new ones
 - From Grok's pictures (`art-source/bosses/act3_sheets`), cut and moved by the same `act2mobs.py` as Act 2: 16 walk, 13 attack (bosses 19, and 19 for the call), 11 for the fall, five ways drawn and the left turned round.
 - Ignar, the Ashen Herald, the Lava Golem, Cinder Imp, Ashbone Knight and Cinder Hound: moves, speed, health and damage as they were. The imp, knight and hound of Act 4 wear the new look too.
