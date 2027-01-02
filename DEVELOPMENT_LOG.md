@@ -2,6 +2,11 @@
 
 Newest first. Every build adds an entry.
 
+## Build 159 (APK 152), 2 January 2027: the Barbarian in the new painted body
+- The Barbarian is drawn from the new sheets: five ways of standing, and walks to the south, the south-east, the east and the north-west. The other ways are those pictures turned round. North, where there is no walk, he keeps the north stand and steps with a small bob. `art-source/barb_new`, packed by `art-source/world/pack_barb_new.py`.
+- A blow, a hurt and a fall use the nearest new picture, with the old lunge and flash, so he does not change back to the old drawing in a fight. The bag, the attack button, the roll and the Ancients use the new body too.
+- The old Barbarian is still in the game. `BARNEW=0` puts him back. Nothing of the fight is changed: no speed, damage, health or reach.
+
 ## Build 158 (APK 151), 2 January 2027: a smoother Lantern Road, a trial Barbarian, and a cheaper crowd
 - The Lantern Road is drawn smooth: grass, trees, rocks and the like, without moving a path or a wall. The town is left as it was. `art-source/world/b93.js`.
 - The Barbarian is a trial of the same smooth, higher picture: every way he faces, and his walk, run and attack. The old sheets stay in the game, and in `art-source/old_art/barbarian_build157`. `BARHI=0` puts the old drawing back.
