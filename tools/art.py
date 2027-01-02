@@ -29,6 +29,8 @@ for k,a,n in(('crys','act3',['crystal_husk','shard_reaper','glass_imp','geode_sp
 for k,v in dict(hulk='gravebound_hulk',golem='lava_golem',imp='cinder_imp',scorp='shardback',yeti='rime_troll',watcher='watcher',ash='ashbone_knight',hound='cinder_hound',ram='hell_ram').items():FIG.append((f'bst_{k}.js',k,{k:'monsters/great_beasts/'+v}))
 FIG.append(('spells.js','spells',{'':'effects/spells'}))
 FIG.append(('big_ignar.js','ignar',{'':'bosses/ignar'}))
+# art that has been taken out of the game (the old beasts of Act 3) is not looked for
+FIG=[x for x in FIG if os.path.exists(ASSETS+x[0])]
 for i,n in((1,'king'),(2,'winged'),(3,'risen')):FIG.append((f'big_waker{i}.js',f'waker{i}',{'':f'bosses/gravewaker_{i}_{n}'}))
 for f,t in(('town2.js','quenchwell'),('town3.js','lastlight')):FIG.append((f,t,{'':'townsfolk/'+t}))
 
