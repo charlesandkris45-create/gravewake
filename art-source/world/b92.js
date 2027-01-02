@@ -46,7 +46,7 @@ function wsc(){const m=VISM||x.getTransform();return Math.hypot(m.a,m.b)/DPR()}
 
 /* ---- soft contact shade under whoever stands ---- */
 function shadeAt(X,Y,rx,ry,al){x.save();x.globalAlpha=al;x.fillStyle='#050308';x.beginPath();x.ellipse(X,Y+3,rx,ry,0,0,7);x.fill();x.restore()}
-{const g0=ground;ground=function(){g0();if(FAST()||inTown)return;const q=visQ();if(q<1)return;shadeAt(p.x,p.y,22,8,.28);if(!inTown)for(const e of en)if(e.hp>0&&inView(e,40))shadeAt(e.x,e.y,Math.max(12,e.s*.7),Math.max(5,e.s*.22),.22)}}
+{const g0=ground;ground=function(){g0();if(FAST()||inTown)return;const q=visQ();if(q<1)return;shadeAt(p.x,p.y,22,8,.28)}}
 {const h0=hero;hero=function(H){if(inTown&&!FAST())shadeAt(p.x,p.y,20,7,.26);h0(H)}}
 
 /* ---- lights gathered for this frame ---- */
@@ -54,12 +54,12 @@ function gather(){
   const t=performance.now(),L=look(),q=visQ();
   LIGHTS.push({x:p.x,y:p.y-18,r:inTown?210:250,c:'#ffd8a0',a:inTown?.42:.72,f:0});
   if(!inTown&&RM){
-    if(RM.torches)for(const o of RM.torches)if(LIGHTS.length<18&&(!inView||inView(o,280)))LIGHTS.push({x:o.x,y:o.y+8,r:200,c:RM.act==3?'#6ad0ff':'#ff9a3a',a:.62,f:1});
-    if(RM.props)for(const o of RM.props)if(o.lit&&LIGHTS.length<18&&inView(o,240))LIGHTS.push({x:o.x+(o.lx||0),y:o.y-(o.lift||30),r:o.lit>1?o.lit:160,c:o.gl||'#ffb048',a:.5,f:1});
-    if(RM.nave?.lights)for(const l of RM.nave.lights)if(LIGHTS.length<18)LIGHTS.push({x:l.x,y:l.y,r:l.r||180,c:l.c||'#ffd080',a:.45,f:0});
-    for(const s of sh)if(LIGHTS.length<20){const fire=s.kind=='fire'||s.boom||cls=='Sorcerer';LIGHTS.push({x:s.x,y:s.y-10,r:fire?90:60,c:s.kind=='icebolt'||s.kind=='shard'?'#8ad4ff':fire?'#ff7a28':C?.c||'#ffe0a0',a:.55,f:1})}
-    for(const e of en)if(e.b&&e.hp>0&&LIGHTS.length<20)LIGHTS.push({x:e.x,y:e.y-e.ht*.4,r:140,c:'#ff6040',a:.28,f:1});
-    for(const i of drops)if(LIGHTS.length<20){const pot=i.pot!=null,c=pot?(i.pot?'#4a8cff':'#ff4a58'):i.uniq?'#ffb040':i.set?'#4be37a':['#e8e8e8','#4f94ff','#ffd83d','#ff8a1a'][i.rar||0];LIGHTS.push({x:i.x,y:i.y-14,r:pot?54:68+(i.rar||0)*22,c,a:.38,f:1})}
+    if(RM.torches)for(const o of RM.torches)if(LIGHTS.length<8&&(!inView||inView(o,280)))LIGHTS.push({x:o.x,y:o.y+8,r:200,c:RM.act==3?'#6ad0ff':'#ff9a3a',a:.62,f:1});
+    if(RM.props)for(const o of RM.props)if(o.lit&&LIGHTS.length<9&&inView(o,240))LIGHTS.push({x:o.x+(o.lx||0),y:o.y-(o.lift||30),r:o.lit>1?o.lit:160,c:o.gl||'#ffb048',a:.5,f:1});
+    if(RM.nave?.lights)for(const l of RM.nave.lights)if(LIGHTS.length<9)LIGHTS.push({x:l.x,y:l.y,r:l.r||180,c:l.c||'#ffd080',a:.45,f:0});
+    for(const s of sh)if(LIGHTS.length<10){const fire=s.kind=='fire'||s.boom||cls=='Sorcerer';LIGHTS.push({x:s.x,y:s.y-10,r:fire?90:60,c:s.kind=='icebolt'||s.kind=='shard'?'#8ad4ff':fire?'#ff7a28':C?.c||'#ffe0a0',a:.55,f:1})}
+    for(const e of en)if(e.b&&e.hp>0&&LIGHTS.length<10)LIGHTS.push({x:e.x,y:e.y-e.ht*.4,r:140,c:'#ff6040',a:.28,f:1});
+    for(const i of drops)if(LIGHTS.length<11){const pot=i.pot!=null,c=pot?(i.pot?'#4a8cff':'#ff4a58'):i.uniq?'#ffb040':i.set?'#4be37a':['#e8e8e8','#4f94ff','#ffd83d','#ff8a1a'][i.rar||0];LIGHTS.push({x:i.x,y:i.y-14,r:pot?54:68+(i.rar||0)*22,c,a:.38,f:1})}
   }else if(inTown){
     LIGHTS.push({x:908,y:658,r:160,c:'#3f97ff',a:.4,f:0});
   }
@@ -91,12 +91,12 @@ function visPass(){
   if(q>=2){x.globalCompositeOperation='multiply';x.globalAlpha=L.ga;x.fillStyle=L.grade;x.fillRect(0,0,W,H);x.globalAlpha=1}
 
   /* darkness with holes of light, on a small map */
-  const S=q>1?3:6,lw=Math.max(2,Math.round(W/S)),lh=Math.max(2,Math.round(H/S));
+  const S=q>1?5:8,lw=Math.max(2,Math.round(W/S)),lh=Math.max(2,Math.round(H/S));
   if(LC.width!=lw||LC.height!=lh){LC.width=lw;LC.height=lh}
   const g=LC.getContext('2d');g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';
   g.fillStyle=L.dark;g.globalAlpha=1;g.fillRect(0,0,lw,lh);
   g.globalCompositeOperation='destination-out';
-  const sc=wsc()/S,cap=q>1?18:12;
+  const sc=wsc()/S,cap=q>1?8:6;
   for(let i=0;i<LIGHTS.length&&i<cap;i++){
     const o=LIGHTS[i],[sx,sy]=w2s(o.x,o.y),rr=Math.max(6,o.r*sc);
     g.globalAlpha=Math.min(1,o.a+.2);g.drawImage(LSPR,sx/S-rr,sy/S-rr,rr*2,rr*2);
@@ -106,7 +106,7 @@ function visPass(){
   /* a few coloured lights, the hero and the nearest fires */
   if(q>=2){
     x.globalCompositeOperation='lighter';
-    for(let i=0;i<LIGHTS.length&&i<10;i++){
+    for(let i=0;i<LIGHTS.length&&i<5;i++){
       const o=LIGHTS[i],[sx,sy]=w2s(o.x,o.y),rr=o.r*wsc()*.42;
       x.globalAlpha=Math.min(.18,o.a*.24);x.drawImage(tintSpr(o.c),sx-rr,sy-rr,rr*2,rr*2);
     }
@@ -131,7 +131,7 @@ function visPass(){
     x.globalAlpha=1;
   }
 
-  if(OPT.motes)weather(W,H,t,L,q);
+  if(OPT.motes&&(!en||en.length<22))weather(W,H,t,L,q);
   vignette(W,H,L.vig);
 
   if(p.hurtT>HURTWAS)VISFLASH=Math.min(.32,VISFLASH+.18);HURTWAS=p.hurtT||0;
@@ -146,7 +146,7 @@ function visOnce(){if(VISAP==VISN)return;VISAP=VISN;try{visPass()}catch(e){}}
 /* ---- dust, snow, embers, ash: a handful, never a storm ---- */
 const WX=[];
 function weather(W,H,t,L,q){
-  const n=q>1?16:8,kind=L.p;
+  const n=q>1?8:4,kind=L.p;
   while(WX.length<n)WX.push({x:Math.random(),y:Math.random(),s:Math.random(),v:.2+Math.random()*.8});
   if(WX.length>n)WX.length=n;
   x.globalCompositeOperation=kind=='ember'||kind=='ash'?'lighter':'source-over';

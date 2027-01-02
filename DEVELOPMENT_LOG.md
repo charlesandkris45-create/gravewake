@@ -2,6 +2,12 @@
 
 Newest first. Every build adds an entry.
 
+## Build 158 (APK 151), 2 January 2027: a smoother Lantern Road, a trial Barbarian, and a cheaper crowd
+- The Lantern Road is drawn smooth: grass, trees, rocks and the like, without moving a path or a wall. The town is left as it was. `art-source/world/b93.js`.
+- The Barbarian is a trial of the same smooth, higher picture: every way he faces, and his walk, run and attack. The old sheets stay in the game, and in `art-source/old_art/barbarian_build157`. `BARHI=0` puts the old drawing back.
+- A crowded fight costs less again. The light map is smaller, fewer lights are stamped, and the weather waits while the crowd is thick. The look of the dark and the pools of light stays.
+- Nothing of the fight is changed: no speed, damage, health or reach. Picture: Fast still skips the dear drawing.
+
 ## Build 157 (APK 150), 2 January 2027: a darker, smoother look, nearer Diablo II
 - The world is lit as it is drawn. The hero carries a pool of light; torches, fires, spells and dropped things throw coloured, flickering light; the rest of the room falls into shade. Soft shadows sit under whoever stands. `art-source/world/b92.js`.
 - Each land has its own colour and weather: warm dust in town, green fog in the Gloomwood, cold snow in the ice, embers in Hell, ash in the abyss. Fog banks, a vignette, and a cheap bloom on the bright places.
